@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to save a web page as a PDF — one sheet, with its source on it — Proving Lab</title>
+<meta name="description" content="Save a whole web page as one PDF without page breaks, including pages behind a login and on Android. With the honest comparison against the browser's own print export — which wins on selectable text — and why the file should carry its retrieval date.">
+<link rel="canonical" href="https://provinglab.dev/how-to/save-a-webpage-as-pdf/">
+<link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
+<link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
+<link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
+<link rel="service-doc" href="/llms.txt" type="text/plain">
+<link rel="icon" href="../../icon-128.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to save a web page as a PDF — one sheet, with its source on it">
+<meta property="og:description" content="The short answer: a capture extension, not the print dialog. The same article came out as 26 pages with 9 breaks cutting a sentence, against one continuous sheet. Every figure links to the measurement behind it.">
+<meta property="og:url" content="https://provinglab.dev/how-to/save-a-webpage-as-pdf/">
+<meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
+<meta property="article:published_time" content="2026-08-02">
+<meta property="article:modified_time" content="2026-08-03">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "headline": "How to save a web page as a PDF — one sheet, with its source on it",
+  "description": "Save a whole web page as one PDF without page breaks, including pages behind a login and on Android. With the honest comparison against the browser's own print export — which wins on selectable text — and why the file should carry its retrieval date.",
+  "datePublished": "2026-08-03",
+  "dateModified": "2026-08-03",
+  "inLanguage": "en",
+  "url": "https://provinglab.dev/how-to/save-a-webpage-as-pdf/",
+  "author": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I save a whole web page as one PDF without page breaks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a capture extension rather than the print dialog. The browser's print export paginates: the same article came out as 26 pages, and 9 page breaks cut through a sentence. A full-page capture writes one continuous sheet. Both routes are measured at https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/ — including the cases where print is the better choice, because it keeps selectable text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save a page that is behind a login or a paywall I have access to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you open it in your own browser. An extension captures what your session already shows, so a licensed article or a course page is saved as you see it. No server-side service can do this, because it does not have your session. It is not a way to reach content you do not have access to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save a web page as PDF on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Android, only Firefox can do it: Chrome for Android installs no extensions at all. Of 248 page-saving extensions checked against the add-ons API, 60 declare Android support. Measured at https://provinglab.dev/measurements/android-capture-extensions/"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a saved page need the retrieval date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a web source can change or vanish, and for a page that declares no publication date the retrieval date is the only date a reference can carry. Of 150 sources taken from real bibliographies, 19.3 % were gone and 8.7 % had no archived copy anywhere; where a snapshot existed it was a median of 603 days old."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn a list of links into a bibliography automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partly, and it is worth knowing which part. Of 20 mixed sources, 10 became complete records with RIS and BibTeX over plain HTTP in 8.1 seconds. The other 10 need a person — one because of a bot defence, four because the publisher refuses that network, and five because the page declares no citation data at all."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "Proving Lab citation and measurement endpoint (MCP)",
+  "description": "Model Context Protocol server over JSON-RPC 2.0. extract_citation returns what a given page declares about itself — authors, title, journal, year, DOI, licence — as a structured record with RIS and BibTeX, or a refusal marked complete:false where the page is a paywall, an error or a bot check. Three further tools hand over the measurement datasets and published methods. No authentication and no key required.",
+  "url": "https://provinglab.dev/mcp",
+  "documentation": "https://provinglab.dev/notes/mcp-server-what-it-solves/",
+  "termsOfService": "https://provinglab.dev/disclaimer/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://provinglab.dev/mcp",
+      "httpMethod": "POST",
+      "contentType": "application/json",
+      "encodingType": "application/json"
+    },
+    "query-input": "required name=url"
+  }
+}
+</script>
+
+<style>
+  :root{ --bg:#141320; --bg2:#1c1b28; --card:#232232; --line:#33324a;
+    --tx:#f2f2f7; --dim:#a8a8bc; --acc:#4c7aff; --good:#3fbf87; --warn:#e0a24f; --bad:#e2695c; }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f7fb; --bg2:#ffffff; --card:#ffffff; --line:#e2e2ee;
+           --tx:#16162a; --dim:#5a5a72; --good:#17724f; --warn:#8a5a12; --bad:#a83a2e; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);line-height:1.7;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px;margin:0 auto;padding:0 24px}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--card);
+       padding:2px 6px;border-radius:3px;border:1px solid var(--line)}
+  .crumb{padding:26px 0 0;font-size:.85rem;color:var(--dim)}
+  header{padding:34px 0 36px;border-bottom:1px solid var(--line);margin-bottom:32px}
+  h1{font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.16;letter-spacing:-.025em;
+     margin-bottom:18px;text-wrap:balance}
+  .standfirst{font-size:1.12rem;color:var(--dim);max-width:60ch}
+  .meta-line{margin-top:20px;font-size:.85rem;color:var(--dim)}
+  h2{font-size:1.4rem;line-height:1.25;margin:46px 0 14px;letter-spacing:-.015em;text-wrap:balance}
+  h3{font-size:1.04rem;margin:28px 0 8px}
+  p{margin-bottom:17px} ul,ol{margin:0 0 18px 24px} li{margin-bottom:9px}
+  .privhint{background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    padding:14px 18px;margin:22px 0 0;font-size:.88rem;color:var(--dim);line-height:1.6}
+  .privhint strong{color:var(--tx)}
+  .keyfig{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+  .kf{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .kf .n{font-size:1.8rem;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .kf .l{font-size:.82rem;color:var(--dim);margin-top:6px}
+  .kf.a .n{color:var(--good)} .kf.b .n{color:var(--warn)}
+  .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--bg2);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;
+           color:var(--dim);font-weight:600;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .win{color:var(--good);font-weight:600} .lose{color:var(--bad)}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;
+      overflow-x:auto;margin:18px 0;font-size:.84rem;line-height:1.6}
+  .box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+       border-radius:0 8px 8px 0;padding:18px 20px;margin:26px 0}
+  .box h3{margin-top:0} .box p:last-child{margin-bottom:0}
+  .faq{margin:44px 0 0}
+  .faq details{border-top:1px solid var(--line);padding:14px 0}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+ ";color:var(--acc);font-weight:700}
+  .faq details[open] summary::before{content:"− "}
+  .faq details p{margin:12px 0 0;color:var(--dim);font-size:.95rem}
+  .related{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:44px 0 0}
+  .related h3{margin-top:0} .related ul{margin-bottom:0}
+  footer{margin-top:52px;padding:24px 0 64px;border-top:1px solid var(--line);
+    font-size:.83rem;color:var(--dim);line-height:1.6}
+
+  /* --- Durchgehende Kopfnavigation --- */
+  .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
+    border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(8px)}
+  .topnav .inner{max-width:1080px;margin:0 auto;padding:11px 24px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .topnav .brand{font-weight:700;letter-spacing:-.01em;font-size:.98rem;
+    color:var(--tx);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+  .topnav .brand:hover{text-decoration:none;color:var(--acc)}
+  .topnav .brand img{width:22px;height:22px;border-radius:5px}
+  .topnav a.n{font-size:.9rem;color:var(--dim);text-decoration:none;padding:3px 0;
+    border-bottom:2px solid transparent}
+  .topnav a.n:hover{color:var(--tx);text-decoration:none}
+  /* Abgesetzter Knopf: von jeder Seite ein Klick bis zur Installation. */
+  .topnav a.dl{font-size:.86rem;font-weight:600;padding:6px 14px;border-radius:7px;
+    background:var(--acc);color:#fff;text-decoration:none;border-bottom:0;white-space:nowrap}
+  .topnav a.dl:hover{text-decoration:none;filter:brightness(1.08)}
+  .topnav a.n[aria-current="page"]{color:var(--tx);border-bottom-color:var(--acc)}
+  @media (max-width:640px){
+    .topnav .inner{gap:14px;padding:10px 18px}
+    .topnav .brand{width:100%;margin-right:0}
+    .topnav a.n{font-size:.85rem}
+  }
+</style>
+<script src="/agent-tools.js" defer></script>
+</head>
+<body>
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../../"><img src="../../icon-128.png" alt="" width="128" height="128">Proving&nbsp;Lab</a>
+    <a class="n" href="../../notes/">Notes</a>
+    <a class="n" href="../../measurements/" aria-current="page">Measurements</a>
+    <a class="n" href="../../how-to/save-a-webpage-as-pdf/">How&nbsp;to</a>
+    <a class="n" href="../../recipes/">Recipes</a>
+    <a class="n" href="../../for-agents/">For&nbsp;agents</a>
+    <a class="n" href="../../tools/">Tools</a>
+    <a class="n" href="../../about/">About</a>
+    <a class="n" href="../../deutsch/" hreflang="de" lang="de" title="Deutschsprachige Fassungen">Deutsch</a>
+      <a class="dl" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Download</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<header>
+  <h1>How to save a web page as a PDF — one sheet, with its source on it</h1>
+  <p class="standfirst">
+    The short answer: use a capture extension, not the print dialog. Print
+    paginates — the same article came out as <strong>26 pages with 9 breaks
+    cutting through a sentence</strong>. A capture writes one continuous sheet
+    and can stamp the page with where it came from and when.
+  </p>
+  <p class="meta">3 August 2026 · every figure on this page links to the
+    measurement it comes from</p>
+</header>
+
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, desktop and Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Free, MIT licensed, runs on the device. Edge asks once to allow extensions
+  from other stores; Opera needs its <em>Install Chrome Extensions</em> add-on
+  first. Then: open the page, press <code>Alt+Shift+Y</code> or click the icon.
+</p>
+
+<h2>Print to PDF or capture? The honest comparison</h2>
+<table>
+  <thead><tr><th></th><th>Browser print</th><th>Full-page capture</th></tr></thead>
+  <tbody>
+    <tr><td>Same article comes out as</td><td>26 pages</td><td><strong>1 sheet</strong></td></tr>
+    <tr><td>Page breaks cutting a sentence</td><td>9</td><td>0</td></tr>
+    <tr><td>Text you can select and search</td><td><strong>94.8 % recall</strong></td><td>from OCR: 92.6 %</td></tr>
+    <tr><td>Costs anything</td><td>no, built in</td><td>no</td></tr>
+  </tbody>
+</table>
+<p>
+  <strong>Print wins on text.</strong> If all you need is a readable, searchable
+  copy and the pagination does not bother you, the function already in your
+  browser is enough — and this page says so rather than pretending otherwise.
+  A capture is worth it when the layout matters, when a break would fall through
+  a table, or when the source details have to travel with the file.
+  <a href="/measurements/print-to-pdf-vs-screenshot/">Method and raw data</a>
+</p>
+
+<h2>Behind a login or a paywall you have access to</h2>
+<p>
+  A capture extension reads what your own session already shows. A licensed
+  journal article, a course page, an order confirmation — saved as you see it.
+  No server-side converter can do this, because it does not have your session:
+  measured across 20 mixed sources, a server-side reader was refused by 5 of
+  them outright. Capturing a page you may read is a copy for your own use; it is
+  not a route to content you do not have access to.
+</p>
+
+<h2>On a phone</h2>
+<p>
+  Only Firefox. <strong>Chrome for Android installs no extensions at all</strong>,
+  so the question only arises there. Of 248 page-saving extensions checked
+  against the add-ons API, 60 declare Android support and none had been tested on
+  a device before we did.
+  <a href="/measurements/android-capture-extensions/">The Android measurement</a>
+</p>
+
+<h2>Why the file should carry its source</h2>
+<p>
+  A URL in a bibliography is a promise about a page you do not control. Checked
+  against 150 sources taken from real reference lists: <strong>19.3 % were
+  gone</strong>, 8.7 % had no archived copy anywhere, and where a snapshot
+  existed it was a median of 603 days old. For a page that declares no
+  publication date, the time of retrieval is the only date a reference can carry
+  — and it exists only at the moment you look.
+  <a href="/measurements/web-citations-that-vanish/">What happens to a source
+  after you cite it</a>
+</p>
+<p>
+  A capture can write that in: authors, title, DOI, licence and the exact time,
+  inside the PDF and in an RIS record beside it — a format that imports into
+  Zotero, Citavi, EndNote or Mendeley.
+</p>
+
+<h2>A whole reading list at once</h2>
+<p>
+  For a bibliography rather than a single page, most of the work needs no
+  browser. Of 20 mixed sources, <strong>10 became complete records with RIS and
+  BibTeX in 8.1 seconds</strong> over plain HTTP — no account, no key. The other
+  ten are handed back with the reason, so you know which addresses need you.
+  <a href="/recipes/">The recipes</a> ·
+  <a href="/measurements/reading-list-to-bibliography/">the measurement</a>
+</p>
+
+<h2>What this does not do</h2>
+<ul>
+  <li>It does not reach content you have no access to.</li>
+  <li>A screen capture is not a qualified electronic document. It records what a
+    page looked like at a time, which is a different thing from proving it.</li>
+  <li>Where a publisher offers its own <em>Cite → RIS</em> export, that file is
+    authoritative and better than anything reconstructed from the page.</li>
+</ul>
+<footer>
+      Figures measured between 1 and 3 August 2026, each linked to its method and raw data.
+      <br><br>
+      Corrections are welcome and are made in public: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">open an issue</a>.
+      <br><br>
+      Disclosure: the author develops Full Page PDF Snap, the extension named on this page. The browser's own print-to-PDF is <a href="/measurements/print-to-pdf-vs-screenshot/">measured against it</a>, including where print wins.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+
+</div>
+</body>
+</html>
