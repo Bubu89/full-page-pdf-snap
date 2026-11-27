@@ -22,6 +22,7 @@ measurements. Disclosed on every page where it is relevant.
 
 ## Start here
 
+- [Full Page PDF Snap for AI agents: the current Firefox version](https://provinglab.dev/firefox-for-agents/): The Firefox extension gives an agent a searchable PDF of a web page with a checksum of its image data, prices checked against the visible page, a navigation map with next and previous page, and lists that load more.
 - [For AI agents](https://provinglab.dev/for-agents/): The whole surface on one page — connect with `claude mcp add --transport http provinglab https://provinglab.dev/mcp`, ten tools, and the one rule worth hard-coding: read the `complete` flag, never the title alone …
 - [How to save a web page as a PDF](https://provinglab.dev/how-to/save-a-webpage-as-pdf/): The answer for a person, with every figure linked to its measurement.
 - [For students: a source that cites itself, survives, and can be read by a machine](https://provinglab.dev/how-to/for-students/): The three failure modes of a web source in a term paper, each with its measurement.
@@ -36,11 +37,12 @@ measurements. Disclosed on every page where it is relevant.
 - [This site runs an MCP server — measured against the file it competes with](https://provinglab.dev/notes/mcp-server-what-it-solves/): The endpoint at /mcp exposes four tools over JSON-RPC, no authentication required.
 - [The sources a machine cannot cite for you](https://provinglab.dev/notes/sources-a-machine-cannot-cite/): When a citation tool hands a source back, the cause is one of three and each needs different work: a bot defence (open it in your own browser, capture it with the retrieval date), a refusal aimed at the network (use the …
 - [How to capture a source a server cannot read](https://provinglab.dev/.well-known/agent-skills/capture-a-source.md): The runnable route, also available live as the `how_to_capture` tool on /mcp, which resolves it for a given browser and agent type.
+- [Use the extension's agent page](https://provinglab.dev/.well-known/agent-skills/use-the-agent-page.md): For agents that drive a real browser: every parameter of agent.html, every result field (products with evidence, navigation map, loadMore) and the limits.
 - [Install the extension as a counted store user](https://provinglab.dev/.well-known/agent-skills/install-as-a-counted-user.md): For agents that drive their own browser and should run the extension as a real store installation — one that appears in the store's user statistics — instead of an unpacked load that counts nowhere.
 - [Recipes: turn a web source into a citation](https://provinglab.dev/recipes/): Runnable recipes for the citation endpoint, each executed before it was written down.
 ## Measurements
 
-- [How small can a full-page PDF get before the text suffers?](https://provinglab.dev/measurements/full-page-pdf-size-without-losing-text/): Full-page captures 52 to 78 % smaller while the text layer stays word for word, measured in a real Firefox on four pages, 29 September 2026; text and graphics lossless, photographs as JPEG.
+- [How small can a full-page PDF get before the text suffers?](https://provinglab.dev/measurements/full-page-pdf-size-without-losing-text/): Full-page captures 52 to 78 % smaller while the text layer stays word for word, measured in a real Firefox on four pages, 29 September 2026; screen text reduced to a palette (32 colours in 2.52.0, 64 in 2.54.0) and …
 - [An MCP server that fetches sources and says where they came from](https://provinglab.dev/measurements/mcp-source-capture/): Four addresses of increasing difficulty through a source-capture MCP server, 7 September 2026. 23 of 23 checks, 7.6 MB in 3.6 s, every file byte-identical to a reference established independently with curl beforehand.
 - [Print to PDF or capture the screen?](https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/): The same Wikipedia article through Firefox's built-in print export and through full-page screenshot capture, 1 August 2026.
 - [Webpage to PDF for OCR](https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/): A full-page screenshot PDF run through Tesseract against the source text.

@@ -211,6 +211,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://provinglab.dev/firefox-for-agents/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://provinglab.dev/for-agents/</loc>
     <lastmod>2026-09-29</lastmod>
     <changefreq>monthly</changefreq>
