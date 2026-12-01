@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Full Page PDF Snap</title>
-<meta name="description" content="Privacy policy for the Full Page PDF Snap browser extension. No data collection, no tracking, no servers.">
+<meta name="description" content="Privacy policy for the Full Page PDF Snap browser extension. No data collection, no tracking; one time-anchor request per capture to the public drand network.">
 <meta name="robots" content="index, follow">
 <meta name="keywords" content="privacy policy, no data collection, no tracking, browser extension, activeTab">
 <link rel="icon" href="icon-128.png">
@@ -73,7 +73,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Privacy Policy — Full Page PDF Snap",
-  "description": "Privacy policy for the Full Page PDF Snap browser extension. No data collection, no tracking, no servers.",
+  "description": "Privacy policy for the Full Page PDF Snap browser extension. No data collection, no tracking; one time-anchor request per capture to the public drand network.",
   "url": "https://provinglab.dev/privacy.html",
   "inLanguage": "en",
   "isPartOf": {
@@ -106,10 +106,10 @@
   <a class="back" href="./">← Full Page PDF Snap</a>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: 29 September 2026 · Applies to the browser extension “Full Page PDF Snap” for Firefox and Chrome.</p>
+  <p class="updated">Last updated: 1 December 2026 (previous version: 29 September 2026) · Applies to the browser extension “Full Page PDF Snap” for Firefox and Chrome.</p>
 
   <div class="key">
-    <p>This extension collects no data. It has no server and contains no analytics or telemetry code. It makes exactly one network request: before each capture, the time anchor fetches a public random value from the drand network (api.drand.sh, drand.cloudflare.com, api2.drand.sh) so the capture time can be verified afterwards. This is on by default. Nothing of yours is sent — no address, no page content, no identifier — but like any HTTP request it reveals your IP address and the time to whoever answers it.</p>
+    <p>This extension collects no data about you and contains no analytics or telemetry code. Every capture makes one network request of its own: before saving, the time anchor fetches a public random value from the drand network (api.drand.sh, drand.cloudflare.com, api2.drand.sh) so the capture time can be verified afterwards. Since version 2.34.0 this request is always made — the extension’s settings have no switch for it; only a browser policy set by an organisation’s administrator can change it. Without a network the file is saved without the anchor. Two further requests happen only on your explicit action (see “Third parties”). Nothing of yours is sent — no address, no page content, no identifier — but like any HTTP request it reveals your IP address and the time to whoever answers it.</p>
   </div>
 
   <h2>What data is collected</h2>
@@ -122,15 +122,21 @@
   <h2>Why the permissions are needed</h2>
   <table>
     <tr><th scope="col">Permission</th><th scope="col">Purpose</th></tr>
-    <tr><td>Access to website data</td><td>On Firefox, since version 2.52.0, this is granted for all websites at installation: Firefox only exposes single-pass whole-page capture (<code>tabs.captureTab</code>) to extensions holding that permission, and without it the extension would have to fall back to capturing section by section while scrolling. You can switch it off in Firefox's extension settings; it will then ask again the next time you start a capture. On Chrome it is still requested per click, for the current tab only. On either browser it is only used while a capture runs, and only for the page you started it on — nothing is read in the background and no page content is sent anywhere.</td></tr>
+    <tr><td>Access to website data</td><td>On Firefox, since version 2.52.0, this is granted for all websites at installation: Firefox only exposes single-pass whole-page capture (<code>tabs.captureTab</code>) to extensions holding that permission, and without it the extension would have to fall back to capturing section by section while scrolling. You can switch it off in Firefox's extension settings; it will then ask again the next time you start a capture. On Chrome it is still requested per click, for the current tab only. On either browser it is only used while a capture runs, and only for the page you started it on — or, with the agent page described below, for the address it was given. Nothing is read in the background and no page content is sent anywhere.</td></tr>
+    <tr><td>Active tab, scripting</td><td>To run the capture in the tab you are on.</td></tr>
     <tr><td>Downloads</td><td>To save the finished PDF, and to open the folder or file afterwards if you enabled that.</td></tr>
     <tr><td>Storage</td><td>To remember your settings.</td></tr>
     <tr><td>Notifications</td><td>To report that a capture finished or failed.</td></tr>
     <tr><td>Context menus</td><td>For the right-click entry and its quick switches.</td></tr>
+    <tr><td>Clipboard (Firefox; optional on Chrome)</td><td>To copy the file path to the clipboard, if you enabled that.</td></tr>
+    <tr><td>Offscreen document (Chrome only)</td><td>A hidden page of the extension itself, used while the PDF is assembled.</td></tr>
   </table>
 
+  <h2>The agent page</h2>
+  <p>Since version 2.61.0 the extension has its own agent page (<code>agent.html</code>). When it is opened with a page address — by you, or by a program you run in your browser profile, such as an AI agent — it opens that address in a window of its own and captures it or reads its text without a click or key press. The result is written to your download folder like any capture; nothing is sent to the provider, and the time-anchor request is made as for any capture. Whoever starts the agent page decides which addresses it opens. On Chrome the agent functions first need a real key press.</p>
+
   <h2>Third parties</h2>
-  <p>One: the drand network, for the time anchor described above. Apart from that, no external services, no content delivery networks, no fonts or scripts loaded from elsewhere, no advertising, no third-party libraries that phone home.</p>
+  <p>For every capture: the drand network, for the time anchor described above. Only on your explicit action: the store’s review page, when you tap the rating notice, and — if you switch on “Also download the publisher’s original file” (off by default) — the full-text address that the captured page itself declares; that server then sees your IP address and the time, as with any download. Apart from that, no external services, no content delivery networks, no fonts or scripts loaded from elsewhere, no advertising, no third-party libraries that phone home.</p>
 
   <h2 id="endpoint-logs">The citation endpoint on provinglab.dev</h2>
   <p>Everything above covers the extension. The website additionally runs a public endpoint (/mcp) that fetches citation data from addresses its callers name. When a page does not declare enough itself, the endpoint may additionally ask Crossref, DataCite, the German National Library, PsychArchives or the EU Publications Office about the identifier in question — those services then see that this identifier was looked up, and from which Cloudflare location. <code>adoption_stats</code> reads a public download figure from addons.mozilla.org, <code>open_work</code> reads public issues from api.github.com. No caller data is passed on in any of these requests. It runs as a Cloudflare Worker with the platform’s request logging (Cloudflare Workers Logs) switched on.</p>
@@ -142,21 +148,21 @@
   </ul>
 
   <h2>Verification</h2>
-  <p>The complete source code is published under the MIT license at <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>. The submitted extension files are the source files — no bundler, no minification — so what you audit is what runs.</p>
+  <p>The source code is published under the MIT license at <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>. On 1 December 2026 that repository shows an older state (2.44.0) than the version in the Firefox store (2.70.0). The files in the store package are not bundled or minified, so the code that runs can be read in the package downloaded from addons.mozilla.org.</p>
 
   <h2>Changes</h2>
   <p>Should this policy ever change, the updated version will appear on this page with a new date. A change that affects data handling would also be noted in the extension’s changelog.</p>
 
   <h2>Contact</h2>
-  <p>Questions or concerns: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">open an issue on GitHub</a>.</p>
+  <p>Questions or concerns: <a href="mailto:contact@provinglab.dev">contact@provinglab.dev</a> or <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">an issue on GitHub</a>.</p>
 
   <hr>
 
   <h1>Datenschutzerklärung</h1>
-  <p class="updated">Stand: 29. September 2026 · Gilt für die Browser-Erweiterung „Full Page PDF Snap“ für Firefox und Chrome.</p>
+  <p class="updated">Stand: 1. Dezember 2026 (vorige Fassung: 29. September 2026) · Gilt für die Browser-Erweiterung „Full Page PDF Snap“ für Firefox und Chrome.</p>
 
   <div class="key">
-    <p>Diese Erweiterung erhebt keine Daten. Sie hat keinen Server und enthält keinen Analyse- oder Telemetriecode. Sie stellt genau eine Netzwerkanfrage: Vor jeder Aufnahme holt der Zeitanker einen öffentlichen Zufallswert vom drand-Netz (api.drand.sh, drand.cloudflare.com, api2.drand.sh), damit der Aufnahmezeitpunkt später nachweisbar ist. Das ist standardmäßig eingeschaltet. Übermittelt wird nichts von Ihnen — keine Adresse, kein Seiteninhalt, keine Kennung — aber wie jede HTTP-Anfrage verrät sie dem Empfänger IP-Adresse und Zeitpunkt.</p>
+    <p>Diese Erweiterung erhebt keine Daten über Sie und enthält keinen Analyse- oder Telemetriecode. Jede Aufnahme stellt eine eigene Netzwerkanfrage: Vor dem Speichern holt der Zeitanker einen öffentlichen Zufallswert vom drand-Netz (api.drand.sh, drand.cloudflare.com, api2.drand.sh), damit der Aufnahmezeitpunkt später nachweisbar ist. Seit Version 2.34.0 geschieht das immer – die Einstellungen der Erweiterung haben dafür keinen Schalter; nur eine Browser-Richtlinie, die die Administration einer Organisation setzt, kann es ändern. Ohne Netz wird die Datei ohne Zeitanker gespeichert. Zwei weitere Anfragen gibt es nur auf Ihre ausdrückliche Handlung (siehe „Dritte“). Übermittelt wird nichts von Ihnen — keine Adresse, kein Seiteninhalt, keine Kennung — aber wie jede HTTP-Anfrage verrät sie dem Empfänger IP-Adresse und Zeitpunkt.</p>
   </div>
 
   <h2>Welche Daten erhoben werden</h2>
@@ -169,15 +175,21 @@
   <h2>Warum die Berechtigungen nötig sind</h2>
   <table>
     <tr><th scope="col">Berechtigung</th><th scope="col">Zweck</th></tr>
-    <tr><td>Zugriff auf Webseiten-Daten</td><td>Auf Firefox wird dieser Zugriff seit Version 2.52.0 bereits bei der Installation für alle Websites erteilt: Firefox gibt die Einmal-Erfassung der ganzen Seite über den sichtbaren Bereich hinaus (<code>tabs.captureTab</code>) nur Erweiterungen mit dieser Berechtigung frei; ohne sie müsste die Erweiterung stattdessen abschnittsweise beim Scrollen aufnehmen. Sie können den Zugriff in den Firefox-Erweiterungseinstellungen abschalten — beim nächsten Start einer Aufnahme wird erneut gefragt. Auf Chrome wird weiterhin bei jedem Klick nur für den aktuellen Tab gefragt. Genutzt wird der Zugriff in beiden Fällen nur während einer laufenden Aufnahme und nur für die Seite, auf der Sie sie gestartet haben — im Hintergrund wird nichts gelesen und nichts vom Seiteninhalt irgendwohin gesendet.</td></tr>
+    <tr><td>Zugriff auf Webseiten-Daten</td><td>Auf Firefox wird dieser Zugriff seit Version 2.52.0 bereits bei der Installation für alle Websites erteilt: Firefox gibt die Einmal-Erfassung der ganzen Seite über den sichtbaren Bereich hinaus (<code>tabs.captureTab</code>) nur Erweiterungen mit dieser Berechtigung frei; ohne sie müsste die Erweiterung stattdessen abschnittsweise beim Scrollen aufnehmen. Sie können den Zugriff in den Firefox-Erweiterungseinstellungen abschalten — beim nächsten Start einer Aufnahme wird erneut gefragt. Auf Chrome wird weiterhin bei jedem Klick nur für den aktuellen Tab gefragt. Genutzt wird der Zugriff in beiden Fällen nur während einer laufenden Aufnahme und nur für die Seite, auf der Sie sie gestartet haben – oder, mit der unten beschriebenen Agenten-Seite, für die ihr übergebene Adresse. Im Hintergrund wird nichts gelesen und nichts vom Seiteninhalt irgendwohin gesendet.</td></tr>
+    <tr><td>Aktiver Tab, Skripte</td><td>Um die Aufnahme im Tab auszuführen, in dem Sie sind.</td></tr>
     <tr><td>Downloads</td><td>Um das fertige PDF zu speichern und danach — sofern aktiviert — den Ordner oder die Datei zu öffnen.</td></tr>
     <tr><td>Speicher</td><td>Um Ihre Einstellungen zu merken.</td></tr>
     <tr><td>Benachrichtigungen</td><td>Um zu melden, dass eine Aufnahme fertig ist oder fehlgeschlagen ist.</td></tr>
     <tr><td>Kontextmenü</td><td>Für den Rechtsklick-Eintrag und dessen Schnell-Umschalter.</td></tr>
+    <tr><td>Zwischenablage (Firefox; in Chrome optional)</td><td>Um den Dateipfad in die Zwischenablage zu kopieren, wenn Sie das eingeschaltet haben.</td></tr>
+    <tr><td>Offscreen-Dokument (nur Chrome)</td><td>Eine unsichtbare Seite der Erweiterung selbst, genutzt beim Zusammensetzen des PDFs.</td></tr>
   </table>
 
+  <h2>Die Agenten-Seite</h2>
+  <p>Seit Version 2.61.0 hat die Erweiterung eine eigene Agenten-Seite (<code>agent.html</code>). Wird sie mit einer Seitenadresse geöffnet – von Ihnen oder von einem Programm, das Sie in Ihrem Browserprofil laufen lassen, etwa einem KI-Agenten –, öffnet sie diese Adresse in einem eigenen Fenster und nimmt sie auf oder liest ihren Text, ohne Klick oder Tastendruck. Das Ergebnis landet wie jede Aufnahme in Ihrem Download-Ordner; an den Anbieter wird nichts übermittelt, und der Zeitanker wird wie bei jeder Aufnahme abgerufen. Wer die Agenten-Seite startet, bestimmt, welche Adressen sie öffnet. In Chrome brauchen die Agenten-Funktionen zuerst einen echten Tastendruck.</p>
+
   <h2>Dritte</h2>
-  <p>Einen: das drand-Netz, für den oben beschriebenen Zeitanker. Sonst keine externen Dienste, keine Content-Delivery-Netzwerke, keine von außen geladenen Schriften oder Skripte, keine Werbung, keine Fremdbibliotheken, die nach Hause telefonieren.</p>
+  <p>Bei jeder Aufnahme: das drand-Netz, für den oben beschriebenen Zeitanker. Nur auf Ihre ausdrückliche Handlung: die Bewertungsseite des Stores, wenn Sie auf den Bewertungshinweis tippen, und – wenn Sie „Originaldatei des Verlags mit herunterladen“ einschalten (standardmäßig aus) – die Volltext-Adresse, die die aufgenommene Seite selbst angibt; dieser Server sieht dann wie bei jedem Download Ihre IP-Adresse und den Zeitpunkt. Sonst keine externen Dienste, keine Content-Delivery-Netzwerke, keine von außen geladenen Schriften oder Skripte, keine Werbung, keine Fremdbibliotheken, die nach Hause telefonieren.</p>
 
   <h2>Der Zitations-Endpunkt auf provinglab.dev</h2>
   <p>Alles bis hier betrifft die Erweiterung. Die Website betreibt zusätzlich einen offenen Endpunkt (/mcp), der Zitationsdaten von Adressen abruft, die Aufrufende nennen. Gibt eine Seite zu wenig selbst preis, fragt der Endpunkt zusätzlich bei Crossref, DataCite, der Deutschen Nationalbibliothek, PsychArchives oder dem EU-Amt für Veröffentlichungen nach der betreffenden Kennung — diese Dienste sehen dann, dass nach dieser Kennung gesucht wurde, und von welchem Cloudflare-Standort aus. <code>adoption_stats</code> liest eine öffentliche Downloadzahl bei addons.mozilla.org, <code>open_work</code> öffentliche Vorgänge bei api.github.com. Bei keiner dieser Anfragen werden Daten des Aufrufers weitergegeben. Er läuft als Cloudflare Worker mit eingeschalteter Anfragen-Protokollierung der Plattform (Cloudflare Workers Logs).</p>
@@ -189,13 +201,13 @@
   </ul>
 
   <h2>Überprüfbarkeit</h2>
-  <p>Der vollständige Quellcode ist unter der MIT-Lizenz veröffentlicht: <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>. Die eingereichten Dateien sind der Quellcode — kein Bundler, keine Minifizierung. Was Sie prüfen, ist das, was läuft.</p>
+  <p>Der Quellcode ist unter der MIT-Lizenz veröffentlicht: <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>. Am 1. Dezember 2026 zeigt dieses Repository einen älteren Stand (2.44.0) als die Fassung im Firefox-Store (2.70.0). Die Dateien im Store-Paket sind weder gebündelt noch verkleinert; der laufende Code lässt sich im von addons.mozilla.org geladenen Paket lesen.</p>
 
   <h2>Änderungen</h2>
   <p>Sollte sich diese Erklärung ändern, erscheint die aktualisierte Fassung mit neuem Datum auf dieser Seite. Eine Änderung, die den Umgang mit Daten betrifft, würde zusätzlich im Changelog der Erweiterung vermerkt.</p>
 
   <h2>Kontakt</h2>
-  <p>Fragen oder Bedenken: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">Issue auf GitHub eröffnen</a>.</p>
+  <p>Fragen oder Bedenken: <a href="mailto:contact@provinglab.dev">contact@provinglab.dev</a> oder <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">ein Issue auf GitHub</a>.</p>
 </div>
 
 <h2>About this website</h2>
@@ -213,6 +225,12 @@ kept and for how long is set out above under
 <a href="#endpoint-logs">The citation endpoint on provinglab.dev</a>.</li>
 <li>Should measurement of visits ever be added, it will be a cookieless method,
 and this section will say so before it goes live.</li>
+<li>Not yet set out here, and open as of 1 December 2026: the name of the person
+responsible for this website, the legal basis for the hosting and endpoint logs,
+your rights as a data subject and the competent supervisory authority, and the
+transfer to the United States through GitHub Pages and Cloudflare. Until this
+section is completed, questions go to
+<a href="mailto:contact@provinglab.dev">contact@provinglab.dev</a>.</li>
 </ul>
 
 

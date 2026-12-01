@@ -54,3 +54,4 @@ tools/.abnahme-verlauf.json
 # mitcommittet, weil der Working Tree ungesicherte Arbeit trug.
 worker/.wrangler/
 .wrangler/
+M1_AMO_AENDERUNG.md

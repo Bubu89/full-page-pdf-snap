@@ -1,3 +1,36 @@
+## 2026-12-01 (2) — Website: privacy policy and version lines brought in line with the code, version history as a note (no new build)
+
+Why: a review of the store listing against this site (1 December) found statements the code does not
+support: the time anchor called "on by default" although it has had no switch since 2.34.0, "exactly one
+network request" although two more happen on the user's explicit action, no word on the agent page, a
+"without a store" link to 2.16.0 called "identical", version lines 2.56.0 and 2.33.4 next to a store at
+2.70.0, and "the same statements as the listing" on the tool page.
+
+What:
+- `/privacy.html` (EN/DE): time anchor always on since 2.34.0 (only an administrator's browser policy can
+  change it); opt-in downloads of the publisher's original file and the store's review page named; new
+  section on the agent page (since 2.61.0); permission table completed per browser (activeTab/scripting,
+  clipboard, Chrome offscreen); verification paragraph says the public repository shows 2.44.0 while the
+  store serves 2.70.0; contact address added; the website section names what is still open under Art. 13
+  GDPR (responsible person, legal basis, data-subject rights, supervisory authority, US transfer) instead
+  of inventing it. Previous version date kept in the header.
+- `/tools/full-page-pdf-snap/`, `/tools/`, home page (nine languages), `llms-full.txt`, one measurement
+  page: "runs entirely on the device"/"exactly one request"/"on by default" replaced by what the code does;
+  "without a store" marked as the older 2.16.0 / 2.27.0 without updates; download links and version lines
+  on 2.70.0; the sentence about matching the store listing replaced.
+- `/for-agents/` box: install only in your own profile or with the explicit consent of the browser's owner.
+- New note `notes/from-2-16-to-2-73/` in nine languages (`texte_artikel_entwicklung.py`,
+  `build-entwicklung-post.py`): fifteen steps from 2.16.0 to 2.73.0 with the problem, the measured value
+  and the setbacks; "new" only against the extension's own earlier versions, no market comparison.
+- Note `nine-mistakes-our-tests-caught`: the date the Chrome vector-PDF path was switched off was given as
+  14 September; the source history shows 2.43.0 of 27 September. Corrected in all nine languages, with a
+  dated correction line.
+- `M1_AMO_AENDERUNG.md` taken out of the repository index (kept outside the repository, listed in
+  `.gitignore`); its history is not rewritten here.
+
+Open, not changed here: the disclosure under § 25 MedienG / imprint (needs legal advice and an operator
+decision); the store listing itself (outside this repository).
+
 ## 2026-12-01 — Website: test record for 2.66 to 2.73 as a note in nine languages (no new build)
 
 Why: the agent functions added since 2.66.0 were described on the Firefox page for agents, but the test

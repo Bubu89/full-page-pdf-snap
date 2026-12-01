@@ -85,7 +85,7 @@ T["en"] = dict(
 <p>Real browsers, mostly local test pages plus three public pages. The first column is the state this note reported in its first draft on 26 November; it stays as the predecessor rather than being overwritten.</p>
 {TABELLE_REIHEN}
 <p class="note">* First run 59 of 86, repeat 86 of 86; the cause of the first run has not been established. ** A counter bug in our own test script reported “6 of 6” instead of the full count; no case failed, but that run is not a clean record. The counter was fixed in 2.71.0; the full suite then passed 63 of 63 on the 2.73.0 build. For 2.68.2 all suites passed; the Chrome key-press suite needed a repeat (4 of 5, then 5 of 5) and is listed as unstable.</p>
-<p>The two known unit-test failures still expect the vector-PDF path in Chrome, which was switched off on 14 September 2026; they have not been adapted yet. Any other failing test blocks the release.</p>
+<p>The two known unit-test failures still expect the vector-PDF path in Chrome, which has not been wired in since 2.43.0 (27 September 2026); they have not been adapted yet. Any other failing test blocks the release.</p>
 
 <h2>Thirteen tasks an agent would ask for, on the file the store serves</h2>
 <p>After each release the signed file was downloaded from the Firefox store, its checksum compared with the listing, and its contents compared file by file with the accepted package — in all three runs no file differed in content apart from the store's signature files (the manifest is reformatted by the store, its content identical). Then the command-line wrapper solved the tasks below on real public pages. Times in seconds, one run each.</p>
@@ -114,7 +114,7 @@ T["en"] = dict(
 <h2>Limits</h2>
 <p>What these suites do not show: behaviour on pages we did not test, browsers older than the ones used, and Firefox for Android. One reported failure — two simultaneous requests ending in an error on another machine — could not be reproduced here; the fix for it is therefore unconfirmed. “In stock” means: the page said so at the time of the capture. Whether an item is on a shelf only the seller knows. The reader for one large marketplace depends on that site's page structure and will break when it changes. Use in proportion, and within the terms of the sites you visit.</p>
 """,
-    footer="Figures come from the project's own test logs of 25 to 27 November 2026 and describe the versions named; the raw data omits retailer names and prices on purpose. Third-party pages are described only as they were observed on the date given; they change. No statement is made about any operator's intentions. Corrections via the contact on the About page are taken up and noted here.",
+    footer="Figures come from the project's own test logs of 25 to 27 November 2026 and describe the versions named; the raw data omits retailer names and prices on purpose. Third-party pages are described only as they were observed on the date given; they change. No statement is made about any operator's intentions. Corrections via the contact on the About page are taken up and noted here. Correction, 1 December 2026: the first published version gave 14 September 2026 as the date the vector-PDF path was switched off; the source history shows it has not been wired in since 2.43.0 of 27 September 2026.",
 )
 
 T["de"] = dict(
@@ -162,7 +162,7 @@ T["de"] = dict(
 <p>Echte Browser, überwiegend lokale Testseiten und drei öffentliche Seiten. Die erste Spalte ist der Stand, den diese Notiz in ihrem ersten Entwurf am 26. November nannte; sie bleibt als Vorgänger stehen, statt überschrieben zu werden.</p>
 {TABELLE_REIHEN}
 <p class="note">* Erster Lauf 59 von 86, Wiederholung 86 von 86; die Ursache des ersten Laufs ist nicht geklärt. ** Ein Zählfehler in unserem eigenen Testskript meldete „6 von 6“ statt der vollen Zahl; kein Fall scheiterte, aber dieser Lauf ist kein sauberer Nachweis. Der Zähler ist seit 2.71.0 behoben; die volle Reihe bestand danach am Bau 2.73.0 mit 63 von 63. Bei 2.68.2 bestanden alle Reihen; die Chrome-Tastenreihe brauchte eine Wiederholung (4 von 5, dann 5 von 5) und gilt als instabil.</p>
-<p>Die zwei bekannt roten Einzeltests erwarten noch den Vektor-PDF-Weg in Chrome, der am 14. September 2026 abgeschaltet wurde; sie sind noch nicht angepasst. Jeder weitere rote Test sperrt die Fassung.</p>
+<p>Die zwei bekannt roten Einzeltests erwarten noch den Vektor-PDF-Weg in Chrome, der seit 2.43.0 (27. September 2026) nicht mehr eingebunden ist; sie sind noch nicht angepasst. Jeder weitere rote Test sperrt die Fassung.</p>
 
 <h2>Dreizehn Aufgaben, wie ein Agent sie stellt, an der Datei aus dem Store</h2>
 <p>Nach jeder Freigabe wurde die signierte Datei aus dem Firefox-Store geladen, ihre Prüfsumme mit dem Eintrag verglichen und ihr Inhalt Datei für Datei mit dem abgenommenen Paket – in allen drei Läufen wich keine Datei inhaltlich ab, abgesehen von den Signaturdateien des Stores (das Manifest formatiert der Store um, sein Inhalt ist gleich). Danach löste das Befehlszeilenwerkzeug die folgenden Aufgaben an echten öffentlichen Seiten. Zeiten in Sekunden, je ein Lauf.</p>
@@ -191,7 +191,7 @@ T["de"] = dict(
 <h2>Grenzen</h2>
 <p>Was diese Reihen nicht zeigen: das Verhalten auf Seiten, die wir nicht geprüft haben, in älteren Browsern als den verwendeten und in Firefox für Android. Ein gemeldeter Fehler – zwei gleichzeitige Aufträge, die auf einem anderen Rechner mit einem Fehler endeten – ließ sich hier nicht nachstellen; die Korrektur dafür ist deshalb unbestätigt. „Lagernd“ heißt: so stand es zum Zeitpunkt der Aufnahme auf der Seite. Ob eine Ware im Regal liegt, weiß nur der Händler. Der Leser für einen großen Marktplatz hängt am Seitenaufbau dieser Website und bricht, wenn er sich ändert. Bitte maßvoll und im Rahmen der Nutzungsbedingungen der besuchten Seiten verwenden.</p>
 """,
-    footer="Die Zahlen stammen aus den eigenen Testprotokollen des Projekts vom 25. bis 27. November 2026 und beschreiben die genannten Fassungen; die Rohdaten lassen Händlernamen und Preise bewusst weg. Seiten Dritter sind nur so beschrieben, wie sie am genannten Tag beobachtet wurden; sie ändern sich. Über Absichten eines Betreibers wird nichts ausgesagt. Korrekturen über den Kontakt auf der Seite „Offenlegung“ werden übernommen und hier vermerkt.",
+    footer="Die Zahlen stammen aus den eigenen Testprotokollen des Projekts vom 25. bis 27. November 2026 und beschreiben die genannten Fassungen; die Rohdaten lassen Händlernamen und Preise bewusst weg. Seiten Dritter sind nur so beschrieben, wie sie am genannten Tag beobachtet wurden; sie ändern sich. Über Absichten eines Betreibers wird nichts ausgesagt. Korrekturen über den Kontakt auf der Seite „Offenlegung“ werden übernommen und hier vermerkt. Korrektur, 1. Dezember 2026: Die erste veröffentlichte Fassung nannte den 14. September 2026 als Abschaltdatum des Vektor-PDF-Wegs; laut Quellhistorie ist er seit 2.43.0 vom 27. September 2026 nicht mehr eingebunden.",
 )
 
 T["es"] = dict(
@@ -239,7 +239,7 @@ T["es"] = dict(
 <p>Navegadores reales, sobre todo páginas de prueba locales y tres páginas públicas. La primera columna es el estado que esta nota daba en su primer borrador del 26 de noviembre; se mantiene como versión anterior en lugar de sobrescribirse.</p>
 {TABELLE_REIHEN}
 <p class="note">* Primera ejecución 59 de 86, repetición 86 de 86; la causa de la primera ejecución no se ha determinado. ** Un error de recuento en nuestro propio script de prueba informó «6 de 6» en lugar del total; ningún caso falló, pero esa ejecución no es un registro limpio. El contador se corrigió en 2.71.0; la batería completa pasó después 63 de 63 en la compilación 2.73.0. En 2.68.2 pasaron todas las baterías; la de pulsación en Chrome necesitó una repetición (4 de 5, luego 5 de 5) y figura como inestable.</p>
-<p>Los dos fallos conocidos de pruebas unitarias aún esperan la ruta de PDF vectorial en Chrome, desactivada el 14 de septiembre de 2026; todavía no se han adaptado. Cualquier otra prueba en rojo bloquea la versión.</p>
+<p>Los dos fallos conocidos de pruebas unitarias aún esperan la ruta de PDF vectorial en Chrome, que no está conectada desde 2.43.0 (27 de septiembre de 2026); todavía no se han adaptado. Cualquier otra prueba en rojo bloquea la versión.</p>
 
 <h2>Trece tareas como las pediría un agente, sobre el archivo que sirve la tienda</h2>
 <p>Tras cada publicación se descargó el archivo firmado de la tienda de Firefox, se comparó su suma con la ficha y su contenido, archivo por archivo, con el paquete aceptado: en las tres ejecuciones ningún archivo difirió en contenido salvo los de firma de la tienda (la tienda reformatea el manifiesto; su contenido es idéntico). Después, la herramienta de línea de comandos resolvió las tareas siguientes en páginas públicas reales. Tiempos en segundos, una ejecución cada una.</p>
@@ -268,7 +268,7 @@ T["es"] = dict(
 <h2>Límites</h2>
 <p>Lo que estas baterías no muestran: el comportamiento en páginas que no probamos, en navegadores más antiguos que los usados y en Firefox para Android. Un fallo notificado —dos peticiones simultáneas que terminaron en error en otra máquina— no pudo reproducirse aquí; su corrección, por tanto, no está confirmada. «En existencias» significa: así lo decía la página en el momento de la captura. Si un artículo está en la estantería solo lo sabe el vendedor. El lector de un gran marketplace depende de la estructura de ese sitio y se romperá cuando cambie. Úsese con mesura y dentro de las condiciones de los sitios que visite.</p>
 """,
-    footer="Las cifras proceden de los registros de prueba del propio proyecto del 25 al 27 de noviembre de 2026 y describen las versiones citadas; los datos brutos omiten a propósito nombres de comercios y precios. Las páginas de terceros se describen solo tal como se observaron en la fecha indicada; cambian. No se afirma nada sobre las intenciones de ningún operador. Las correcciones a través del contacto de la página About se recogen y se anotan aquí.",
+    footer="Las cifras proceden de los registros de prueba del propio proyecto del 25 al 27 de noviembre de 2026 y describen las versiones citadas; los datos brutos omiten a propósito nombres de comercios y precios. Las páginas de terceros se describen solo tal como se observaron en la fecha indicada; cambian. No se afirma nada sobre las intenciones de ningún operador. Las correcciones a través del contacto de la página About se recogen y se anotan aquí. Corrección, 1 de diciembre de 2026: la primera versión publicada daba el 14 de septiembre de 2026 como fecha de desactivación de la ruta de PDF vectorial; según el historial del código, no está conectada desde la 2.43.0 del 27 de septiembre de 2026.",
 )
 
 T["fr"] = dict(
@@ -316,7 +316,7 @@ T["fr"] = dict(
 <p>Vrais navigateurs, surtout des pages de test locales et trois pages publiques. La première colonne est l’état que cette note donnait dans son premier brouillon du 26 novembre ; elle reste comme version précédente au lieu d’être écrasée.</p>
 {TABELLE_REIHEN}
 <p class="note">* Première exécution 59 sur 86, répétition 86 sur 86 ; la cause de la première exécution n’est pas établie. ** Une erreur de comptage dans notre propre script de test a affiché « 6 sur 6 » au lieu du total ; aucun cas n’a échoué, mais cette exécution n’est pas un relevé propre. Le compteur est corrigé depuis 2.71.0 ; la série complète a ensuite réussi 63 sur 63 sur la construction 2.73.0. Pour 2.68.2, toutes les séries ont réussi ; la série de frappe Chrome a nécessité une répétition (4 sur 5, puis 5 sur 5) et figure comme instable.</p>
-<p>Les deux échecs connus de tests unitaires attendent encore la voie PDF vectorielle dans Chrome, désactivée le 14 septembre 2026 ; ils ne sont pas encore adaptés. Tout autre test en rouge bloque la version.</p>
+<p>Les deux échecs connus de tests unitaires attendent encore la voie PDF vectorielle dans Chrome, qui n’est plus branchée depuis 2.43.0 (27 septembre 2026) ; ils ne sont pas encore adaptés. Tout autre test en rouge bloque la version.</p>
 
 <h2>Treize tâches telles qu’un agent les demanderait, sur le fichier servi par le store</h2>
 <p>Après chaque publication, le fichier signé a été téléchargé depuis le store Firefox, sa somme comparée à la fiche et son contenu comparé fichier par fichier au paquet accepté — dans les trois exécutions, aucun fichier ne différait sur le fond hormis les fichiers de signature du store (le store reformate le manifeste, son contenu est identique). Puis l’outil en ligne de commande a résolu les tâches ci-dessous sur de vraies pages publiques. Durées en secondes, une exécution chacune.</p>
@@ -345,7 +345,7 @@ T["fr"] = dict(
 <h2>Limites</h2>
 <p>Ce que ces séries ne montrent pas : le comportement sur des pages que nous n’avons pas testées, dans des navigateurs plus anciens que ceux utilisés et dans Firefox pour Android. Un échec signalé — deux requêtes simultanées terminées en erreur sur une autre machine — n’a pas pu être reproduit ici ; sa correction n’est donc pas confirmée. « En stock » signifie : la page le disait au moment de la capture. Seul le vendeur sait si un article est en rayon. Le lecteur d’une grande place de marché dépend de la structure de ce site et cassera quand elle changera. À utiliser avec mesure et dans le respect des conditions des sites visités.</p>
 """,
-    footer="Les chiffres proviennent des journaux de test du projet du 25 au 27 novembre 2026 et décrivent les versions citées ; les données brutes omettent volontairement noms de commerçants et prix. Les pages de tiers ne sont décrites que telles qu’observées à la date indiquée ; elles changent. Aucune affirmation n’est faite sur les intentions d’un exploitant. Les corrections envoyées via le contact de la page About sont reprises et signalées ici.",
+    footer="Les chiffres proviennent des journaux de test du projet du 25 au 27 novembre 2026 et décrivent les versions citées ; les données brutes omettent volontairement noms de commerçants et prix. Les pages de tiers ne sont décrites que telles qu’observées à la date indiquée ; elles changent. Aucune affirmation n’est faite sur les intentions d’un exploitant. Les corrections envoyées via le contact de la page About sont reprises et signalées ici. Correction, 1er décembre 2026 : la première version publiée indiquait le 14 septembre 2026 comme date de désactivation de la voie PDF vectorielle ; d’après l’historique des sources, elle n’est plus branchée depuis la 2.43.0 du 27 septembre 2026.",
 )
 
 T["it"] = dict(
@@ -393,7 +393,7 @@ T["it"] = dict(
 <p>Browser reali, per lo più pagine di test locali e tre pagine pubbliche. La prima colonna è lo stato che questa nota riportava nella sua prima bozza del 26 novembre; resta come versione precedente invece di essere sovrascritta.</p>
 {TABELLE_REIHEN}
 <p class="note">* Prima esecuzione 59 su 86, ripetizione 86 su 86; la causa della prima esecuzione non è stata accertata. ** Un errore di conteggio nel nostro script di test ha riportato «6 su 6» invece del totale; nessun caso è fallito, ma quell’esecuzione non è un dato pulito. Il contatore è corretto dalla 2.71.0; la batteria completa è poi passata 63 su 63 sulla build 2.73.0. Per la 2.68.2 tutte le batterie sono passate; quella della pressione tasto in Chrome ha richiesto una ripetizione (4 su 5, poi 5 su 5) ed è indicata come instabile.</p>
-<p>I due errori noti dei test unitari si aspettano ancora il percorso PDF vettoriale in Chrome, disattivato il 14 settembre 2026; non sono ancora stati adattati. Qualsiasi altro test rosso blocca la versione.</p>
+<p>I due errori noti dei test unitari si aspettano ancora il percorso PDF vettoriale in Chrome, non più collegato dalla 2.43.0 (27 settembre 2026); non sono ancora stati adattati. Qualsiasi altro test rosso blocca la versione.</p>
 
 <h2>Tredici compiti come li chiederebbe un agente, sul file servito dallo store</h2>
 <p>Dopo ogni rilascio il file firmato è stato scaricato dallo store di Firefox, la sua somma confrontata con la scheda e il contenuto confrontato file per file con il pacchetto accettato: in tutte e tre le esecuzioni nessun file differiva nel contenuto, a parte i file di firma dello store (lo store riformatta il manifest, il contenuto è identico). Poi lo strumento da riga di comando ha risolto i compiti seguenti su pagine pubbliche reali. Tempi in secondi, un’esecuzione ciascuno.</p>
@@ -422,7 +422,7 @@ T["it"] = dict(
 <h2>Limiti</h2>
 <p>Cosa queste batterie non mostrano: il comportamento su pagine che non abbiamo testato, in browser più vecchi di quelli usati e in Firefox per Android. Un errore segnalato — due richieste simultanee finite in errore su un’altra macchina — non è stato riprodotto qui; la sua correzione resta quindi non confermata. «Disponibile» significa: così diceva la pagina al momento della cattura. Se un articolo è sullo scaffale lo sa solo il venditore. Il lettore per un grande marketplace dipende dalla struttura di quel sito e si romperà quando cambierà. Usare con misura e nel rispetto delle condizioni dei siti visitati.</p>
 """,
-    footer="I numeri provengono dai registri di test del progetto dal 25 al 27 novembre 2026 e descrivono le versioni indicate; i dati grezzi omettono di proposito nomi di rivenditori e prezzi. Le pagine di terzi sono descritte solo come osservate nella data indicata; cambiano. Non si afferma nulla sulle intenzioni di alcun gestore. Le correzioni tramite il contatto della pagina About vengono recepite e annotate qui.",
+    footer="I numeri provengono dai registri di test del progetto dal 25 al 27 novembre 2026 e descrivono le versioni indicate; i dati grezzi omettono di proposito nomi di rivenditori e prezzi. Le pagine di terzi sono descritte solo come osservate nella data indicata; cambiano. Non si afferma nulla sulle intenzioni di alcun gestore. Le correzioni tramite il contatto della pagina About vengono recepite e annotate qui. Correzione, 1° dicembre 2026: la prima versione pubblicata indicava il 14 settembre 2026 come data di disattivazione del percorso PDF vettoriale; secondo la cronologia del codice non è più collegato dalla 2.43.0 del 27 settembre 2026.",
 )
 
 T["pt-BR"] = dict(
@@ -470,7 +470,7 @@ T["pt-BR"] = dict(
 <p>Navegadores reais, sobretudo páginas de teste locais e três páginas públicas. A primeira coluna é o estado que esta nota dava no seu primeiro rascunho de 26 de novembro; ela fica como versão anterior em vez de ser sobrescrita.</p>
 {TABELLE_REIHEN}
 <p class="note">* Primeira execução 59 de 86, repetição 86 de 86; a causa da primeira execução não foi esclarecida. ** Um erro de contagem no nosso próprio script de teste informou «6 de 6» em vez do total; nenhum caso falhou, mas essa execução não é um registro limpo. O contador foi corrigido na 2.71.0; a bateria completa passou depois 63 de 63 na compilação 2.73.0. Na 2.68.2 todas as baterias passaram; a de tecla no Chrome precisou de repetição (4 de 5, depois 5 de 5) e consta como instável.</p>
-<p>As duas falhas conhecidas de testes unitários ainda esperam o caminho de PDF vetorial no Chrome, desligado em 14 de setembro de 2026; ainda não foram adaptadas. Qualquer outro teste vermelho bloqueia a versão.</p>
+<p>As duas falhas conhecidas de testes unitários ainda esperam o caminho de PDF vetorial no Chrome, que não está mais ligado desde a 2.43.0 (27 de setembro de 2026); ainda não foram adaptadas. Qualquer outro teste vermelho bloqueia a versão.</p>
 
 <h2>Treze tarefas como um agente pediria, no arquivo que a loja serve</h2>
 <p>Após cada lançamento o arquivo assinado foi baixado da loja do Firefox, sua soma comparada com a ficha e seu conteúdo comparado arquivo por arquivo com o pacote aceito — nas três execuções nenhum arquivo diferiu em conteúdo, exceto os arquivos de assinatura da loja (a loja reformata o manifesto; o conteúdo é idêntico). Depois, a ferramenta de linha de comando resolveu as tarefas abaixo em páginas públicas reais. Tempos em segundos, uma execução cada.</p>
@@ -499,7 +499,7 @@ T["pt-BR"] = dict(
 <h2>Limites</h2>
 <p>O que estas baterias não mostram: o comportamento em páginas que não testamos, em navegadores mais antigos que os usados e no Firefox para Android. Uma falha relatada — duas requisições simultâneas terminando em erro em outra máquina — não pôde ser reproduzida aqui; a correção para ela, portanto, não está confirmada. «Em estoque» significa: a página dizia isso no momento da captura. Se um item está na prateleira, só o vendedor sabe. O leitor de um grande marketplace depende da estrutura desse site e vai quebrar quando ela mudar. Use com moderação e dentro dos termos dos sites que visitar.</p>
 """,
-    footer="Os números vêm dos registros de teste do próprio projeto de 25 a 27 de novembro de 2026 e descrevem as versões citadas; os dados brutos omitem de propósito nomes de varejistas e preços. Páginas de terceiros são descritas apenas como observadas na data indicada; elas mudam. Nada se afirma sobre as intenções de qualquer operador. Correções enviadas pelo contato da página About são acolhidas e registradas aqui.",
+    footer="Os números vêm dos registros de teste do próprio projeto de 25 a 27 de novembro de 2026 e descrevem as versões citadas; os dados brutos omitem de propósito nomes de varejistas e preços. Páginas de terceiros são descritas apenas como observadas na data indicada; elas mudam. Nada se afirma sobre as intenções de qualquer operador. Correções enviadas pelo contato da página About são acolhidas e registradas aqui. Correção, 1º de dezembro de 2026: a primeira versão publicada indicava 14 de setembro de 2026 como data de desligamento do caminho de PDF vetorial; pelo histórico do código, ele não está ligado desde a 2.43.0 de 27 de setembro de 2026.",
 )
 
 T["ru"] = dict(
@@ -547,7 +547,7 @@ T["ru"] = dict(
 <p>Настоящие браузеры, в основном локальные тестовые страницы и три публичные страницы. Первый столбец — состояние, которое эта заметка указывала в первом черновике 26 ноября; оно остаётся как предыдущая версия, а не перезаписывается.</p>
 {TABELLE_REIHEN}
 <p class="note">* Первый прогон 59 из 86, повтор 86 из 86; причина первого прогона не установлена. ** Ошибка счётчика в нашем собственном тестовом сценарии показала «6 из 6» вместо полного числа; ни один случай не провалился, но этот прогон не является чистой записью. Счётчик исправлен в 2.71.0; затем полный набор прошёл 63 из 63 на сборке 2.73.0. Для 2.68.2 прошли все наборы; набор нажатия клавиш в Chrome потребовал повтора (4 из 5, затем 5 из 5) и отмечен как нестабильный.</p>
-<p>Два известных сбоя модульных тестов всё ещё ожидают векторный путь PDF в Chrome, отключённый 14 сентября 2026 года; они пока не адаптированы. Любой другой красный тест блокирует выпуск.</p>
+<p>Два известных сбоя модульных тестов всё ещё ожидают векторный путь PDF в Chrome, который не подключён с версии 2.43.0 (27 сентября 2026 года); они пока не адаптированы. Любой другой красный тест блокирует выпуск.</p>
 
 <h2>Тринадцать задач, как их поставил бы агент, на файле из магазина</h2>
 <p>После каждого выпуска подписанный файл скачивался из магазина Firefox, его контрольная сумма сверялась с карточкой, а содержимое — пофайлово с принятым пакетом: во всех трёх прогонах ни один файл не отличался по содержанию, кроме файлов подписи магазина (манифест магазин переформатирует, содержание то же). Затем инструмент командной строки решал приведённые ниже задачи на реальных публичных страницах. Время в секундах, по одному прогону.</p>
@@ -576,7 +576,7 @@ T["ru"] = dict(
 <h2>Ограничения</h2>
 <p>Чего эти наборы не показывают: поведение на страницах, которые мы не проверяли, в браузерах старше использованных и в Firefox для Android. Один сообщённый сбой — два одновременных запроса, закончившиеся ошибкой на другой машине, — здесь воспроизвести не удалось; исправление для него поэтому не подтверждено. «В наличии» означает: так было написано на странице в момент захвата. Лежит ли товар на полке, знает только продавец. Модуль чтения для одного крупного маркетплейса зависит от структуры этого сайта и сломается, когда она изменится. Используйте соразмерно и в рамках условий посещаемых сайтов.</p>
 """,
-    footer="Цифры взяты из собственных журналов тестов проекта за 25–27 ноября 2026 года и описывают названные версии; в исходных данных названия продавцов и цены намеренно опущены. Сторонние страницы описаны только такими, какими они наблюдались в указанный день; они меняются. О намерениях каких-либо операторов ничего не утверждается. Исправления через контакт на странице About принимаются и отмечаются здесь.",
+    footer="Цифры взяты из собственных журналов тестов проекта за 25–27 ноября 2026 года и описывают названные версии; в исходных данных названия продавцов и цены намеренно опущены. Сторонние страницы описаны только такими, какими они наблюдались в указанный день; они меняются. О намерениях каких-либо операторов ничего не утверждается. Исправления через контакт на странице About принимаются и отмечаются здесь. Исправление от 1 декабря 2026: в первой опубликованной версии датой отключения векторного пути PDF было названо 14 сентября 2026; по истории исходного кода он не подключён с версии 2.43.0 от 27 сентября 2026.",
 )
 
 T["ja"] = dict(
@@ -624,7 +624,7 @@ T["ja"] = dict(
 <p>実際のブラウザで、主にローカルのテストページと3つの公開ページを使用。最初の列は、このノートが11月26日の最初の草稿で示していた状態であり、上書きせずに前版として残している。</p>
 {TABELLE_REIHEN}
 <p class="note">* 1回目は86件中59件、再実行で86件中86件。1回目の原因は特定されていない。** 自分たちのテストスクリプトの計数バグで、全件数ではなく「6件中6件」と表示された。失敗した件はないが、この実行はきれいな記録ではない。カウンタは 2.71.0 で修正され、その後 2.73.0 のビルドで全テスト群が63件中63件で合格した。2.68.2 では全テスト群が合格したが、Chrome のキー入力テスト群は再実行が必要で（5件中4件、その後5件中5件）、不安定として記録している。</p>
-<p>既知の単体テスト失敗2件は、2026年9月14日に無効化した Chrome のベクターPDF経路をまだ前提としており、まだ修正されていない。それ以外の赤いテストは版を止める。</p>
+<p>既知の単体テスト失敗2件は、2.43.0（2026年9月27日）以降組み込まれていない Chrome のベクターPDF経路をまだ前提としており、まだ修正されていない。それ以外の赤いテストは版を止める。</p>
 
 <h2>エージェントが頼むような13の課題を、ストアが配布するファイルで</h2>
 <p>各公開の後、署名済みファイルをFirefoxストアから取得し、チェックサムを掲載情報と照合し、内容を受け入れ済みパッケージとファイルごとに比較した。3回とも、ストアの署名ファイル以外に内容の異なるファイルはなかった（マニフェストはストアが整形し直すが、内容は同じ）。その後、コマンドラインツールで実在の公開ページに対し以下の課題を解いた。時間は秒、各1回の実行。</p>
@@ -653,7 +653,7 @@ T["ja"] = dict(
 <h2>限界</h2>
 <p>これらのテスト群が示さないもの：試していないページでの動作、使用したものより古いブラウザ、Android 版 Firefox。報告された失敗の1つ（別のマシンで同時の2つの要求がエラーで終わった件）はここでは再現できず、その修正は未確認である。「在庫あり」とは、取得時点でページにそう書かれていたという意味である。棚に商品があるかは販売者しか知らない。ある大手マーケットプレイス用の読み取り部はそのサイトのページ構造に依存しており、構造が変われば壊れる。節度を持って、訪問するサイトの利用条件の範囲内で使ってほしい。</p>
 """,
-    footer="数字は2026年11月25〜27日のプロジェクト自身のテストログに基づき、記載した版を説明するものである。生データでは販売店名と価格を意図的に省いている。第三者のページは記載日に観察したとおりにのみ記述しており、変化する。いかなる運営者の意図についても述べない。About ページの連絡先から寄せられた訂正は反映し、ここに記録する。",
+    footer="数字は2026年11月25〜27日のプロジェクト自身のテストログに基づき、記載した版を説明するものである。生データでは販売店名と価格を意図的に省いている。第三者のページは記載日に観察したとおりにのみ記述しており、変化する。いかなる運営者の意図についても述べない。About ページの連絡先から寄せられた訂正は反映し、ここに記録する。 訂正（2026年12月1日）：最初に公開した版では、ベクターPDF経路の無効化日を2026年9月14日としていた。ソースの履歴によれば、2026年9月27日の 2.43.0 以降組み込まれていない。",
 )
 
 T["zh-CN"] = dict(
@@ -701,7 +701,7 @@ T["zh-CN"] = dict(
 <p>真实浏览器，主要是本地测试页加三个公开页面。第一列是本文在 11 月 26 日初稿中给出的状态；它作为前一版保留，而不是被覆盖。</p>
 {TABELLE_REIHEN}
 <p class="note">* 第一次运行 86 项中 59 项，重跑 86 项中 86 项；第一次运行的原因尚未查明。** 我们自己测试脚本中的计数错误显示为“6 项中 6 项”而非完整数量；没有用例失败，但这次运行不是干净的记录。计数器已在 2.71.0 修复；之后完整套件在 2.73.0 构建上以 63 项中 63 项通过。2.68.2 的所有套件均通过；Chrome 按键套件需要重跑（5 项中 4 项，然后 5 项中 5 项），记为不稳定。</p>
-<p>两个已知失败的单元测试仍然期待 Chrome 中的矢量 PDF 路径，该路径已于 2026 年 9 月 14 日关闭；它们尚未调整。任何其他红色测试都会阻止发布。</p>
+<p>两个已知失败的单元测试仍然期待 Chrome 中的矢量 PDF 路径，该路径自 2.43.0（2026 年 9 月 27 日）起不再接入；它们尚未调整。任何其他红色测试都会阻止发布。</p>
 
 <h2>十三项智能体会提出的任务，在商店分发的文件上</h2>
 <p>每次发布后，都从 Firefox 商店下载已签名文件，将其校验和与商店条目核对，并将内容与已验收的包逐个文件比较——三次运行中，除商店签名文件外没有任何文件内容不同（商店会重新格式化 manifest，内容相同）。随后，命令行工具在真实公开网页上完成以下任务。时间以秒计，每项运行一次。</p>
@@ -730,7 +730,7 @@ T["zh-CN"] = dict(
 <h2>局限</h2>
 <p>这些套件不能说明的：在我们未测试的页面上的表现、比所用版本更旧的浏览器，以及 Android 版 Firefox。一个被报告的失败——另一台机器上两个同时进行的请求以错误结束——在这里无法复现；因此相应的修复尚未得到确认。“有货”的意思是：截取时页面上这样写着。货架上是否真有，只有卖家知道。针对某个大型电商平台的读取模块依赖该网站的页面结构，结构一变就会失效。请适度使用，并遵守所访问网站的条款。</p>
 """,
-    footer="数字来自本项目 2026 年 11 月 25 日至 27 日的测试日志，描述所列版本；原始数据有意略去零售商名称和价格。第三方页面仅按所注日期观察到的样子描述；它们会变化。对任何运营者的意图不作任何陈述。通过 About 页面联系方式提出的更正会被采纳并在此注明。",
+    footer="数字来自本项目 2026 年 11 月 25 日至 27 日的测试日志，描述所列版本；原始数据有意略去零售商名称和价格。第三方页面仅按所注日期观察到的样子描述；它们会变化。对任何运营者的意图不作任何陈述。通过 About 页面联系方式提出的更正会被采纳并在此注明。 更正（2026 年 12 月 1 日）：最初发布的版本把矢量 PDF 路径的关闭日期写成 2026 年 9 月 14 日；根据源码历史，它自 2026 年 9 月 27 日的 2.43.0 起不再接入。",
 )
 
 # Box for agents: what to use, where the reference is, what the codes mean; plus translation note.

@@ -507,9 +507,10 @@ python3 compare.py ground_truth.txt out.txt</code></pre>
   <p>
     The PDF measured here was produced with
     <a href="../../">Full Page PDF Snap</a>, a Firefox extension that scrolls a page and
-    stitches the segments into one continuous PDF. It runs entirely on the device —
+    stitches the segments into one continuous PDF. It builds the PDF on the device and does not upload the page —
     relevant for this kind of work, because pages worth archiving are often pages you
-    would not upload to a conversion service.
+    would not upload to a conversion service. (Since version 2.34.0 each capture also
+    fetches a public time anchor from the drand network; see the privacy policy.)
   </p>
   <ul>
     <li><a href="../extension-permissions-risk/">An extension is only as dangerous as its permissions allow</a> — permissions as blast radius, not as trust signal</li>
