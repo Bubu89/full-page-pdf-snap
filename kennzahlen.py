@@ -62,7 +62,7 @@ REGISTER = {
         "mcp-source-capture": "ggn",                 # 23/23 (c) | 4/4 (c)
         "install-an-extension-without-a-click": "nnns",   # 179 s for the click route, which failed (c)
         "de-plattformen": "ssgn",                    # 4/11 (a) | 1 measured wall (b) | 0 unreachable (b) | 0.75 s
-        "reading-list-to-bibliography": "sssn",      # 10/20 (a) | 1 bot defence (b) | 5 pages without data (b)
+        "reading-list-to-bibliography": "gssn",      # 14/20 on 4 Aug against 10/20 on 3 Aug (a) | 1 bot defence (b) | 5 pages without data (b)
         "citation-triage": "snn",                    # 8/12 = 67 % (a)
         "citation-by-platform": "snn",               # 11/18 = 61 % (a)
         "citation-extraction": "ggn",                # 13/13 (c) | 0 false block reports (b)
@@ -91,7 +91,7 @@ KACHELN = {
 REGISTER["home"] = {
     "firefox-and-chrome": "nnn",
     "for-students": "ngs",                           # 61 % coverage | 100 % against 79 % (a) | 6 of 20 handed back (a: 30 % done by the tool)
-    "reading-list-to-bibliography": "sss",           # 10/20 (a) | 1 bot defence (b) | 5 pages without data (b)
+    "reading-list-to-bibliography": "gss",           # 14/20 against 10/20 (a) | 1 bot defence (b) | 5 pages without data (b)
     "mitmachen": "nnn",
 }
 CLASS = {"g": "kz-gut", "s": "kz-schlecht"}

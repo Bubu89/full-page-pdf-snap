@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twenty links, ten citations: what a machine finishes and what it hands back — Proving Lab</title>
-<meta name="description" content="Turning a reading list into a bibliography, measured: 10 of 20 sources became complete records with RIS and BibTeX in 8 seconds. Only one of the other ten was stopped by a bot defence — five pages answered in full and declared no citation data. Mit deutscher Fassung.">
+<title>Twenty links, fourteen citations (ten on the first run): what a machine finishes and what it hands back — Proving Lab</title>
+<meta name="description" content="Turning a reading list into a bibliography, measured: 14 of 20 sources became complete records with RIS and BibTeX on 4 August 2026 (10 of 20 on 3 August, before the endpoint derived identifiers). Only one of the other ten was stopped by a bot defence — five pages answered in full and declared no citation data. Mit deutscher Fassung.">
 <meta name="keywords" content="reading list, citation endpoint, MCP, Literaturverzeichnis erstellen, Internetquellen zitieren, Abrufdatum, RIS, BibTeX, Citavi, Zotero">
 <link rel="canonical" href="https://provinglab.dev/measurements/reading-list-to-bibliography/">
 <link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/reading-list-to-bibliography/">
@@ -18,7 +18,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Twenty links, ten citations: what a machine finishes and what it hands back">
+<meta property="og:title" content="Twenty links, fourteen citations (ten on the first run): what a machine finishes and what it hands back">
 <meta property="og:description" content="A reading list of 20 mixed sources through a citation endpoint. Journal publishers yield records whether paywalled or open; statistics portals, chambers of commerce and newspapers yield none — not because they defend themselves, but because they declare nothing to cite. With the trap: a record can carry a title and still be incomplete.">
 <meta property="og:url" content="https://provinglab.dev/measurements/reading-list-to-bibliography/">
 <meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
@@ -29,10 +29,10 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Twenty links, ten citations: what a machine finishes and what it hands back",
-  "description": "Turning a reading list into a bibliography, measured: 10 of 20 sources became complete records with RIS and BibTeX in 8 seconds. Only one of the other ten was stopped by a bot defence — five pages answered in full and declared no citation data.",
+  "headline": "Twenty links, fourteen citations (ten on the first run): what a machine finishes and what it hands back",
+  "description": "Turning a reading list into a bibliography, measured: 14 of 20 sources became complete records with RIS and BibTeX on 4 August 2026 (10 of 20 on 3 August, before the endpoint derived identifiers). Only one of the other ten was stopped by a bot defence — five pages answered in full and declared no citation data.",
   "datePublished": "2026-08-03",
-  "dateModified": "2026-08-03",
+  "dateModified": "2026-08-04",
   "inLanguage": [
     "en",
     "de"
@@ -186,19 +186,23 @@
 
 <div class="wrap">
 <header>
-  <h1 data-lang="en" class="on" lang="en">Twenty links, ten citations: what a machine finishes and what it hands back</h1>
-  <h1 data-lang="de" lang="de">Zwanzig Links, zehn Nachweise: was eine Maschine erledigt und was sie zurückgibt</h1>
+  <h1 data-lang="en" class="on" lang="en">Twenty links, fourteen citations (ten on the first run): what a machine finishes and what it hands back</h1>
+  <h1 data-lang="de" lang="de">Zwanzig Links, vierzehn Nachweise (zehn im ersten Lauf): was eine Maschine erledigt und was sie zurückgibt</h1>
   <p class="standfirst on" data-lang="en" lang="en">
     A reading list of twenty sources through a citation endpoint. Ten came back
-    as complete records with RIS and BibTeX, in eight seconds. The interesting
-    half is the other ten — because only one of them was stopped by a bot
+    as complete records with RIS and BibTeX, in eight seconds (3 August); after the
+    endpoint derived identifiers from addresses, fourteen did (4 August, see the
+    follow-up below). The interesting
+    half of the first run is the other ten — because only one of them was stopped by a bot
     defence. Five answered every request in full and simply had no citation data
     to declare.
   </p>
   <p class="standfirst" data-lang="de" lang="de">
     Eine Leseliste aus zwanzig Quellen durch einen Zitations-Endpunkt. Zehn
     kamen als vollständige Nachweise mit RIS und BibTeX zurück, in acht
-    Sekunden. Die interessante Hälfte sind die anderen zehn — denn nur eine
+    Sekunden (3. August); nachdem der Endpunkt Kennungen aus Adressen ableitete,
+    waren es vierzehn (4. August, siehe Nachmessung unten). Die interessante
+    Hälfte des ersten Laufs sind die anderen zehn — denn nur eine
     davon wurde von einer Bot-Abwehr gestoppt. Fünf beantworteten jede Anfrage
     vollständig und hatten schlicht keine Zitationsdaten auszuweisen.
   </p>
@@ -228,9 +232,9 @@
 </p>
 
 <div class="kf-row">
-  <div class="kf b"><div class="n">10/20</div><div class="l">complete records</div></div>
-  <div class="kf"><div class="n">1</div><div class="l">stopped by a bot defence</div></div>
-  <div class="kf"><div class="n">5</div><div class="l">no citation data on the page</div></div>
+  <div class="kf a"><div class="n">14/20</div><div class="l">complete records on 4 Aug, after identifier derivation (10/20 on 3 Aug)</div></div>
+  <div class="kf"><div class="n">1</div><div class="l">stopped by a bot defence (3 Aug run)</div></div>
+  <div class="kf"><div class="n">5</div><div class="l">no citation data on the page (3 Aug run)</div></div>
   <div class="kf"><div class="n">0.4 s</div><div class="l">per source</div></div>
 </div>
 
@@ -494,9 +498,9 @@ done &lt; reading-list.txt &gt; literature.ris</code></pre>
 </p>
 
 <div class="kf-row">
-  <div class="kf b"><div class="n">10/20</div><div class="l">vollständige Nachweise</div></div>
-  <div class="kf"><div class="n">1</div><div class="l">von einer Bot-Abwehr gestoppt</div></div>
-  <div class="kf"><div class="n">5</div><div class="l">keine Zitationsdaten auf der Seite</div></div>
+  <div class="kf a"><div class="n">14/20</div><div class="l">vollständige Nachweise am 4. Aug., nach Ableitung der Kennungen (10/20 am 3. Aug.)</div></div>
+  <div class="kf"><div class="n">1</div><div class="l">von einer Bot-Abwehr gestoppt (Lauf 3. Aug.)</div></div>
+  <div class="kf"><div class="n">5</div><div class="l">keine Zitationsdaten auf der Seite (Lauf 3. Aug.)</div></div>
   <div class="kf"><div class="n">0.4 s</div><div class="l">pro Quelle</div></div>
 </div>
 

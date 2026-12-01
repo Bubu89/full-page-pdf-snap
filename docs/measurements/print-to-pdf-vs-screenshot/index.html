@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print to PDF or capture the screen? The same page measured both ways</title>
-<meta name="description" content="Firefox can already save a page as PDF. So when is a screenshot capture worth it? The same article through both routes: 26 pages against one, 9 sentences cut by page breaks, and a text layer that print keeps and capture loses.">
+<meta name="description" content="Firefox can already save a page as PDF. So when is a screenshot capture worth it? The same article through both routes: 26 pages against one, 9 sentences cut by page breaks, and, remeasured on 5 August 2026 once the capture carried a text layer, 91.5 % of the text recovered by capture against 87.6 % for print.">
 <meta name="keywords" content="print to PDF, screenshot, page breaks, OCR, web archiving">
 <link rel="canonical" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
@@ -29,7 +29,7 @@
   "headline": "Print to PDF or capture the screen? The same page measured both ways",
   "description": "A direct comparison of Firefox's built-in print-to-PDF against full-page screenshot capture on the same document, with page-break analysis, text recall and file sizes.",
   "datePublished": "2026-08-01",
-  "dateModified": "2026-08-01",
+  "dateModified": "2026-08-05",
   "inLanguage": "en",
   "mainEntityOfPage": "https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/",
   "author": {
@@ -177,7 +177,7 @@
     all. I ran the same article through both routes on the same day and counted what each
     one keeps.
   </p>
-  <p class="meta-line">1 August 2026 · Chrome print engine, Full Page PDF Snap 2.16.0, Tesseract 5</p>
+  <p class="meta-line">1 August 2026 (Full Page PDF Snap 2.16.0, Tesseract 5) · corrected 5 August 2026 (2.30.0, text layer) · Chrome print engine</p>
 </header>
 
 <div class="privhint">
@@ -194,7 +194,7 @@
 <div class="keyfig">
   <div class="kf a"><div class="n">1 : 26</div><div class="l">pages — one continuous sheet against twenty-six</div></div>
   <div class="kf b"><div class="n">9</div><div class="l">of 25 page breaks land mid-sentence</div></div>
-  <div class="kf b"><div class="n">94.8 %</div><div class="l">text recall for print — better than capture's 92.7 %</div></div>
+  <div class="kf a"><div class="n">91.5 %</div><div class="l">text recovered by capture against 87.6 % for print (5 August 2026, 2.30.0, one article)</div></div>
 </div>
 
 <h2>The setup</h2>
@@ -363,7 +363,7 @@ page 5 begins:  At the end of a PDF file is a footer containing The ...</code></
     <tr><td>the page as it looked</td><td class="win">capture</td><td>no reflow, no dropped backgrounds, no print stylesheet</td></tr>
     <tr><td>one uninterrupted input for OCR or an LLM</td><td class="win">capture</td><td>one sheet instead of 26 fragments</td></tr>
     <tr><td>a logged-in page a converter cannot reach</td><td class="win">capture</td><td>runs in your own browser session</td></tr>
-    <tr><td>to archive a hundred pages nightly</td><td class="win">print to PDF</td><td>seconds instead of two minutes each, a sixth of the storage</td></tr>
+    <tr><td>to archive a hundred pages nightly</td><td class="win">print to PDF</td><td>seconds instead of two minutes each, about a fifth of the storage (5 August)</td></tr>
   </tbody>
 </table>
 </div>
@@ -378,22 +378,22 @@ page 5 begins:  At the end of a PDF file is a footer containing The ...</code></
 <div class="faq">
   <h2>Questions</h2>
   <details><summary>Is Firefox's built-in "save as PDF" good enough?</summary>
-    <p>For most pages, yes. It keeps a real text layer, produces files around a sixth the size, and needs no extra software. It recovered 94.8 % of the source text against 92.7 % for the capture route. Use it unless you specifically need the layout preserved or an uninterrupted sheet.</p></details>
-  <details><summary>Why does a screenshot PDF recover less text than print?</summary>
-    <p>Because it has no text layer at all. Every word has to be recovered from pixels by OCR, which introduces errors that reading a file does not. The gap here was 2.1 percentage points — small, but it is a real cost, not a rounding difference.</p></details>
+    <p>For most pages, yes. It keeps a real text layer, produces smaller files (1,028 kB against 4,665 kB on 5 August), and needs no extra software. On text it no longer leads: remeasured on 5 August 2026 the capture recovered 91.5 % against 87.6 % for print (one article, stricter reference), because the capture now carries a text layer taken from the page. Print stays smaller. Use it unless you specifically need the layout preserved or an uninterrupted sheet.</p></details>
+  <details><summary>Does a screenshot PDF recover less text than print?</summary>
+    <p>Not any more in this measurement. On 1 August, with version 2.16.0 and no text layer, every word came from OCR (92.7 %). On 5 August, with version 2.30.0 and a text layer taken from the page, the capture recovered 91.5 % against 87.6 % for print; the same image read by OCR gave 87.0 %. One article, one run each.</p></details>
   <details><summary>What exactly do page breaks cost?</summary>
     <p>In this document, 9 of 25 breaks fell mid-sentence. A human reader bridges that; a parser does not, and each break inserts a header, a footer and a page number into the text stream. For OCR pipelines and language models that is the practical difference between 26 fragments and one continuous input.</p></details>
-  <details><summary>Why is the capture file six times larger?</summary>
-    <p>It stores pixels rather than characters. 6.7 MB against 1.1 MB for the same article. If you archive hundreds of pages, that difference decides the approach on storage grounds alone.</p></details>
+  <details><summary>Why is the capture file larger?</summary>
+    <p>It stores pixels as well as characters. 6.7 MB against 1.1 MB on 1 August (2.16.0); 4,665 kB against 1,028 kB on 5 August (2.30.0). If you archive hundreds of pages, that difference can matter on storage grounds.</p></details>
   <details><summary>Does print to PDF work on pages behind a login?</summary>
     <p>Yes — it runs in your own browser with your session, exactly like a capture does. The route that cannot reach logged-in pages is a server-side converter, which fetches the URL itself as an anonymous visitor. That distinction is covered in a <a href="../pdf-extension-permissions/">separate measurement</a>.</p></details>
 </div>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is Firefox's built-in save as PDF good enough?","acceptedAnswer":{"@type":"Answer","text":"For most pages, yes — and its remaining advantage is file size, roughly a sixth. On text it no longer leads: remeasured on 5 August 2026 the capture recovered 91.5% against 87.6% for print, because the capture now carries a text layer taken from the page rather than read back by OCR."}},
-{"@type":"Question","name":"Why does a screenshot PDF recover less text than print?","acceptedAnswer":{"@type":"Answer","text":"Because it has no text layer at all. Every word must be recovered from pixels by OCR, which introduces errors. The gap measured here was 2.1 percentage points."}},
+{"@type":"Question","name":"Is Firefox's built-in save as PDF good enough?","acceptedAnswer":{"@type":"Answer","text":"For most pages, yes — and its remaining advantage is file size (1,028 kB against 4,665 kB on 5 August). On text it no longer leads: remeasured on 5 August 2026 the capture recovered 91.5% against 87.6% for print, because the capture now carries a text layer taken from the page rather than read back by OCR."}},
+{"@type":"Question","name":"Does a screenshot PDF recover less text than print?","acceptedAnswer":{"@type":"Answer","text":"Not any more in this measurement. On 1 August, with version 2.16.0 and no text layer, every word came from OCR (92.7 %). On 5 August, with version 2.30.0 and a text layer taken from the page, the capture recovered 91.5 % against 87.6 % for print; the same image read by OCR gave 87.0 %. One article, one run each."}},
 {"@type":"Question","name":"What exactly do page breaks cost?","acceptedAnswer":{"@type":"Answer","text":"In this document 9 of 25 page breaks fell mid-sentence. Each break also inserts a header, footer and page number into the text stream, which matters for OCR pipelines and language models."}},
-{"@type":"Question","name":"Why is the capture file six times larger?","acceptedAnswer":{"@type":"Answer","text":"It stores pixels rather than characters: 6.7 MB against 1.1 MB for the same article."}},
+{"@type":"Question","name":"Why is the capture file larger?","acceptedAnswer":{"@type":"Answer","text":"It stores pixels as well as characters: 6.7 MB against 1.1 MB on 1 August (2.16.0), 4,665 kB against 1,028 kB on 5 August (2.30.0)."}},
 {"@type":"Question","name":"Does print to PDF work on pages behind a login?","acceptedAnswer":{"@type":"Answer","text":"Yes, it runs in your own browser session. The route that cannot reach logged-in pages is a server-side converter, which fetches the URL as an anonymous visitor."}}]}
 </script>
 

@@ -74,7 +74,7 @@ def kopf():
         "author": {"@type": "Organization", "name": "Proving Lab", "url": "https://provinglab.dev/"},
         "publisher": {"@type": "Organization", "name": "Proving Lab", "url": "https://provinglab.dev/"},
         "about": {"@type": "SoftwareApplication", "name": "Full Page PDF Snap", "applicationCategory": "BrowserApplication",
-                  "softwareVersion": "2.70.0", "url": "https://provinglab.dev/tools/full-page-pdf-snap/"},
+                  "softwareVersion": "2.73.0", "url": "https://provinglab.dev/tools/full-page-pdf-snap/"},
     }
     blocks = re.findall(r'<script type="application/ld\+json">.*?</script>', kopf, flags=re.S)
     assert len(blocks) == 2, len(blocks)

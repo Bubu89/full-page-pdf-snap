@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installing a browser extension without a click, and removing it again — Proving Lab</title>
-<meta name="description" content="Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 9.4 seconds with zero input events and no visible window. The click route took 179.4 seconds and installed nothing while reporting success at every step.">
+<meta name="description" content="Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 4.1 seconds with zero input events and no visible window. The click route took 174.1 seconds and installed nothing while reporting success at every step.">
 <meta name="keywords" content="headless install, Marionette, browser extension, automation, Firefox, install without a click">>
 <link rel="canonical" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
@@ -16,7 +16,7 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Installing a browser extension without a click, and removing it again">
-<meta property="og:description" content="Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 9.4 seconds with zero input events and no visible window. The click route took 179.4 seconds and installed nothing while reporting success at every step.">
+<meta property="og:description" content="Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 4.1 seconds with zero input events and no visible window. The click route took 174.1 seconds and installed nothing while reporting success at every step.">
 <meta property="og:url" content="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
 <meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
 <meta property="article:published_time" content="2026-08-01">
@@ -27,9 +27,9 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Installing a browser extension without a click, and removing it again",
-  "description": "Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 9.4 seconds with zero input events and no visible window. The click route took 179.4 seconds and installed nothing while reporting success at every step.",
+  "description": "Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 4.1 seconds with zero input events and no visible window. The click route took 174.1 seconds and installed nothing while reporting success at every step.",
   "datePublished": "2026-08-03",
-  "dateModified": "2026-08-03",
+  "dateModified": "2026-08-04",
   "inLanguage": "en",
   "url": "https://provinglab.dev/measurements/install-an-extension-without-a-click/",
   "author": {
@@ -179,12 +179,13 @@
   <p class="standfirst">
     An agent that can install an extension can also be asked to remove it. Both
     directions were measured across four routes on one machine, with an ordinary
-    user account. One of them does both in 9.4 seconds without a window ever
+    user account. One of them does both in 4.1 seconds without a window ever
     appearing — and it is the one route that does <em>not</em> count
     in the store's user statistics. That trade-off is the whole result.
   </p>
   <p class="meta">Measured 2026-08-03 · Firefox ESR and Chrome stable on Windows 11 ·
     <a href="/data/2026-08-03-install-without-a-click.json">raw data</a></p>
+  <p class="meta">Corrected 4 August 2026: the round trip is 4.1 seconds in the raw data (0.21 + 3.65 + 0.08 + 0.16, table below); an earlier figure of 9.4 seconds in this text is not in the raw data and was replaced.</p>
 </header>
 
 <h2>The four routes</h2>
@@ -197,8 +198,8 @@
   </thead>
   <tbody>
       <tr><th scope="row">Marionette (Firefox)</th><td>yes</td><td>yes</td><td>0</td><td>no</td><td>no</td><td class="num">4.1 s</td></tr>
-      <tr><th scope="row">CDP (Chrome)</th><td>nur entpackt</td><td>yes</td><td>0</td><td>no</td><td>no</td><td class="num">—</td></tr>
-      <tr><th scope="row">Enterprise policy</th><td>nur bei mitgebrachtem Browser</td><td>nur bei mitgebrachtem Browser</td><td>0</td><td>yes</td><td>not measured</td><td class="num">—</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>unpacked only</td><td>yes</td><td>0</td><td>no</td><td>no</td><td class="num">—</td></tr>
+      <tr><th scope="row">Enterprise policy</th><td>only with a bundled browser</td><td>only with a bundled browser</td><td>0</td><td>yes</td><td>not measured</td><td class="num">—</td></tr>
       <tr><th scope="row">Store UI + real input</th><td>no</td><td>no</td><td>4</td><td>no</td><td>yes</td><td class="num">179.4 s</td></tr>
   </tbody>
 </table>
@@ -218,10 +219,10 @@
         <th scope="col">Outcome</th><th scope="col">Evidence</th></tr>
   </thead>
   <tbody>
-      <tr><th scope="row">XPI aus dem Store</th><td class="num">0.21</td><td>succeeded</td><td>aus dem lokalen Zwischenspeicher, bereits geholt</td></tr>
-      <tr><th scope="row">Firefox headless starten und Sitzung aufbauen</th><td class="num">3.65</td><td>succeeded</td><td>Marionette antwortet, WebDriver:NewSession quittiert</td></tr>
-      <tr><th scope="row">Addon:Uninstall</th><td class="num">0.08</td><td>succeeded</td><td>Befehl ohne Fehler quittiert</td></tr>
-      <tr><th scope="row">Addon:Install</th><td class="num">0.16</td><td>succeeded</td><td>Profil meldet 2.26.0, aktiv, location app-profile</td></tr>
+      <tr><th scope="row">XPI from the store</th><td class="num">0.21</td><td>succeeded</td><td>from the local cache, already fetched</td></tr>
+      <tr><th scope="row">Start Firefox headless and open a session</th><td class="num">3.65</td><td>succeeded</td><td>Marionette answers, WebDriver:NewSession acknowledged</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0.08</td><td>succeeded</td><td>Command acknowledged without error</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0.16</td><td>succeeded</td><td>Profile reports 2.26.0, active, location app-profile</td></tr>
   </tbody>
 </table>
 <p>
@@ -235,7 +236,7 @@
 <p>
   Driving the store page with real input events is the only measured way to be
   counted as a store user, and on this machine it produced nothing. The run took
-  179.4 seconds. Every click reported success, because a click
+  174.1 seconds. Every click reported success, because a click
   into empty space is a valid click as far as Windows is concerned. The extension
   was not installed.
 </p>
