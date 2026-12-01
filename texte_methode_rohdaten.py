@@ -57,6 +57,19 @@ TEXT = {
 }
 
 
+TEXT["folgeseiten"] = {
+  "en": "Method: the file served by the Firefox store for 2.73.0 was started without a window by the command-line wrapper (not public) on 13 small local test pages written for the run, one call per case, one run each; the expected result was written down before each call. The raw data hold every call with its arguments, exit code, seconds and the fields read.",
+  "de": "Methode: Die Datei, die der Firefox-Store für 2.73.0 ausliefert, wurde vom (nicht öffentlichen) Befehlszeilenwerkzeug ohne Fenster an 13 kleinen, für den Lauf geschriebenen lokalen Testseiten gestartet, ein Aufruf je Fall, je ein Lauf; das erwartete Ergebnis stand vor jedem Aufruf fest. Die Rohdaten enthalten jeden Aufruf mit Argumenten, Rückgabewert, Sekunden und den gelesenen Feldern.",
+  "es": "Método: el archivo que sirve la tienda de Firefox para 2.73.0 se inició sin ventana con la herramienta de línea de comandos (no pública) en 13 pequeñas páginas de prueba locales escritas para la ejecución, una llamada por caso, una ejecución cada una; el resultado esperado se anotó antes de cada llamada. Los datos brutos contienen cada llamada con sus argumentos, código de salida, segundos y los campos leídos.",
+  "fr": "Méthode : le fichier que le store Firefox sert pour 2.73.0 a été démarré sans fenêtre par l’outil en ligne de commande (non public) sur 13 petites pages de test locales écrites pour l’exécution, un appel par cas, une exécution chacune ; le résultat attendu a été noté avant chaque appel. Les données brutes contiennent chaque appel avec ses arguments, son code de sortie, ses secondes et les champs lus.",
+  "it": "Metodo: il file che lo store di Firefox serve per la 2.73.0 è stato avviato senza finestra dallo strumento da riga di comando (non pubblico) su 13 piccole pagine di prova locali scritte per l’esecuzione, una chiamata per caso, una esecuzione ciascuna; il risultato atteso è stato annotato prima di ogni chiamata. I dati grezzi contengono ogni chiamata con argomenti, codice di uscita, secondi e i campi letti.",
+  "ja": "方法:Firefox ストアが 2.73.0 として配布するファイルを、(非公開の)コマンドラインツールでウィンドウなしに起動し、この実行のために書いた13個の小さなローカルテストページで、ケースごとに1回の呼び出し・各1回の実行を行いました。期待する結果は各呼び出しの前に書き留めました。生データには、各呼び出しの引数、終了コード、秒数、読み取ったフィールドが入っています。",
+  "pt-BR": "Método: o arquivo que a loja do Firefox serve para a 2.73.0 foi iniciado sem janela pela ferramenta de linha de comando (não pública) em 13 pequenas páginas de teste locais escritas para a execução, uma chamada por caso, uma execução cada; o resultado esperado foi anotado antes de cada chamada. Os dados brutos contêm cada chamada com argumentos, código de saída, segundos e os campos lidos.",
+  "ru": "Метод: файл, который магазин Firefox отдаёт для 2.73.0, запускался без окна (непубличным) инструментом командной строки на 13 маленьких локальных тестовых страницах, написанных для прогона, по одному вызову на случай, по одному прогону; ожидаемый результат записывался до каждого вызова. В исходных данных — каждый вызов с аргументами, кодом выхода, секундами и прочитанными полями.",
+  "zh-CN": "方法:Firefox 商店为 2.73.0 分发的文件由(未公开的)命令行工具无窗口启动,在为这次运行编写的 13 个小型本地测试页上进行,每个用例一次调用、各运行一次;每次调用之前都先写下预期结果。原始数据包含每次调用的参数、退出码、秒数和读取到的字段。"
+}
+
+
 def block(lang, kind, daten_url):
     return (f'<h2 id="methode-rohdaten">{html.escape(TITEL[lang])}</h2>\n<p>{html.escape(TEXT[kind][lang])} '
             f'<a href="{daten_url}">{html.escape(LINK[lang])}</a></p>')

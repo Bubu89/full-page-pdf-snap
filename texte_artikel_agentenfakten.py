@@ -49,7 +49,7 @@ T["en"] = dict(
     rohdaten="raw data",
     figures=[("9", "mistakes caught before or after release"), ("13 of 13", "agent tasks, store file 2.70.0"), ("9 of 10", "the two runs before"), ("2.3 s", "follow-up call with Firefox kept open")],
     reihe=dict(hostile="Firefox, hostile pages and requests", agentpage="Firefox, agent page without any gesture", shortcut="Firefox, capture by keyboard shortcut", cli="Firefox, command-line wrapper", chrome_hostile="Chrome, hostile pages with a real key press", chrome_key="Chrome, key press and status page", unit="Unit tests: new / known failures"),
-    spalten=("Suite", "2.68.1 (predecessor)", "2.70.0 (in the store until 1 Dec)", "2.73.0 (in the store since 1 Dec)"),
+    spalten=("Suite", "2.68.1 (predecessor)", "2.70.0 (Firefox store until 1 Dec)", "2.73.0 (Firefox store since 1 Dec)"),
     aufgabe=dict(product="Retailer product page as evidence PDF, decline the banner", market="Marketplace product in text mode", search="Use the site's search, return the result list", music="Music shop product as PDF with side files", article="Scholarly article as citable evidence", error="Error page reported as error page", login="Login page not captured unasked", consent="Consent wall (accept or pay) reported; the tool does not bypass it", parallel="Two pages in parallel", private="Address in the local network refused", range="Next page without a “next” link", more="Load more on an endless list", session="Firefox kept open and reused"),
     aspalten=("Task", "2.68.1", "2.68.2", "2.70.0"),
     failed="failed",
@@ -100,7 +100,7 @@ T["en"] = dict(
 <li><strong>Pacing.</strong> Since 2.69.0 (first released with 2.70.0) the wrapper waits at least two seconds between two requests to the same site (<code>--pace</code>). Whether that makes bot checks rarer is not measured. It spares the site; it does not bypass anything.</li>
 </ul>
 
-<h2>New since 2.70.0, now in the store</h2>
+<h2>New since 2.70.0, now in the Firefox store</h2>
 <p>2.71.0 reads visible lists when a page carries no structured product data at all — at least three similar rows with exactly one amount and currency each, marked <code>source: "list-dom"</code>: read as displayed, not a statement by the seller; struck-through old prices do not count. An address that is itself a PDF is loaded as it is. 2.73.0 adds two shortcuts for people: Alt+Shift+J saves the page and opens the next one, Alt+Shift+M saves a series of up to N pages (default 5, at most 20) and stops at the last page, at a page already saved, at a login or payment page, or on a failure. 2.72.0 was built with Alt+Shift+N and never uploaded, because Chromium does not assign that key. 2.73.0 passed its acceptance on 27 November (third column above) and reached the Firefox store on 1 December 2026 (19:17 local time). The file the store serves matches the accepted package apart from the store’s signature files and the formatting of the manifest (checked 1 December); the agent tasks above were not run again on this file.</p>
 
 <h2>What was deliberately not built</h2>
@@ -126,7 +126,7 @@ T["de"] = dict(
     rohdaten="Rohdaten",
     figures=[("9", "Fehler vor oder nach der Freigabe gefunden"), ("13 von 13", "Agenten-Aufgaben, Store-Datei 2.70.0"), ("9 von 10", "die beiden Läufe davor"), ("2,3 s", "Folgeaufruf bei offen gehaltenem Firefox")],
     reihe=dict(hostile="Firefox, feindliche Seiten und Aufrufe", agentpage="Firefox, Agenten-Seite ohne jede Geste", shortcut="Firefox, Aufnahme per Tastenkürzel", cli="Firefox, Befehlszeilenwerkzeug", chrome_hostile="Chrome, feindliche Seiten mit echtem Tastendruck", chrome_key="Chrome, Tastendruck und Statusseite", unit="Einzeltests: neu / bekannt rot"),
-    spalten=("Reihe", "2.68.1 (Vorgänger)", "2.70.0 (bis 1. Dez. im Store)", "2.73.0 (seit 1. Dez. im Store)"),
+    spalten=("Reihe", "2.68.1 (Vorgänger)", "2.70.0 (bis 1. Dez. im Firefox-Store)", "2.73.0 (seit 1. Dez. im Firefox-Store)"),
     aufgabe=dict(product="Händler-Produktseite als Beleg-PDF, Banner ablehnen", market="Marktplatz-Produkt im Textmodus", search="Suche der Website benutzen, Trefferliste liefern", music="Musikhaus-Produkt als PDF mit Begleitdateien", article="Fachartikel als zitierbarer Beleg", error="Fehlerseite als Fehlerseite gemeldet", login="Anmeldeseite ohne Wunsch nicht aufgenommen", consent="Zustimmungswand (zustimmen oder zahlen) gemeldet, nicht umgangen", parallel="Zwei Seiten gleichzeitig", private="Adresse im eigenen Netz abgewiesen", range="Nächste Seite ohne „weiter“-Verweis", more="Nachladen einer endlosen Liste", session="Firefox offen gehalten und wiederverwendet"),
     aspalten=("Aufgabe", "2.68.1", "2.68.2", "2.70.0"),
     failed="gescheitert",
@@ -177,7 +177,7 @@ T["de"] = dict(
 <li><strong>Abstand.</strong> Seit 2.69.0 (erstmals mit 2.70.0 veröffentlicht) wartet das Werkzeug zwischen zwei Abrufen derselben Website mindestens zwei Sekunden (<code>--pace</code>). Ob Bot-Prüfungen dadurch seltener werden, ist nicht gemessen. Es schont die Website; es umgeht nichts.</li>
 </ul>
 
-<h2>Neu seit 2.70.0, jetzt im Store</h2>
+<h2>Neu seit 2.70.0, jetzt im Firefox-Store</h2>
 <p>2.71.0 liest sichtbare Listen, wenn eine Seite gar keine strukturierten Produktangaben trägt – mindestens drei gleichartige Zeilen mit genau einem Betrag samt Währung, gekennzeichnet mit <code>source: "list-dom"</code>: gelesen, was dasteht, keine Angabe des Händlers; durchgestrichene Altpreise zählen nicht. Eine Adresse, die selbst ein PDF ist, wird unverändert geladen. 2.73.0 bringt zwei Tastenkürzel für Menschen: Alt+Umschalt+J sichert die Seite und öffnet die nächste, Alt+Umschalt+M sichert eine Serie von bis zu N Seiten (Standard 5, höchstens 20) und hält an der letzten Seite, an einer schon gesicherten Seite, an einer Anmelde- oder Zahlungsseite oder bei einem Fehlschlag. 2.72.0 wurde mit Alt+Umschalt+N gebaut und nie hochgeladen, weil Chromium dieses Kürzel nicht vergibt. 2.73.0 bestand die Abnahme am 27. November (dritte Spalte oben) und kam am 1. Dezember 2026 (19:17 Uhr) in den Firefox-Store. Die Datei, die der Store ausliefert, entspricht dem abgenommenen Paket bis auf die Signaturdateien des Stores und die Formatierung des Manifests (geprüft am 1. Dezember); die Agenten-Aufgaben oben wurden an dieser Datei nicht erneut durchgeführt.</p>
 
 <h2>Was bewusst nicht gebaut wurde</h2>
@@ -203,7 +203,7 @@ T["es"] = dict(
     rohdaten="datos brutos",
     figures=[("9", "errores encontrados antes o después de publicar"), ("13 de 13", "tareas de agente, archivo de tienda 2.70.0"), ("9 de 10", "las dos ejecuciones anteriores"), ("2,3 s", "llamada siguiente con Firefox abierto")],
     reihe=dict(hostile="Firefox, páginas y peticiones hostiles", agentpage="Firefox, página de agente sin ningún gesto", shortcut="Firefox, captura con atajo de teclado", cli="Firefox, herramienta de línea de comandos", chrome_hostile="Chrome, páginas hostiles con pulsación real", chrome_key="Chrome, pulsación y página de estado", unit="Pruebas unitarias: fallos nuevos / conocidos"),
-    spalten=("Batería", "2.68.1 (anterior)", "2.70.0 (en la tienda hasta el 1 dic)", "2.73.0 (en la tienda desde el 1 dic)"),
+    spalten=("Batería", "2.68.1 (anterior)", "2.70.0 (tienda de Firefox hasta el 1 dic)", "2.73.0 (tienda de Firefox desde el 1 dic)"),
     aufgabe=dict(product="Página de producto de un comercio como PDF probatorio, rechazar el banner", market="Producto de un marketplace en modo texto", search="Usar la búsqueda del sitio, devolver la lista de resultados", music="Producto de tienda de música como PDF con archivos adjuntos", article="Artículo académico como prueba citable", error="Página de error notificada como tal", login="Página de inicio de sesión no capturada sin pedirlo", consent="Muro de consentimiento (aceptar o pagar) notificado, no eludido", parallel="Dos páginas en paralelo", private="Dirección de la red local rechazada", range="Página siguiente sin enlace «siguiente»", more="Cargar más en una lista infinita", session="Firefox mantenido abierto y reutilizado"),
     aspalten=("Tarea", "2.68.1", "2.68.2", "2.70.0"),
     failed="fallida",
@@ -254,7 +254,7 @@ T["es"] = dict(
 <li><strong>Intervalo.</strong> Desde 2.69.0 (publicada por primera vez con 2.70.0) la herramienta espera al menos dos segundos entre dos peticiones al mismo sitio (<code>--pace</code>). No se ha medido si así las comprobaciones anti-bots son menos frecuentes. Protege al sitio; no elude nada.</li>
 </ul>
 
-<h2>Novedades desde 2.70.0, ya en la tienda</h2>
+<h2>Novedades desde 2.70.0, ya en la tienda de Firefox</h2>
 <p>2.71.0 lee listas visibles cuando una página no lleva ningún dato estructurado de producto: al menos tres filas similares con exactamente un importe y moneda cada una, marcadas con <code>source: "list-dom"</code>: se lee lo mostrado, no es una declaración del vendedor; los precios antiguos tachados no cuentan. Una dirección que ya es un PDF se carga tal cual. 2.73.0 añade dos atajos para personas: Alt+Mayús+J guarda la página y abre la siguiente; Alt+Mayús+M guarda una serie de hasta N páginas (por defecto 5, como máximo 20) y se detiene en la última página, en una página ya guardada, en una página de acceso o de pago o ante un fallo. 2.72.0 se compiló con Alt+Mayús+N y nunca se subió, porque Chromium no asigna esa tecla. 2.73.0 superó su aceptación el 27 de noviembre (tercera columna arriba) y llegó a la tienda de Firefox el 1 de diciembre de 2026 (19:17, hora local). El archivo que sirve la tienda coincide con el paquete aceptado salvo los archivos de firma de la tienda y el formato del manifiesto (comprobado el 1 de diciembre); las tareas de agente de arriba no se repitieron con este archivo.</p>
 
 <h2>Qué no se construyó a propósito</h2>
@@ -280,7 +280,7 @@ T["fr"] = dict(
     rohdaten="données brutes",
     figures=[("9", "erreurs trouvées avant ou après publication"), ("13 sur 13", "tâches d’agent, fichier du store 2.70.0"), ("9 sur 10", "les deux exécutions précédentes"), ("2,3 s", "appel suivant avec Firefox gardé ouvert")],
     reihe=dict(hostile="Firefox, pages et requêtes hostiles", agentpage="Firefox, page agent sans aucun geste", shortcut="Firefox, capture par raccourci clavier", cli="Firefox, outil en ligne de commande", chrome_hostile="Chrome, pages hostiles avec vraie frappe", chrome_key="Chrome, frappe et page d’état", unit="Tests unitaires : échecs nouveaux / connus"),
-    spalten=("Série", "2.68.1 (précédente)", "2.70.0 (dans le store jusqu’au 1er déc.)", "2.73.0 (dans le store depuis le 1er déc.)"),
+    spalten=("Série", "2.68.1 (précédente)", "2.70.0 (store Firefox jusqu’au 1er déc.)", "2.73.0 (store Firefox depuis le 1er déc.)"),
     aufgabe=dict(product="Page produit d’un commerçant en PDF de preuve, refuser la bannière", market="Produit d’une place de marché en mode texte", search="Utiliser la recherche du site, rendre la liste de résultats", music="Produit d’un magasin de musique en PDF avec fichiers annexes", article="Article scientifique comme preuve citable", error="Page d’erreur signalée comme telle", login="Page de connexion non capturée sans demande", consent="Mur de consentement (accepter ou payer) signalé, non contourné", parallel="Deux pages en parallèle", private="Adresse du réseau local refusée", range="Page suivante sans lien « suivant »", more="Charger plus sur une liste sans fin", session="Firefox gardé ouvert et réutilisé"),
     aspalten=("Tâche", "2.68.1", "2.68.2", "2.70.0"),
     failed="échec",
@@ -331,7 +331,7 @@ T["fr"] = dict(
 <li><strong>Intervalle.</strong> Depuis 2.69.0 (publiée pour la première fois avec 2.70.0), l’outil attend au moins deux secondes entre deux requêtes au même site (<code>--pace</code>). Que cela rende les vérifications anti-robots plus rares n’est pas mesuré. Cela ménage le site ; cela ne contourne rien.</li>
 </ul>
 
-<h2>Nouveautés depuis 2.70.0, désormais dans le store</h2>
+<h2>Nouveautés depuis 2.70.0, désormais dans le store Firefox</h2>
 <p>2.71.0 lit les listes visibles quand une page ne porte aucune donnée produit structurée : au moins trois lignes semblables avec exactement un montant et une devise chacune, marquées <code>source: "list-dom"</code> — lu tel qu’affiché, pas une déclaration du vendeur ; les anciens prix barrés ne comptent pas. Une adresse qui est elle-même un PDF est chargée telle quelle. 2.73.0 ajoute deux raccourcis pour les personnes : Alt+Maj+J enregistre la page et ouvre la suivante, Alt+Maj+M enregistre une série de jusqu’à N pages (5 par défaut, 20 au plus) et s’arrête à la dernière page, à une page déjà enregistrée, à une page de connexion ou de paiement, ou en cas d’échec. 2.72.0 a été construite avec Alt+Maj+N et jamais publiée, car Chromium n’attribue pas cette touche. 2.73.0 a passé sa recette le 27 novembre (troisième colonne ci-dessus) et est arrivée dans le store Firefox le 1er décembre 2026 (19 h 17, heure locale). Le fichier servi par le store correspond au paquet accepté, à part les fichiers de signature du store et la mise en forme du manifeste (vérifié le 1er décembre) ; les tâches d’agent ci-dessus n’ont pas été relancées sur ce fichier.</p>
 
 <h2>Ce qui n’a délibérément pas été construit</h2>
@@ -357,7 +357,7 @@ T["it"] = dict(
     rohdaten="dati grezzi",
     figures=[("9", "errori trovati prima o dopo il rilascio"), ("13 su 13", "compiti da agente, file dello store 2.70.0"), ("9 su 10", "le due esecuzioni precedenti"), ("2,3 s", "chiamata successiva con Firefox tenuto aperto")],
     reihe=dict(hostile="Firefox, pagine e richieste ostili", agentpage="Firefox, pagina agente senza alcun gesto", shortcut="Firefox, cattura con scorciatoia da tastiera", cli="Firefox, strumento da riga di comando", chrome_hostile="Chrome, pagine ostili con pressione reale", chrome_key="Chrome, pressione tasto e pagina di stato", unit="Test unitari: errori nuovi / noti"),
-    spalten=("Batteria", "2.68.1 (precedente)", "2.70.0 (nello store fino al 1° dic.)", "2.73.0 (nello store dal 1° dic.)"),
+    spalten=("Batteria", "2.68.1 (precedente)", "2.70.0 (store Firefox fino al 1° dic.)", "2.73.0 (store Firefox dal 1° dic.)"),
     aufgabe=dict(product="Pagina prodotto di un rivenditore come PDF probatorio, rifiutare il banner", market="Prodotto di un marketplace in modalità testo", search="Usare la ricerca del sito, restituire l’elenco dei risultati", music="Prodotto di un negozio di musica come PDF con file accessori", article="Articolo scientifico come prova citabile", error="Pagina di errore segnalata come tale", login="Pagina di accesso non catturata senza richiesta", consent="Muro di consenso (accetta o paga) segnalato, non aggirato", parallel="Due pagine in parallelo", private="Indirizzo della rete locale rifiutato", range="Pagina successiva senza link «avanti»", more="Caricare altro in un elenco infinito", session="Firefox tenuto aperto e riutilizzato"),
     aspalten=("Compito", "2.68.1", "2.68.2", "2.70.0"),
     failed="fallito",
@@ -408,7 +408,7 @@ T["it"] = dict(
 <li><strong>Intervallo.</strong> Dalla 2.69.0 (rilasciata per la prima volta con la 2.70.0) lo strumento attende almeno due secondi tra due richieste allo stesso sito (<code>--pace</code>). Se questo renda più rari i controlli anti-bot non è misurato. Rispetta il sito; non aggira nulla.</li>
 </ul>
 
-<h2>Novità dalla 2.70.0, ora nello store</h2>
+<h2>Novità dalla 2.70.0, ora nello store di Firefox</h2>
 <p>La 2.71.0 legge elenchi visibili quando una pagina non ha alcun dato strutturato sul prodotto: almeno tre righe simili con esattamente un importo e una valuta ciascuna, marcate <code>source: "list-dom"</code> — letto così come appare, non una dichiarazione del venditore; i vecchi prezzi barrati non contano. Un indirizzo che è già un PDF viene caricato così com’è. La 2.73.0 aggiunge due scorciatoie per le persone: Alt+Maiusc+J salva la pagina e apre la successiva, Alt+Maiusc+M salva una serie fino a N pagine (predefinito 5, al massimo 20) e si ferma all’ultima pagina, a una pagina già salvata, a una pagina di accesso o di pagamento o in caso di errore. La 2.72.0 è stata compilata con Alt+Maiusc+N e mai caricata, perché Chromium non assegna quel tasto. La 2.73.0 ha superato il collaudo il 27 novembre (terza colonna sopra) ed è arrivata nello store di Firefox il 1° dicembre 2026 (19:17, ora locale). Il file servito dallo store corrisponde al pacchetto accettato, a parte i file di firma dello store e la formattazione del manifest (verificato il 1° dicembre); i compiti da agente sopra non sono stati rieseguiti su questo file.</p>
 
 <h2>Cosa non è stato costruito di proposito</h2>
@@ -434,7 +434,7 @@ T["pt-BR"] = dict(
     rohdaten="dados brutos",
     figures=[("9", "erros encontrados antes ou depois do lançamento"), ("13 de 13", "tarefas de agente, arquivo da loja 2.70.0"), ("9 de 10", "as duas execuções anteriores"), ("2,3 s", "chamada seguinte com o Firefox mantido aberto")],
     reihe=dict(hostile="Firefox, páginas e requisições hostis", agentpage="Firefox, página de agente sem nenhum gesto", shortcut="Firefox, captura por atalho de teclado", cli="Firefox, ferramenta de linha de comando", chrome_hostile="Chrome, páginas hostis com tecla real", chrome_key="Chrome, tecla e página de status", unit="Testes unitários: falhas novas / conhecidas"),
-    spalten=("Bateria", "2.68.1 (anterior)", "2.70.0 (na loja até 1º dez.)", "2.73.0 (na loja desde 1º dez.)"),
+    spalten=("Bateria", "2.68.1 (anterior)", "2.70.0 (loja do Firefox até 1º dez.)", "2.73.0 (loja do Firefox desde 1º dez.)"),
     aufgabe=dict(product="Página de produto de um varejista como PDF de prova, recusar o banner", market="Produto de marketplace em modo texto", search="Usar a busca do site, devolver a lista de resultados", music="Produto de loja de música como PDF com arquivos anexos", article="Artigo científico como prova citável", error="Página de erro informada como tal", login="Página de login não capturada sem pedido", consent="Muro de consentimento (aceitar ou pagar) informado, não contornado", parallel="Duas páginas em paralelo", private="Endereço da rede local recusado", range="Próxima página sem link «próxima»", more="Carregar mais em uma lista infinita", session="Firefox mantido aberto e reutilizado"),
     aspalten=("Tarefa", "2.68.1", "2.68.2", "2.70.0"),
     failed="falhou",
@@ -485,7 +485,7 @@ T["pt-BR"] = dict(
 <li><strong>Intervalo.</strong> Desde a 2.69.0 (lançada pela primeira vez com a 2.70.0) a ferramenta espera pelo menos dois segundos entre duas requisições ao mesmo site (<code>--pace</code>). Se isso torna as checagens anti-robô mais raras não foi medido. Poupa o site; não contorna nada.</li>
 </ul>
 
-<h2>Novidades desde a 2.70.0, agora na loja</h2>
+<h2>Novidades desde a 2.70.0, agora na loja do Firefox</h2>
 <p>A 2.71.0 lê listas visíveis quando uma página não traz nenhum dado estruturado de produto: pelo menos três linhas semelhantes com exatamente um valor e moeda cada, marcadas com <code>source: "list-dom"</code> — lido como exibido, não uma declaração do vendedor; preços antigos riscados não contam. Um endereço que já é um PDF é carregado como está. A 2.73.0 acrescenta dois atalhos para pessoas: Alt+Shift+J salva a página e abre a próxima, Alt+Shift+M salva uma série de até N páginas (padrão 5, no máximo 20) e para na última página, numa página já salva, numa página de login ou de pagamento ou em caso de falha. A 2.72.0 foi compilada com Alt+Shift+N e nunca enviada, porque o Chromium não atribui essa tecla. A 2.73.0 passou na aceitação em 27 de novembro (terceira coluna acima) e chegou à loja do Firefox em 1º de dezembro de 2026 (19:17, horário local). O arquivo que a loja serve corresponde ao pacote aceito, exceto os arquivos de assinatura da loja e a formatação do manifesto (conferido em 1º de dezembro); as tarefas de agente acima não foram executadas de novo com esse arquivo.</p>
 
 <h2>O que de propósito não foi construído</h2>
@@ -511,7 +511,7 @@ T["ru"] = dict(
     rohdaten="исходные данные",
     figures=[("9", "ошибок найдено до или после выпуска"), ("13 из 13", "задач агента, файл магазина 2.70.0"), ("9 из 10", "два предыдущих прогона"), ("2,3 с", "повторный вызов при открытом Firefox")],
     reihe=dict(hostile="Firefox, враждебные страницы и запросы", agentpage="Firefox, страница агента без единого жеста", shortcut="Firefox, захват по сочетанию клавиш", cli="Firefox, инструмент командной строки", chrome_hostile="Chrome, враждебные страницы с реальным нажатием", chrome_key="Chrome, нажатие клавиши и страница статуса", unit="Модульные тесты: новые / известные сбои"),
-    spalten=("Набор", "2.68.1 (предыдущая)", "2.70.0 (в магазине до 1 дек.)", "2.73.0 (в магазине с 1 дек.)"),
+    spalten=("Набор", "2.68.1 (предыдущая)", "2.70.0 (магазин Firefox до 1 дек.)", "2.73.0 (магазин Firefox с 1 дек.)"),
     aufgabe=dict(product="Страница товара продавца как PDF-доказательство, отклонить баннер", market="Товар маркетплейса в текстовом режиме", search="Воспользоваться поиском сайта, вернуть список результатов", music="Товар музыкального магазина как PDF с сопутствующими файлами", article="Научная статья как цитируемое доказательство", error="Страница ошибки распознана как таковая", login="Страница входа не захвачена без запроса", consent="Стена согласия («согласиться или платить») зафиксирована, не обойдена", parallel="Две страницы параллельно", private="Адрес локальной сети отклонён", range="Следующая страница без ссылки «далее»", more="Подгрузка бесконечного списка", session="Firefox оставлен открытым и использован повторно"),
     aspalten=("Задача", "2.68.1", "2.68.2", "2.70.0"),
     failed="сбой",
@@ -562,7 +562,7 @@ T["ru"] = dict(
 <li><strong>Интервал.</strong> С 2.69.0 (впервые выпущена вместе с 2.70.0) инструмент ждёт не менее двух секунд между двумя запросами к одному сайту (<code>--pace</code>). Становятся ли проверки на ботов от этого реже, не измерено. Это щадит сайт и ничего не обходит.</li>
 </ul>
 
-<h2>Новое после 2.70.0, теперь в магазине</h2>
+<h2>Новое после 2.70.0, теперь в магазине Firefox</h2>
 <p>2.71.0 читает видимые списки, если на странице вообще нет структурированных данных о товаре: не менее трёх однотипных строк, в каждой ровно одна сумма с валютой, с пометкой <code>source: "list-dom"</code> — прочитано так, как показано, это не заявление продавца; зачёркнутые старые цены не учитываются. Адрес, который сам является PDF, загружается как есть. 2.73.0 добавляет два сочетания клавиш для людей: Alt+Shift+J сохраняет страницу и открывает следующую, Alt+Shift+M сохраняет серию до N страниц (по умолчанию 5, не более 20) и останавливается на последней странице, на уже сохранённой странице, на странице входа или оплаты либо при сбое. 2.72.0 была собрана с Alt+Shift+N и не загружалась, потому что Chromium не назначает это сочетание. 2.73.0 прошла приёмку 27 ноября (третий столбец выше) и 1 декабря 2026 года (19:17 по местному времени) появилась в магазине Firefox. Файл, который отдаёт магазин, совпадает с принятым пакетом, кроме файлов подписи магазина и форматирования манифеста (проверено 1 декабря); задачи агента выше на этом файле заново не запускались.</p>
 
 <h2>Что сознательно не сделано</h2>
@@ -588,7 +588,7 @@ T["ja"] = dict(
     rohdaten="生データ",
     figures=[("9", "公開前後に見つかった誤り"), ("13件中13件", "エージェント課題、ストア版 2.70.0"), ("10件中9件", "それ以前の2回"), ("2.3 秒", "Firefoxを開いたままの2回目の呼び出し")],
     reihe=dict(hostile="Firefox、敵対的なページと要求", agentpage="Firefox、操作なしのエージェントページ", shortcut="Firefox、キーボードショートカットでの取得", cli="Firefox、コマンドラインツール", chrome_hostile="Chrome、実際のキー入力での敵対的ページ", chrome_key="Chrome、キー入力と状態ページ", unit="単体テスト：新規 / 既知の失敗"),
-    spalten=("テスト群", "2.68.1（前版）", "2.70.0（12月1日までストア配布）", "2.73.0（12月1日からストア配布）"),
+    spalten=("テスト群", "2.68.1（前版）", "2.70.0（12月1日まで Firefox ストア）", "2.73.0（12月1日から Firefox ストア）"),
     aufgabe=dict(product="販売店の商品ページを証拠PDFに、バナーを拒否", market="マーケットプレイスの商品をテキストモードで", search="サイト内検索を使い、結果一覧を返す", music="楽器店の商品を付属ファイル付きPDFに", article="学術論文を引用可能な証拠に", error="エラーページをエラーページとして報告", login="ログインページは指示なしに取得しない", consent="同意の壁（同意か支払い）を報告し、回避しない", parallel="2ページを並行処理", private="ローカルネットワークのアドレスを拒否", range="「次へ」リンクのない次ページ", more="無限リストの追加読み込み", session="Firefoxを開いたまま再利用"),
     aspalten=("課題", "2.68.1", "2.68.2", "2.70.0"),
     failed="失敗",
@@ -639,7 +639,7 @@ T["ja"] = dict(
 <li><strong>間隔。</strong> 2.69.0 以降（初公開は 2.70.0 と同時）、ツールは同じサイトへの2つの要求の間に少なくとも2秒待つ（<code>--pace</code>）。これでボット確認が減るかは測定していない。サイトへの負担を減らすが、何も回避しない。</li>
 </ul>
 
-<h2>2.70.0 以降の新機能、現在はストアに</h2>
+<h2>2.70.0 以降の新機能、現在は Firefox ストアに</h2>
 <p>2.71.0 は、ページに構造化された商品データがまったくない場合に、見えている一覧を読む。少なくとも3つの同種の行で、それぞれに金額と通貨がちょうど1つあるもので、<code>source: "list-dom"</code> と記す。表示どおりに読んだものであり、販売者の表明ではない。取り消し線の旧価格は数えない。アドレス自体が PDF の場合はそのまま読み込む。2.73.0 は人向けに2つのショートカットを加える。Alt+Shift+J はページを保存して次のページを開き、Alt+Shift+M は最大 N ページ（既定5、最大20）を連続保存し、最後のページ、保存済みのページ、ログインや支払いのページ、または失敗で止まる。2.72.0 は Alt+Shift+N でビルドしたが、Chromium がそのキーを割り当てないためアップロードしなかった。2.73.0 は11月27日に受け入れ試験に合格し（上表の3列目）、2026年12月1日（現地時間 19:17）に Firefox ストアに登場した。ストアが配布するファイルは、ストアの署名ファイルとマニフェストの整形を除いて、受け入れ済みパッケージと一致した（12月1日に確認）。上の課題は、このファイルでは再実行していない。</p>
 
 <h2>あえて作らなかったもの</h2>
@@ -665,7 +665,7 @@ T["zh-CN"] = dict(
     rohdaten="原始数据",
     figures=[("9", "发布前后发现的错误"), ("13/13", "智能体任务，商店文件 2.70.0"), ("9/10", "此前两次运行"), ("2.3 秒", "保持 Firefox 打开时的后续调用")],
     reihe=dict(hostile="Firefox，恶意页面与请求", agentpage="Firefox，无任何手势的智能体页面", shortcut="Firefox，键盘快捷键截取", cli="Firefox，命令行工具", chrome_hostile="Chrome，真实按键下的恶意页面", chrome_key="Chrome，按键与状态页", unit="单元测试：新失败 / 已知失败"),
-    spalten=("套件", "2.68.1（前一版）", "2.70.0（至 12 月 1 日在商店中）", "2.73.0（自 12 月 1 日起在商店中）"),
+    spalten=("套件", "2.68.1（前一版）", "2.70.0（至 12 月 1 日在 Firefox 商店）", "2.73.0（自 12 月 1 日起在 Firefox 商店）"),
     aufgabe=dict(product="零售商商品页存为证据 PDF，拒绝横幅", market="电商平台商品，文本模式", search="使用网站搜索，返回结果列表", music="乐器店商品存为带附属文件的 PDF", article="学术文章作为可引用证据", error="错误页被报告为错误页", login="未经要求不截取登录页", consent="同意墙（同意或付费）被报告，未绕过", parallel="两个页面并行", private="拒绝本地网络地址", range="没有“下一页”链接时的下一页", more="无限列表加载更多", session="保持 Firefox 打开并复用"),
     aspalten=("任务", "2.68.1", "2.68.2", "2.70.0"),
     failed="失败",
@@ -716,7 +716,7 @@ T["zh-CN"] = dict(
 <li><strong>间隔。</strong> 从 2.69.0 起（随 2.70.0 首次发布），工具对同一网站的两次请求之间至少等待两秒（<code>--pace</code>）。这是否使机器人检查减少，尚未测量。它减轻网站负担；不绕过任何东西。</li>
 </ul>
 
-<h2>2.70.0 之后的新功能，现已进入商店</h2>
+<h2>2.70.0 之后的新功能，现已进入 Firefox 商店</h2>
 <p>2.71.0 在页面完全没有结构化商品数据时读取可见列表：至少三行相似条目，每行恰好一个金额和币种，标记为 <code>source: "list-dom"</code>——按显示内容读取，不是卖家的声明；划线旧价不计入。本身就是 PDF 的地址按原样加载。2.73.0 为人工使用增加两个快捷键：Alt+Shift+J 保存页面并打开下一页，Alt+Shift+M 连续保存最多 N 页（默认 5，最多 20），在最后一页、已保存过的页面、登录或支付页面或失败时停止。2.72.0 用 Alt+Shift+N 构建，但从未上传，因为 Chromium 不分配这个按键。2.73.0 于 11 月 27 日通过验收（上表第三列），并于 2026 年 12 月 1 日（当地时间 19:17）进入 Firefox 商店。商店分发的文件与已验收的包一致，仅商店的签名文件和 manifest 的格式不同（12 月 1 日核对）；上面的智能体任务没有在这个文件上重新运行。</p>
 
 <h2>有意没有构建的</h2>

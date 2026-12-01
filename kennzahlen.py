@@ -85,6 +85,7 @@ KACHELN = {
     "nine-mistakes-our-tests-caught": "ngnn",
     "save-a-hit-list-page-by-page": "nngn",
     "chromium-alt-shift-shortcuts": "nngn",
+    "follow-pages": "gnn",   # 11 of 11 as expected (c) | 3 ways | 1.6 s
 }
 # The home page shows other figures for some items than the index pages (shortened lists); own entries, same criteria
 REGISTER["home"] = {

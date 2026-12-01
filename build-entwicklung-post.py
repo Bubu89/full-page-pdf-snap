@@ -40,6 +40,7 @@ def block(lang, L):
   <h1>{html.escape(L["title"])}</h1>
   <p class="standfirst">{html.escape(L["standfirst"])}</p>
   <p class="meta-line">{html.escape(L["meta"])}</p>
+  <p class="meta-line"><!--vs--><!--/vs--></p>
 </header>
 {tabelle(lang, L)}
 {L["body_nachher"].strip()}

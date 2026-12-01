@@ -28,7 +28,7 @@ HOWTO["en"] = dict(
     meta="Written 1 December 2026 from the changelog and code of 2.73.0 · tested on four chained local test pages in Firefox",
     figures=[("2", "shortcuts: next page, series"), ("5 · 20", "pages per series: default · maximum"), ("3 of 3", "pages saved in the series test (Firefox, local test pages)"), ("2.73.0", "in the Firefox store since 1 December 2026")],
     body="""
-<div class="box"><h3>Status: in the Firefox store since 1 December 2026</h3><p>These shortcuts exist from version 2.73.0, built and accepted on 27 November 2026 and in the Firefox store since 1 December 2026 (19:17 local time). The store file matches the accepted package apart from the signature files and the formatting of the manifest (checked on 1 December 2026). Earlier versions, including 2.70.0, do not have them.</p></div>
+<div class="box"><h3>Status: in the Firefox store since 1 December 2026</h3><p>These shortcuts exist from version 2.73.0, built and accepted on 27 November 2026 and in the Firefox store since 1 December 2026 (19:17 local time). The store file matches the accepted package apart from the signature files and the formatting of the manifest (checked on 1 December 2026). Earlier versions, including 2.70.0, do not have them. The Chrome Web Store serves 2.70.0 for now, so the shortcuts are not available in Chrome yet.</p></div>
 
 <h2>What the shortcuts do</h2>
 <div class="tblwrap"><table>
@@ -61,7 +61,7 @@ HOWTO["en"] = dict(
 <p>A key press while the previous page is still being saved shows “A capture is already running”.</p>
 
 <h2>Firefox and Chrome</h2>
-<p>Following pages without a new key press needs access to all websites. Firefox asks for it at installation (since 2.52.0) and it can be switched off in Firefox's extension settings; Chrome does not hold it. Without it, a series saves one page, opens no further one and says: “For more pages, press the shortcut again on the next page (this browser does not open the following pages to the extension).” <code>Alt+Shift+J</code> works page by page in both browsers.</p>
+<p>Following pages without a new key press needs access to all websites. Firefox asks for it at installation (since 2.52.0) and it can be switched off in Firefox's extension settings; Chrome does not hold it. Without it, a series saves one page, opens no further one and says: “For more pages, press the shortcut again on the next page (this browser does not open the following pages to the extension).” <code>Alt+Shift+J</code> works page by page in Chrome too, once the Chrome Web Store delivers 2.73.0.</p>
 
 <h2>What was tested, and what was not</h2>
 <ul>
@@ -89,7 +89,7 @@ HOWTO["de"] = dict(
     meta="Geschrieben am 1. Dezember 2026 aus Änderungsprotokoll und Code von 2.73.0 · getestet an vier verketteten lokalen Testseiten in Firefox",
     figures=[("2", "Kürzel: nächste Seite, Serie"), ("5 · 20", "Seiten je Serie: Standard · Höchstwert"), ("3 von 3", "Seiten im Serientest gesichert (Firefox, lokale Testseiten)"), ("2.73.0", "seit 1. Dezember 2026 im Firefox-Store")],
     body="""
-<div class="box"><h3>Stand: seit 1. Dezember 2026 im Firefox-Store</h3><p>Diese Kürzel gibt es ab Version 2.73.0, gebaut und abgenommen am 27. November 2026 und seit dem 1. Dezember 2026 (19:17 Uhr) im Firefox-Store. Die Store-Datei entspricht dem abgenommenen Paket bis auf die Signaturdateien und die Formatierung des Manifests (geprüft am 1. Dezember 2026). Frühere Fassungen, auch 2.70.0, haben sie nicht.</p></div>
+<div class="box"><h3>Stand: seit 1. Dezember 2026 im Firefox-Store</h3><p>Diese Kürzel gibt es ab Version 2.73.0, gebaut und abgenommen am 27. November 2026 und seit dem 1. Dezember 2026 (19:17 Uhr) im Firefox-Store. Die Store-Datei entspricht dem abgenommenen Paket bis auf die Signaturdateien und die Formatierung des Manifests (geprüft am 1. Dezember 2026). Frühere Fassungen, auch 2.70.0, haben sie nicht. Der Chrome Web Store liefert derzeit 2.70.0 aus, die Kürzel gibt es in Chrome also noch nicht.</p></div>
 
 <h2>Was die Kürzel tun</h2>
 <div class="tblwrap"><table>
@@ -122,7 +122,7 @@ HOWTO["de"] = dict(
 <p>Ein Tastendruck, während die vorige Seite noch gesichert wird, zeigt „Aufnahme läuft bereits“.</p>
 
 <h2>Firefox und Chrome</h2>
-<p>Folgeseiten ohne neuen Tastendruck brauchen den Zugriff auf alle Websites. Firefox fragt ihn bei der Installation ab (seit 2.52.0), er lässt sich in den Firefox-Erweiterungseinstellungen abschalten; Chrome hat ihn nicht. Ohne ihn sichert eine Serie eine Seite, öffnet keine weitere und sagt: „Für weitere Seiten das Kürzel auf der nächsten Seite erneut drücken (dieser Browser gibt die Folgeseiten der Erweiterung nicht frei).“ <code>Alt+Umschalt+J</code> geht in beiden Browsern Seite für Seite.</p>
+<p>Folgeseiten ohne neuen Tastendruck brauchen den Zugriff auf alle Websites. Firefox fragt ihn bei der Installation ab (seit 2.52.0), er lässt sich in den Firefox-Erweiterungseinstellungen abschalten; Chrome hat ihn nicht. Ohne ihn sichert eine Serie eine Seite, öffnet keine weitere und sagt: „Für weitere Seiten das Kürzel auf der nächsten Seite erneut drücken (dieser Browser gibt die Folgeseiten der Erweiterung nicht frei).“ <code>Alt+Umschalt+J</code> geht Seite für Seite auch in Chrome, sobald der Chrome Web Store 2.73.0 ausliefert.</p>
 
 <h2>Was getestet wurde und was nicht</h2>
 <ul>
@@ -240,7 +240,7 @@ HOWTO["es"] = dict(
     meta="Escrito el 1 de diciembre de 2026 a partir del registro de cambios y del código de 2.73.0 · probado con cuatro páginas de prueba locales encadenadas en Firefox",
     figures=[("2", "atajos: página siguiente, serie"), ("5 · 20", "páginas por serie: valor por defecto · máximo"), ("3 de 3", "páginas guardadas en la prueba de serie (Firefox, páginas de prueba locales)"), ("2.73.0", "en la tienda de Firefox desde el 1 de diciembre de 2026")],
     body="""
-<div class="box"><h3>Estado: en la tienda de Firefox desde el 1 de diciembre de 2026</h3><p>Estos atajos existen desde la versión 2.73.0, compilada y aceptada el 27 de noviembre de 2026 y en la tienda de Firefox desde el 1 de diciembre de 2026 (19:17, hora local). El archivo de la tienda coincide con el paquete aceptado salvo los archivos de firma y el formato del manifiesto (comprobado el 1 de diciembre de 2026). Las versiones anteriores, incluida la 2.70.0, no los tienen.</p></div>
+<div class="box"><h3>Estado: en la tienda de Firefox desde el 1 de diciembre de 2026</h3><p>Estos atajos existen desde la versión 2.73.0, compilada y aceptada el 27 de noviembre de 2026 y en la tienda de Firefox desde el 1 de diciembre de 2026 (19:17, hora local). El archivo de la tienda coincide con el paquete aceptado salvo los archivos de firma y el formato del manifiesto (comprobado el 1 de diciembre de 2026). Las versiones anteriores, incluida la 2.70.0, no los tienen. La Chrome Web Store sirve por ahora la 2.70.0, así que los atajos aún no están en Chrome.</p></div>
 
 <h2>Qué hacen los atajos</h2>
 <div class="tblwrap"><table>
@@ -273,7 +273,7 @@ HOWTO["es"] = dict(
 <p>Si se pulsa una tecla mientras la página anterior aún se guarda, aparece «Ya hay una captura en curso».</p>
 
 <h2>Firefox y Chrome</h2>
-<p>Seguir las páginas sin una nueva pulsación necesita acceso a todos los sitios web. Firefox lo pide al instalar (desde 2.52.0) y puede desactivarse en los ajustes de extensiones de Firefox; Chrome no lo tiene. Sin él, una serie guarda una página, no abre ninguna más y dice: «Para más páginas, pulse de nuevo el atajo en la página siguiente (este navegador no abre las páginas siguientes a la extensión).» <code>Alt+Mayús+J</code> funciona página a página en ambos navegadores.</p>
+<p>Seguir las páginas sin una nueva pulsación necesita acceso a todos los sitios web. Firefox lo pide al instalar (desde 2.52.0) y puede desactivarse en los ajustes de extensiones de Firefox; Chrome no lo tiene. Sin él, una serie guarda una página, no abre ninguna más y dice: «Para más páginas, pulse de nuevo el atajo en la página siguiente (este navegador no abre las páginas siguientes a la extensión).» <code>Alt+Mayús+J</code> funciona página a página también en Chrome, cuando la Chrome Web Store entregue 2.73.0.</p>
 
 <h2>Qué se probó y qué no</h2>
 <ul>
@@ -301,7 +301,7 @@ HOWTO["fr"] = dict(
     meta="Rédigé le 1er décembre 2026 d’après le journal des modifications et le code de 2.73.0 · testé sur quatre pages de test locales enchaînées dans Firefox",
     figures=[("2", "raccourcis : page suivante, série"), ("5 · 20", "pages par série : défaut · maximum"), ("3 sur 3", "pages enregistrées dans le test de série (Firefox, pages de test locales)"), ("2.73.0", "dans le store Firefox depuis le 1er décembre 2026")],
     body="""
-<div class="box"><h3>État : dans le store Firefox depuis le 1er décembre 2026</h3><p>Ces raccourcis existent à partir de la version 2.73.0, construite et acceptée le 27 novembre 2026 et dans le store Firefox depuis le 1er décembre 2026 (19 h 17, heure locale). Le fichier du store correspond au paquet accepté, à part les fichiers de signature et la mise en forme du manifeste (vérifié le 1er décembre 2026). Les versions antérieures, dont la 2.70.0, ne les ont pas.</p></div>
+<div class="box"><h3>État : dans le store Firefox depuis le 1er décembre 2026</h3><p>Ces raccourcis existent à partir de la version 2.73.0, construite et acceptée le 27 novembre 2026 et dans le store Firefox depuis le 1er décembre 2026 (19 h 17, heure locale). Le fichier du store correspond au paquet accepté, à part les fichiers de signature et la mise en forme du manifeste (vérifié le 1er décembre 2026). Les versions antérieures, dont la 2.70.0, ne les ont pas. Le Chrome Web Store sert pour l’instant la 2.70.0 : les raccourcis ne sont donc pas encore dans Chrome.</p></div>
 
 <h2>Ce que font les raccourcis</h2>
 <div class="tblwrap"><table>
@@ -334,7 +334,7 @@ HOWTO["fr"] = dict(
 <p>Une frappe pendant que la page précédente est encore en cours d’enregistrement affiche « Une capture est déjà en cours ».</p>
 
 <h2>Firefox et Chrome</h2>
-<p>Suivre les pages sans nouvelle frappe exige l’accès à tous les sites web. Firefox le demande à l’installation (depuis 2.52.0) et il peut être désactivé dans les réglages d’extensions de Firefox ; Chrome ne l’a pas. Sans lui, une série enregistre une page, n’en ouvre aucune autre et dit : « Pour d'autres pages, appuyez à nouveau sur le raccourci sur la page suivante (ce navigateur n'ouvre pas les pages suivantes à l'extension). » <code>Alt+Maj+J</code> fonctionne page par page dans les deux navigateurs.</p>
+<p>Suivre les pages sans nouvelle frappe exige l’accès à tous les sites web. Firefox le demande à l’installation (depuis 2.52.0) et il peut être désactivé dans les réglages d’extensions de Firefox ; Chrome ne l’a pas. Sans lui, une série enregistre une page, n’en ouvre aucune autre et dit : « Pour d'autres pages, appuyez à nouveau sur le raccourci sur la page suivante (ce navigateur n'ouvre pas les pages suivantes à l'extension). » <code>Alt+Maj+J</code> fonctionne page par page aussi dans Chrome, dès que le Chrome Web Store livre 2.73.0.</p>
 
 <h2>Ce qui a été testé, et ce qui ne l’a pas été</h2>
 <ul>
@@ -362,7 +362,7 @@ HOWTO["it"] = dict(
     meta="Scritto il 1° dicembre 2026 dal registro delle modifiche e dal codice della 2.73.0 · provato su quattro pagine di prova locali concatenate in Firefox",
     figures=[("2", "scorciatoie: pagina successiva, serie"), ("5 · 20", "pagine per serie: predefinito · massimo"), ("3 su 3", "pagine salvate nella prova di serie (Firefox, pagine di prova locali)"), ("2.73.0", "nello store di Firefox dal 1° dicembre 2026")],
     body="""
-<div class="box"><h3>Stato: nello store di Firefox dal 1° dicembre 2026</h3><p>Queste scorciatoie esistono dalla versione 2.73.0, compilata e accettata il 27 novembre 2026 e nello store di Firefox dal 1° dicembre 2026 (19:17, ora locale). Il file dello store corrisponde al pacchetto accettato, a parte i file di firma e la formattazione del manifest (verificato il 1° dicembre 2026). Le versioni precedenti, compresa la 2.70.0, non le hanno.</p></div>
+<div class="box"><h3>Stato: nello store di Firefox dal 1° dicembre 2026</h3><p>Queste scorciatoie esistono dalla versione 2.73.0, compilata e accettata il 27 novembre 2026 e nello store di Firefox dal 1° dicembre 2026 (19:17, ora locale). Il file dello store corrisponde al pacchetto accettato, a parte i file di firma e la formattazione del manifest (verificato il 1° dicembre 2026). Le versioni precedenti, compresa la 2.70.0, non le hanno. Il Chrome Web Store serve per ora la 2.70.0, quindi le scorciatoie non sono ancora in Chrome.</p></div>
 
 <h2>Cosa fanno le scorciatoie</h2>
 <div class="tblwrap"><table>
@@ -395,7 +395,7 @@ HOWTO["it"] = dict(
 <p>Un tasto premuto mentre la pagina precedente è ancora in salvataggio mostra «Una cattura è già in corso».</p>
 
 <h2>Firefox e Chrome</h2>
-<p>Seguire le pagine senza una nuova pressione richiede l’accesso a tutti i siti web. Firefox lo chiede all’installazione (dalla 2.52.0) e può essere disattivato nelle impostazioni delle estensioni di Firefox; Chrome non lo ha. Senza, una serie salva una pagina, non ne apre altre e dice: «Per altre pagine premi di nuovo la scorciatoia sulla pagina successiva (questo browser non apre le pagine successive all'estensione).» <code>Alt+Maiusc+J</code> funziona pagina per pagina in entrambi i browser.</p>
+<p>Seguire le pagine senza una nuova pressione richiede l’accesso a tutti i siti web. Firefox lo chiede all’installazione (dalla 2.52.0) e può essere disattivato nelle impostazioni delle estensioni di Firefox; Chrome non lo ha. Senza, una serie salva una pagina, non ne apre altre e dice: «Per altre pagine premi di nuovo la scorciatoia sulla pagina successiva (questo browser non apre le pagine successive all'estensione).» <code>Alt+Maiusc+J</code> funziona pagina per pagina anche in Chrome, appena il Chrome Web Store consegna la 2.73.0.</p>
 
 <h2>Cosa è stato provato e cosa no</h2>
 <ul>
@@ -556,7 +556,7 @@ HOWTO["pt-BR"] = dict(
     meta="Escrito em 1º de dezembro de 2026 a partir do registro de mudanças e do código da 2.73.0 · testado em quatro páginas de teste locais encadeadas no Firefox",
     figures=[("2", "atalhos: próxima página, série"), ("5 · 20", "páginas por série: padrão · máximo"), ("3 de 3", "páginas salvas no teste de série (Firefox, páginas de teste locais)"), ("2.73.0", "na loja do Firefox desde 1º de dezembro de 2026")],
     body="""
-<div class="box"><h3>Situação: na loja do Firefox desde 1º de dezembro de 2026</h3><p>Estes atalhos existem a partir da versão 2.73.0, compilada e aceita em 27 de novembro de 2026 e na loja do Firefox desde 1º de dezembro de 2026 (19:17, horário local). O arquivo da loja corresponde ao pacote aceito, exceto os arquivos de assinatura e a formatação do manifesto (conferido em 1º de dezembro de 2026). As versões anteriores, inclusive a 2.70.0, não os têm.</p></div>
+<div class="box"><h3>Situação: na loja do Firefox desde 1º de dezembro de 2026</h3><p>Estes atalhos existem a partir da versão 2.73.0, compilada e aceita em 27 de novembro de 2026 e na loja do Firefox desde 1º de dezembro de 2026 (19:17, horário local). O arquivo da loja corresponde ao pacote aceito, exceto os arquivos de assinatura e a formatação do manifesto (conferido em 1º de dezembro de 2026). As versões anteriores, inclusive a 2.70.0, não os têm. A Chrome Web Store serve por enquanto a 2.70.0, então os atalhos ainda não estão no Chrome.</p></div>
 
 <h2>O que os atalhos fazem</h2>
 <div class="tblwrap"><table>
@@ -589,7 +589,7 @@ HOWTO["pt-BR"] = dict(
 <p>Uma tecla pressionada enquanto a página anterior ainda está sendo salva mostra «Já existe uma captura em andamento».</p>
 
 <h2>Firefox e Chrome</h2>
-<p>Seguir as páginas sem nova tecla exige acesso a todos os sites. O Firefox o pede na instalação (desde a 2.52.0) e ele pode ser desligado nas configurações de extensões do Firefox; o Chrome não o tem. Sem ele, uma série salva uma página, não abre nenhuma outra e diz: «Para mais páginas, pressione o atalho novamente na próxima página (este navegador não libera as páginas seguintes para a extensão).» <code>Alt+Shift+J</code> funciona página a página nos dois navegadores.</p>
+<p>Seguir as páginas sem nova tecla exige acesso a todos os sites. O Firefox o pede na instalação (desde a 2.52.0) e ele pode ser desligado nas configurações de extensões do Firefox; o Chrome não o tem. Sem ele, uma série salva uma página, não abre nenhuma outra e diz: «Para mais páginas, pressione o atalho novamente na próxima página (este navegador não libera as páginas seguintes para a extensão).» <code>Alt+Shift+J</code> funciona página a página também no Chrome, quando a Chrome Web Store entregar a 2.73.0.</p>
 
 <h2>O que foi testado e o que não foi</h2>
 <ul>
@@ -617,7 +617,7 @@ HOWTO["ru"] = dict(
     meta="Написано 1 декабря 2026 по журналу изменений и коду 2.73.0 · проверено на четырёх связанных локальных тестовых страницах в Firefox",
     figures=[("2", "сочетания: следующая страница, серия"), ("5 · 20", "страниц в серии: по умолчанию · максимум"), ("3 из 3", "страниц сохранено в тесте серии (Firefox, локальные тестовые страницы)"), ("2.73.0", "в магазине Firefox с 1 декабря 2026")],
     body="""
-<div class="box"><h3>Статус: в магазине Firefox с 1 декабря 2026</h3><p>Эти сочетания есть с версии 2.73.0, собранной и принятой 27 ноября 2026 года и находящейся в магазине Firefox с 1 декабря 2026 (19:17 по местному времени). Файл из магазина совпадает с принятым пакетом, кроме файлов подписи и форматирования манифеста (проверено 1 декабря 2026). В более ранних версиях, включая 2.70.0, их нет.</p></div>
+<div class="box"><h3>Статус: в магазине Firefox с 1 декабря 2026</h3><p>Эти сочетания есть с версии 2.73.0, собранной и принятой 27 ноября 2026 года и находящейся в магазине Firefox с 1 декабря 2026 (19:17 по местному времени). Файл из магазина совпадает с принятым пакетом, кроме файлов подписи и форматирования манифеста (проверено 1 декабря 2026). В более ранних версиях, включая 2.70.0, их нет. Chrome Web Store пока отдаёт 2.70.0, поэтому в Chrome этих сочетаний ещё нет.</p></div>
 
 <h2>Что делают сочетания</h2>
 <div class="tblwrap"><table>
@@ -650,7 +650,7 @@ HOWTO["ru"] = dict(
 <p>Нажатие клавиш, пока предыдущая страница ещё сохраняется, показывает «Съёмка уже выполняется».</p>
 
 <h2>Firefox и Chrome</h2>
-<p>Чтобы переходить по страницам без нового нажатия, нужен доступ ко всем сайтам. Firefox запрашивает его при установке (с версии 2.52.0), его можно отключить в настройках расширений Firefox; у Chrome его нет. Без него серия сохраняет одну страницу, не открывает следующих и сообщает: «Для следующих страниц нажмите сочетание клавиш ещё раз на следующей странице (этот браузер не открывает расширению следующие страницы).» <code>Alt+Shift+J</code> работает постранично в обоих браузерах.</p>
+<p>Чтобы переходить по страницам без нового нажатия, нужен доступ ко всем сайтам. Firefox запрашивает его при установке (с версии 2.52.0), его можно отключить в настройках расширений Firefox; у Chrome его нет. Без него серия сохраняет одну страницу, не открывает следующих и сообщает: «Для следующих страниц нажмите сочетание клавиш ещё раз на следующей странице (этот браузер не открывает расширению следующие страницы).» <code>Alt+Shift+J</code> работает постранично и в Chrome, как только Chrome Web Store выпустит 2.73.0.</p>
 
 <h2>Что проверено и что нет</h2>
 <ul>
@@ -767,7 +767,7 @@ HOWTO["ja"] = dict(
     meta="2026年12月1日、2.73.0 の変更履歴とコードをもとに作成 · Firefox で連結した4つのローカルテストページでテスト",
     figures=[("2", "ショートカット:次のページ、シリーズ"), ("5 · 20", "シリーズのページ数:既定 · 最大"), ("3 / 3", "シリーズテストで保存されたページ(Firefox、ローカルテストページ)"), ("2.73.0", "2026年12月1日から Firefox ストアに")],
     body="""
-<div class="box"><h3>状況:2026年12月1日から Firefox ストアにあります</h3><p>これらのショートカットは、2026年11月27日にビルド・受け入れ済みで、2026年12月1日(現地時間 19:17)から Firefox ストアにあるバージョン 2.73.0 からあります。ストアのファイルは、署名ファイルとマニフェストの整形を除いて、受け入れ済みパッケージと一致しました(2026年12月1日に確認)。2.70.0 を含む以前の版にはありません。</p></div>
+<div class="box"><h3>状況:2026年12月1日から Firefox ストアにあります</h3><p>これらのショートカットは、2026年11月27日にビルド・受け入れ済みで、2026年12月1日(現地時間 19:17)から Firefox ストアにあるバージョン 2.73.0 からあります。ストアのファイルは、署名ファイルとマニフェストの整形を除いて、受け入れ済みパッケージと一致しました(2026年12月1日に確認)。2.70.0 を含む以前の版にはありません。Chrome ウェブストアは今のところ 2.70.0 を配布しているため、Chrome ではまだ使えません。</p></div>
 
 <h2>ショートカットの働き</h2>
 <div class="tblwrap"><table>
@@ -800,7 +800,7 @@ HOWTO["ja"] = dict(
 <p>前のページを保存している最中にキーを押すと、「取得はすでに実行中です」と表示されます。</p>
 
 <h2>Firefox と Chrome</h2>
-<p>新たにキーを押さずに続きのページへ進むには、すべてのウェブサイトへのアクセスが必要です。Firefox はインストール時にこれを求め(2.52.0 以降)、Firefox の拡張機能設定でオフにできます。Chrome にはありません。これがない場合、シリーズは1ページを保存し、それ以上は開かず、「続きのページは、次のページでもう一度ショートカットを押してください(このブラウザーは続きのページを拡張機能に開放していません)。」と表示します。<code>Alt+Shift+J</code> は両方のブラウザーで1ページずつ動作します。</p>
+<p>新たにキーを押さずに続きのページへ進むには、すべてのウェブサイトへのアクセスが必要です。Firefox はインストール時にこれを求め(2.52.0 以降)、Firefox の拡張機能設定でオフにできます。Chrome にはありません。これがない場合、シリーズは1ページを保存し、それ以上は開かず、「続きのページは、次のページでもう一度ショートカットを押してください(このブラウザーは続きのページを拡張機能に開放していません)。」と表示します。<code>Alt+Shift+J</code> は、Chrome ウェブストアが 2.73.0 を配布すれば Chrome でも1ページずつ動作します。</p>
 
 <h2>何をテストし、何をテストしていないか</h2>
 <ul>
@@ -828,7 +828,7 @@ HOWTO["zh-CN"] = dict(
     meta="2026 年 12 月 1 日根据更新日志和 2.73.0 代码撰写 · 在 Firefox 中用四个相连的本地测试页测试",
     figures=[("2", "快捷键:下一页、系列"), ("5 · 20", "每个系列的页数:默认 · 最大"), ("3/3", "系列测试中保存的页数(Firefox,本地测试页)"), ("2.73.0", "自 2026 年 12 月 1 日起在 Firefox 商店")],
     body="""
-<div class="box"><h3>状态:自 2026 年 12 月 1 日起已在 Firefox 商店</h3><p>这些快捷键自版本 2.73.0 起提供,该版本于 2026 年 11 月 27 日构建并验收,自 2026 年 12 月 1 日(当地时间 19:17)起在 Firefox 商店中。商店文件与已验收的包一致,仅签名文件和 manifest 的格式不同(2026 年 12 月 1 日核对)。包括 2.70.0 在内的早期版本没有这些快捷键。</p></div>
+<div class="box"><h3>状态:自 2026 年 12 月 1 日起已在 Firefox 商店</h3><p>这些快捷键自版本 2.73.0 起提供,该版本于 2026 年 11 月 27 日构建并验收,自 2026 年 12 月 1 日(当地时间 19:17)起在 Firefox 商店中。商店文件与已验收的包一致,仅签名文件和 manifest 的格式不同(2026 年 12 月 1 日核对)。包括 2.70.0 在内的早期版本没有这些快捷键。Chrome 应用商店目前提供的是 2.70.0,因此 Chrome 中暂时还没有这些快捷键。</p></div>
 
 <h2>快捷键的作用</h2>
 <div class="tblwrap"><table>
@@ -861,7 +861,7 @@ HOWTO["zh-CN"] = dict(
 <p>在上一页仍在保存时再按键,会显示“已有捕获正在进行”。</p>
 
 <h2>Firefox 与 Chrome</h2>
-<p>不重新按键就跟随后续页面,需要访问所有网站的权限。Firefox 在安装时请求该权限(自 2.52.0 起),可在 Firefox 的扩展设置中关闭;Chrome 没有该权限。没有它时,系列只保存一页、不再打开其他页,并提示:“如需更多页面,请在下一页再次按快捷键(此浏览器不向扩展开放后续页面)。”<code>Alt+Shift+J</code> 在两种浏览器中都可逐页使用。</p>
+<p>不重新按键就跟随后续页面,需要访问所有网站的权限。Firefox 在安装时请求该权限(自 2.52.0 起),可在 Firefox 的扩展设置中关闭;Chrome 没有该权限。没有它时,系列只保存一页、不再打开其他页,并提示:“如需更多页面,请在下一页再次按快捷键(此浏览器不向扩展开放后续页面)。”<code>Alt+Shift+J</code> 在 Chrome 应用商店提供 2.73.0 之后,在 Chrome 中同样可逐页使用。</p>
 
 <h2>测试了什么,没测试什么</h2>
 <ul>

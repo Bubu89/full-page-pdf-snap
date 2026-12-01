@@ -201,6 +201,7 @@
   <h1>Nine mistakes our own tests caught in two days — and what the store version measures now</h1>
   <p class="standfirst">On 25 and 26 November 2026 the extension learned to hand an agent facts instead of page text. This note is not about the features. It is about what the test suites found in them — and, updated to 27 November, what the version in the Firefox store does on real pages.</p>
   <p class="meta-line">Measured 25–27 November 2026 · published 1 December 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">raw data</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 since 1 December 2026 · Chrome Web Store: 2.70.0 (2.73.0 in review, as of 1 December 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">mistakes caught before or after release</div></div><div class="kf kz-gut"><div class="n">13 of 13</div><div class="l">agent tasks, store file 2.70.0</div></div><div class="kf"><div class="n">9 of 10</div><div class="l">the two runs before</div></div><div class="kf"><div class="n">2.3 s</div><div class="l">follow-up call with Firefox kept open</div></div></div>
 <h2>What was built</h2>
@@ -232,7 +233,7 @@
 <h2>The suites, version by version</h2>
 <p>Real browsers, mostly local test pages plus three public pages. The first column is the state this note reported in its first draft on 26 November; it stays as the predecessor rather than being overwritten.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Suite</th><th scope="col">2.68.1 (predecessor)</th><th scope="col">2.70.0 (in the store until 1 Dec)</th><th scope="col">2.73.0 (in the store since 1 Dec)</th></tr></thead>
+  <thead><tr><th scope="col">Suite</th><th scope="col">2.68.1 (predecessor)</th><th scope="col">2.70.0 (Firefox store until 1 Dec)</th><th scope="col">2.73.0 (Firefox store since 1 Dec)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, hostile pages and requests</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, agent page without any gesture</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -277,7 +278,7 @@
 <li><strong>Pacing.</strong> Since 2.69.0 (first released with 2.70.0) the wrapper waits at least two seconds between two requests to the same site (<code>--pace</code>). Whether that makes bot checks rarer is not measured. It spares the site; it does not bypass anything.</li>
 </ul>
 
-<h2>New since 2.70.0, now in the store</h2>
+<h2>New since 2.70.0, now in the Firefox store</h2>
 <p>2.71.0 reads visible lists when a page carries no structured product data at all — at least three similar rows with exactly one amount and currency each, marked <code>source: "list-dom"</code>: read as displayed, not a statement by the seller; struck-through old prices do not count. An address that is itself a PDF is loaded as it is. 2.73.0 adds two shortcuts for people: Alt+Shift+J saves the page and opens the next one, Alt+Shift+M saves a series of up to N pages (default 5, at most 20) and stops at the last page, at a page already saved, at a login or payment page, or on a failure. 2.72.0 was built with Alt+Shift+N and never uploaded, because Chromium does not assign that key. 2.73.0 passed its acceptance on 27 November (third column above) and reached the Firefox store on 1 December 2026 (19:17 local time). The file the store serves matches the accepted package apart from the store’s signature files and the formatting of the manifest (checked 1 December); the agent tasks above were not run again on this file.</p>
 
 <h2>What was deliberately not built</h2>
@@ -307,6 +308,7 @@
   <h1>Neun Fehler, die unsere eigenen Tests in zwei Tagen fanden — und was die Store-Fassung jetzt misst</h1>
   <p class="standfirst">Am 25. und 26. November 2026 hat die Erweiterung gelernt, einem Agenten Fakten statt Seitentext zu geben. Diese Notiz handelt nicht von den Funktionen, sondern von dem, was die Testreihen darin fanden — und, ergänzt bis 27. November, was die Fassung im Firefox-Store an echten Seiten leistet.</p>
   <p class="meta-line">Gemessen 25.–27. November 2026 · veröffentlicht 1. Dezember 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">Rohdaten</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 seit 1. Dezember 2026 · Chrome Web Store: 2.70.0 (2.73.0 in Prüfung, Stand 1. Dezember 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">Fehler vor oder nach der Freigabe gefunden</div></div><div class="kf kz-gut"><div class="n">13 von 13</div><div class="l">Agenten-Aufgaben, Store-Datei 2.70.0</div></div><div class="kf"><div class="n">9 von 10</div><div class="l">die beiden Läufe davor</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">Folgeaufruf bei offen gehaltenem Firefox</div></div></div>
 <h2>Was gebaut wurde</h2>
@@ -338,7 +340,7 @@
 <h2>Die Reihen, Fassung für Fassung</h2>
 <p>Echte Browser, überwiegend lokale Testseiten und drei öffentliche Seiten. Die erste Spalte ist der Stand, den diese Notiz in ihrem ersten Entwurf am 26. November nannte; sie bleibt als Vorgänger stehen, statt überschrieben zu werden.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Reihe</th><th scope="col">2.68.1 (Vorgänger)</th><th scope="col">2.70.0 (bis 1. Dez. im Store)</th><th scope="col">2.73.0 (seit 1. Dez. im Store)</th></tr></thead>
+  <thead><tr><th scope="col">Reihe</th><th scope="col">2.68.1 (Vorgänger)</th><th scope="col">2.70.0 (bis 1. Dez. im Firefox-Store)</th><th scope="col">2.73.0 (seit 1. Dez. im Firefox-Store)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, feindliche Seiten und Aufrufe</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, Agenten-Seite ohne jede Geste</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -383,7 +385,7 @@
 <li><strong>Abstand.</strong> Seit 2.69.0 (erstmals mit 2.70.0 veröffentlicht) wartet das Werkzeug zwischen zwei Abrufen derselben Website mindestens zwei Sekunden (<code>--pace</code>). Ob Bot-Prüfungen dadurch seltener werden, ist nicht gemessen. Es schont die Website; es umgeht nichts.</li>
 </ul>
 
-<h2>Neu seit 2.70.0, jetzt im Store</h2>
+<h2>Neu seit 2.70.0, jetzt im Firefox-Store</h2>
 <p>2.71.0 liest sichtbare Listen, wenn eine Seite gar keine strukturierten Produktangaben trägt – mindestens drei gleichartige Zeilen mit genau einem Betrag samt Währung, gekennzeichnet mit <code>source: "list-dom"</code>: gelesen, was dasteht, keine Angabe des Händlers; durchgestrichene Altpreise zählen nicht. Eine Adresse, die selbst ein PDF ist, wird unverändert geladen. 2.73.0 bringt zwei Tastenkürzel für Menschen: Alt+Umschalt+J sichert die Seite und öffnet die nächste, Alt+Umschalt+M sichert eine Serie von bis zu N Seiten (Standard 5, höchstens 20) und hält an der letzten Seite, an einer schon gesicherten Seite, an einer Anmelde- oder Zahlungsseite oder bei einem Fehlschlag. 2.72.0 wurde mit Alt+Umschalt+N gebaut und nie hochgeladen, weil Chromium dieses Kürzel nicht vergibt. 2.73.0 bestand die Abnahme am 27. November (dritte Spalte oben) und kam am 1. Dezember 2026 (19:17 Uhr) in den Firefox-Store. Die Datei, die der Store ausliefert, entspricht dem abgenommenen Paket bis auf die Signaturdateien des Stores und die Formatierung des Manifests (geprüft am 1. Dezember); die Agenten-Aufgaben oben wurden an dieser Datei nicht erneut durchgeführt.</p>
 
 <h2>Was bewusst nicht gebaut wurde</h2>
@@ -413,6 +415,7 @@
   <h1>Nueve errores que nuestras propias pruebas encontraron en dos días — y lo que mide ahora la versión de la tienda</h1>
   <p class="standfirst">El 25 y 26 de noviembre de 2026 la extensión aprendió a entregar a un agente hechos en lugar de texto de página. Esta nota no trata de las funciones, sino de lo que las baterías de pruebas encontraron en ellas — y, ampliada hasta el 27 de noviembre, de lo que hace en páginas reales la versión de la tienda de Firefox.</p>
   <p class="meta-line">Medido del 25 al 27 de noviembre de 2026 · publicado el 1 de diciembre de 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">datos brutos</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 desde el 1 de diciembre de 2026 · Chrome Web Store: 2.70.0 (2.73.0 en revisión, a 1 de diciembre de 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">errores encontrados antes o después de publicar</div></div><div class="kf kz-gut"><div class="n">13 de 13</div><div class="l">tareas de agente, archivo de tienda 2.70.0</div></div><div class="kf"><div class="n">9 de 10</div><div class="l">las dos ejecuciones anteriores</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">llamada siguiente con Firefox abierto</div></div></div>
 <h2>Qué se construyó</h2>
@@ -444,7 +447,7 @@
 <h2>Las baterías, versión por versión</h2>
 <p>Navegadores reales, sobre todo páginas de prueba locales y tres páginas públicas. La primera columna es el estado que esta nota daba en su primer borrador del 26 de noviembre; se mantiene como versión anterior en lugar de sobrescribirse.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Batería</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (en la tienda hasta el 1 dic)</th><th scope="col">2.73.0 (en la tienda desde el 1 dic)</th></tr></thead>
+  <thead><tr><th scope="col">Batería</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (tienda de Firefox hasta el 1 dic)</th><th scope="col">2.73.0 (tienda de Firefox desde el 1 dic)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, páginas y peticiones hostiles</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, página de agente sin ningún gesto</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -489,7 +492,7 @@
 <li><strong>Intervalo.</strong> Desde 2.69.0 (publicada por primera vez con 2.70.0) la herramienta espera al menos dos segundos entre dos peticiones al mismo sitio (<code>--pace</code>). No se ha medido si así las comprobaciones anti-bots son menos frecuentes. Protege al sitio; no elude nada.</li>
 </ul>
 
-<h2>Novedades desde 2.70.0, ya en la tienda</h2>
+<h2>Novedades desde 2.70.0, ya en la tienda de Firefox</h2>
 <p>2.71.0 lee listas visibles cuando una página no lleva ningún dato estructurado de producto: al menos tres filas similares con exactamente un importe y moneda cada una, marcadas con <code>source: "list-dom"</code>: se lee lo mostrado, no es una declaración del vendedor; los precios antiguos tachados no cuentan. Una dirección que ya es un PDF se carga tal cual. 2.73.0 añade dos atajos para personas: Alt+Mayús+J guarda la página y abre la siguiente; Alt+Mayús+M guarda una serie de hasta N páginas (por defecto 5, como máximo 20) y se detiene en la última página, en una página ya guardada, en una página de acceso o de pago o ante un fallo. 2.72.0 se compiló con Alt+Mayús+N y nunca se subió, porque Chromium no asigna esa tecla. 2.73.0 superó su aceptación el 27 de noviembre (tercera columna arriba) y llegó a la tienda de Firefox el 1 de diciembre de 2026 (19:17, hora local). El archivo que sirve la tienda coincide con el paquete aceptado salvo los archivos de firma de la tienda y el formato del manifiesto (comprobado el 1 de diciembre); las tareas de agente de arriba no se repitieron con este archivo.</p>
 
 <h2>Qué no se construyó a propósito</h2>
@@ -519,6 +522,7 @@
   <h1>Neuf erreurs que nos propres tests ont trouvées en deux jours — et ce que mesure désormais la version du store</h1>
   <p class="standfirst">Les 25 et 26 novembre 2026, l’extension a appris à remettre à un agent des faits plutôt que du texte de page. Cette note ne parle pas des fonctions, mais de ce que les séries de tests y ont trouvé — et, complétée jusqu’au 27 novembre, de ce que fait sur de vraies pages la version du store Firefox.</p>
   <p class="meta-line">Mesuré du 25 au 27 novembre 2026 · publié le 1er décembre 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">données brutes</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons : 2.73.0 depuis le 1er décembre 2026 · Chrome Web Store : 2.70.0 (2.73.0 en cours d’examen, au 1er décembre 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">erreurs trouvées avant ou après publication</div></div><div class="kf kz-gut"><div class="n">13 sur 13</div><div class="l">tâches d’agent, fichier du store 2.70.0</div></div><div class="kf"><div class="n">9 sur 10</div><div class="l">les deux exécutions précédentes</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">appel suivant avec Firefox gardé ouvert</div></div></div>
 <h2>Ce qui a été construit</h2>
@@ -550,7 +554,7 @@
 <h2>Les séries, version par version</h2>
 <p>Vrais navigateurs, surtout des pages de test locales et trois pages publiques. La première colonne est l’état que cette note donnait dans son premier brouillon du 26 novembre ; elle reste comme version précédente au lieu d’être écrasée.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Série</th><th scope="col">2.68.1 (précédente)</th><th scope="col">2.70.0 (dans le store jusqu’au 1er déc.)</th><th scope="col">2.73.0 (dans le store depuis le 1er déc.)</th></tr></thead>
+  <thead><tr><th scope="col">Série</th><th scope="col">2.68.1 (précédente)</th><th scope="col">2.70.0 (store Firefox jusqu’au 1er déc.)</th><th scope="col">2.73.0 (store Firefox depuis le 1er déc.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, pages et requêtes hostiles</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, page agent sans aucun geste</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -595,7 +599,7 @@
 <li><strong>Intervalle.</strong> Depuis 2.69.0 (publiée pour la première fois avec 2.70.0), l’outil attend au moins deux secondes entre deux requêtes au même site (<code>--pace</code>). Que cela rende les vérifications anti-robots plus rares n’est pas mesuré. Cela ménage le site ; cela ne contourne rien.</li>
 </ul>
 
-<h2>Nouveautés depuis 2.70.0, désormais dans le store</h2>
+<h2>Nouveautés depuis 2.70.0, désormais dans le store Firefox</h2>
 <p>2.71.0 lit les listes visibles quand une page ne porte aucune donnée produit structurée : au moins trois lignes semblables avec exactement un montant et une devise chacune, marquées <code>source: "list-dom"</code> — lu tel qu’affiché, pas une déclaration du vendeur ; les anciens prix barrés ne comptent pas. Une adresse qui est elle-même un PDF est chargée telle quelle. 2.73.0 ajoute deux raccourcis pour les personnes : Alt+Maj+J enregistre la page et ouvre la suivante, Alt+Maj+M enregistre une série de jusqu’à N pages (5 par défaut, 20 au plus) et s’arrête à la dernière page, à une page déjà enregistrée, à une page de connexion ou de paiement, ou en cas d’échec. 2.72.0 a été construite avec Alt+Maj+N et jamais publiée, car Chromium n’attribue pas cette touche. 2.73.0 a passé sa recette le 27 novembre (troisième colonne ci-dessus) et est arrivée dans le store Firefox le 1er décembre 2026 (19 h 17, heure locale). Le fichier servi par le store correspond au paquet accepté, à part les fichiers de signature du store et la mise en forme du manifeste (vérifié le 1er décembre) ; les tâches d’agent ci-dessus n’ont pas été relancées sur ce fichier.</p>
 
 <h2>Ce qui n’a délibérément pas été construit</h2>
@@ -625,6 +629,7 @@
   <h1>Nove errori che i nostri test hanno trovato in due giorni — e cosa misura ora la versione dello store</h1>
   <p class="standfirst">Il 25 e 26 novembre 2026 l’estensione ha imparato a consegnare a un agente fatti invece di testo della pagina. Questa nota non parla delle funzioni, ma di ciò che le batterie di test vi hanno trovato — e, aggiornata al 27 novembre, di cosa fa su pagine reali la versione nello store di Firefox.</p>
   <p class="meta-line">Misurato dal 25 al 27 novembre 2026 · pubblicato il 1° dicembre 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">dati grezzi</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 dal 1° dicembre 2026 · Chrome Web Store: 2.70.0 (2.73.0 in revisione, al 1° dicembre 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">errori trovati prima o dopo il rilascio</div></div><div class="kf kz-gut"><div class="n">13 su 13</div><div class="l">compiti da agente, file dello store 2.70.0</div></div><div class="kf"><div class="n">9 su 10</div><div class="l">le due esecuzioni precedenti</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">chiamata successiva con Firefox tenuto aperto</div></div></div>
 <h2>Cosa è stato costruito</h2>
@@ -656,7 +661,7 @@
 <h2>Le batterie, versione per versione</h2>
 <p>Browser reali, per lo più pagine di test locali e tre pagine pubbliche. La prima colonna è lo stato che questa nota riportava nella sua prima bozza del 26 novembre; resta come versione precedente invece di essere sovrascritta.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Batteria</th><th scope="col">2.68.1 (precedente)</th><th scope="col">2.70.0 (nello store fino al 1° dic.)</th><th scope="col">2.73.0 (nello store dal 1° dic.)</th></tr></thead>
+  <thead><tr><th scope="col">Batteria</th><th scope="col">2.68.1 (precedente)</th><th scope="col">2.70.0 (store Firefox fino al 1° dic.)</th><th scope="col">2.73.0 (store Firefox dal 1° dic.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, pagine e richieste ostili</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, pagina agente senza alcun gesto</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -701,7 +706,7 @@
 <li><strong>Intervallo.</strong> Dalla 2.69.0 (rilasciata per la prima volta con la 2.70.0) lo strumento attende almeno due secondi tra due richieste allo stesso sito (<code>--pace</code>). Se questo renda più rari i controlli anti-bot non è misurato. Rispetta il sito; non aggira nulla.</li>
 </ul>
 
-<h2>Novità dalla 2.70.0, ora nello store</h2>
+<h2>Novità dalla 2.70.0, ora nello store di Firefox</h2>
 <p>La 2.71.0 legge elenchi visibili quando una pagina non ha alcun dato strutturato sul prodotto: almeno tre righe simili con esattamente un importo e una valuta ciascuna, marcate <code>source: "list-dom"</code> — letto così come appare, non una dichiarazione del venditore; i vecchi prezzi barrati non contano. Un indirizzo che è già un PDF viene caricato così com’è. La 2.73.0 aggiunge due scorciatoie per le persone: Alt+Maiusc+J salva la pagina e apre la successiva, Alt+Maiusc+M salva una serie fino a N pagine (predefinito 5, al massimo 20) e si ferma all’ultima pagina, a una pagina già salvata, a una pagina di accesso o di pagamento o in caso di errore. La 2.72.0 è stata compilata con Alt+Maiusc+N e mai caricata, perché Chromium non assegna quel tasto. La 2.73.0 ha superato il collaudo il 27 novembre (terza colonna sopra) ed è arrivata nello store di Firefox il 1° dicembre 2026 (19:17, ora locale). Il file servito dallo store corrisponde al pacchetto accettato, a parte i file di firma dello store e la formattazione del manifest (verificato il 1° dicembre); i compiti da agente sopra non sono stati rieseguiti su questo file.</p>
 
 <h2>Cosa non è stato costruito di proposito</h2>
@@ -731,6 +736,7 @@
   <h1>自分たちのテストが2日間で見つけた9つの誤り — そしてストア版がいま測るもの</h1>
   <p class="standfirst">2026年11月25日と26日、この拡張機能はエージェントにページの文章ではなく事実を渡せるようになった。このノートは機能の紹介ではなく、テスト群がそこに見つけたものについて書く。さらに11月27日までの結果を加え、Firefoxストアの版が実際のページで何をするかも記す。</p>
   <p class="meta-line">測定 2026年11月25〜27日 · 公開 2026年12月1日 · <a href="/data/2026-12-01-store-file-agent-tasks.json">生データ</a></p>
+  <p class="meta-line"><!--vs-->Firefox アドオン:2.73.0(2026年12月1日から) · Chrome ウェブストア:2.70.0(2.73.0 は審査中、2026年12月1日 時点)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">公開前後に見つかった誤り</div></div><div class="kf kz-gut"><div class="n">13件中13件</div><div class="l">エージェント課題、ストア版 2.70.0</div></div><div class="kf"><div class="n">10件中9件</div><div class="l">それ以前の2回</div></div><div class="kf"><div class="n">2.3 秒</div><div class="l">Firefoxを開いたままの2回目の呼び出し</div></div></div>
 <h2>何を作ったか</h2>
@@ -762,7 +768,7 @@
 <h2>版ごとのテスト群</h2>
 <p>実際のブラウザで、主にローカルのテストページと3つの公開ページを使用。最初の列は、このノートが11月26日の最初の草稿で示していた状態であり、上書きせずに前版として残している。</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">テスト群</th><th scope="col">2.68.1（前版）</th><th scope="col">2.70.0（12月1日までストア配布）</th><th scope="col">2.73.0（12月1日からストア配布）</th></tr></thead>
+  <thead><tr><th scope="col">テスト群</th><th scope="col">2.68.1（前版）</th><th scope="col">2.70.0（12月1日まで Firefox ストア）</th><th scope="col">2.73.0（12月1日から Firefox ストア）</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox、敵対的なページと要求</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox、操作なしのエージェントページ</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -807,7 +813,7 @@
 <li><strong>間隔。</strong> 2.69.0 以降（初公開は 2.70.0 と同時）、ツールは同じサイトへの2つの要求の間に少なくとも2秒待つ（<code>--pace</code>）。これでボット確認が減るかは測定していない。サイトへの負担を減らすが、何も回避しない。</li>
 </ul>
 
-<h2>2.70.0 以降の新機能、現在はストアに</h2>
+<h2>2.70.0 以降の新機能、現在は Firefox ストアに</h2>
 <p>2.71.0 は、ページに構造化された商品データがまったくない場合に、見えている一覧を読む。少なくとも3つの同種の行で、それぞれに金額と通貨がちょうど1つあるもので、<code>source: "list-dom"</code> と記す。表示どおりに読んだものであり、販売者の表明ではない。取り消し線の旧価格は数えない。アドレス自体が PDF の場合はそのまま読み込む。2.73.0 は人向けに2つのショートカットを加える。Alt+Shift+J はページを保存して次のページを開き、Alt+Shift+M は最大 N ページ（既定5、最大20）を連続保存し、最後のページ、保存済みのページ、ログインや支払いのページ、または失敗で止まる。2.72.0 は Alt+Shift+N でビルドしたが、Chromium がそのキーを割り当てないためアップロードしなかった。2.73.0 は11月27日に受け入れ試験に合格し（上表の3列目）、2026年12月1日（現地時間 19:17）に Firefox ストアに登場した。ストアが配布するファイルは、ストアの署名ファイルとマニフェストの整形を除いて、受け入れ済みパッケージと一致した（12月1日に確認）。上の課題は、このファイルでは再実行していない。</p>
 
 <h2>あえて作らなかったもの</h2>
@@ -837,6 +843,7 @@
   <h1>Nove erros que nossos próprios testes encontraram em dois dias — e o que a versão da loja mede agora</h1>
   <p class="standfirst">Em 25 e 26 de novembro de 2026 a extensão aprendeu a entregar a um agente fatos em vez de texto da página. Esta nota não trata das funções, mas do que as baterias de teste encontraram nelas — e, atualizada até 27 de novembro, do que a versão da loja do Firefox faz em páginas reais.</p>
   <p class="meta-line">Medido de 25 a 27 de novembro de 2026 · publicado em 1º de dezembro de 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">dados brutos</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 desde 1º de dezembro de 2026 · Chrome Web Store: 2.70.0 (2.73.0 em análise, em 1º de dezembro de 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">erros encontrados antes ou depois do lançamento</div></div><div class="kf kz-gut"><div class="n">13 de 13</div><div class="l">tarefas de agente, arquivo da loja 2.70.0</div></div><div class="kf"><div class="n">9 de 10</div><div class="l">as duas execuções anteriores</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">chamada seguinte com o Firefox mantido aberto</div></div></div>
 <h2>O que foi construído</h2>
@@ -868,7 +875,7 @@
 <h2>As baterias, versão por versão</h2>
 <p>Navegadores reais, sobretudo páginas de teste locais e três páginas públicas. A primeira coluna é o estado que esta nota dava no seu primeiro rascunho de 26 de novembro; ela fica como versão anterior em vez de ser sobrescrita.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Bateria</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (na loja até 1º dez.)</th><th scope="col">2.73.0 (na loja desde 1º dez.)</th></tr></thead>
+  <thead><tr><th scope="col">Bateria</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (loja do Firefox até 1º dez.)</th><th scope="col">2.73.0 (loja do Firefox desde 1º dez.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, páginas e requisições hostis</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, página de agente sem nenhum gesto</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -913,7 +920,7 @@
 <li><strong>Intervalo.</strong> Desde a 2.69.0 (lançada pela primeira vez com a 2.70.0) a ferramenta espera pelo menos dois segundos entre duas requisições ao mesmo site (<code>--pace</code>). Se isso torna as checagens anti-robô mais raras não foi medido. Poupa o site; não contorna nada.</li>
 </ul>
 
-<h2>Novidades desde a 2.70.0, agora na loja</h2>
+<h2>Novidades desde a 2.70.0, agora na loja do Firefox</h2>
 <p>A 2.71.0 lê listas visíveis quando uma página não traz nenhum dado estruturado de produto: pelo menos três linhas semelhantes com exatamente um valor e moeda cada, marcadas com <code>source: "list-dom"</code> — lido como exibido, não uma declaração do vendedor; preços antigos riscados não contam. Um endereço que já é um PDF é carregado como está. A 2.73.0 acrescenta dois atalhos para pessoas: Alt+Shift+J salva a página e abre a próxima, Alt+Shift+M salva uma série de até N páginas (padrão 5, no máximo 20) e para na última página, numa página já salva, numa página de login ou de pagamento ou em caso de falha. A 2.72.0 foi compilada com Alt+Shift+N e nunca enviada, porque o Chromium não atribui essa tecla. A 2.73.0 passou na aceitação em 27 de novembro (terceira coluna acima) e chegou à loja do Firefox em 1º de dezembro de 2026 (19:17, horário local). O arquivo que a loja serve corresponde ao pacote aceito, exceto os arquivos de assinatura da loja e a formatação do manifesto (conferido em 1º de dezembro); as tarefas de agente acima não foram executadas de novo com esse arquivo.</p>
 
 <h2>O que de propósito não foi construído</h2>
@@ -943,6 +950,7 @@
   <h1>Девять ошибок, которые наши собственные тесты нашли за два дня, — и что теперь измеряет версия из магазина</h1>
   <p class="standfirst">25 и 26 ноября 2026 года расширение научилось отдавать агенту факты вместо текста страницы. Эта заметка не о функциях, а о том, что в них нашли наборы тестов, — и, с дополнениями до 27 ноября, о том, что делает на реальных страницах версия из магазина Firefox.</p>
   <p class="meta-line">Измерено 25–27 ноября 2026 · опубликовано 1 декабря 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">исходные данные</a></p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 с 1 декабря 2026 · Chrome Web Store: 2.70.0 (2.73.0 на проверке, по состоянию на 1 декабря 2026)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">ошибок найдено до или после выпуска</div></div><div class="kf kz-gut"><div class="n">13 из 13</div><div class="l">задач агента, файл магазина 2.70.0</div></div><div class="kf"><div class="n">9 из 10</div><div class="l">два предыдущих прогона</div></div><div class="kf"><div class="n">2,3 с</div><div class="l">повторный вызов при открытом Firefox</div></div></div>
 <h2>Что было сделано</h2>
@@ -974,7 +982,7 @@
 <h2>Наборы тестов, версия за версией</h2>
 <p>Настоящие браузеры, в основном локальные тестовые страницы и три публичные страницы. Первый столбец — состояние, которое эта заметка указывала в первом черновике 26 ноября; оно остаётся как предыдущая версия, а не перезаписывается.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Набор</th><th scope="col">2.68.1 (предыдущая)</th><th scope="col">2.70.0 (в магазине до 1 дек.)</th><th scope="col">2.73.0 (в магазине с 1 дек.)</th></tr></thead>
+  <thead><tr><th scope="col">Набор</th><th scope="col">2.68.1 (предыдущая)</th><th scope="col">2.70.0 (магазин Firefox до 1 дек.)</th><th scope="col">2.73.0 (магазин Firefox с 1 дек.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, враждебные страницы и запросы</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, страница агента без единого жеста</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -1019,7 +1027,7 @@
 <li><strong>Интервал.</strong> С 2.69.0 (впервые выпущена вместе с 2.70.0) инструмент ждёт не менее двух секунд между двумя запросами к одному сайту (<code>--pace</code>). Становятся ли проверки на ботов от этого реже, не измерено. Это щадит сайт и ничего не обходит.</li>
 </ul>
 
-<h2>Новое после 2.70.0, теперь в магазине</h2>
+<h2>Новое после 2.70.0, теперь в магазине Firefox</h2>
 <p>2.71.0 читает видимые списки, если на странице вообще нет структурированных данных о товаре: не менее трёх однотипных строк, в каждой ровно одна сумма с валютой, с пометкой <code>source: "list-dom"</code> — прочитано так, как показано, это не заявление продавца; зачёркнутые старые цены не учитываются. Адрес, который сам является PDF, загружается как есть. 2.73.0 добавляет два сочетания клавиш для людей: Alt+Shift+J сохраняет страницу и открывает следующую, Alt+Shift+M сохраняет серию до N страниц (по умолчанию 5, не более 20) и останавливается на последней странице, на уже сохранённой странице, на странице входа или оплаты либо при сбое. 2.72.0 была собрана с Alt+Shift+N и не загружалась, потому что Chromium не назначает это сочетание. 2.73.0 прошла приёмку 27 ноября (третий столбец выше) и 1 декабря 2026 года (19:17 по местному времени) появилась в магазине Firefox. Файл, который отдаёт магазин, совпадает с принятым пакетом, кроме файлов подписи магазина и форматирования манифеста (проверено 1 декабря); задачи агента выше на этом файле заново не запускались.</p>
 
 <h2>Что сознательно не сделано</h2>
@@ -1049,6 +1057,7 @@
   <h1>我们自己的测试两天内发现的九个错误——以及商店版本现在测出了什么</h1>
   <p class="standfirst">2026 年 11 月 25 日和 26 日，这个扩展学会了把事实而不是网页文字交给智能体。本文不讲功能，而讲测试套件在其中发现了什么——并补充到 11 月 27 日为止的结果：Firefox 商店里的版本在真实网页上表现如何。</p>
   <p class="meta-line">测量于 2026 年 11 月 25–27 日 · 发布于 2026 年 12 月 1 日 · <a href="/data/2026-12-01-store-file-agent-tasks.json">原始数据</a></p>
+  <p class="meta-line"><!--vs-->Firefox 附加组件:2.73.0(自 2026 年 12 月 1 日 起) · Chrome 应用商店:2.70.0(2.73.0 审核中,截至 2026 年 12 月 1 日)<!--/vs--></p>
 </header>
 <div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">发布前后发现的错误</div></div><div class="kf kz-gut"><div class="n">13/13</div><div class="l">智能体任务，商店文件 2.70.0</div></div><div class="kf"><div class="n">9/10</div><div class="l">此前两次运行</div></div><div class="kf"><div class="n">2.3 秒</div><div class="l">保持 Firefox 打开时的后续调用</div></div></div>
 <h2>构建了什么</h2>
@@ -1080,7 +1089,7 @@
 <h2>逐版本的测试套件</h2>
 <p>真实浏览器，主要是本地测试页加三个公开页面。第一列是本文在 11 月 26 日初稿中给出的状态；它作为前一版保留，而不是被覆盖。</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">套件</th><th scope="col">2.68.1（前一版）</th><th scope="col">2.70.0（至 12 月 1 日在商店中）</th><th scope="col">2.73.0（自 12 月 1 日起在商店中）</th></tr></thead>
+  <thead><tr><th scope="col">套件</th><th scope="col">2.68.1（前一版）</th><th scope="col">2.70.0（至 12 月 1 日在 Firefox 商店）</th><th scope="col">2.73.0（自 12 月 1 日起在 Firefox 商店）</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox，恶意页面与请求</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox，无任何手势的智能体页面</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -1125,7 +1134,7 @@
 <li><strong>间隔。</strong> 从 2.69.0 起（随 2.70.0 首次发布），工具对同一网站的两次请求之间至少等待两秒（<code>--pace</code>）。这是否使机器人检查减少，尚未测量。它减轻网站负担；不绕过任何东西。</li>
 </ul>
 
-<h2>2.70.0 之后的新功能，现已进入商店</h2>
+<h2>2.70.0 之后的新功能，现已进入 Firefox 商店</h2>
 <p>2.71.0 在页面完全没有结构化商品数据时读取可见列表：至少三行相似条目，每行恰好一个金额和币种，标记为 <code>source: "list-dom"</code>——按显示内容读取，不是卖家的声明；划线旧价不计入。本身就是 PDF 的地址按原样加载。2.73.0 为人工使用增加两个快捷键：Alt+Shift+J 保存页面并打开下一页，Alt+Shift+M 连续保存最多 N 页（默认 5，最多 20），在最后一页、已保存过的页面、登录或支付页面或失败时停止。2.72.0 用 Alt+Shift+N 构建，但从未上传，因为 Chromium 不分配这个按键。2.73.0 于 11 月 27 日通过验收（上表第三列），并于 2026 年 12 月 1 日（当地时间 19:17）进入 Firefox 商店。商店分发的文件与已验收的包一致，仅商店的签名文件和 manifest 的格式不同（12 月 1 日核对）；上面的智能体任务没有在这个文件上重新运行。</p>
 
 <h2>有意没有构建的</h2>

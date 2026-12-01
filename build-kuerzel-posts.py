@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 import texte_artikel_kuerzel as t
+import texte_artikel_agenten as ta
 import texte_methode_rohdaten as mr
 
 HIER = Path(__file__).resolve().parent
@@ -29,6 +30,9 @@ SEITEN = [
     dict(section="measurements", slug=t.MESS_SLUG, T=t.MESS, kind="messung", daten=t.DATEN, nav="Measurements",
          keywords="Chromium, extension shortcut, commands, suggested_key, Alt+Shift, chrome.commands.getAll, Manifest V3",
          about=dict(name="Chromium assignment of Alt+Shift+letter extension shortcuts, 1 December 2026", file=t.DATEN)),
+    dict(section="for-agents", slug=ta.SLUG, T=ta.T, kind="folgeseiten", daten=ta.DATEN, nav="For&nbsp;agents",
+         keywords="Full Page PDF Snap, agent page, text mode, navigation map, next page, rel=next, page bar, range bar, command-line wrapper, 2.73.0",
+         about=dict(name="Following pages as an agent: test run on the Firefox store file 2.73.0, 1 December 2026", file=ta.DATEN)),
 ]
 
 
@@ -41,16 +45,27 @@ def tabelle(lang, L):
     return "\n".join(z)
 
 
+def tabelle_agent(lang, L):
+    z = ['<div class="tblwrap"><table>\n  <thead><tr>' + "".join(f'<th scope="col">{html.escape(x)}</th>' for x in L["kopf"]) + "</tr></thead>\n  <tbody>"]
+    for key, res, sek in ta.ZEILEN:
+        z.append(f'    <tr><th scope="row">{html.escape(L["faelle"][key])}</th><td class="num win">{html.escape(res)}</td><td class="num">{sek}</td></tr>')
+    z.append("  </tbody>\n</table></div>")
+    return "\n".join(z)
+
+
 def block(S, lang, L):
     an = ' class="on"' if lang == "en" else ""
     figs = "".join(f'<div class="kf"><div class="n">{html.escape(n)}</div><div class="l">{html.escape(l)}</div></div>' for n, l in L["figures"])
-    body = L["body"].replace("{TABELLE}", tabelle(lang, L)) if "{TABELLE}" in L["body"] else L["body"]
+    tab = tabelle_agent(lang, L) if S["kind"] == "folgeseiten" else (tabelle(lang, L) if "kopf" in L and S["kind"] == "messung" else "")
+    body = L["body"].replace("{TABELLE}", tab)
     raw = f' · <a href="{S["daten"]}">{html.escape(mr.LINK[lang])}</a>'
+    vs = '<p class="meta-line"><!--vs--><!--/vs--></p>' if S["kind"] == "howto" else ""
     return f'''<div data-lang="{lang}"{an} lang="{lang}">
 <header>
   <h1>{html.escape(L["title"])}</h1>
   <p class="standfirst">{html.escape(L["standfirst"])}</p>
   <p class="meta-line">{html.escape(L["meta"])}{raw}</p>
+  {vs}
 </header>
 <div class="keyfig">{figs}</div>
 {body.strip()}
@@ -93,7 +108,9 @@ def kopf(S):
     k = k.replace(blocks[1], '<script type="application/ld+json">\n' + json.dumps(ds, ensure_ascii=False, indent=2) + "\n</script>")
     # menu: mark this page's section
     k = k.replace('<a class="n" href="../../measurements/" aria-current="page">Measurements</a>', '<a class="n" href="../../measurements/">Measurements</a>')
-    if S["section"] == "measurements":
+    if S["section"] == "for-agents":
+        k = k.replace('<a class="n" href="../../for-agents/">For&nbsp;agents</a>', '<a class="n" href="../../for-agents/" aria-current="page">For&nbsp;agents</a>')
+    elif S["section"] == "measurements":
         k = k.replace('<a class="n" href="../../measurements/">Measurements</a>', '<a class="n" href="../../measurements/" aria-current="page">Measurements</a>')
     else:
         k = k.replace('<a class="n" href="../../how-to/">How&nbsp;to</a>', '<a class="n" href="../../how-to/" aria-current="page">How&nbsp;to</a>')

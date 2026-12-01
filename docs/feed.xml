@@ -10,6 +10,14 @@
   <icon>https://provinglab.dev/icon-128.png</icon>
   <rights>Content licensed for reading and quoting with attribution.</rights>
   <entry>
+    <title>Following pages as an agent: navigation map and text mode</title>
+    <id>https://provinglab.dev/for-agents/follow-pages/</id>
+    <link rel="alternate" type="text/html" href="https://provinglab.dev/for-agents/follow-pages/"/>
+    <published>2026-12-01T00:00:00Z</published>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary type="text">What the add-on's agent page returns for the next page (link, page numbers, range bar), what only the non-public command-line wrapper adds (exit codes, evidence file), and an own run of 11 cases on the Firefox store file 2.73.0: 11 of 11 as expected.</summary>
+  </entry>
+  <entry>
     <title>Which Alt+Shift shortcuts Chromium assigns to an extension</title>
     <id>https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/</id>
     <link rel="alternate" type="text/html" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/"/>

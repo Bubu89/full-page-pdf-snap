@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following pages as an agent: navigation map and text mode — Proving Lab</title>
+<meta name="description" content="What the add-on&#x27;s agent page returns for the next page (link, page numbers, range bar), what only the non-public command-line wrapper adds (exit codes, evidence file), and an own run of 11 cases on the Firefox store file 2.73.0: 11 of 11 as expected.">
+<meta name="keywords" content="Full Page PDF Snap, agent page, text mode, navigation map, next page, rel=next, page bar, range bar, command-line wrapper, 2.73.0">
+<link rel="canonical" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/for-agents/follow-pages/">
+<link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
+<link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
+<link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
+<link rel="service-doc" href="/llms.txt" type="text/plain">
+<link rel="icon" href="../../icon-128.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Following pages as an agent: navigation map and text mode">
+<meta property="og:description" content="What the add-on&#x27;s agent page returns for the next page (link, page numbers, range bar), what only the non-public command-line wrapper adds (exit codes, evidence file), and an own run of 11 cases on the Firefox store file 2.73.0: 11 of 11 as expected.">
+<meta property="og:url" content="https://provinglab.dev/for-agents/follow-pages/">
+<meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Following pages as an agent: navigation map and text mode",
+  "description": "What the add-on's agent page returns for the next page (link, page numbers, range bar), what only the non-public command-line wrapper adds (exit codes, evidence file), and an own run of 11 cases on the Firefox store file 2.73.0: 11 of 11 as expected.",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "ja",
+    "pt-BR",
+    "ru",
+    "zh-CN"
+  ],
+  "url": "https://provinglab.dev/for-agents/follow-pages/",
+  "author": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "about": {
+    "@type": "Dataset",
+    "name": "Following pages as an agent: test run on the Firefox store file 2.73.0, 1 December 2026",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://provinglab.dev/data/2026-12-01-follow-pages-agent-test.json"
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Following pages as an agent: test run on the Firefox store file 2.73.0, 1 December 2026",
+  "description": "What the add-on's agent page returns for the next page (link, page numbers, range bar), what only the non-public command-line wrapper adds (exit codes, evidence file), and an own run of 11 cases on the Firefox store file 2.73.0: 11 of 11 as expected.",
+  "url": "https://provinglab.dev/data/2026-12-01-follow-pages-agent-test.json",
+  "identifier": "https://provinglab.dev/data/2026-12-01-follow-pages-agent-test.json",
+  "datePublished": "2026-12-01",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+  :root{ --bg:#141320; --bg2:#1c1b28; --card:#232232; --line:#33324a;
+    --tx:#f2f2f7; --dim:#a8a8bc; --acc:#4c7aff; --good:#3fbf87; --warn:#e0a24f; --bad:#e2695c; }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f7fb; --bg2:#ffffff; --card:#ffffff; --line:#e2e2ee;
+           --tx:#16162a; --dim:#5a5a72; --good:#17724f; --warn:#8a5a12; --bad:#a83a2e; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);line-height:1.7;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px;margin:0 auto;padding:0 24px}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--card);
+       padding:2px 6px;border-radius:3px;border:1px solid var(--line)}
+  .crumb{padding:26px 0 0;font-size:.85rem;color:var(--dim)}
+  header{padding:34px 0 36px;border-bottom:1px solid var(--line);margin-bottom:32px}
+  h1{font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.16;letter-spacing:-.025em;
+     margin-bottom:18px;text-wrap:balance}
+  .standfirst{font-size:1.12rem;color:var(--dim);max-width:60ch}
+  .meta-line{margin-top:20px;font-size:.85rem;color:var(--dim)}
+  h2{font-size:1.4rem;line-height:1.25;margin:46px 0 14px;letter-spacing:-.015em;text-wrap:balance}
+  h3{font-size:1.04rem;margin:28px 0 8px}
+  p{margin-bottom:17px} ul,ol{margin:0 0 18px 24px} li{margin-bottom:9px}
+  .privhint{background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    padding:14px 18px;margin:22px 0 0;font-size:.88rem;color:var(--dim);line-height:1.6}
+  .privhint strong{color:var(--tx)}
+  .keyfig{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+  .kf{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .kf .n{font-size:1.8rem;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .kf .l{font-size:.82rem;color:var(--dim);margin-top:6px}
+  .kf.a .n{color:var(--good)} .kf.b .n{color:var(--warn)}
+  .kf.kz-gut .n{color:var(--good)} .kf.kz-gut .n::before{content:"\2713\00a0";font-size:.6em}
+  .kf.kz-schlecht .n{color:var(--warn)} .kf.kz-schlecht .n::before{content:"\25B2\00a0";font-size:.6em}
+  .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--bg2);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;
+           color:var(--dim);font-weight:600;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .win{color:var(--good);font-weight:600} .lose{color:var(--bad)}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;
+      overflow-x:auto;margin:18px 0;font-size:.84rem;line-height:1.6}
+  .box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+       border-radius:0 8px 8px 0;padding:18px 20px;margin:26px 0}
+  .box h3{margin-top:0} .box p:last-child{margin-bottom:0}
+  .faq{margin:44px 0 0}
+  .faq details{border-top:1px solid var(--line);padding:14px 0}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+ ";color:var(--acc);font-weight:700}
+  .faq details[open] summary::before{content:"− "}
+  .faq details p{margin:12px 0 0;color:var(--dim);font-size:.95rem}
+  .related{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:44px 0 0}
+  .related h3{margin-top:0} .related ul{margin-bottom:0}
+  footer{margin-top:52px;padding:24px 0 64px;border-top:1px solid var(--line);
+    font-size:.83rem;color:var(--dim);line-height:1.6}
+
+  /* --- Durchgehende Kopfnavigation --- */
+  .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
+    border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(8px)}
+  .topnav .inner{max-width:1080px;margin:0 auto;padding:11px 24px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .topnav .brand{font-weight:700;letter-spacing:-.01em;font-size:.98rem;
+    color:var(--tx);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+  .topnav .brand:hover{text-decoration:none;color:var(--acc)}
+  .topnav .brand img{width:22px;height:22px;border-radius:5px}
+  .topnav a.n{font-size:.9rem;color:var(--dim);text-decoration:none;padding:3px 0;
+    border-bottom:2px solid transparent}
+  .topnav a.n:hover{color:var(--tx);text-decoration:none}
+  /* Abgesetzter Knopf: von jeder Seite ein Klick bis zur Installation. */
+  .topnav a.dl{font-size:.86rem;font-weight:600;padding:6px 14px;border-radius:7px;
+    background:var(--acc);color:#fff;text-decoration:none;border-bottom:0;white-space:nowrap}
+  .topnav a.dl:hover{text-decoration:none;filter:brightness(1.08)}
+  .topnav a.n[aria-current="page"]{color:var(--tx);border-bottom-color:var(--acc)}
+  @media (max-width:640px){
+    .topnav .inner{gap:14px;padding:10px 18px}
+    .topnav .brand{width:100%;margin-right:0}
+    .topnav a.n{font-size:.85rem}
+  }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
+</style>
+<script src="/agent-tools.js" defer></script>
+<script src="/site-lang.js" defer></script>
+</head>
+<body>
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../../"><img src="../../icon-128.png" alt="" width="128" height="128">Proving&nbsp;Lab</a>
+    <a class="n" href="../../notes/">Notes</a>
+    <a class="n" href="../../measurements/">Measurements</a>
+    <a class="n" href="../../how-to/">How&nbsp;to</a>
+    <a class="n" href="../../recipes/">Recipes</a>
+    <a class="n" href="../../for-agents/" aria-current="page">For&nbsp;agents</a>
+    <a class="n" href="../../mitmachen/">Mitmachen</a>
+    <a class="n" href="../../tools/">Tools</a>
+    <a class="n" href="../../about/">About</a>
+    <a class="n" href="../../deutsch/" hreflang="de" lang="de" title="Deutschsprachige Fassungen">Deutsch</a>
+      <a class="dl" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Download</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<div data-lang="en" class="on" lang="en">
+<header>
+  <h1>Following pages as an agent: navigation map, text mode and wrapper exit codes — tested on the Firefox store file 2.73.0</h1>
+  <p class="standfirst">An agent that has to read a hit list, a thread or a chapter needs three things: the address of the next page, a reason to stop, and a record of what it read. This note separates what the browser add-on does from what only our command-line wrapper does, and shows an own test run.</p>
+  <p class="meta-line">Tested 1 December 2026 on the file the Firefox store serves for 2.73.0 · local test pages, one run each · <a href="/data/2026-12-01-follow-pages-agent-test.json">Raw data (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 of 11</div><div class="l">cases gave the expected result</div></div><div class="kf"><div class="n">3</div><div class="l">ways the next page was found: link, page numbers, range bar</div></div><div class="kf"><div class="n">1.6 s</div><div class="l">follow-up call with Firefox kept open</div></div></div>
+<div class="box"><h3>Who does what</h3><p><strong>The add-on (agent page <code>agent.html</code>, Firefox):</strong> text mode <code>text=1</code> without a PDF, the result with <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code>; <code>nextFrom: "numbers"</code> when the next page comes from a page bar), headings, links with a role, <code>httpStatus</code>, <code>warning</code> and <code>code</code>, <code>dismiss=1</code> (declines consent banners, never accepts) and <code>guard=1</code> (refuses login and payment pages). <strong>Only the non-public command-line wrapper:</strong> the exit codes (2 local address, 6 error page, 7 sensitive page), the barrier message, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> and the evidence file <code>.snap.json</code> with the SHA-256 of the PDF file. The add-on alone does not write that file.</p></div>
+
+<h2>Steps for an agent</h2>
+<ol>
+<li>Open <code>agent.html?url=&lt;address&gt;&amp;text=1&amp;guard=1</code> of the extension.</li>
+<li>Read <code>httpStatus</code>, <code>warning</code> and <code>code</code> first. Stop at a consent wall (<code>consent_paywall</code>), a login page (<code>sensitive</code>), an error page or a bot check (it shows up in <code>warning</code>).</li>
+<li>Take <code>navigation.next</code>. If it is empty, this is the last page. Otherwise open that address the same way.</li>
+<li>Keep the addresses already read and stop on a repeat.</li>
+<li>Wait between pages: the add-on has no minimum pause (the wrapper has <code>--pace</code>).</li>
+</ol>
+
+<h2>Own test run</h2>
+<p>The file served by the Firefox store for 2.73.0 (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 without a window, 13 small local test pages written for this run: four linked by <code>rel="next"</code>, four with a numbered page bar, three with a range bar, one without any sign, one with a password field. One run per case; the seconds are those of the whole wrapper call including the browser start.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Case</th><th scope="col">Result</th><th scope="col">Seconds</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Link chain, page 1 of 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Link chain, last page</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Numbered page bar, page 2 of 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Range bar “1–50 | 51–100 | 101–150”, first range</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Page without any next sign</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Login page (password field)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Missing page</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Local address without the permission flag</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Three pages in parallel</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Session: first call</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Session: follow-up call</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Every case gave the result expected beforehand. A range bar is reported with <code>nextFrom: "numbers"</code>, the same source as a page bar.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Local test pages and one run each: this shows the behaviour on the structures built, not on the web.</li>
+<li>Not part of this run: <code>dismiss=1</code> on a real consent banner, real public sites, Chrome (the agent page needs a real key press there), the PDF capture and the evidence file.</li>
+<li>The wrapper is not public; the add-on does not provide exit codes or the evidence file.</li>
+<li>Every capture also fetches a public time anchor from the drand network, which sees the IP address and the time.</li>
+<li>Follow pages only where you may, at a pace the site tolerates, and within its terms.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Method and raw data</h2>
+<p>Method: the file served by the Firefox store for 2.73.0 was started without a window by the command-line wrapper (not public) on 13 small local test pages written for the run, one call per case, one run each; the expected result was written down before each call. The raw data hold every call with its arguments, exit code, seconds and the fields read. <a href="/data/2026-12-01-follow-pages-agent-test.json">Raw data (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Raw data: /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). The statements describe one run on the date given. “New” means new compared with the extension&#x27;s own earlier versions; nothing is said about other products. Translations other than English and German are machine-assisted and not checked by native speakers. Corrections via the contact on the About page are taken up and noted here.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="de" lang="de">
+<header>
+  <h1>Folgeseiten per Agent: Navigationskarte, Textmodus und Rückgabewerte des Werkzeugs — getestet an der Firefox-Store-Datei 2.73.0</h1>
+  <p class="standfirst">Ein Agent, der eine Trefferliste, einen Strang oder ein Kapitel lesen soll, braucht drei Dinge: die Adresse der nächsten Seite, einen Grund zum Anhalten und einen Nachweis, was er gelesen hat. Diese Notiz trennt, was das Browser-Add-on tut, von dem, was nur unser Befehlszeilenwerkzeug tut, und zeigt einen eigenen Testlauf.</p>
+  <p class="meta-line">Getestet am 1. Dezember 2026 an der Datei, die der Firefox-Store für 2.73.0 ausliefert · lokale Testseiten, je ein Lauf · <a href="/data/2026-12-01-follow-pages-agent-test.json">Rohdaten (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 von 11</div><div class="l">Fälle mit dem erwarteten Ergebnis</div></div><div class="kf"><div class="n">3</div><div class="l">Wege zur nächsten Seite: Verweis, Seitenzahlen, Bereichsleiste</div></div><div class="kf"><div class="n">1,6 s</div><div class="l">Folgeaufruf bei offen gehaltenem Firefox</div></div></div>
+<div class="box"><h3>Wer was tut</h3><p><strong>Das Add-on (Agenten-Seite <code>agent.html</code>, Firefox):</strong> Textmodus <code>text=1</code> ohne PDF, das Ergebnis mit <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code>; <code>nextFrom: "numbers"</code>, wenn die nächste Seite aus einer Seitenleiste kommt), Überschriften, Verweise mit Rolle, <code>httpStatus</code>, <code>warning</code> und <code>code</code>, <code>dismiss=1</code> (lehnt Zustimmungsbanner ab, stimmt nie zu) und <code>guard=1</code> (weist Anmelde- und Zahlungsseiten ab). <strong>Nur das nicht öffentliche Befehlszeilenwerkzeug:</strong> die Rückgabewerte (2 lokale Adresse, 6 Fehlerseite, 7 sensible Seite), die Schranken-Meldung, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> und die Beleg-Datei <code>.snap.json</code> mit der SHA-256 der PDF-Datei. Das Add-on allein schreibt diese Datei nicht.</p></div>
+
+<h2>Schritte für einen Agenten</h2>
+<ol>
+<li><code>agent.html?url=&lt;Adresse&gt;&amp;text=1&amp;guard=1</code> der Erweiterung öffnen.</li>
+<li>Zuerst <code>httpStatus</code>, <code>warning</code> und <code>code</code> lesen. Anhalten bei einer Zustimmungswand (<code>consent_paywall</code>), einer Anmeldeseite (<code>sensitive</code>), einer Fehlerseite oder einer Bot-Prüfung (steht in <code>warning</code>).</li>
+<li><code>navigation.next</code> nehmen. Ist es leer, ist dies die letzte Seite. Sonst diese Adresse genauso öffnen.</li>
+<li>Schon gelesene Adressen merken und bei einer Wiederholung anhalten.</li>
+<li>Zwischen den Seiten warten: Das Add-on hat keine Mindestpause (das Werkzeug hat <code>--pace</code>).</li>
+</ol>
+
+<h2>Eigener Testlauf</h2>
+<p>Die Datei, die der Firefox-Store für 2.73.0 ausliefert (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 ohne Fenster, 13 kleine lokale Testseiten für diesen Lauf: vier mit <code>rel="next"</code> verkettet, vier mit nummerierter Seitenleiste, drei mit Bereichsleiste, eine ohne jedes Zeichen, eine mit Passwortfeld. Ein Lauf je Fall; die Sekunden gelten für den ganzen Aufruf des Werkzeugs samt Browserstart.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Fall</th><th scope="col">Ergebnis</th><th scope="col">Sekunden</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Verweiskette, Seite 1 von 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Verweiskette, letzte Seite</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Nummerierte Seitenleiste, Seite 2 von 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Bereichsleiste „1–50 | 51–100 | 101–150“, erster Bereich</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Seite ohne jedes Weiter-Zeichen</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Anmeldeseite (Passwortfeld)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Fehlende Seite</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Lokale Adresse ohne Freigabe-Schalter</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Drei Seiten parallel</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Sitzung: erster Aufruf</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Sitzung: Folgeaufruf</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Jeder Fall ergab das vorher erwartete Ergebnis. Eine Bereichsleiste wird mit <code>nextFrom: "numbers"</code> gemeldet, derselben Quelle wie eine Seitenleiste.</p>
+
+<h2>Grenzen</h2>
+<ul>
+<li>Lokale Testseiten und je ein Lauf: Das zeigt das Verhalten an den gebauten Strukturen, nicht im Web.</li>
+<li>Nicht Teil dieses Laufs: <code>dismiss=1</code> an einem echten Zustimmungsbanner, echte öffentliche Seiten, Chrome (die Agenten-Seite braucht dort einen echten Tastendruck), die PDF-Aufnahme und die Beleg-Datei.</li>
+<li>Das Werkzeug ist nicht öffentlich; das Add-on liefert weder Rückgabewerte noch die Beleg-Datei.</li>
+<li>Jede Aufnahme holt außerdem einen öffentlichen Zeitanker vom drand-Netz, das IP-Adresse und Uhrzeit sieht.</li>
+<li>Folgeseiten nur dort holen, wo es erlaubt ist, in einem Tempo, das die Seite verträgt, und im Rahmen ihrer Bedingungen.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Methode und Rohdaten</h2>
+<p>Methode: Die Datei, die der Firefox-Store für 2.73.0 ausliefert, wurde vom (nicht öffentlichen) Befehlszeilenwerkzeug ohne Fenster an 13 kleinen, für den Lauf geschriebenen lokalen Testseiten gestartet, ein Aufruf je Fall, je ein Lauf; das erwartete Ergebnis stand vor jedem Aufruf fest. Die Rohdaten enthalten jeden Aufruf mit Argumenten, Rückgabewert, Sekunden und den gelesenen Feldern. <a href="/data/2026-12-01-follow-pages-agent-test.json">Rohdaten (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Rohdaten: /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). Die Aussagen beschreiben einen Lauf am genannten Tag. „Neu“ heißt neu gegenüber den eigenen früheren Fassungen der Erweiterung; über andere Produkte wird nichts ausgesagt. Übersetzungen außer Englisch und Deutsch sind maschinengestützt und nicht muttersprachlich geprüft. Korrekturen über den Kontakt auf der Seite „Offenlegung“ werden übernommen und hier vermerkt.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="es" lang="es">
+<header>
+  <h1>Seguir páginas como agente: mapa de navegación, modo texto y códigos de salida de la herramienta — probado con el archivo de la tienda de Firefox 2.73.0</h1>
+  <p class="standfirst">Un agente que debe leer una lista de resultados, un hilo o un capítulo necesita tres cosas: la dirección de la página siguiente, un motivo para detenerse y un registro de lo leído. Esta nota separa lo que hace la extensión del navegador de lo que solo hace nuestra herramienta de línea de comandos, y muestra una prueba propia.</p>
+  <p class="meta-line">Probado el 1 de diciembre de 2026 con el archivo que sirve la tienda de Firefox para 2.73.0 · páginas de prueba locales, una ejecución cada una · <a href="/data/2026-12-01-follow-pages-agent-test.json">Datos brutos (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 de 11</div><div class="l">casos con el resultado esperado</div></div><div class="kf"><div class="n">3</div><div class="l">vías a la página siguiente: enlace, números de página, barra de rangos</div></div><div class="kf"><div class="n">1,6 s</div><div class="l">llamada siguiente con Firefox abierto</div></div></div>
+<div class="box"><h3>Quién hace qué</h3><p><strong>La extensión (página de agente <code>agent.html</code>, Firefox):</strong> modo texto <code>text=1</code> sin PDF, el resultado con <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code>; <code>nextFrom: "numbers"</code> cuando la página siguiente sale de una barra de páginas), encabezados, enlaces con rol, <code>httpStatus</code>, <code>warning</code> y <code>code</code>, <code>dismiss=1</code> (rechaza banners de consentimiento, nunca acepta) y <code>guard=1</code> (rechaza páginas de acceso y de pago). <strong>Solo la herramienta de línea de comandos no pública:</strong> los códigos de salida (2 dirección local, 6 página de error, 7 página sensible), el aviso de barrera, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> y el archivo de prueba <code>.snap.json</code> con el SHA-256 del archivo PDF. La extensión por sí sola no escribe ese archivo.</p></div>
+
+<h2>Pasos para un agente</h2>
+<ol>
+<li>Abrir <code>agent.html?url=&lt;dirección&gt;&amp;text=1&amp;guard=1</code> de la extensión.</li>
+<li>Leer primero <code>httpStatus</code>, <code>warning</code> y <code>code</code>. Detenerse ante un muro de consentimiento (<code>consent_paywall</code>), una página de acceso (<code>sensitive</code>), una página de error o una comprobación anti-bots (aparece en <code>warning</code>).</li>
+<li>Tomar <code>navigation.next</code>. Si está vacío, es la última página. Si no, abrir esa dirección del mismo modo.</li>
+<li>Recordar las direcciones ya leídas y detenerse ante una repetición.</li>
+<li>Esperar entre páginas: la extensión no tiene pausa mínima (la herramienta tiene <code>--pace</code>).</li>
+</ol>
+
+<h2>Prueba propia</h2>
+<p>El archivo que sirve la tienda de Firefox para 2.73.0 (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 sin ventana, 13 pequeñas páginas de prueba locales escritas para esta ejecución: cuatro enlazadas con <code>rel="next"</code>, cuatro con barra de páginas numerada, tres con barra de rangos, una sin ninguna señal y una con campo de contraseña. Una ejecución por caso; los segundos son los de toda la llamada de la herramienta, incluido el arranque del navegador.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Caso</th><th scope="col">Resultado</th><th scope="col">Segundos</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cadena de enlaces, página 1 de 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Cadena de enlaces, última página</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barra de páginas numerada, página 2 de 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barra de rangos «1–50 | 51–100 | 101–150», primer rango</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Página sin ninguna señal de continuación</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Página de inicio de sesión (campo de contraseña)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Página inexistente</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Dirección local sin el indicador de permiso</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Tres páginas en paralelo</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Sesión: primera llamada</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Sesión: llamada siguiente</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Todos los casos dieron el resultado esperado de antemano. Una barra de rangos se notifica con <code>nextFrom: "numbers"</code>, la misma fuente que una barra de páginas.</p>
+
+<h2>Límites</h2>
+<ul>
+<li>Páginas de prueba locales y una ejecución cada una: muestra el comportamiento en las estructuras construidas, no en la web.</li>
+<li>No forman parte de esta ejecución: <code>dismiss=1</code> en un banner de consentimiento real, sitios públicos reales, Chrome (allí la página de agente necesita una pulsación real), la captura en PDF y el archivo de prueba.</li>
+<li>La herramienta no es pública; la extensión no ofrece códigos de salida ni el archivo de prueba.</li>
+<li>Cada captura también obtiene un ancla temporal pública de la red drand, que ve la dirección IP y la hora.</li>
+<li>Siga páginas solo donde esté permitido, a un ritmo que el sitio tolere y dentro de sus condiciones.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Método y datos brutos</h2>
+<p>Método: el archivo que sirve la tienda de Firefox para 2.73.0 se inició sin ventana con la herramienta de línea de comandos (no pública) en 13 pequeñas páginas de prueba locales escritas para la ejecución, una llamada por caso, una ejecución cada una; el resultado esperado se anotó antes de cada llamada. Los datos brutos contienen cada llamada con sus argumentos, código de salida, segundos y los campos leídos. <a href="/data/2026-12-01-follow-pages-agent-test.json">Datos brutos (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Datos brutos: /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). Las afirmaciones describen una ejecución en la fecha indicada. «Nuevo» significa nuevo respecto a las versiones anteriores de la propia extensión; no se afirma nada sobre otros productos. Las traducciones distintas del inglés y el alemán se hicieron con ayuda automática y no las han revisado hablantes nativos. Las correcciones a través del contacto de la página About se recogen y se anotan aquí.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="fr" lang="fr">
+<header>
+  <h1>Suivre les pages en agent : carte de navigation, mode texte et codes de sortie de l’outil — testé sur le fichier du store Firefox 2.73.0</h1>
+  <p class="standfirst">Un agent qui doit lire une liste de résultats, un fil ou un chapitre a besoin de trois choses : l’adresse de la page suivante, une raison de s’arrêter et une trace de ce qu’il a lu. Cette note sépare ce que fait l’extension du navigateur de ce que fait seulement notre outil en ligne de commande, et montre un test propre.</p>
+  <p class="meta-line">Testé le 1er décembre 2026 sur le fichier que le store Firefox sert pour 2.73.0 · pages de test locales, une exécution chacune · <a href="/data/2026-12-01-follow-pages-agent-test.json">Données brutes (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 sur 11</div><div class="l">cas avec le résultat attendu</div></div><div class="kf"><div class="n">3</div><div class="l">voies vers la page suivante : lien, numéros de page, barre de plages</div></div><div class="kf"><div class="n">1,6 s</div><div class="l">appel suivant avec Firefox gardé ouvert</div></div></div>
+<div class="box"><h3>Qui fait quoi</h3><p><strong>L’extension (page agent <code>agent.html</code>, Firefox) :</strong> mode texte <code>text=1</code> sans PDF, le résultat avec <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code> ; <code>nextFrom: "numbers"</code> quand la page suivante vient d’une barre de pages), titres, liens avec rôle, <code>httpStatus</code>, <code>warning</code> et <code>code</code>, <code>dismiss=1</code> (refuse les bannières de consentement, n’accepte jamais) et <code>guard=1</code> (refuse les pages de connexion et de paiement). <strong>Seulement l’outil en ligne de commande non public :</strong> les codes de sortie (2 adresse locale, 6 page d’erreur, 7 page sensible), le message de barrière, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> et le fichier de preuve <code>.snap.json</code> avec le SHA-256 du fichier PDF. L’extension seule n’écrit pas ce fichier.</p></div>
+
+<h2>Étapes pour un agent</h2>
+<ol>
+<li>Ouvrir <code>agent.html?url=&lt;adresse&gt;&amp;text=1&amp;guard=1</code> de l’extension.</li>
+<li>Lire d’abord <code>httpStatus</code>, <code>warning</code> et <code>code</code>. S’arrêter devant un mur de consentement (<code>consent_paywall</code>), une page de connexion (<code>sensitive</code>), une page d’erreur ou une vérification anti-robots (elle apparaît dans <code>warning</code>).</li>
+<li>Prendre <code>navigation.next</code>. S’il est vide, c’est la dernière page. Sinon, ouvrir cette adresse de la même façon.</li>
+<li>Retenir les adresses déjà lues et s’arrêter en cas de répétition.</li>
+<li>Attendre entre les pages : l’extension n’a pas de pause minimale (l’outil a <code>--pace</code>).</li>
+</ol>
+
+<h2>Test propre</h2>
+<p>Le fichier que le store Firefox sert pour 2.73.0 (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 sans fenêtre, 13 petites pages de test locales écrites pour cette exécution : quatre liées par <code>rel="next"</code>, quatre avec une barre de pages numérotée, trois avec une barre de plages, une sans aucun signe, une avec un champ de mot de passe. Une exécution par cas ; les secondes valent pour l’appel entier de l’outil, démarrage du navigateur compris.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Cas</th><th scope="col">Résultat</th><th scope="col">Secondes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Chaîne de liens, page 1 sur 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Chaîne de liens, dernière page</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barre de pages numérotée, page 2 sur 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barre de plages « 1–50 | 51–100 | 101–150 », première plage</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Page sans aucun signe de suite</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Page de connexion (champ de mot de passe)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Page inexistante</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Adresse locale sans l’option d’autorisation</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Trois pages en parallèle</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Session : premier appel</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Session : appel suivant</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Chaque cas a donné le résultat attendu à l’avance. Une barre de plages est signalée avec <code>nextFrom: "numbers"</code>, la même source qu’une barre de pages.</p>
+
+<h2>Limites</h2>
+<ul>
+<li>Pages de test locales et une exécution chacune : cela montre le comportement sur les structures construites, pas sur le web.</li>
+<li>Hors de cette exécution : <code>dismiss=1</code> sur une vraie bannière de consentement, de vrais sites publics, Chrome (la page agent y exige une vraie frappe), la capture PDF et le fichier de preuve.</li>
+<li>L’outil n’est pas public ; l’extension ne fournit ni codes de sortie ni fichier de preuve.</li>
+<li>Chaque capture récupère aussi une ancre temporelle publique auprès du réseau drand, qui voit l’adresse IP et l’heure.</li>
+<li>Ne suivez des pages que là où c’est permis, à un rythme que le site tolère et dans le cadre de ses conditions.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Méthode et données brutes</h2>
+<p>Méthode : le fichier que le store Firefox sert pour 2.73.0 a été démarré sans fenêtre par l’outil en ligne de commande (non public) sur 13 petites pages de test locales écrites pour l’exécution, un appel par cas, une exécution chacune ; le résultat attendu a été noté avant chaque appel. Les données brutes contiennent chaque appel avec ses arguments, son code de sortie, ses secondes et les champs lus. <a href="/data/2026-12-01-follow-pages-agent-test.json">Données brutes (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Données brutes : /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). Les énoncés décrivent une exécution à la date indiquée. « Nouveau » signifie nouveau par rapport aux versions antérieures de l’extension elle-même ; rien n’est affirmé sur d’autres produits. Les traductions autres que l’anglais et l’allemand ont été faites avec une aide automatique et n’ont pas été relues par des locuteurs natifs. Les corrections envoyées via le contact de la page About sont reprises et signalées ici.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="it" lang="it">
+<header>
+  <h1>Seguire le pagine come agente: mappa di navigazione, modalità testo e codici di uscita dello strumento — provato sul file dello store di Firefox 2.73.0</h1>
+  <p class="standfirst">Un agente che deve leggere un elenco di risultati, una discussione o un capitolo ha bisogno di tre cose: l’indirizzo della pagina successiva, un motivo per fermarsi e una traccia di ciò che ha letto. Questa nota separa ciò che fa l’estensione del browser da ciò che fa solo il nostro strumento da riga di comando, e mostra una prova propria.</p>
+  <p class="meta-line">Provato il 1° dicembre 2026 sul file che lo store di Firefox serve per la 2.73.0 · pagine di prova locali, una esecuzione ciascuna · <a href="/data/2026-12-01-follow-pages-agent-test.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 su 11</div><div class="l">casi con il risultato atteso</div></div><div class="kf"><div class="n">3</div><div class="l">vie verso la pagina successiva: link, numeri di pagina, barra di intervalli</div></div><div class="kf"><div class="n">1,6 s</div><div class="l">chiamata successiva con Firefox tenuto aperto</div></div></div>
+<div class="box"><h3>Chi fa cosa</h3><p><strong>L’estensione (pagina agente <code>agent.html</code>, Firefox):</strong> modalità testo <code>text=1</code> senza PDF, il risultato con <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code>; <code>nextFrom: "numbers"</code> quando la pagina successiva viene da una barra di pagine), titoli, link con ruolo, <code>httpStatus</code>, <code>warning</code> e <code>code</code>, <code>dismiss=1</code> (rifiuta i banner di consenso, non accetta mai) e <code>guard=1</code> (rifiuta le pagine di accesso e di pagamento). <strong>Solo lo strumento da riga di comando non pubblico:</strong> i codici di uscita (2 indirizzo locale, 6 pagina di errore, 7 pagina sensibile), il messaggio di barriera, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> e il file di prova <code>.snap.json</code> con lo SHA-256 del file PDF. L’estensione da sola non scrive quel file.</p></div>
+
+<h2>Passaggi per un agente</h2>
+<ol>
+<li>Aprire <code>agent.html?url=&lt;indirizzo&gt;&amp;text=1&amp;guard=1</code> dell’estensione.</li>
+<li>Leggere prima <code>httpStatus</code>, <code>warning</code> e <code>code</code>. Fermarsi davanti a un muro di consenso (<code>consent_paywall</code>), a una pagina di accesso (<code>sensitive</code>), a una pagina di errore o a un controllo anti-bot (compare in <code>warning</code>).</li>
+<li>Prendere <code>navigation.next</code>. Se è vuoto, è l’ultima pagina. Altrimenti aprire quell’indirizzo allo stesso modo.</li>
+<li>Ricordare gli indirizzi già letti e fermarsi a una ripetizione.</li>
+<li>Attendere tra le pagine: l’estensione non ha una pausa minima (lo strumento ha <code>--pace</code>).</li>
+</ol>
+
+<h2>Prova propria</h2>
+<p>Il file che lo store di Firefox serve per la 2.73.0 (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 senza finestra, 13 piccole pagine di prova locali scritte per questa esecuzione: quattro collegate con <code>rel="next"</code>, quattro con barra di pagine numerata, tre con barra di intervalli, una senza alcun segno e una con campo password. Una esecuzione per caso; i secondi valgono per l’intera chiamata dello strumento, avvio del browser incluso.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Caso</th><th scope="col">Risultato</th><th scope="col">Secondi</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Catena di link, pagina 1 di 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Catena di link, ultima pagina</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barra di pagine numerata, pagina 2 di 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barra di intervalli «1–50 | 51–100 | 101–150», primo intervallo</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Pagina senza alcun segno di prosecuzione</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Pagina di accesso (campo password)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Pagina inesistente</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Indirizzo locale senza l’opzione di permesso</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Tre pagine in parallelo</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Sessione: prima chiamata</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Sessione: chiamata successiva</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Ogni caso ha dato il risultato atteso in anticipo. Una barra di intervalli viene segnalata con <code>nextFrom: "numbers"</code>, la stessa fonte di una barra di pagine.</p>
+
+<h2>Limiti</h2>
+<ul>
+<li>Pagine di prova locali e una esecuzione ciascuna: mostra il comportamento sulle strutture costruite, non sul web.</li>
+<li>Non fanno parte di questa esecuzione: <code>dismiss=1</code> su un vero banner di consenso, siti pubblici reali, Chrome (lì la pagina agente richiede una pressione reale), la cattura in PDF e il file di prova.</li>
+<li>Lo strumento non è pubblico; l’estensione non fornisce codici di uscita né il file di prova.</li>
+<li>Ogni cattura recupera inoltre un’àncora temporale pubblica dalla rete drand, che vede l’indirizzo IP e l’ora.</li>
+<li>Segui le pagine solo dove è consentito, a un ritmo che il sito tollera e nel rispetto delle sue condizioni.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Metodo e dati grezzi</h2>
+<p>Metodo: il file che lo store di Firefox serve per la 2.73.0 è stato avviato senza finestra dallo strumento da riga di comando (non pubblico) su 13 piccole pagine di prova locali scritte per l’esecuzione, una chiamata per caso, una esecuzione ciascuna; il risultato atteso è stato annotato prima di ogni chiamata. I dati grezzi contengono ogni chiamata con argomenti, codice di uscita, secondi e i campi letti. <a href="/data/2026-12-01-follow-pages-agent-test.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Dati grezzi: /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). Le affermazioni descrivono una esecuzione alla data indicata. «Nuovo» significa nuovo rispetto alle versioni precedenti dell’estensione stessa; non si afferma nulla su altri prodotti. Le traduzioni diverse da inglese e tedesco sono state fatte con assistenza automatica e non controllate da madrelingua. Le correzioni tramite il contatto della pagina About vengono recepite e annotate qui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="ja" lang="ja">
+<header>
+  <h1>エージェントとして続きのページをたどる:ナビゲーションマップ、テキストモード、ツールの終了コード — Firefox ストアのファイル 2.73.0 で検証</h1>
+  <p class="standfirst">検索結果、スレッド、章を読むエージェントには3つのものが必要です:次のページのアドレス、止まる理由、読んだものの記録。このノートは、ブラウザー拡張機能が行うことと、私たちのコマンドラインツールだけが行うことを分け、独自のテスト実行を示します。</p>
+  <p class="meta-line">2026年12月1日、Firefox ストアが 2.73.0 として配布するファイルで検証 · ローカルのテストページ、各1回の実行 · <a href="/data/2026-12-01-follow-pages-agent-test.json">生データ (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11件中11件</div><div class="l">期待どおりだったケース</div></div><div class="kf"><div class="n">3</div><div class="l">次のページへの経路:リンク、ページ番号、範囲バー</div></div><div class="kf"><div class="n">1.6 秒</div><div class="l">Firefox を開いたままの2回目の呼び出し</div></div></div>
+<div class="box"><h3>誰が何をするか</h3><p><strong>拡張機能(エージェントページ <code>agent.html</code>、Firefox):</strong>PDF なしのテキストモード <code>text=1</code>、<code>navigation</code>(<code>next</code>、<code>prev</code>、<code>search</code>、<code>forms</code>。次のページがページバーに由来する場合は <code>nextFrom: "numbers"</code>)を含む結果、見出し、役割付きのリンク、<code>httpStatus</code>、<code>warning</code>、<code>code</code>、<code>dismiss=1</code>(同意バナーを拒否し、決して同意しない)、<code>guard=1</code>(ログインと支払いのページを拒否)。<strong>非公開のコマンドラインツールだけ:</strong>終了コード(2 ローカルアドレス、6 エラーページ、7 機微なページ)、障壁の通知、<code>--follow</code>、<code>--set</code>、<code>--pace</code>、<code>--session</code>、PDF ファイルの SHA-256 を持つ証拠ファイル <code>.snap.json</code>。拡張機能単体ではこのファイルを書きません。</p></div>
+
+<h2>エージェントの手順</h2>
+<ol>
+<li>拡張機能の <code>agent.html?url=&lt;アドレス&gt;&amp;text=1&amp;guard=1</code> を開く。</li>
+<li>まず <code>httpStatus</code>、<code>warning</code>、<code>code</code> を読む。同意の壁(<code>consent_paywall</code>)、ログインページ(<code>sensitive</code>)、エラーページ、ボット確認(<code>warning</code> に現れる)で止まる。</li>
+<li><code>navigation.next</code> を取る。空なら最後のページ。そうでなければ、同じ方法でそのアドレスを開く。</li>
+<li>すでに読んだアドレスを覚え、繰り返したら止まる。</li>
+<li>ページの間は待つ:拡張機能には最小間隔がない(ツールには <code>--pace</code> がある)。</li>
+</ol>
+
+<h2>独自のテスト実行</h2>
+<p>Firefox ストアが 2.73.0 として配布するファイル(SHA-256 <code>3854bc2f…18ac5</code>)、ウィンドウなしの Firefox 146.0.1、この実行のために書いた13個の小さなローカルテストページ:4つは <code>rel="next"</code> でつながり、4つは番号付きページバー、3つは範囲バー、1つは目印なし、1つはパスワード欄付き。ケースごとに1回の実行。秒数はブラウザーの起動を含むツール呼び出し全体のものです。</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">ケース</th><th scope="col">結果</th><th scope="col">秒</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">リンクの連鎖、4ページ中1ページ目(rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">リンクの連鎖、最後のページ</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">番号付きページバー、4ページ中2ページ目</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">範囲バー「1–50 | 51–100 | 101–150」、最初の範囲</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">続きの目印がまったくないページ</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">ログインページ(パスワード欄)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">存在しないページ</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">許可フラグなしのローカルアドレス</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">3ページを並行</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">セッション:最初の呼び出し</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">セッション:2回目の呼び出し</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>どのケースも事前に期待した結果になりました。範囲バーは、ページバーと同じ由来の <code>nextFrom: "numbers"</code> で報告されます。</p>
+
+<h2>限界</h2>
+<ul>
+<li>ローカルのテストページで各1回:これは作った構造での動作を示すもので、ウェブ上での動作ではありません。</li>
+<li>この実行に含まれないもの:実際の同意バナーでの <code>dismiss=1</code>、実際の公開サイト、Chrome(そこではエージェントページに実際のキー入力が必要)、PDF の取得と証拠ファイル。</li>
+<li>ツールは非公開で、拡張機能は終了コードも証拠ファイルも提供しません。</li>
+<li>各取得は公開の時刻アンカーを drand ネットワークから取得し、そのネットワークには IP アドレスと時刻が見えます。</li>
+<li>許可されている場所でのみ、サイトが耐えられる速さで、その利用条件の範囲内で続きのページをたどってください。</li>
+</ul>
+
+<h2 id="methode-rohdaten">方法と生データ</h2>
+<p>方法:Firefox ストアが 2.73.0 として配布するファイルを、(非公開の)コマンドラインツールでウィンドウなしに起動し、この実行のために書いた13個の小さなローカルテストページで、ケースごとに1回の呼び出し・各1回の実行を行いました。期待する結果は各呼び出しの前に書き留めました。生データには、各呼び出しの引数、終了コード、秒数、読み取ったフィールドが入っています。 <a href="/data/2026-12-01-follow-pages-agent-test.json">生データ (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      生データ:/data/2026-12-01-follow-pages-agent-test.json(CC BY 4.0)。記述は上記の日付の1回の実行についてです。「新しい」とは拡張機能自身の過去の版と比べて新しいという意味で、他の製品については何も述べません。英語とドイツ語以外の翻訳は機械の支援によるもので、ネイティブスピーカーの確認は受けていません。About ページの連絡先から寄せられた訂正は反映し、ここに記録します。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="pt-BR" lang="pt-BR">
+<header>
+  <h1>Seguir páginas como agente: mapa de navegação, modo texto e códigos de saída da ferramenta — testado no arquivo da loja do Firefox 2.73.0</h1>
+  <p class="standfirst">Um agente que precisa ler uma lista de resultados, um tópico ou um capítulo precisa de três coisas: o endereço da próxima página, um motivo para parar e um registro do que leu. Esta nota separa o que a extensão do navegador faz do que só a nossa ferramenta de linha de comando faz, e mostra um teste próprio.</p>
+  <p class="meta-line">Testado em 1º de dezembro de 2026 no arquivo que a loja do Firefox serve para a 2.73.0 · páginas de teste locais, uma execução cada · <a href="/data/2026-12-01-follow-pages-agent-test.json">Dados brutos (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 de 11</div><div class="l">casos com o resultado esperado</div></div><div class="kf"><div class="n">3</div><div class="l">caminhos até a próxima página: link, números de página, barra de intervalos</div></div><div class="kf"><div class="n">1,6 s</div><div class="l">chamada seguinte com o Firefox mantido aberto</div></div></div>
+<div class="box"><h3>Quem faz o quê</h3><p><strong>A extensão (página de agente <code>agent.html</code>, Firefox):</strong> modo texto <code>text=1</code> sem PDF, o resultado com <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code>; <code>nextFrom: "numbers"</code> quando a próxima página vem de uma barra de páginas), títulos, links com papel, <code>httpStatus</code>, <code>warning</code> e <code>code</code>, <code>dismiss=1</code> (recusa banners de consentimento, nunca aceita) e <code>guard=1</code> (recusa páginas de login e de pagamento). <strong>Só a ferramenta de linha de comando não pública:</strong> os códigos de saída (2 endereço local, 6 página de erro, 7 página sensível), a mensagem de barreira, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> e o arquivo de prova <code>.snap.json</code> com o SHA-256 do arquivo PDF. A extensão sozinha não grava esse arquivo.</p></div>
+
+<h2>Passos para um agente</h2>
+<ol>
+<li>Abrir <code>agent.html?url=&lt;endereço&gt;&amp;text=1&amp;guard=1</code> da extensão.</li>
+<li>Ler primeiro <code>httpStatus</code>, <code>warning</code> e <code>code</code>. Parar diante de um muro de consentimento (<code>consent_paywall</code>), uma página de login (<code>sensitive</code>), uma página de erro ou uma checagem anti-robô (aparece em <code>warning</code>).</li>
+<li>Pegar <code>navigation.next</code>. Se estiver vazio, é a última página. Senão, abrir esse endereço do mesmo modo.</li>
+<li>Guardar os endereços já lidos e parar numa repetição.</li>
+<li>Esperar entre as páginas: a extensão não tem pausa mínima (a ferramenta tem <code>--pace</code>).</li>
+</ol>
+
+<h2>Teste próprio</h2>
+<p>O arquivo que a loja do Firefox serve para a 2.73.0 (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 sem janela, 13 pequenas páginas de teste locais escritas para esta execução: quatro encadeadas com <code>rel="next"</code>, quatro com barra de páginas numerada, três com barra de intervalos, uma sem nenhum sinal e uma com campo de senha. Uma execução por caso; os segundos valem para a chamada inteira da ferramenta, incluindo a inicialização do navegador.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Caso</th><th scope="col">Resultado</th><th scope="col">Segundos</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Cadeia de links, página 1 de 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Cadeia de links, última página</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barra de páginas numerada, página 2 de 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Barra de intervalos «1–50 | 51–100 | 101–150», primeiro intervalo</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Página sem nenhum sinal de continuação</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Página de login (campo de senha)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Página inexistente</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Endereço local sem a opção de permissão</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Três páginas em paralelo</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Sessão: primeira chamada</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Sessão: chamada seguinte</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Todos os casos deram o resultado esperado de antemão. Uma barra de intervalos é informada com <code>nextFrom: "numbers"</code>, a mesma fonte de uma barra de páginas.</p>
+
+<h2>Limites</h2>
+<ul>
+<li>Páginas de teste locais e uma execução cada: isto mostra o comportamento nas estruturas construídas, não na web.</li>
+<li>Fora desta execução: <code>dismiss=1</code> num banner de consentimento real, sites públicos reais, Chrome (lá a página de agente exige uma tecla real), a captura em PDF e o arquivo de prova.</li>
+<li>A ferramenta não é pública; a extensão não fornece códigos de saída nem o arquivo de prova.</li>
+<li>Cada captura também busca uma âncora de tempo pública na rede drand, que vê o endereço IP e a hora.</li>
+<li>Siga páginas só onde for permitido, num ritmo que o site tolere e dentro dos seus termos.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Método e dados brutos</h2>
+<p>Método: o arquivo que a loja do Firefox serve para a 2.73.0 foi iniciado sem janela pela ferramenta de linha de comando (não pública) em 13 pequenas páginas de teste locais escritas para a execução, uma chamada por caso, uma execução cada; o resultado esperado foi anotado antes de cada chamada. Os dados brutos contêm cada chamada com argumentos, código de saída, segundos e os campos lidos. <a href="/data/2026-12-01-follow-pages-agent-test.json">Dados brutos (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Dados brutos: /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). As afirmações descrevem uma execução na data indicada. «Novo» significa novo em relação às versões anteriores da própria extensão; nada se afirma sobre outros produtos. Traduções além de inglês e alemão foram feitas com auxílio automático e não revisadas por falantes nativos. Correções enviadas pelo contato da página About são acolhidas e registradas aqui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="ru" lang="ru">
+<header>
+  <h1>Переход по страницам как агент: карта навигации, текстовый режим и коды выхода инструмента — проверено на файле магазина Firefox 2.73.0</h1>
+  <p class="standfirst">Агенту, который должен прочитать список результатов, ветку или главу, нужны три вещи: адрес следующей страницы, причина остановиться и запись того, что прочитано. Эта заметка отделяет то, что делает расширение браузера, от того, что делает только наш инструмент командной строки, и показывает собственный тестовый прогон.</p>
+  <p class="meta-line">Проверено 1 декабря 2026 на файле, который магазин Firefox отдаёт для 2.73.0 · локальные тестовые страницы, по одному прогону · <a href="/data/2026-12-01-follow-pages-agent-test.json">Исходные данные (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11 из 11</div><div class="l">случаев с ожидаемым результатом</div></div><div class="kf"><div class="n">3</div><div class="l">пути к следующей странице: ссылка, номера страниц, панель диапазонов</div></div><div class="kf"><div class="n">1,6 с</div><div class="l">повторный вызов при открытом Firefox</div></div></div>
+<div class="box"><h3>Кто что делает</h3><p><strong>Расширение (страница агента <code>agent.html</code>, Firefox):</strong> текстовый режим <code>text=1</code> без PDF, результат с <code>navigation</code> (<code>next</code>, <code>prev</code>, <code>search</code>, <code>forms</code>; <code>nextFrom: "numbers"</code>, если следующая страница взята из панели страниц), заголовки, ссылки с ролью, <code>httpStatus</code>, <code>warning</code> и <code>code</code>, <code>dismiss=1</code> (отклоняет баннеры согласия, никогда не соглашается) и <code>guard=1</code> (отказывается от страниц входа и оплаты). <strong>Только непубличный инструмент командной строки:</strong> коды выхода (2 локальный адрес, 6 страница ошибки, 7 чувствительная страница), сообщение о барьере, <code>--follow</code>, <code>--set</code>, <code>--pace</code>, <code>--session</code> и файл доказательства <code>.snap.json</code> с SHA-256 файла PDF. Само расширение этот файл не пишет.</p></div>
+
+<h2>Шаги для агента</h2>
+<ol>
+<li>Открыть <code>agent.html?url=&lt;адрес&gt;&amp;text=1&amp;guard=1</code> расширения.</li>
+<li>Сначала прочитать <code>httpStatus</code>, <code>warning</code> и <code>code</code>. Остановиться у стены согласия (<code>consent_paywall</code>), страницы входа (<code>sensitive</code>), страницы ошибки или проверки на ботов (она видна в <code>warning</code>).</li>
+<li>Взять <code>navigation.next</code>. Если пусто — это последняя страница. Иначе открыть этот адрес тем же способом.</li>
+<li>Запоминать уже прочитанные адреса и остановиться при повторе.</li>
+<li>Ждать между страницами: у расширения нет минимальной паузы (у инструмента есть <code>--pace</code>).</li>
+</ol>
+
+<h2>Собственный тестовый прогон</h2>
+<p>Файл, который магазин Firefox отдаёт для 2.73.0 (SHA-256 <code>3854bc2f…18ac5</code>), Firefox 146.0.1 без окна, 13 маленьких локальных тестовых страниц, написанных для этого прогона: четыре связаны через <code>rel="next"</code>, четыре с нумерованной панелью страниц, три с панелью диапазонов, одна без признаков, одна с полем пароля. По одному прогону на случай; секунды относятся ко всему вызову инструмента, включая запуск браузера.</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Случай</th><th scope="col">Результат</th><th scope="col">Секунды</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Цепочка ссылок, страница 1 из 4 (rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Цепочка ссылок, последняя страница</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Нумерованная панель страниц, страница 2 из 4</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">Панель диапазонов «1–50 | 51–100 | 101–150», первый диапазон</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">Страница без признака продолжения</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">Страница входа (поле пароля)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">Несуществующая страница</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">Локальный адрес без ключа разрешения</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">Три страницы параллельно</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">Сессия: первый вызов</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">Сессия: повторный вызов</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>Каждый случай дал результат, ожидавшийся заранее. Панель диапазонов сообщается с <code>nextFrom: "numbers"</code>, тот же источник, что и у панели страниц.</p>
+
+<h2>Ограничения</h2>
+<ul>
+<li>Локальные тестовые страницы и по одному прогону: это показывает поведение на построенных структурах, а не в вебе.</li>
+<li>Не входит в этот прогон: <code>dismiss=1</code> на настоящем баннере согласия, настоящие публичные сайты, Chrome (там странице агента нужно реальное нажатие клавиши), захват PDF и файл доказательства.</li>
+<li>Инструмент не публичен; расширение не даёт ни кодов выхода, ни файла доказательства.</li>
+<li>Каждый захват также получает публичный якорь времени от сети drand, которая видит IP-адрес и время.</li>
+<li>Переходите по страницам только там, где это разрешено, в темпе, который терпит сайт, и в рамках его условий.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Метод и исходные данные</h2>
+<p>Метод: файл, который магазин Firefox отдаёт для 2.73.0, запускался без окна (непубличным) инструментом командной строки на 13 маленьких локальных тестовых страницах, написанных для прогона, по одному вызову на случай, по одному прогону; ожидаемый результат записывался до каждого вызова. В исходных данных — каждый вызов с аргументами, кодом выхода, секундами и прочитанными полями. <a href="/data/2026-12-01-follow-pages-agent-test.json">Исходные данные (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Исходные данные: /data/2026-12-01-follow-pages-agent-test.json (CC BY 4.0). Утверждения описывают один прогон в указанный день. «Новое» означает новое по сравнению с прежними версиями самого расширения; о других продуктах ничего не утверждается. Переводы, кроме английского и немецкого, выполнены с машинной помощью и не проверены носителями языка. Исправления через контакт на странице About принимаются и отмечаются здесь.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="zh-CN" lang="zh-CN">
+<header>
+  <h1>以智能体身份跟随后续页面:导航图、文本模式与工具退出码——在 Firefox 商店文件 2.73.0 上测试</h1>
+  <p class="standfirst">需要读取搜索结果、主题帖或章节的智能体需要三样东西:下一页的地址、停下来的理由,以及所读内容的记录。本文把浏览器扩展所做的事与只有我们的命令行工具才做的事分开,并展示一次自行测试。</p>
+  <p class="meta-line">2026 年 12 月 1 日在 Firefox 商店为 2.73.0 分发的文件上测试 · 本地测试页,各运行一次 · <a href="/data/2026-12-01-follow-pages-agent-test.json">原始数据 (JSON, CC BY 4.0)</a></p>
+  
+</header>
+<div class="keyfig"><div class="kf kz-gut"><div class="n">11/11</div><div class="l">个用例结果符合预期</div></div><div class="kf"><div class="n">3</div><div class="l">种找到下一页的方式:链接、页码、区间栏</div></div><div class="kf"><div class="n">1.6 秒</div><div class="l">保持 Firefox 打开时的后续调用</div></div></div>
+<div class="box"><h3>谁做什么</h3><p><strong>扩展(智能体页面 <code>agent.html</code>,Firefox):</strong>不生成 PDF 的文本模式 <code>text=1</code>,带有 <code>navigation</code> 的结果(<code>next</code>、<code>prev</code>、<code>search</code>、<code>forms</code>;当下一页来自页码栏时为 <code>nextFrom: "numbers"</code>),标题、带角色的链接、<code>httpStatus</code>、<code>warning</code> 和 <code>code</code>,<code>dismiss=1</code>(拒绝同意横幅,从不同意)以及 <code>guard=1</code>(拒绝登录和付款页面)。<strong>只有未公开的命令行工具:</strong>退出码(2 本地地址,6 错误页,7 敏感页),障碍提示,<code>--follow</code>、<code>--set</code>、<code>--pace</code>、<code>--session</code>,以及带有 PDF 文件 SHA-256 的证据文件 <code>.snap.json</code>。扩展本身不会写这个文件。</p></div>
+
+<h2>智能体的步骤</h2>
+<ol>
+<li>打开扩展的 <code>agent.html?url=&lt;地址&gt;&amp;text=1&amp;guard=1</code>。</li>
+<li>先读 <code>httpStatus</code>、<code>warning</code> 和 <code>code</code>。遇到同意墙(<code>consent_paywall</code>)、登录页(<code>sensitive</code>)、错误页或机器人检查(出现在 <code>warning</code> 中)就停下。</li>
+<li>取 <code>navigation.next</code>。为空则是最后一页;否则用同样的方式打开该地址。</li>
+<li>记住已读过的地址,遇到重复就停下。</li>
+<li>页面之间要等待:扩展没有最小间隔(工具有 <code>--pace</code>)。</li>
+</ol>
+
+<h2>自行测试</h2>
+<p>Firefox 商店为 2.73.0 分发的文件(SHA-256 <code>3854bc2f…18ac5</code>),无窗口的 Firefox 146.0.1,为这次运行编写的 13 个小型本地测试页:四个通过 <code>rel="next"</code> 相连,四个带编号页码栏,三个带区间栏,一个没有任何标记,一个带密码框。每个用例运行一次;秒数是包含浏览器启动在内的整个工具调用的用时。</p>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">用例</th><th scope="col">结果</th><th scope="col">秒</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">链接链,第 1 页(共 4 页,rel=next)</th><td class="num win">next: p2.html</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">链接链,最后一页</th><td class="num win">next: –</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">带编号的页码栏,第 2 页(共 4 页)</th><td class="num win">next: num3.html · nextFrom: numbers</td><td class="num">4.3</td></tr>
+    <tr><th scope="row">区间栏“1–50 | 51–100 | 101–150”,第一个区间</th><td class="num win">next: r2.html · nextFrom: numbers</td><td class="num">4.0</td></tr>
+    <tr><th scope="row">没有任何后续标记的页面</th><td class="num win">next: –</td><td class="num">4.2</td></tr>
+    <tr><th scope="row">登录页(密码框)</th><td class="num win">exit 7 · code: sensitive</td><td class="num">4.4</td></tr>
+    <tr><th scope="row">不存在的页面</th><td class="num win">exit 6 · HTTP 404 · warning</td><td class="num">4.5</td></tr>
+    <tr><th scope="row">不带许可开关的本地地址</th><td class="num win">exit 2</td><td class="num">0.1</td></tr>
+    <tr><th scope="row">三个页面并行</th><td class="num win">3 results</td><td class="num">5.8</td></tr>
+    <tr><th scope="row">会话:第一次调用</th><td class="num win">Firefox started</td><td class="num">3.7</td></tr>
+    <tr><th scope="row">会话:后续调用</th><td class="num win">Firefox reused</td><td class="num">1.6</td></tr>
+  </tbody>
+</table></div>
+<p>每个用例都得到了事先预期的结果。区间栏以 <code>nextFrom: "numbers"</code> 报告,与页码栏来源相同。</p>
+
+<h2>局限</h2>
+<ul>
+<li>本地测试页,每个运行一次:这说明的是在所构建结构上的行为,而不是网络上的行为。</li>
+<li>不属于这次运行:在真实同意横幅上使用 <code>dismiss=1</code>、真实的公开网站、Chrome(那里智能体页面需要真实按键)、PDF 截取和证据文件。</li>
+<li>该工具未公开;扩展不提供退出码,也不提供证据文件。</li>
+<li>每次截取还会从 drand 网络获取公开的时间锚,该网络能看到 IP 地址和时间。</li>
+<li>只在被允许的地方跟随页面,速度要在网站可承受范围内,并遵守其使用条款。</li>
+</ul>
+
+<h2 id="methode-rohdaten">方法与原始数据</h2>
+<p>方法:Firefox 商店为 2.73.0 分发的文件由(未公开的)命令行工具无窗口启动,在为这次运行编写的 13 个小型本地测试页上进行,每个用例一次调用、各运行一次;每次调用之前都先写下预期结果。原始数据包含每次调用的参数、退出码、秒数和读取到的字段。 <a href="/data/2026-12-01-follow-pages-agent-test.json">原始数据 (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      原始数据:/data/2026-12-01-follow-pages-agent-test.json(CC BY 4.0)。这些陈述描述的是所注日期的一次运行。“新”指相对于扩展自身早期版本而言;对其他产品不作任何陈述。英语和德语以外的译文借助机器翻译完成,未经母语者审校。通过 About 页面联系方式提出的更正会被采纳并在此注明。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">For agents</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+</div>
+</body>
+</html>

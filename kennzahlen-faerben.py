@@ -83,7 +83,7 @@ def main():
         if verarbeite(D / rel, seite, nur): geaendert.append(rel)
     for rel, key in (("for-agents/index.html", "for-agents"), ("notes/nine-mistakes-our-tests-caught/index.html", "nine-mistakes-our-tests-caught"),
                      ("how-to/save-a-hit-list-page-by-page/index.html", "save-a-hit-list-page-by-page"),
-                     ("measurements/chromium-alt-shift-shortcuts/index.html", "chromium-alt-shift-shortcuts")):
+                     ("measurements/chromium-alt-shift-shortcuts/index.html", "chromium-alt-shift-shortcuts"), ("for-agents/follow-pages/index.html", "follow-pages")):
         if (D / rel).exists() and kacheln(D / rel, key, nur): geaendert.append(rel)
     print("geändert:" if not nur else "würde ändern:", ", ".join(geaendert) or "nichts")
     for b in bericht: print("HINWEIS", b)

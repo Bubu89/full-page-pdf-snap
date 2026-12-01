@@ -63,6 +63,7 @@ def block(lang, L):
   <h1>{html.escape(L["title"])}</h1>
   <p class="standfirst">{html.escape(L["standfirst"])}</p>
   <p class="meta-line">{html.escape(L["meta"])} · <a href="{t.DATEN}">{html.escape(L["rohdaten"])}</a></p>
+  <p class="meta-line"><!--vs--><!--/vs--></p>
 </header>
 <div class="keyfig">{figs}</div>
 {body.strip()}

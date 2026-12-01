@@ -74,6 +74,7 @@ def block(l):
   </p>
   <p class="meta">{d["meta"]}</p>
 </header>
+{d.get("agentbox", "")}
 
 <h2>{d["connect_h2"]}</h2>
 <pre><code>{PRE_CONNECT}</code></pre>
