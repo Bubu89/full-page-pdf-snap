@@ -52,6 +52,13 @@
     "host_permissions": [],
     "note": "Keine Host-Rechte. Die Erweiterung sieht einen Tab erst nach einer Nutzergeste — Messung: https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/"
   },
+  "mcp": {
+    "endpoint": "https://provinglab.dev/mcp",
+    "server_version": "1.29.0",
+    "tools": 12,
+    "as_of": "2026-12-01",
+    "source": "read from the live server (initialize, tools/list); value kept in versionsstand.py"
+  },
   "notices": [
     "Die Stores liefern unterschiedliche Fassungen: Firefox 2.73.0, Chromium 2.70.0.",
     "Der Quellstand (2.44.0) ist nicht der ausgelieferte (2.73.0)."

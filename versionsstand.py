@@ -12,6 +12,7 @@ from pathlib import Path
 
 FIREFOX = {"version": "2.73.0", "seit": (2026, 12, 1)}          # addons.mozilla.org, checked 1 December 2026
 CHROME = {"version": "2.70.0", "in_pruefung": "2.73.0", "stand": (2026, 12, 1), "seit": None}
+MCP = {"version": "1.29.0", "tools": 12, "stand": (2026, 12, 1)}   # read from the live server (initialize / tools/list), 1 December 2026
 # Chrome Web Store: when 2.73.0 is delivered, set  version = "2.73.0",  in_pruefung = None,  seit = (Y, M, D).
 
 MONATE = {
@@ -60,19 +61,36 @@ def zeile(lang):
     return s
 
 
-MARKE = re.compile(r"<!--vs-->.*?<!--/vs-->", re.S)
+MCPV = {
+ "en": "MCP server version {v}, {n} tools (as of {d})",
+ "de": "MCP-Server Version {v}, {n} Werkzeuge (Stand {d})",
+ "es": "Servidor MCP versión {v}, {n} herramientas (a {d})",
+ "fr": "Serveur MCP version {v}, {n} outils (au {d})",
+ "it": "Server MCP versione {v}, {n} strumenti (al {d})",
+ "pt-BR": "Servidor MCP versão {v}, {n} ferramentas (em {d})",
+ "ru": "MCP-сервер версии {v}, инструментов: {n} (по состоянию на {d})",
+ "ja": "MCP サーバー バージョン {v}、ツール {n} 件({d} 時点)",
+ "zh-CN": "MCP 服务器版本 {v},{n} 个工具(截至 {d})",
+}
+
+
+def mcpzeile(lang):
+    return MCPV[lang].format(v=MCP["version"], n=MCP["tools"], d=datum(lang, MCP["stand"]))
+
+
+MARKE = re.compile(r"<!--(vs|mcp)-->.*?<!--/\1-->", re.S)
 
 
 def anwenden():
     D = Path(__file__).resolve().parent / "docs"; n = 0
     for f in D.rglob("*.html"):
         t = f.read_text(encoding="utf-8")
-        if "<!--vs-->" not in t: continue
+        if "<!--vs-->" not in t and "<!--mcp-->" not in t: continue
         out = []; pos = 0
         for m in MARKE.finditer(t):
-            langs = re.findall(r'<div data-lang="([^"]+)"', t[:m.start()])
+            langs = re.findall(r'data-lang="([^"]+)"', t[:m.start()])
             lang = langs[-1] if langs else "en"
-            out.append(t[pos:m.start()] + "<!--vs-->" + zeile(lang) + "<!--/vs-->"); pos = m.end(); n += 1
+            k = m.group(1); out.append(t[pos:m.start()] + f"<!--{k}-->" + (zeile(lang) if k == "vs" else mcpzeile(lang)) + f"<!--/{k}-->"); pos = m.end(); n += 1
         out.append(t[pos:]); f.write_text("".join(out), encoding="utf-8")
     print("Statuszeilen geschrieben:", n)
 

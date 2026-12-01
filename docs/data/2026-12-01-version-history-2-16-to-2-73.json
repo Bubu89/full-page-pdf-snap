@@ -66,6 +66,12 @@
       "change_en": "Agent page agent.html: capture without a key press, result as JSON. An outside tester had needed 15 to 27 s per page, of which 4 to 7 s were the capture itself."
     },
     {
+      "date": "2026-11-24",
+      "version": "2.63.0",
+      "measured_value": "≤ 300 bookmarks / 40,000 px",
+      "change_en": "PDF bookmarks from the headings h1–h6 (at most 300), at no cost to the capture; pages that keep growing end at 40,000 px and are reported as cut off. Source: extension changelog, section of 24 November 2026, commit c471419."
+    },
+    {
       "date": "2026-11-25",
       "version": "2.65.0",
       "measured_value": "97.5 s → 28.0 s → 19.6 s",

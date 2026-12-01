@@ -20,6 +20,7 @@ Die Zahlen kommen aus den Schnittstellen der Stores, nicht aus dem eigenen
 Repository — massgeblich ist, was Nutzer installieren koennen.
 """
 import argparse
+import versionsstand as VS
 import json
 import re
 import sys
@@ -136,6 +137,7 @@ def bauen():
                      "einer Nutzergeste — Messung: "
                      "https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/"),
         },
+        "mcp": {"endpoint": "https://provinglab.dev/mcp", "server_version": VS.MCP["version"], "tools": VS.MCP["tools"], "as_of": "%d-%02d-%02d" % VS.MCP["stand"], "source": "read from the live server (initialize, tools/list); value kept in versionsstand.py"},
         "notices": hinweise,
     }
 
