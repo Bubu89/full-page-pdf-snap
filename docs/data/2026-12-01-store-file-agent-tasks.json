@@ -1,43 +1,267 @@
 {
   "title": "Full Page PDF Snap: acceptance suites and agent tasks on the file the Firefox store serves, 25-27 November 2026",
   "published": "2026-12-01",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "measured": "2026-11-27",
+  "measured_period": "2026-11-25 to 2026-11-27",
+  "license": "CC BY 4.0",
   "method": "Each store run downloads the signed .xpi from addons.mozilla.org, checks its checksum against the store listing, compares it file by file with the accepted package, then drives Firefox through the project's command-line wrapper on real public pages. One run per version, Windows 11, no window. Machine load was not recorded; durations are single observations, not averages, and are not attributed to the version.",
   "not_shown": "Retailer, marketplace, portal and product names and prices are omitted on purpose. Pages change; each result describes the page as observed at the time of the run.",
   "acceptance_on_built_package": {
-    "columns": ["suite", "2.68.1", "2.70.0", "2.73.0"],
-    "dates": {"2.68.1": "2026-11-26T06:24+01:00", "2.70.0": "2026-11-26T23:21+01:00", "2.73.0": "2026-11-27T17:49+01:00"},
-    "in_firefox_store": {"2.68.1": "from 2026-11-26 (superseded)", "2.70.0": "since 2026-11-26 22:02 UTC, current as of 2026-12-01", "2.73.0": "built and accepted, not uploaded as of 2026-12-01"},
+    "columns": [
+      "suite",
+      "2.68.1",
+      "2.70.0",
+      "2.73.0"
+    ],
+    "dates": {
+      "2.68.1": "2026-11-26T06:24+01:00",
+      "2.70.0": "2026-11-26T23:21+01:00",
+      "2.73.0": "2026-11-27T17:49+01:00"
+    },
+    "in_firefox_store": {
+      "2.68.1": "from 2026-11-26 (superseded)",
+      "2.70.0": "since 2026-11-26 22:02 UTC, current as of 2026-12-01",
+      "2.73.0": "built and accepted, not uploaded as of 2026-12-01"
+    },
     "rows": [
-      ["Firefox, hostile pages and requests", "80/80", "86/86 (first run 59/86, repeat 86/86, cause of the first run not established)", "86/86"],
-      ["Firefox, agent page without any gesture", "10/10", "10/10", "10/10"],
-      ["Firefox, capture by keyboard shortcut", "3/3", "3/3", "3/3"],
-      ["Firefox, command-line wrapper", "43/43", "6/6 reported (counter bug in the test script, not a clean record)", "63/63"],
-      ["Chrome, hostile pages with a real key press", "34/34", "34/34", "34/34"],
-      ["Chrome, key press and status page", "5/5", "5/5", "5/5"],
-      ["Unit tests: new failures / known failures", "0 / 2", "0 / 2", "0 / 2"]
+      [
+        "Firefox, hostile pages and requests",
+        "80/80",
+        "86/86 (first run 59/86, repeat 86/86, cause of the first run not established)",
+        "86/86"
+      ],
+      [
+        "Firefox, agent page without any gesture",
+        "10/10",
+        "10/10",
+        "10/10"
+      ],
+      [
+        "Firefox, capture by keyboard shortcut",
+        "3/3",
+        "3/3",
+        "3/3"
+      ],
+      [
+        "Firefox, command-line wrapper",
+        "43/43",
+        "6/6 reported (counter bug in the test script, not a clean record)",
+        "63/63"
+      ],
+      [
+        "Chrome, hostile pages with a real key press",
+        "34/34",
+        "34/34",
+        "34/34"
+      ],
+      [
+        "Chrome, key press and status page",
+        "5/5",
+        "5/5",
+        "5/5"
+      ],
+      [
+        "Unit tests: new failures / known failures",
+        "0 / 2",
+        "0 / 2",
+        "0 / 2"
+      ]
     ],
     "note_2.68.2": "2.68.2 (26 Nov 22:06): all suites green; Chrome key press and status page 4/5 on the first run, 5/5 on the repeat, reported as unstable."
   },
   "agent_tasks_on_store_file": {
-    "runs": {"2.68.1": "2026-11-26 21:27", "2.68.2": "2026-11-26 22:47", "2.70.0": "2026-11-26 23:11"},
+    "runs": {
+      "2.68.1": "2026-11-26 21:27",
+      "2.68.2": "2026-11-26 22:47",
+      "2.70.0": "2026-11-26 23:11"
+    },
     "tasks": [
-      {"task": "Electronics retailer product page as evidence PDF, decline consent banner", "2.68.1": ["ok", 37.8], "2.68.2": ["failed, exit 1, no result, cause not established", 67.5], "2.70.0": ["ok", 14.7], "detail_2.70.0": "price visible on the page and found in the PDF text layer; banner declined via its necessary-only button"},
-      {"task": "Marketplace product in text mode", "2.68.1": ["ok", 24.0], "2.68.2": ["ok", 66.2], "2.70.0": ["ok", 11.6]},
-      {"task": "Use the site's own search, return the result list", "2.68.1": ["failed: the retailer's bot check, reported as a barrier (exit 5)", 63.9], "2.68.2": ["ok, 12 results", 75.0], "2.70.0": ["ok, 12 results", 20.6]},
-      {"task": "Music shop product as evidence PDF with side files (.json .pdf .ris .txt)", "2.68.1": ["ok", 49.1], "2.68.2": ["ok", 60.1], "2.70.0": ["ok", 15.1]},
-      {"task": "Scholarly article as citable evidence (RIS with title, site search template, no products)", "2.68.1": ["ok", 22.4], "2.68.2": ["ok", 39.1], "2.70.0": ["ok", 8.9]},
-      {"task": "Error page (HTTP 404) reported as error page, exit 6", "2.68.1": ["ok", 13.1], "2.68.2": ["ok", 46.6], "2.70.0": ["ok", 5.0]},
-      {"task": "Login page not captured unless asked, exit 7", "2.68.1": ["ok", 17.2], "2.68.2": ["ok", 47.7], "2.70.0": ["ok", 5.6]},
-      {"task": "News portal with an accept-or-pay consent wall: reported as consent wall, not bypassed, exit 5", "2.68.1": ["ok", 16.3], "2.68.2": ["ok", 62.3], "2.70.0": ["ok", 8.5]},
-      {"task": "Two pages in parallel, text mode", "2.68.1": ["ok", 20.3], "2.68.2": ["ok", 90.1], "2.70.0": ["ok", 6.0]},
-      {"task": "Address in the local network refused, exit 2", "2.68.1": ["ok", 0], "2.68.2": ["ok", 0], "2.70.0": ["ok", 0]},
-      {"task": "Next page without a 'next' link (range bar)", "2.70.0": ["ok, 2 pages, next page taken from the page numbers", 9.0]},
-      {"task": "Load more on an endless list (text mode, more=N)", "2.70.0": ["ok, text grew from 1,492 to 12,181 characters in 6 rounds", 10.7]},
-      {"task": "Keep Firefox open and reuse it (--session)", "2.70.0": ["ok, first call 4.1 s, follow-up call 2.3 s", 2.3]}
+      {
+        "task": "Electronics retailer product page as evidence PDF, decline consent banner",
+        "2.68.1": [
+          "ok",
+          37.8
+        ],
+        "2.68.2": [
+          "failed, exit 1, no result, cause not established",
+          67.5
+        ],
+        "2.70.0": [
+          "ok",
+          14.7
+        ],
+        "detail_2.70.0": "price visible on the page and found in the PDF text layer; banner declined via its necessary-only button"
+      },
+      {
+        "task": "Marketplace product in text mode",
+        "2.68.1": [
+          "ok",
+          24.0
+        ],
+        "2.68.2": [
+          "ok",
+          66.2
+        ],
+        "2.70.0": [
+          "ok",
+          11.6
+        ]
+      },
+      {
+        "task": "Use the site's own search, return the result list",
+        "2.68.1": [
+          "failed: the retailer's bot check, reported as a barrier (exit 5)",
+          63.9
+        ],
+        "2.68.2": [
+          "ok, 12 results",
+          75.0
+        ],
+        "2.70.0": [
+          "ok, 12 results",
+          20.6
+        ]
+      },
+      {
+        "task": "Music shop product as evidence PDF with side files (.json .pdf .ris .txt)",
+        "2.68.1": [
+          "ok",
+          49.1
+        ],
+        "2.68.2": [
+          "ok",
+          60.1
+        ],
+        "2.70.0": [
+          "ok",
+          15.1
+        ]
+      },
+      {
+        "task": "Scholarly article as citable evidence (RIS with title, site search template, no products)",
+        "2.68.1": [
+          "ok",
+          22.4
+        ],
+        "2.68.2": [
+          "ok",
+          39.1
+        ],
+        "2.70.0": [
+          "ok",
+          8.9
+        ]
+      },
+      {
+        "task": "Error page (HTTP 404) reported as error page, exit 6",
+        "2.68.1": [
+          "ok",
+          13.1
+        ],
+        "2.68.2": [
+          "ok",
+          46.6
+        ],
+        "2.70.0": [
+          "ok",
+          5.0
+        ]
+      },
+      {
+        "task": "Login page not captured unless asked, exit 7",
+        "2.68.1": [
+          "ok",
+          17.2
+        ],
+        "2.68.2": [
+          "ok",
+          47.7
+        ],
+        "2.70.0": [
+          "ok",
+          5.6
+        ]
+      },
+      {
+        "task": "News portal with an accept-or-pay consent wall: reported as consent wall, not bypassed, exit 5",
+        "2.68.1": [
+          "ok",
+          16.3
+        ],
+        "2.68.2": [
+          "ok",
+          62.3
+        ],
+        "2.70.0": [
+          "ok",
+          8.5
+        ]
+      },
+      {
+        "task": "Two pages in parallel, text mode",
+        "2.68.1": [
+          "ok",
+          20.3
+        ],
+        "2.68.2": [
+          "ok",
+          90.1
+        ],
+        "2.70.0": [
+          "ok",
+          6.0
+        ]
+      },
+      {
+        "task": "Address in the local network refused, exit 2",
+        "2.68.1": [
+          "ok",
+          0
+        ],
+        "2.68.2": [
+          "ok",
+          0
+        ],
+        "2.70.0": [
+          "ok",
+          0
+        ]
+      },
+      {
+        "task": "Next page without a 'next' link (range bar)",
+        "2.70.0": [
+          "ok, 2 pages, next page taken from the page numbers",
+          9.0
+        ]
+      },
+      {
+        "task": "Load more on an endless list (text mode, more=N)",
+        "2.70.0": [
+          "ok, text grew from 1,492 to 12,181 characters in 6 rounds",
+          10.7
+        ]
+      },
+      {
+        "task": "Keep Firefox open and reuse it (--session)",
+        "2.70.0": [
+          "ok, first call 4.1 s, follow-up call 2.3 s",
+          2.3
+        ]
+      }
     ],
-    "totals": {"2.68.1": "9 of 10", "2.68.2": "9 of 10", "2.70.0": "13 of 13"},
+    "totals": {
+      "2.68.1": "9 of 10",
+      "2.68.2": "9 of 10",
+      "2.70.0": "13 of 13"
+    },
     "file_comparison": "In all three runs the store file matched the accepted package: no differing and no missing file apart from the store's signature files; the store reformats the manifest, its content is identical."
   },
-  "session_smoke_test": {"date": "2026-11-26", "version": "2.70.0", "first_call_s": 11.7, "follow_up_s": 3.5, "note": "one measurement on the local test server, machine load about 4"}
+  "session_smoke_test": {
+    "date": "2026-11-26",
+    "version": "2.70.0",
+    "first_call_s": 11.7,
+    "follow_up_s": 3.5,
+    "note": "one measurement on the local test server, machine load about 4"
+  },
+  "license_url": "https://creativecommons.org/licenses/by/4.0/"
 }
