@@ -1,3 +1,34 @@
+## 2026-12-01 (3) — Website: corrections after an independent re-check (no new build)
+
+Why: a second reviewer found ten statements on the pages published earlier today that the logs or the
+code do not support in that form.
+
+- Notes `nine-mistakes-our-tests-caught` and `from-2-16-to-2-73` (nine languages): 2.68.2 and 2.70.0
+  reached the Firefox store on 26 November (21:41 and 23:02 local time; AMO 20:41Z / 22:02Z) before their
+  full acceptance had ended (reports 22:06 and 23:21); both passed afterwards, 2.70.0 only on the repeat of
+  the hostile suite (59 of 86, then 86 of 86); the store file matched the accepted package. So 2.68.1 was
+  the only release to pass the gate before upload. The sidecar file with the SHA-256 of the PDF file
+  belongs to the non-public wrapper; inside the PDF the time anchor's stamp covers image data and
+  provenance. Agent-page codes made exact (consent_paywall; login page only with guard=1; bot check as a
+  warning, "barrier" in the wrapper; the add-on never clicks "accept"). Time anchor 2.30.0 (5 August) and
+  its permanent activation 2.34.0 (17 August) dated separately. The 2.69.0 functions were first released
+  with 2.70.0. Dated "amended" line in both footers.
+- `/for-agents/` box (nine languages): agent page since 2.61.0 (24 November), store version 2.70.0 since
+  26 November.
+- Home page: "one automatic network request of its own (two more only on your explicit action)" in nine
+  languages; the "without a store" link now points to the 2.16.0 file (the 2.27.0 release holds only zip
+  files) and says so.
+- `/tools/full-page-pdf-snap/`: one request per capture to the drand network named in the no-data-collection
+  block, repository state (2.44.0) stated; Firefox one pass since 2.52.0, Chrome by scrolling; permissions
+  per browser (Chrome: contextMenus, offscreen, clipboardWrite optional) in table, FAQ and JSON-LD;
+  "without a store" = older 2.16.0.
+- `/privacy.html`: "behind Cloudflare DNS / no third-party scripts" replaced by delivery through Cloudflare's
+  proxy, which processes every request and can insert its own scripts (none found in the home page HTML on
+  1 December).
+- Repository files `CHANGELOG.md` and `PLAN_REICHWEITE_2026-08-17.md`: AMO account numbers, a display name
+  and vault entry names made neutral ("another account"). The git history still contains the old wording;
+  rewriting it needs the owner's approval and was not done.
+
 ## 2026-12-01 (2) — Website: privacy policy and version lines brought in line with the code, version history as a note (no new build)
 
 Why: a review of the store listing against this site (1 December) found statements the code does not
@@ -4479,7 +4510,7 @@ Score dadurch 8/15 (Ausgangslage am Morgen: 4/15, Punktwert 29 → 57).
 
 **Ebenfalls gemessen:** Die AMO-Homepage-Angabe zeigt auf
 `bubu89.github.io/full-page-pdf-snap/` statt auf provinglab.dev. Der
-AMO-JWT im Vault gehoert zu einem anderen Konto (Projekt SentinelX) und
+AMO-JWT im Vault gehoert zu einem anderen Konto und
 bekommt beim Schreiben HTTP 403 — die Korrektur muss im Developer Hub
 erfolgen.
 
@@ -5271,8 +5302,8 @@ das Werkzeug nicht. Soll: `download-management` statt
 `photos-music-videos`, `scholar` statt `security` (gültiger AMO-Tag,
 759 Add-ons, wird von den Zotero-Erweiterungen benutzt).
 
-**Blockiert:** Der einzige funktionierende AMO-Schlüssel gehört Konto
-19887469 „Chris Yo", Eigentümer des Add-ons ist 20041617 „Silence".
+**Blockiert:** Der einzige funktionierende AMO-Schlüssel gehört einem
+anderen Konto als dem Eigentümerkonto des Add-ons.
 Zerstörungsfrei über `/accounts/profile/` geprüft, ohne Schreibversuch.
 
 `tools/amo-listing-setzen.py` ist fertig: Trockenlauf zeigt den Diff,
@@ -5299,8 +5330,8 @@ verwirft jeden User-Agent, der weder KI-Bot noch Suchmaschine ist. Von
 | Kategorien | bookmarks, privacy-security, **photos-music-videos** | bookmarks, privacy-security, **download-management** |
 | Tags | download, privacy, **security** | download, privacy, **scholar** |
 
-Der Schlüssel des Eigentümerkontos (20041617 „Silence") kam vom Nutzer und
-liegt im Vault unter „Full Page PDF Snap — AMO JWT (Silence)".
+Der Schlüssel des Eigentümerkontos kam vom Nutzer und
+liegt im Vault.
 
 **Eine Falle dabei:** Die öffentliche AMO-API zeigte nach dem Schreiben noch
 den alten Stand — sie liefert gecacht aus. Wer nur dort nachsieht, hält den

@@ -214,8 +214,12 @@
 <p>The policy above covers the <em>browser extension</em>. This website
 (provinglab.dev) is a separate matter and is described here for completeness.</p>
 <ul>
-<li>The site is static, hosted on GitHub Pages behind Cloudflare DNS. It sets no
-cookies, embeds no third-party scripts, no analytics library and no advertising.</li>
+<li>The site is static, hosted on GitHub Pages and delivered through Cloudflare’s
+proxy: Cloudflare processes every request and, depending on its settings, can insert
+scripts of its own (e-mail protection, bot detection under <code>/cdn-cgi/</code>). The
+pages themselves embed no third-party scripts, no analytics library and no advertising
+and set no cookies; in the HTML of the home page no Cloudflare script was found on
+1 December 2026, but what Cloudflare adds is its decision, not ours.</li>
 <li>Like every web server, the hosting provider records access data (IP address,
 time, requested page, user agent) for delivery and abuse prevention. We do not
 combine these with anything and cannot identify individual visitors.</li>

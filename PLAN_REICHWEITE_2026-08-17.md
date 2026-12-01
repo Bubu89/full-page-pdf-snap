@@ -161,7 +161,7 @@ Block `frozenSnapshot` verschieben, damit niemand sie für aktuell hält.
 | Nr. | Stand |
 |---|---|
 | **M7** Datenstände trennen | **erledigt und live** — `readMeFirst`, `live`, `frozenSnapshot` getrennt, Alter des Schnappschusses wird berechnet |
-| **M1** AMO-Felder | **erledigt und live** — `download-management` statt `photos-music-videos`, Tag `scholar` statt `security`. Schlüssel des Eigentümerkontos 20041617 kam vom Nutzer, liegt im Vault |
+| **M1** AMO-Felder | **erledigt und live** — `download-management` statt `photos-music-videos`, Tag `scholar` statt `security`. Schlüssel des Eigentümerkontos kam vom Nutzer, liegt im Vault |
 | **M6** Client-Zähler | **erledigt und live** — zählt `clientInfo.name` je Tag, Ausgabe unter `live.clients` |
 
 ### Erste Erkenntnis aus M6 (nach 15 Minuten)
