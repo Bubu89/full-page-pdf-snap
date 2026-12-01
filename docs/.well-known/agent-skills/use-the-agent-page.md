@@ -19,6 +19,10 @@ with the next source release. The Firefox store has carried
 2.70.0 since 26 November 2026; the Chrome store may carry an earlier version -
 check the version on the store page.
 
+Test record (1 December 2026): all suites by version with predecessor values,
+13 agent tasks on the store file 2.70.0 (13 of 13; the two runs before 9 of 10)
+and the failures: https://provinglab.dev/notes/nine-mistakes-our-tests-caught/
+
 **Where to get it:** this site does not host the extension file. The current
 version is on Firefox Add-ons, and that is where to install it from:
 <https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/>

@@ -1,3 +1,34 @@
+## 2026-12-01 — Website: test record for 2.66 to 2.73 as a note in nine languages (no new build)
+
+Why: the agent functions added since 2.66.0 were described on the Firefox page for agents, but the test
+record behind them — what the suites caught, how a release is accepted now, what the store file does on
+real pages — existed only as an internal draft (written 26 November, reviewed twice for legal risk).
+
+What:
+- New note `docs/notes/nine-mistakes-our-tests-caught/` in all nine languages (texts in
+  `texte_artikel_agentenfakten.py`, page from `build-agentenfakten-post.py`): the nine errors, the outside
+  test, our own wrong order with 2.66.0, the release gate since 2.68.0, the suites for 2.68.1
+  (kept as predecessor values), 2.70.0 (store) and 2.73.0 (built, not uploaded), thirteen agent tasks on
+  the store files 2.68.1, 2.68.2 and 2.70.0 (9/10, 9/10, 13/13) with both failures, and what the timings
+  do and do not show. A box tells an agent what to read and that the command-line wrapper is not public.
+  Translations other than English and German are machine-assisted and marked as such.
+- Raw data `docs/data/2026-12-01-store-file-agent-tasks.json` (CC BY 4.0), retailer names and prices omitted.
+- Listed in notes, home page, German overview, feed, sitemap, llms.txt and llms-full.txt; a box on
+  `/for-agents/` in nine languages links the Firefox page for agents, the agent-page guide and the record.
+- `/firefox-for-agents/`: the open statement "the suite is being rerun" gets a dated addendum (counter
+  fixed in 2.71.0, 63 of 63 on the 2.73.0 build); the earlier sentence stays as written.
+- `/tools/full-page-pdf-snap/`: direct download and softwareVersion moved from 2.56.0 to the store's
+  2.70.0, plus one line on the agent functions; `use-the-agent-page.md` links the record, its sha256 in the
+  skill index updated.
+
+Not done, on purpose: no entry under Measurements (that category promises commands to repeat each
+measurement, and the wrapper used here is not public yet); no new how-to or recipe (no new measured
+material for them); no user or visitor figures.
+
+Checks before publishing: `rechtscheck.py` 0 errors (one finding on "not bypassed" fixed by rewording),
+private-data scan over the full diff and new files without hits, nine-language check in a real browser
+(exactly one visible block per language, title present, all internal links 200).
+
 ## 2026-11-09 — provinglab.dev: Fehler 526 (Betrieb, nur Doku)
 
 Anlass: Search Console „Serverfehler (5xx)“. Ursache: Das GitHub-Pages-Zertifikat
