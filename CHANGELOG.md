@@ -1,3 +1,23 @@
+## 2026-12-01 (4) — Website: remaining outdated statements aligned with the code (nine languages, no new build)
+
+Why: the tool page and others still said "runs entirely on the device", "no data collection", "nothing cut
+off", "One click captures the entire page" and "0 network requests" — statements the store version 2.70.0
+does not support (a public time anchor is fetched with every capture and the service sees IP address and
+time; pages that keep growing end at 40,000 px and are reported as cut off since 2.63.0; the capture is
+started from the toolbar icon "Capture whole page", the right-click menu or Alt+Shift+Y).
+
+- Home page (nine languages): description sentence and the third key figure ("Page not uploaded" instead
+  of "Stays on your device").
+- `/tools/` (nine languages) and `/tools/full-page-pdf-snap/`: "no analytics, no upload of the page" plus the
+  one time-anchor request, the 40,000 px limit, the capture caption, the page-limit row and FAQ, the
+  "without a store" card (a signed file, but the older 2.16.0), and one sentence on agent mode (capture
+  without a click through the agent page, only in your own profile or with the profile owner's consent).
+- `/privacy.html` keywords, `llms.txt`, `llms-full.txt`, and the repository `README.md` (public repository
+  state 2.44.0 versus the store's 2.52.0 permission, time anchor named, optional requests named).
+- Left as they are: "One click" for installing from the store listing (Firefox then shows its installation
+  dialog) and "One click" in the install-without-a-click measurement.
+- Scan: 0 hits of the old phrases in all nine languages on `docs/` and `README.md`.
+
 ## 2026-12-01 (3) — Website: corrections after an independent re-check (no new build)
 
 Why: a second reviewer found ten statements on the pages published earlier today that the logs or the

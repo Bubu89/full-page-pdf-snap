@@ -51,7 +51,7 @@
     "Auto-scroll for lazy-loading pages",
     "Resolution scaling from 1.0x to 2.0x",
     "Runs on Firefox for Android",
-    "One network request of its own (a time anchor), no account, no data collection",
+    "One network request of its own (a time anchor), no account, no analytics",
     "Chrome: activeTab permission only. Firefox (since 2.52.0): all-websites access requested at installation, used only during a capture"
   ]
 }
@@ -237,7 +237,7 @@
     </div>
 
     <p class="meta">
-      <span>Firefox 109+</span>·<span>Android 127+</span>·<span>MIT</span>·<span data-lang="en" class="on" lang="en">No data collection</span><span data-lang="de" lang="de">Keine Datenerhebung</span>
+      <span>Firefox 109+</span>·<span>Android 127+</span>·<span>MIT</span>·<span data-lang="en" class="on" lang="en">No analytics</span><span data-lang="de" lang="de">Keine Analyse</span>
     </p>
   </div>
 </header>
@@ -261,7 +261,7 @@
         </div>
         <div class="card">
           <h3>Firefox — without any store</h3>
-          <p>One click as well — the same signed file, served from the project's own release page. Firefox verifies Mozilla's signature rather than the origin, so the install dialog opens exactly as it does above. No account anywhere, no store involved.</p>
+          <p>One click as well — a file signed by Mozilla, served from the project's own release page (the older version 2.16.0). Firefox verifies Mozilla's signature rather than the origin, so the install dialog opens exactly as it does above. No account anywhere, no store involved.</p>
           <p style="margin:14px 0 6px"><a class="btn btn-ghost" href="https://github.com/Bubu89/full-page-pdf-snap/releases/download/v2.16.0/full-page-pdf-snap-2.16.0.xpi">Install without a store</a></p>
           <p style="font-size:.85rem">Trade-off: this is the older version 2.16.0 from the GitHub release, signed by Mozilla. Installed this way it does not update itself and lacks everything added since 2.16.0, including the time anchor and the agent page. The current version is in the Firefox store.</p>
         </div>
@@ -292,7 +292,7 @@
         </div>
         <div class="card">
           <h3>Firefox — ganz ohne Store</h3>
-          <p>Ebenfalls ein Klick — dieselbe signierte Datei, ausgeliefert über die Release-Seite des Projekts. Firefox prüft Mozillas Signatur, nicht die Herkunft; der Installationsdialog öffnet sich genau wie oben. Kein Konto, kein Store dazwischen.</p>
+          <p>Ebenfalls ein Klick — eine von Mozilla signierte Datei, ausgeliefert über die Release-Seite des Projekts (die ältere Fassung 2.16.0). Firefox prüft Mozillas Signatur, nicht die Herkunft; der Installationsdialog öffnet sich genau wie oben. Kein Konto, kein Store dazwischen.</p>
           <p style="margin:14px 0 6px"><a class="btn btn-ghost" href="https://github.com/Bubu89/full-page-pdf-snap/releases/download/v2.16.0/full-page-pdf-snap-2.16.0.xpi">Ohne Store installieren</a></p>
           <p style="font-size:.85rem">Der Preis dafür: Das ist die ältere Fassung 2.16.0 aus dem GitHub-Release, von Mozilla signiert. So installiert, aktualisiert sie sich nicht selbst und hat nichts von dem, was seit 2.16.0 dazukam, auch keinen Zeitanker und keine Agenten-Seite. Die aktuelle Fassung liegt im Firefox-Store.</p>
         </div>
@@ -329,7 +329,7 @@
     <div class="shots">
   <button class="shot" onclick="zeig(1)" aria-label="Enlarge: Toolbar popup with the capture button">
     <img src="../../screenshots/01_capture_en_klein.webp" alt="Toolbar popup with the capture button" width="480" height="300" loading="lazy" decoding="async">
-    <figcaption><span data-lang="en" class="on" lang="en">One click captures the entire page — toolbar button, right-click menu or Alt+Shift+Y</span><span data-lang="de" lang="de">Ein Klick erfasst die ganze Seite — Toolbar-Button, Rechtsklick-Menü oder Alt+Shift+Y</span></figcaption>
+    <figcaption><span data-lang="en" class="on" lang="en">Click the toolbar icon and choose “Capture whole page” — or use the right-click menu or Alt+Shift+Y</span><span data-lang="de" lang="de">Symbol in der Werkzeugleiste anklicken und „Ganze Seite aufnehmen“ wählen — oder Rechtsklick-Menü oder Alt+Shift+Y</span></figcaption>
   </button>
   <button class="shot" onclick="zeig(2)" aria-label="Enlarge: Settings page">
     <img src="../../screenshots/02_settings_en_klein.webp" alt="Settings page" width="480" height="300" loading="lazy" decoding="async">
@@ -356,7 +356,7 @@
 </dialog>
 <script>
 const SHOTS=[null,
- ["../../screenshots/01_capture_en.png","One click captures the entire page"],
+ ["../../screenshots/01_capture_en.png","Capture whole page: toolbar icon, right-click menu or Alt+Shift+Y"],
  ["../../screenshots/02_settings_en.png","Settings: filename, quality, timing"],
  ["../../screenshots/03_output_en.png","Output and resolution settings"],
  ["../../screenshots/04_nocost_en.png","No account, no upload, no telemetry"],
@@ -407,8 +407,8 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
   <div class="wrap">
     <div class="privacy">
       <div data-lang="en" class="on" lang="en">
-        <h2>No data collection — by design</h2>
-        <p class="sub" style="margin-bottom:0">This extension contains no technical function to collect, store or transmit usage data. Every step — scrolling, screenshots, PDF generation, saving — happens locally in the browser. One network request is made per capture: the time anchor fetches a public random value from the drand network, which sees your IP address and the time; nothing about the page is sent. The public source repository currently shows an older state (2.44.0) than the store version (2.70.0).</p>
+        <h2>No analytics, no upload of the page — by design</h2>
+        <p class="sub" style="margin-bottom:0">This extension contains no technical function to collect, store or transmit usage data. Every step — scrolling, screenshots, PDF generation, saving — happens locally in the browser. One network request is made per capture: the time anchor fetches a public random value from the drand network, which sees your IP address and the time; nothing about the page is sent. The public source repository currently shows an older state (2.44.0) than the store version (2.70.0). Agent mode (Firefox): a page address passed to the extension’s agent page is captured without a click or key press — use it only in your own browser profile or with the consent of the person the profile belongs to.</p>
         <ul>
           <li>The developer never learns which pages you capture</li>
           <li>No screenshots or PDF files ever leave your device</li>
@@ -418,8 +418,8 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
         </ul>
       </div>
       <div data-lang="de" lang="de">
-        <h2>Keine Datenerhebung — technisch bedingt</h2>
-        <p class="sub" style="margin-bottom:0">Die Erweiterung enthält keine technische Funktion zur Erhebung, Speicherung oder Übertragung von Nutzungsdaten. Jeder Schritt — Scrollen, Screenshots, PDF-Erzeugung, Speichern — passiert lokal im Browser. Je Aufnahme gibt es eine Netzwerkanfrage: Der Zeitanker holt einen öffentlichen Zufallswert vom drand-Netz, das IP-Adresse und Uhrzeit sieht; von der Seite wird nichts gesendet. Das öffentliche Quell-Repository zeigt derzeit einen älteren Stand (2.44.0) als die Store-Fassung (2.70.0).</p>
+        <h2>Keine Analyse, kein Upload der Seite — technisch bedingt</h2>
+        <p class="sub" style="margin-bottom:0">Die Erweiterung enthält keine technische Funktion zur Erhebung, Speicherung oder Übertragung von Nutzungsdaten. Jeder Schritt — Scrollen, Screenshots, PDF-Erzeugung, Speichern — passiert lokal im Browser. Je Aufnahme gibt es eine Netzwerkanfrage: Der Zeitanker holt einen öffentlichen Zufallswert vom drand-Netz, das IP-Adresse und Uhrzeit sieht; von der Seite wird nichts gesendet. Das öffentliche Quell-Repository zeigt derzeit einen älteren Stand (2.44.0) als die Store-Fassung (2.70.0). Agentenmodus (Firefox): Eine Seitenadresse, die der Agenten-Seite der Erweiterung übergeben wird, wird ohne Klick oder Tastendruck aufgenommen — nur im eigenen Browserprofil oder mit Zustimmung der Person verwenden, der das Profil gehört.</p>
         <ul>
           <li>Der Anbieter erfährt nie, welche Seiten du erfasst</li>
           <li>Keine Screenshots und keine PDF-Dateien verlassen dein Gerät</li>
@@ -541,7 +541,7 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
         <tr><td>Ads</td><td>None — not in the popup, not in the settings, not in the PDF.</td></tr>
         <tr><td>Account</td><td>Not required. No email address, no sign-up.</td></tr>
         <tr><td>Watermark</td><td>None, at any resolution.</td></tr>
-        <tr><td>Page limit</td><td>None. No daily quota.</td></tr>
+        <tr><td>Page limit</td><td>No quota. Pages that keep growing end at 40,000 px and are reported as cut off.</td></tr>
         <tr><td>Upload</td><td>None. Processing happens in the browser.</td></tr>
         <tr><td>Permissions</td><td>Firefox: <code>activeTab, downloads, downloads.open, storage, menus, notifications, scripting, clipboardWrite</code>. Chrome: <code>activeTab, downloads, downloads.open, storage, contextMenus, notifications, scripting, offscreen</code>, plus <code>clipboardWrite</code> only as an optional permission; no host permissions. On Firefox, since version 2.52.0, additionally <code>&lt;all_urls&gt;</code>, requested at installation — required for Firefox's one-pass whole-page capture, used only while a capture runs. Details on the <a href="../../privacy.html">privacy policy</a>.</td></tr>
         <tr><td>Languages</td><td>Nine: English, German, Spanish, French, Italian, Portuguese (BR), Russian, Japanese, Chinese (Simplified).</td></tr>
@@ -557,7 +557,7 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
         <tr><td>Werbung</td><td>Keine — nicht im Popup, nicht in den Einstellungen, nicht im PDF.</td></tr>
         <tr><td>Konto</td><td>Nicht erforderlich. Keine E-Mail-Adresse, keine Registrierung.</td></tr>
         <tr><td>Wasserzeichen</td><td>Keines, bei keiner Auflösung.</td></tr>
-        <tr><td>Seitenlimit</td><td>Keines. Kein Tageskontingent.</td></tr>
+        <tr><td>Seitenlimit</td><td>Kein Kontingent. Seiten, die weiterwachsen, enden bei 40.000 px und werden als abgeschnitten gemeldet.</td></tr>
         <tr><td>Upload</td><td>Keiner. Die Verarbeitung findet im Browser statt.</td></tr>
         <tr><td>Berechtigungen</td><td>Firefox: <code>activeTab, downloads, downloads.open, storage, menus, notifications, scripting, clipboardWrite</code>. Chrome: <code>activeTab, downloads, downloads.open, storage, contextMenus, notifications, scripting, offscreen</code>, dazu <code>clipboardWrite</code> nur als optionale Berechtigung; keine Host-Berechtigungen. Auf Firefox seit Version 2.52.0 zusätzlich <code>&lt;all_urls&gt;</code>, angefragt bei der Installation — nötig für die Einmal-Erfassung der ganzen Seite in Firefox, genutzt nur während einer laufenden Aufnahme. Details in der <a href="../../privacy.html">Datenschutzerklärung</a>.</td></tr>
         <tr><td>Sprachen</td><td>Neun: Deutsch, Englisch, Spanisch, Französisch, Italienisch, Portugiesisch (BR), Russisch, Japanisch, Chinesisch (vereinfacht).</td></tr>
@@ -771,7 +771,7 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
   <div data-lang="en" class="on" lang="en">
 <details><summary>How do I download an entire webpage as a PDF?</summary><p>Install the extension, open the page you want, and start a capture — toolbar icon, <code>Alt+Shift+Y</code>, or the right-click menu. On Firefox (since version 2.52.0) the whole page is captured in one pass; on Chrome it scrolls the page from top to bottom and stitches the viewports together. One PDF is written to your download folder. Nothing is uploaded on the way. <a href="#install">Download for Firefox</a> — desktop and Android, or, as the older version 2.16.0 without updates, as a signed file without any store.</p></details>
   <details><summary>Can I download a long page seamlessly, without page breaks?</summary><p>Yes — that is the default. Single-page output puts the complete scrolling page on one continuous sheet, with no visible seams between the segments and no page break cutting through a table or a transaction row. Multi-page output stays available for printing, where A4 slices are what you actually want.</p></details>
-  <details><summary>Is it really free, or is there a paid tier later?</summary><p>Free, with no paid tier. No ads, no account, no watermark, no page limit, no expiring trial. It is published under the MIT licence, so the source stays available regardless of what happens to the project.</p></details>
+  <details><summary>Is it really free, or is there a paid tier later?</summary><p>Free, with no paid tier. No ads, no account, no watermark, no quota (pages that keep growing end at 40,000 px), no expiring trial. It is published under the MIT licence, so the source stays available regardless of what happens to the project.</p></details>
   <details><summary>Does the page get uploaded to a server?</summary><p>No. Capture and PDF assembly happen in the browser — nothing of the page is uploaded. The extension makes one network request of its own with every capture: before saving, a time anchor fetches a public random value from the drand network so the capture time can be verified afterwards; nothing about you or the page is sent. It is always on since version 2.34.0 — the settings have no switch for it. Only if you switch on “Also download the publisher’s original file” (off by default) does it also download the full-text file the page itself declares. On Chrome the extension holds no host permissions; on Firefox, since version 2.52.0, it holds <code>&lt;all_urls&gt;</code>, requested at installation, but its code still only reads the tab you are capturing, while you are capturing it — or, on the agent page, the address it was given. You can verify this yourself: about:debugging → Inspect → Network, then run a capture and watch what appears — the drand request, and nothing carrying your page's content. The one address in the interface itself is the store's review page, and it opens only if you tap the rating notice — your action, in your browser, like any other link.</p></details>
   <details><summary>Does it work on a phone?</summary><p>Yes, on Firefox for Android 127 and later. Tap the icon and wait for the completion notification — nothing interrupts you while it runs. Tapping the notification opens the result page: a preview of the whole capture, with a download button and a share button side by side for passing the PDF to mail, a messenger or cloud storage. In Firefox the sharing step goes through the system app chooser, because Firefox does not yet hand files to the share sheet directly. The file is in the download folder either way.</p></details>
   <details><summary>Which permissions does it request, and why?</summary><p>Firefox: activeTab, downloads, downloads.open, storage, menus, notifications, scripting and clipboardWrite. Chrome: activeTab, downloads, downloads.open, storage, contextMenus, notifications, scripting and offscreen, with clipboardWrite only as an optional permission. On Chrome, no host permissions: it can read a page only while you start a capture on it. On Firefox, since version 2.52.0, additionally <code>&lt;all_urls&gt;</code>, requested at installation — Firefox only exposes one-pass whole-page capture to extensions holding that permission. The extension's code still only reads the tab you are capturing, and only while you are capturing it; you can switch the permission off again in Firefox's extension settings.</p></details>
@@ -780,7 +780,7 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
 <div data-lang="de" class="faqde" lang="de">
   <details><summary>Wie lade ich eine ganze Webseite als PDF herunter?</summary><p>Erweiterung installieren, die gewünschte Seite öffnen, Aufnahme starten — über das Symbol in der Leiste, mit <code>Alt+Shift+Y</code> oder über das Kontextmenü. In Firefox (seit Version 2.52.0) wird die ganze Seite in einem Durchgang aufgenommen; in Chrome scrollt sie die Seite von oben bis unten und fügt die Ansichten zusammen. Ein PDF landet im Download-Ordner. Unterwegs wird nichts hochgeladen. <a href="#install">Für Firefox herunterladen</a> — Desktop und Android, oder, als ältere Fassung 2.16.0 ohne Updates, als signierte Datei ganz ohne Store.</p></details>
   <details><summary>Lässt sich eine lange Seite nahtlos, ohne Seitenumbrüche herunterladen?</summary><p>Ja, das ist die Voreinstellung. Die Single-Page-Ausgabe legt die komplette scrollbare Seite auf ein einziges durchgehendes Blatt — ohne sichtbare Kanten zwischen den Abschnitten und ohne Seitenumbruch mitten durch eine Tabelle oder eine Transaktionszeile. Die mehrseitige Ausgabe bleibt für den Druck erhalten, wo A4-Abschnitte genau das Richtige sind.</p></details>
-  <details><summary>Ist es wirklich kostenlos, oder kommt später eine Bezahlstufe?</summary><p>Kostenlos, ohne Bezahlstufe. Keine Werbung, kein Konto, kein Wasserzeichen, kein Seitenlimit, keine ablaufende Testphase. Veröffentlicht unter der MIT-Lizenz — der Quellcode bleibt verfügbar, unabhängig davon, was mit dem Projekt geschieht.</p></details>
+  <details><summary>Ist es wirklich kostenlos, oder kommt später eine Bezahlstufe?</summary><p>Kostenlos, ohne Bezahlstufe. Keine Werbung, kein Konto, kein Wasserzeichen, kein Kontingent (Seiten, die weiterwachsen, enden bei 40.000 px), keine ablaufende Testphase. Veröffentlicht unter der MIT-Lizenz — der Quellcode bleibt verfügbar, unabhängig davon, was mit dem Projekt geschieht.</p></details>
   <details><summary>Wird die Seite auf einen Server hochgeladen?</summary><p>Nein. Aufnahme und PDF-Erzeugung finden im Browser statt — nichts von der Seite wird hochgeladen. Die Erweiterung stellt bei jeder Aufnahme eine eigene Netzwerkanfrage: Vor dem Speichern holt ein Zeitanker einen öffentlichen Zufallswert vom drand-Netz, damit der Aufnahmezeitpunkt später nachweisbar ist; übermittelt wird nichts von Ihnen oder der Seite. Seit Version 2.34.0 ist das immer an – die Einstellungen haben dafür keinen Schalter. Nur wenn Sie „Originaldatei des Verlags mit herunterladen“ einschalten (standardmäßig aus), lädt sie zusätzlich die Volltext-Datei, die die Seite selbst angibt. Auf Chrome hält die Erweiterung keine Host-Berechtigungen; auf Firefox seit Version 2.52.0 <code>&lt;all_urls&gt;</code>, angefragt bei der Installation — ihr Code liest aber weiterhin nur den Tab, den Sie gerade aufnehmen, und nur während Sie ihn aufnehmen – oder, auf der Agenten-Seite, die ihr übergebene Adresse. Sie können es selbst prüfen: about:debugging → Untersuchen → Netzwerkanalyse, dann eine Aufnahme starten und beobachten, was erscheint — die drand-Anfrage, und nichts mit Inhalt Ihrer Seite. Die einzige Adresse in der Oberfläche selbst ist die Bewertungsseite des Stores, und sie öffnet sich nur, wenn Sie den Bewertungshinweis antippen — auf Ihre Aktion, in Ihrem Browser, wie jeder andere Link.</p></details>
   <details><summary>Funktioniert es am Telefon?</summary><p>Ja, auf Firefox für Android ab Version 127. Symbol antippen und die Fertig-Meldung abwarten — währenddessen unterbricht nichts. Ein Tippen auf die Meldung öffnet die Ergebnisseite: eine Vorschau der gesamten Aufnahme, darüber nebeneinander ein Knopf zum Herunterladen und einer zum Weiterleiten an Mail, Messenger oder Cloud-Speicher. In Firefox läuft das Weiterleiten über die App-Auswahl des Systems, weil Firefox Dateien noch nicht direkt an das Teilen-Menü übergibt. Im Download-Ordner liegt die Datei ohnehin.</p></details>
   <details><summary>Welche Berechtigungen verlangt es, und wofür?</summary><p>Firefox: activeTab, downloads, downloads.open, storage, menus, notifications, scripting und clipboardWrite. Chrome: activeTab, downloads, downloads.open, storage, contextMenus, notifications, scripting und offscreen, clipboardWrite nur als optionale Berechtigung. Auf Chrome keine Host-Berechtigungen: Die Erweiterung kann eine Seite nur lesen, während Sie dort eine Aufnahme starten. Auf Firefox seit Version 2.52.0 zusätzlich <code>&lt;all_urls&gt;</code>, angefragt bei der Installation — Firefox gibt die Einmal-Erfassung der ganzen Seite nur Erweiterungen mit dieser Berechtigung frei. Der Code der Erweiterung liest weiterhin nur den Tab, den Sie gerade aufnehmen, und nur während der Aufnahme; Sie können die Berechtigung in den Firefox-Erweiterungseinstellungen wieder abschalten.</p></details>
@@ -815,7 +815,7 @@ function zeig(n){const [s,c]=SHOTS[n];lbimg.src=s;lbimg.alt=c;lbcap.textContent=
    "name": "Is it really free, or is there a paid tier later?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Free, with no paid tier. No ads, no account, no watermark, no page limit, no expiring trial. It is published under the MIT licence, so the source stays available regardless of what happens to the project."
+    "text": "Free, with no paid tier. No ads, no account, no watermark, no quota (pages that keep growing end at 40,000 px), no expiring trial. It is published under the MIT licence, so the source stays available regardless of what happens to the project."
    }
   },
   {

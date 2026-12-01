@@ -1,11 +1,9 @@
 # Full Page PDF Snap — save a webpage as PDF, on desktop and Android
 
 Save any web page as one continuous high-resolution PDF. Auto-scrolls the whole
-page — no cropping, no print dialog, no upload. Runs entirely on your device:
-no account, no data collection, no server. Free and MIT licensed.
+page — no cropping, no print dialog, no upload. Captures and builds the PDF on your device: the page is not uploaded, no account, no analytics, no server of the author; each capture fetches a public time anchor from the drand network, which sees your IP address and the time. Free and MIT licensed.
 
-*Webseite als PDF speichern — die ganze Seite, komplett lokal, ohne Konto und
-ohne Upload. Läuft auch auf Firefox für Android.*
+*Webseite als PDF speichern — die ganze Seite, Aufnahme und PDF auf dem Gerät, ohne Konto, ohne Upload der Seite (je Aufnahme ein öffentlicher Zeitanker vom drand-Netz). Läuft auch auf Firefox für Android.*
 
 [![Firefox Add-ons](https://img.shields.io/amo/v/full_page_pdf_snap_webpagesave?label=Firefox%20Add-ons&color=orange)](https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/)
 [![Users](https://img.shields.io/amo/users/full_page_pdf_snap_webpagesave?label=users)](https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/)
@@ -47,7 +45,7 @@ and the commands to reproduce them:
 
 ## What it does
 
-Full Page PDF Snap scrolls the page from top to bottom, captures every viewport, and stitches all segments into one seamless PDF — entirely on your device.
+Full Page PDF Snap scrolls the page from top to bottom, captures every viewport, and stitches all segments into one seamless PDF — built on your device.
 
 - **Full-page capture** — the complete scrollable page, not just the visible part
 - **Or the visible area only** — a second button in the popup, same PDF and same details
@@ -80,13 +78,13 @@ The extension has **no technical capability to collect data**. All processing �
 - No analytics library, no telemetry, no error reporting
 - The author never learns which pages you capture
 - Citation details are read from the page already open — no citation service is queried
-- The one optional network request, downloading the publisher's original file, is **off by
-  default** and goes only to the site you are capturing ([details](PRIVACY.md#network-activity))
+- Every capture fetches a public time anchor from the drand network (since 2.30.0, always on since 2.34.0); it sees your IP address and the time, nothing about the page ([details](PRIVACY.md#network-activity))
+- Optional, only on your action: downloading the publisher's original file (off by default) goes to the site you are capturing
 
 ### It cannot see the pages you browse
 
 Most extensions in this category request `<all_urls>` — permanent read access to
-every site you visit. This one does not. The full permission list from
+every site you visit. This repository state (2.44.0) does not; the Firefox store version asks for it at installation since 2.52.0, because Firefox offers one-pass whole-page capture only with it, and reads a page only while a capture runs. The full permission list from
 [`manifest.json`](manifest.json):
 
 | Permission | What it allows |
@@ -104,8 +102,7 @@ No `host_permissions`, no `content_scripts` entry, and
 install dialog that nothing is collected.
 
 The single `fetch()` in the source reads a `data:` URL to turn the finished PDF
-into a blob ([`background.js`](background.js), `dataUrlToBlob`). It is not a
-network call; there is no other one anywhere in the code.
+into a blob ([`background.js`](background.js), `dataUrlToBlob`). It is not a network call. The network requests are the time anchor above and the optional download of the publisher's original file.
 
 The full source is in this repository under the MIT license, so you can verify all of the above.
 
@@ -235,11 +232,11 @@ Speichert eine komplette Webseite als hochauflösendes PDF. Auto-Scroll erfasst 
 
 ## Datenschutz
 
-Die Erweiterung enthält **technisch keine Funktion zur Datenerhebung**. Die gesamte Verarbeitung findet lokal im Firefox-Prozess statt: kein Server des Autors wird kontaktiert, keine Analytics, keine Telemetrie. Der Autor erfährt zu keinem Zeitpunkt, welche Seiten erfasst werden. Der Quellcode liegt vollständig in diesem Repository (MIT-Lizenz) und ist überprüfbar.
+Die Erweiterung enthält **technisch keine Funktion zur Datenerhebung**. Die gesamte Verarbeitung findet lokal im Firefox-Prozess statt: kein Server des Autors wird kontaktiert, keine Analytics, keine Telemetrie. Der Autor erfährt zu keinem Zeitpunkt, welche Seiten erfasst werden. Je Aufnahme holt ein Zeitanker einen öffentlichen Zufallswert vom drand-Netz, das IP-Adresse und Uhrzeit sieht (seit 2.34.0 immer an). Der Quellcode liegt vollständig in diesem Repository (MIT-Lizenz) und ist überprüfbar.
 
 Vor allem aber: Die Erweiterung **sieht die Seiten nicht, die Sie besuchen**. Die
 meisten Erweiterungen dieser Kategorie verlangen `<all_urls>` — dauerhaften
-Lesezugriff auf jede Website. Diese nicht. Sie kommt mit `activeTab` aus, also
+Lesezugriff auf jede Website. Dieser Repository-Stand (2.44.0) nicht; die Firefox-Store-Fassung fragt ihn seit 2.52.0 bei der Installation ab (nötig für die Einmal-Erfassung der ganzen Seite) und liest nur während einer Aufnahme. Dieser Stand kommt mit `activeTab` aus, also
 Zugriff auf genau den einen Tab, und das nur in dem Moment, in dem Sie dort eine
 Aufnahme starten. Keine `host_permissions`, kein `content_scripts`-Eintrag. Die
 vollständige Liste steht oben im englischen Teil und in
