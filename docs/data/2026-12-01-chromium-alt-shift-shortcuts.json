@@ -1,0 +1,83 @@
+{
+  "title": "Which Alt+Shift+letter shortcuts Chromium assigns to a browser extension, measured 1 December 2026",
+  "published": "2026-12-01",
+  "measured": "2026-12-01",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "question": "Of the 26 combinations Alt+Shift+A to Alt+Shift+Z, which does Chromium actually assign when an extension suggests them in its manifest (commands.suggested_key)?",
+  "method": {
+    "browser": "Chromium 145.0.7632.6 (Playwright build, Linux x86-64 under WSL2), persistent profile, extensions loaded unpacked",
+    "procedure": "One throwaway Manifest V3 extension per letter, each with a single command whose suggested_key is Alt+Shift+<letter>. Seven extensions per browser start (26 letters in four starts). For each extension an extension page opened and chrome.commands.getAll() was read; an empty 'shortcut' field means the browser did not assign the key. No key was pressed.",
+    "control": "The whole sweep was run three times with a new browser profile each time; all three runs gave identical results for all 26 letters.",
+    "display": "Xvfb virtual display, no window on the desktop",
+    "measured_between": [
+      "2026-12-01T19:15:29+01:00",
+      "2026-12-01T19:15:46+01:00"
+    ]
+  },
+  "results": {
+    "assigned": [
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "O",
+      "Q",
+      "R",
+      "S",
+      "U",
+      "V",
+      "Y"
+    ],
+    "not_assigned": [
+      "A",
+      "B",
+      "C",
+      "N",
+      "P",
+      "T",
+      "W",
+      "X",
+      "Z"
+    ],
+    "per_letter": {
+      "A": "(none)",
+      "B": "(none)",
+      "C": "(none)",
+      "D": "Alt+Shift+D",
+      "E": "Alt+Shift+E",
+      "F": "Alt+Shift+F",
+      "G": "Alt+Shift+G",
+      "H": "Alt+Shift+H",
+      "I": "Alt+Shift+I",
+      "J": "Alt+Shift+J",
+      "K": "Alt+Shift+K",
+      "L": "Alt+Shift+L",
+      "M": "Alt+Shift+M",
+      "N": "(none)",
+      "O": "Alt+Shift+O",
+      "P": "(none)",
+      "Q": "Alt+Shift+Q",
+      "R": "Alt+Shift+R",
+      "S": "Alt+Shift+S",
+      "T": "(none)",
+      "U": "Alt+Shift+U",
+      "V": "Alt+Shift+V",
+      "W": "(none)",
+      "X": "(none)",
+      "Y": "Alt+Shift+Y",
+      "Z": "(none)"
+    },
+    "runs": 3,
+    "letters": 26
+  },
+  "relevance": "Full Page PDF Snap suggests Alt+Shift+Y (capture), Alt+Shift+J (save and open the next page) and Alt+Shift+M (series). In this measurement Y, J and M are assigned. 2.72.0 had suggested Alt+Shift+N, which is not assigned here; 2.73.0 uses J.",
+  "limitations": "One browser build on one operating system. Google Chrome, Microsoft Edge and other platforms were not measured; the assignment can differ there and with other installed extensions that claim the same keys. getAll() reports the assignment, not that a key press reaches the extension. The reason a key is not assigned was not investigated.",
+  "reproduce": "Create 26 minimal extensions as described, load them with --load-extension in groups of seven and read chrome.commands.getAll() from an extension page; the script used is not published."
+}

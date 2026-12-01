@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Alt+Shift shortcuts Chromium assigns to an extension — Proving Lab</title>
+<meta name="description" content="Alt+Shift+A to Alt+Shift+Z suggested by 26 test extensions in one Chromium build: 17 assigned, 9 not (A B C N P T W X Z), identical in three runs. Method, raw data, a way to repeat it and what it does not show.">
+<meta name="keywords" content="Chromium, extension shortcut, commands, suggested_key, Alt+Shift, chrome.commands.getAll, Manifest V3">
+<link rel="canonical" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
+<link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
+<link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
+<link rel="service-doc" href="/llms.txt" type="text/plain">
+<link rel="icon" href="../../icon-128.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which Alt+Shift shortcuts Chromium assigns to an extension">
+<meta property="og:description" content="Alt+Shift+A to Alt+Shift+Z suggested by 26 test extensions in one Chromium build: 17 assigned, 9 not (A B C N P T W X Z), identical in three runs. Method, raw data, a way to repeat it and what it does not show.">
+<meta property="og:url" content="https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/">
+<meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Which Alt+Shift shortcuts Chromium assigns to an extension",
+  "description": "Alt+Shift+A to Alt+Shift+Z suggested by 26 test extensions in one Chromium build: 17 assigned, 9 not (A B C N P T W X Z), identical in three runs. Method, raw data, a way to repeat it and what it does not show.",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "ja",
+    "pt-BR",
+    "ru",
+    "zh-CN"
+  ],
+  "url": "https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/",
+  "author": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "about": {
+    "@type": "Dataset",
+    "name": "Chromium assignment of Alt+Shift+letter extension shortcuts, 1 December 2026",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://provinglab.dev/data/2026-12-01-chromium-alt-shift-shortcuts.json"
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Chromium assignment of Alt+Shift+letter extension shortcuts, 1 December 2026",
+  "description": "Alt+Shift+A to Alt+Shift+Z suggested by 26 test extensions in one Chromium build: 17 assigned, 9 not (A B C N P T W X Z), identical in three runs. Method, raw data, a way to repeat it and what it does not show.",
+  "url": "https://provinglab.dev/data/2026-12-01-chromium-alt-shift-shortcuts.json",
+  "identifier": "https://provinglab.dev/data/2026-12-01-chromium-alt-shift-shortcuts.json",
+  "datePublished": "2026-12-01",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+  :root{ --bg:#141320; --bg2:#1c1b28; --card:#232232; --line:#33324a;
+    --tx:#f2f2f7; --dim:#a8a8bc; --acc:#4c7aff; --good:#3fbf87; --warn:#e0a24f; --bad:#e2695c; }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f7fb; --bg2:#ffffff; --card:#ffffff; --line:#e2e2ee;
+           --tx:#16162a; --dim:#5a5a72; --good:#17724f; --warn:#8a5a12; --bad:#a83a2e; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);line-height:1.7;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px;margin:0 auto;padding:0 24px}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--card);
+       padding:2px 6px;border-radius:3px;border:1px solid var(--line)}
+  .crumb{padding:26px 0 0;font-size:.85rem;color:var(--dim)}
+  header{padding:34px 0 36px;border-bottom:1px solid var(--line);margin-bottom:32px}
+  h1{font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.16;letter-spacing:-.025em;
+     margin-bottom:18px;text-wrap:balance}
+  .standfirst{font-size:1.12rem;color:var(--dim);max-width:60ch}
+  .meta-line{margin-top:20px;font-size:.85rem;color:var(--dim)}
+  h2{font-size:1.4rem;line-height:1.25;margin:46px 0 14px;letter-spacing:-.015em;text-wrap:balance}
+  h3{font-size:1.04rem;margin:28px 0 8px}
+  p{margin-bottom:17px} ul,ol{margin:0 0 18px 24px} li{margin-bottom:9px}
+  .privhint{background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    padding:14px 18px;margin:22px 0 0;font-size:.88rem;color:var(--dim);line-height:1.6}
+  .privhint strong{color:var(--tx)}
+  .keyfig{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+  .kf{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .kf .n{font-size:1.8rem;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .kf .l{font-size:.82rem;color:var(--dim);margin-top:6px}
+  .kf.a .n{color:var(--good)} .kf.b .n{color:var(--warn)}
+  .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--bg2);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;
+           color:var(--dim);font-weight:600;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .win{color:var(--good);font-weight:600} .lose{color:var(--bad)}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;
+      overflow-x:auto;margin:18px 0;font-size:.84rem;line-height:1.6}
+  .box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+       border-radius:0 8px 8px 0;padding:18px 20px;margin:26px 0}
+  .box h3{margin-top:0} .box p:last-child{margin-bottom:0}
+  .faq{margin:44px 0 0}
+  .faq details{border-top:1px solid var(--line);padding:14px 0}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+ ";color:var(--acc);font-weight:700}
+  .faq details[open] summary::before{content:"− "}
+  .faq details p{margin:12px 0 0;color:var(--dim);font-size:.95rem}
+  .related{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:44px 0 0}
+  .related h3{margin-top:0} .related ul{margin-bottom:0}
+  footer{margin-top:52px;padding:24px 0 64px;border-top:1px solid var(--line);
+    font-size:.83rem;color:var(--dim);line-height:1.6}
+
+  /* --- Durchgehende Kopfnavigation --- */
+  .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
+    border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(8px)}
+  .topnav .inner{max-width:1080px;margin:0 auto;padding:11px 24px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .topnav .brand{font-weight:700;letter-spacing:-.01em;font-size:.98rem;
+    color:var(--tx);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+  .topnav .brand:hover{text-decoration:none;color:var(--acc)}
+  .topnav .brand img{width:22px;height:22px;border-radius:5px}
+  .topnav a.n{font-size:.9rem;color:var(--dim);text-decoration:none;padding:3px 0;
+    border-bottom:2px solid transparent}
+  .topnav a.n:hover{color:var(--tx);text-decoration:none}
+  /* Abgesetzter Knopf: von jeder Seite ein Klick bis zur Installation. */
+  .topnav a.dl{font-size:.86rem;font-weight:600;padding:6px 14px;border-radius:7px;
+    background:var(--acc);color:#fff;text-decoration:none;border-bottom:0;white-space:nowrap}
+  .topnav a.dl:hover{text-decoration:none;filter:brightness(1.08)}
+  .topnav a.n[aria-current="page"]{color:var(--tx);border-bottom-color:var(--acc)}
+  @media (max-width:640px){
+    .topnav .inner{gap:14px;padding:10px 18px}
+    .topnav .brand{width:100%;margin-right:0}
+    .topnav a.n{font-size:.85rem}
+  }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
+</style>
+<script src="/agent-tools.js" defer></script>
+<script src="/site-lang.js" defer></script>
+</head>
+<body>
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../../"><img src="../../icon-128.png" alt="" width="128" height="128">Proving&nbsp;Lab</a>
+    <a class="n" href="../../notes/">Notes</a>
+    <a class="n" href="../../measurements/" aria-current="page">Measurements</a>
+    <a class="n" href="../../how-to/">How&nbsp;to</a>
+    <a class="n" href="../../recipes/">Recipes</a>
+    <a class="n" href="../../for-agents/">For&nbsp;agents</a>
+    <a class="n" href="../../mitmachen/">Mitmachen</a>
+    <a class="n" href="../../tools/">Tools</a>
+    <a class="n" href="../../about/">About</a>
+    <a class="n" href="../../deutsch/" hreflang="de" lang="de" title="Deutschsprachige Fassungen">Deutsch</a>
+      <a class="dl" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Download</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<div data-lang="en" class="on" lang="en">
+<header>
+  <h1>Which Alt+Shift+letter shortcuts Chromium assigns to an extension: 17 of 26 in one measurement</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 was built with Alt+Shift+N for “save and open the next page”. The extension loaded and nothing failed, but the browser had not assigned the key. This note measures all 26 letters instead of the six checked by hand.</p>
+  <p class="meta-line">Measured 1 December 2026 · Chromium 145.0.7632.6 on Linux · raw data under CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Raw data (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 of 26</div><div class="l">letters assigned</div></div><div class="kf"><div class="n">9</div><div class="l">not assigned: A B C N P T W X Z</div></div><div class="kf"><div class="n">3 of 3</div><div class="l">runs with identical results</div></div><div class="kf"><div class="n">1</div><div class="l">browser build measured</div></div></div>
+<h2>Why this was measured</h2>
+<p>An extension suggests a shortcut in its manifest (<code>commands</code>, <code>suggested_key</code>). The browser may assign it or leave the command without a key — and nothing on screen says which. 2.72.0 suggested Alt+Shift+N; the command appeared without a shortcut. It was noticed before the version was uploaded, and 2.73.0 uses Alt+Shift+J. The changelog of 2.73.0 records a check of six letters (N, J, K, U, P, L) but no raw data. This note repeats it for all 26 and keeps the raw data.</p>
+
+<h2>Result</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Result</th><th scope="col">Letters</th><th scope="col">Count</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Assigned</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">Not assigned</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>The same split came out in all three runs, each with a fresh browser profile. For six letters it agrees with the changelog entry of 27 November: N and P not assigned, J, K, U and L assigned.</p>
+
+<h2>What it means for this extension</h2>
+<p>Full Page PDF Snap suggests Alt+Shift+Y (capture), Alt+Shift+J (save and open the next page) and Alt+Shift+M (series). In this measurement Y, J and M are assigned. N, the key of the withdrawn 2.72.0, is not.</p>
+
+<h2>Method</h2>
+<p>One throwaway Manifest V3 extension per letter, each with a single command suggesting Alt+Shift+&lt;letter&gt;. Seven extensions per browser start, so four starts for 26 letters, unpacked, in a persistent profile, on a virtual display. For each extension an extension page was opened and <code>chrome.commands.getAll()</code> was read: an empty <code>shortcut</code> means the key was not assigned. No key was pressed. The whole sweep ran three times.</p>
+
+<h2>Repeat it</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>Load it unpacked, open any page of the extension (for example an HTML file inside it) and run <code>chrome.commands.getAll(console.log)</code> there. A non-empty <code>shortcut</code> means assigned.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li>One Chromium build (145.0.7632.6, Playwright build) on Linux under WSL2. Google Chrome, Microsoft Edge, Windows and macOS were not measured; the result can differ there.</li>
+<li>Other installed extensions that claim the same keys can change the outcome; here each key was suggested by one extension only.</li>
+<li><code>getAll()</code> reports the assignment, not that a key press reaches the extension.</li>
+<li>Why a key is not assigned was not investigated.</li>
+<li>Users can change shortcuts in the browser at any time.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Method and raw data</h2>
+<p>Method: see above. 26 minimal extensions, seven per browser start, three complete runs with fresh profiles, no key pressed. The raw data hold the browser version, the date, the procedure and the result for each letter in each run. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Raw data (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Raw data: /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). The script used is not published. The statements describe one measurement on the date given; browser versions change. No statement is made about other extensions or about any browser maker&#x27;s intentions. Translations other than English and German are machine-assisted and not checked by native speakers. Corrections via the contact on the About page are taken up and noted here.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="de" lang="de">
+<header>
+  <h1>Welche Alt+Umschalt+Buchstabe-Kürzel Chromium einer Erweiterung zuweist: 17 von 26 in einer Messung</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 wurde mit Alt+Umschalt+N für „sichern und nächste Seite öffnen“ gebaut. Die Erweiterung lud, nichts schlug fehl, aber der Browser hatte die Taste nicht zugewiesen. Diese Notiz misst alle 26 Buchstaben statt der sechs, die von Hand geprüft wurden.</p>
+  <p class="meta-line">Gemessen am 1. Dezember 2026 · Chromium 145.0.7632.6 unter Linux · Rohdaten unter CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Rohdaten (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 von 26</div><div class="l">Buchstaben zugewiesen</div></div><div class="kf"><div class="n">9</div><div class="l">nicht zugewiesen: A B C N P T W X Z</div></div><div class="kf"><div class="n">3 von 3</div><div class="l">Läufe mit gleichem Ergebnis</div></div><div class="kf"><div class="n">1</div><div class="l">gemessener Browser-Bau</div></div></div>
+<h2>Warum gemessen wurde</h2>
+<p>Eine Erweiterung schlägt im Manifest ein Kürzel vor (<code>commands</code>, <code>suggested_key</code>). Der Browser kann es zuweisen oder den Befehl ohne Taste lassen — und nichts auf dem Bildschirm sagt, was geschah. 2.72.0 schlug Alt+Umschalt+N vor; der Befehl erschien ohne Kürzel. Es fiel vor dem Hochladen der Fassung auf, 2.73.0 nutzt Alt+Umschalt+J. Das Änderungsprotokoll von 2.73.0 hält eine Prüfung von sechs Buchstaben fest (N, J, K, U, P, L), aber keine Rohdaten. Diese Notiz wiederholt sie für alle 26 und bewahrt die Rohdaten.</p>
+
+<h2>Ergebnis</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Ergebnis</th><th scope="col">Buchstaben</th><th scope="col">Anzahl</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Zugewiesen</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">Nicht zugewiesen</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>In allen drei Läufen, jeweils mit neuem Browserprofil, kam dieselbe Aufteilung heraus. Für sechs Buchstaben deckt sie sich mit dem Protokolleintrag vom 27. November: N und P nicht zugewiesen, J, K, U und L zugewiesen.</p>
+
+<h2>Was das für diese Erweiterung heißt</h2>
+<p>Full Page PDF Snap schlägt Alt+Umschalt+Y (Aufnahme), Alt+Umschalt+J (sichern und nächste Seite öffnen) und Alt+Umschalt+M (Serie) vor. In dieser Messung sind Y, J und M zugewiesen. N, die Taste der zurückgezogenen 2.72.0, ist es nicht.</p>
+
+<h2>Methode</h2>
+<p>Eine Wegwerf-Erweiterung (Manifest V3) je Buchstabe, jeweils mit einem einzigen Befehl, der Alt+Umschalt+&lt;Buchstabe&gt; vorschlägt. Sieben Erweiterungen je Browserstart, also vier Starts für 26 Buchstaben, entpackt geladen, in einem dauerhaften Profil, auf einer virtuellen Anzeige. Zu jeder Erweiterung wurde eine Erweiterungsseite geöffnet und <code>chrome.commands.getAll()</code> gelesen: ein leeres <code>shortcut</code> heißt, die Taste wurde nicht zugewiesen. Es wurde keine Taste gedrückt. Der ganze Durchlauf lief dreimal.</p>
+
+<h2>Selbst wiederholen</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>Entpackt laden, irgendeine Seite der Erweiterung öffnen (etwa eine HTML-Datei darin) und dort <code>chrome.commands.getAll(console.log)</code> ausführen. Ein nicht leeres <code>shortcut</code> heißt zugewiesen.</p>
+
+<h2>Was das nicht zeigt</h2>
+<ul>
+<li>Ein Chromium-Bau (145.0.7632.6, Playwright-Bau) unter Linux in WSL2. Google Chrome, Microsoft Edge, Windows und macOS wurden nicht gemessen; dort kann das Ergebnis abweichen.</li>
+<li>Andere installierte Erweiterungen, die dieselben Tasten beanspruchen, können das Ergebnis ändern; hier schlug jede Taste nur eine Erweiterung vor.</li>
+<li><code>getAll()</code> meldet die Zuweisung, nicht, dass ein Tastendruck die Erweiterung erreicht.</li>
+<li>Warum eine Taste nicht zugewiesen wird, wurde nicht untersucht.</li>
+<li>Nutzerinnen und Nutzer können Kürzel jederzeit im Browser ändern.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Methode und Rohdaten</h2>
+<p>Methode: siehe oben. 26 minimale Erweiterungen, sieben je Browserstart, drei vollständige Läufe mit frischen Profilen, keine Taste gedrückt. Die Rohdaten enthalten Browserversion, Datum, Vorgehen und das Ergebnis je Buchstabe in jedem Lauf. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Rohdaten (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Rohdaten: /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). Das verwendete Skript ist nicht veröffentlicht. Die Aussagen beschreiben eine Messung am genannten Tag; Browserversionen ändern sich. Über andere Erweiterungen oder Absichten eines Browserherstellers wird nichts ausgesagt. Übersetzungen außer Englisch und Deutsch sind maschinengestützt und nicht muttersprachlich geprüft. Korrekturen über den Kontakt auf der Seite „Offenlegung“ werden übernommen und hier vermerkt.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="es" lang="es">
+<header>
+  <h1>Qué atajos Alt+Mayús+letra asigna Chromium a una extensión: 17 de 26 en una medición</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 se compiló con Alt+Mayús+N para «guardar y abrir la página siguiente». La extensión cargó y nada falló, pero el navegador no había asignado la tecla. Esta nota mide las 26 letras en lugar de las seis comprobadas a mano.</p>
+  <p class="meta-line">Medido el 1 de diciembre de 2026 · Chromium 145.0.7632.6 en Linux · datos brutos bajo CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Datos brutos (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 de 26</div><div class="l">letras asignadas</div></div><div class="kf"><div class="n">9</div><div class="l">no asignadas: A B C N P T W X Z</div></div><div class="kf"><div class="n">3 de 3</div><div class="l">ejecuciones con resultado idéntico</div></div><div class="kf"><div class="n">1</div><div class="l">compilación de navegador medida</div></div></div>
+<h2>Por qué se midió</h2>
+<p>Una extensión propone un atajo en su manifiesto (<code>commands</code>, <code>suggested_key</code>). El navegador puede asignarlo o dejar el comando sin tecla, y nada en pantalla dice qué ocurrió. 2.72.0 propuso Alt+Mayús+N; el comando apareció sin atajo. Se notó antes de subir la versión y 2.73.0 usa Alt+Mayús+J. El registro de cambios de 2.73.0 anota una comprobación de seis letras (N, J, K, U, P, L) pero ningún dato bruto. Esta nota la repite para las 26 y conserva los datos brutos.</p>
+
+<h2>Resultado</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Resultado</th><th scope="col">Letras</th><th scope="col">Cantidad</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Asignadas</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">No asignadas</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>En las tres ejecuciones, cada una con un perfil de navegador nuevo, salió el mismo reparto. Para seis letras coincide con la anotación del 27 de noviembre: N y P no asignadas; J, K, U y L asignadas.</p>
+
+<h2>Qué significa para esta extensión</h2>
+<p>Full Page PDF Snap propone Alt+Mayús+Y (captura), Alt+Mayús+J (guardar y abrir la página siguiente) y Alt+Mayús+M (serie). En esta medición Y, J y M están asignadas. N, la tecla de la 2.72.0 retirada, no.</p>
+
+<h2>Método</h2>
+<p>Una extensión desechable (Manifest V3) por letra, cada una con un único comando que propone Alt+Mayús+&lt;letra&gt;. Siete extensiones por inicio del navegador, es decir, cuatro inicios para 26 letras, cargadas sin empaquetar, en un perfil persistente, sobre una pantalla virtual. Para cada extensión se abrió una página de la extensión y se leyó <code>chrome.commands.getAll()</code>: un <code>shortcut</code> vacío significa que la tecla no se asignó. No se pulsó ninguna tecla. Todo el barrido se ejecutó tres veces.</p>
+
+<h2>Repítalo</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>Cárguela sin empaquetar, abra cualquier página de la extensión (por ejemplo un archivo HTML dentro de ella) y ejecute allí <code>chrome.commands.getAll(console.log)</code>. Un <code>shortcut</code> no vacío significa asignada.</p>
+
+<h2>Lo que esto no demuestra</h2>
+<ul>
+<li>Una compilación de Chromium (145.0.7632.6, compilación de Playwright) en Linux bajo WSL2. Google Chrome, Microsoft Edge, Windows y macOS no se midieron; el resultado puede diferir allí.</li>
+<li>Otras extensiones instaladas que reclamen las mismas teclas pueden cambiar el resultado; aquí cada tecla la proponía una sola extensión.</li>
+<li><code>getAll()</code> informa de la asignación, no de que una pulsación llegue a la extensión.</li>
+<li>No se investigó por qué una tecla no se asigna.</li>
+<li>Los usuarios pueden cambiar los atajos en el navegador en cualquier momento.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Método y datos brutos</h2>
+<p>Método: véase arriba. 26 extensiones mínimas, siete por inicio del navegador, tres ejecuciones completas con perfiles nuevos, sin pulsar ninguna tecla. Los datos brutos contienen la versión del navegador, la fecha, el procedimiento y el resultado de cada letra en cada ejecución. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Datos brutos (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Datos brutos: /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). El script utilizado no está publicado. Las afirmaciones describen una medición en la fecha indicada; las versiones de los navegadores cambian. No se afirma nada sobre otras extensiones ni sobre las intenciones de ningún fabricante de navegadores. Las traducciones distintas del inglés y el alemán se hicieron con ayuda automática y no las han revisado hablantes nativos. Las correcciones a través del contacto de la página About se recogen y se anotan aquí.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="fr" lang="fr">
+<header>
+  <h1>Quels raccourcis Alt+Maj+lettre Chromium attribue à une extension : 17 sur 26 dans une mesure</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 avait été construite avec Alt+Maj+N pour « enregistrer et ouvrir la page suivante ». L’extension se chargeait et rien n’échouait, mais le navigateur n’avait pas attribué la touche. Cette note mesure les 26 lettres au lieu des six vérifiées à la main.</p>
+  <p class="meta-line">Mesuré le 1er décembre 2026 · Chromium 145.0.7632.6 sous Linux · données brutes sous CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Données brutes (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 sur 26</div><div class="l">lettres attribuées</div></div><div class="kf"><div class="n">9</div><div class="l">non attribuées : A B C N P T W X Z</div></div><div class="kf"><div class="n">3 sur 3</div><div class="l">passages au résultat identique</div></div><div class="kf"><div class="n">1</div><div class="l">construction de navigateur mesurée</div></div></div>
+<h2>Pourquoi cette mesure</h2>
+<p>Une extension propose un raccourci dans son manifeste (<code>commands</code>, <code>suggested_key</code>). Le navigateur peut l’attribuer ou laisser la commande sans touche — et rien à l’écran ne dit ce qui s’est passé. 2.72.0 proposait Alt+Maj+N ; la commande est apparue sans raccourci. Cela a été remarqué avant la publication de la version, et 2.73.0 utilise Alt+Maj+J. Le journal des modifications de 2.73.0 consigne une vérification de six lettres (N, J, K, U, P, L), mais aucune donnée brute. Cette note la refait pour les 26 et conserve les données brutes.</p>
+
+<h2>Résultat</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Résultat</th><th scope="col">Lettres</th><th scope="col">Nombre</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Attribuées</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">Non attribuées</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>Les trois passages, chacun avec un profil de navigateur neuf, ont donné la même répartition. Pour six lettres, elle concorde avec l’entrée du 27 novembre : N et P non attribuées, J, K, U et L attribuées.</p>
+
+<h2>Ce que cela signifie pour cette extension</h2>
+<p>Full Page PDF Snap propose Alt+Maj+Y (capture), Alt+Maj+J (enregistrer et ouvrir la page suivante) et Alt+Maj+M (série). Dans cette mesure, Y, J et M sont attribuées. N, la touche de 2.72.0 retirée, ne l’est pas.</p>
+
+<h2>Méthode</h2>
+<p>Une extension jetable (Manifest V3) par lettre, chacune avec une seule commande proposant Alt+Maj+&lt;lettre&gt;. Sept extensions par démarrage du navigateur, donc quatre démarrages pour 26 lettres, chargées non empaquetées, dans un profil persistant, sur un affichage virtuel. Pour chaque extension, une page de l’extension a été ouverte et <code>chrome.commands.getAll()</code> lu : un <code>shortcut</code> vide signifie que la touche n’a pas été attribuée. Aucune touche n’a été pressée. Le balayage complet a été exécuté trois fois.</p>
+
+<h2>La refaire soi-même</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>La charger non empaquetée, ouvrir n’importe quelle page de l’extension (par exemple un fichier HTML qu’elle contient) et y exécuter <code>chrome.commands.getAll(console.log)</code>. Un <code>shortcut</code> non vide signifie attribuée.</p>
+
+<h2>Ce que cela ne montre pas</h2>
+<ul>
+<li>Une construction de Chromium (145.0.7632.6, construction Playwright) sous Linux dans WSL2. Google Chrome, Microsoft Edge, Windows et macOS n’ont pas été mesurés ; le résultat peut y différer.</li>
+<li>D’autres extensions installées qui revendiquent les mêmes touches peuvent changer le résultat ; ici chaque touche n’était proposée que par une seule extension.</li>
+<li><code>getAll()</code> indique l’attribution, pas qu’une frappe parvienne à l’extension.</li>
+<li>La raison pour laquelle une touche n’est pas attribuée n’a pas été étudiée.</li>
+<li>Les utilisateurs peuvent modifier les raccourcis dans le navigateur à tout moment.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Méthode et données brutes</h2>
+<p>Méthode : voir ci-dessus. 26 extensions minimales, sept par démarrage du navigateur, trois passages complets avec des profils neufs, aucune touche pressée. Les données brutes contiennent la version du navigateur, la date, la procédure et le résultat de chaque lettre à chaque passage. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Données brutes (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Données brutes : /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). Le script utilisé n’est pas publié. Les énoncés décrivent une mesure à la date indiquée ; les versions des navigateurs changent. Rien n’est affirmé sur d’autres extensions ni sur les intentions d’un éditeur de navigateur. Les traductions autres que l’anglais et l’allemand ont été faites avec une aide automatique et n’ont pas été relues par des locuteurs natifs. Les corrections envoyées via le contact de la page About sont reprises et signalées ici.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="it" lang="it">
+<header>
+  <h1>Quali scorciatoie Alt+Maiusc+lettera Chromium assegna a un’estensione: 17 su 26 in una misura</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 era stata compilata con Alt+Maiusc+N per «salva e apri la pagina successiva». L’estensione si caricava e nulla falliva, ma il browser non aveva assegnato il tasto. Questa nota misura tutte le 26 lettere invece delle sei controllate a mano.</p>
+  <p class="meta-line">Misurato il 1° dicembre 2026 · Chromium 145.0.7632.6 su Linux · dati grezzi con CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 su 26</div><div class="l">lettere assegnate</div></div><div class="kf"><div class="n">9</div><div class="l">non assegnate: A B C N P T W X Z</div></div><div class="kf"><div class="n">3 su 3</div><div class="l">esecuzioni con risultato identico</div></div><div class="kf"><div class="n">1</div><div class="l">build di browser misurata</div></div></div>
+<h2>Perché è stato misurato</h2>
+<p>Un’estensione propone una scorciatoia nel manifesto (<code>commands</code>, <code>suggested_key</code>). Il browser può assegnarla o lasciare il comando senza tasto — e niente sullo schermo dice cosa sia successo. La 2.72.0 proponeva Alt+Maiusc+N; il comando è comparso senza scorciatoia. Ce ne si è accorti prima del caricamento della versione, e la 2.73.0 usa Alt+Maiusc+J. Il registro delle modifiche della 2.73.0 annota un controllo di sei lettere (N, J, K, U, P, L) ma nessun dato grezzo. Questa nota lo ripete per tutte le 26 e conserva i dati grezzi.</p>
+
+<h2>Risultato</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Risultato</th><th scope="col">Lettere</th><th scope="col">Numero</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Assegnate</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">Non assegnate</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>In tutte e tre le esecuzioni, ognuna con un profilo del browser nuovo, è uscita la stessa suddivisione. Per sei lettere coincide con la voce del 27 novembre: N e P non assegnate, J, K, U e L assegnate.</p>
+
+<h2>Cosa significa per questa estensione</h2>
+<p>Full Page PDF Snap propone Alt+Maiusc+Y (cattura), Alt+Maiusc+J (salva e apri la pagina successiva) e Alt+Maiusc+M (serie). In questa misura Y, J e M sono assegnate. N, il tasto della 2.72.0 ritirata, no.</p>
+
+<h2>Metodo</h2>
+<p>Un’estensione usa e getta (Manifest V3) per lettera, ciascuna con un solo comando che propone Alt+Maiusc+&lt;lettera&gt;. Sette estensioni per avvio del browser, quindi quattro avvii per 26 lettere, caricate non pacchettizzate, in un profilo persistente, su uno schermo virtuale. Per ogni estensione è stata aperta una pagina dell’estensione ed è stato letto <code>chrome.commands.getAll()</code>: uno <code>shortcut</code> vuoto significa che il tasto non è stato assegnato. Nessun tasto è stato premuto. L’intera scansione è stata eseguita tre volte.</p>
+
+<h2>Ripeterla da sé</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>Caricarla non pacchettizzata, aprire una pagina qualsiasi dell’estensione (per esempio un file HTML al suo interno) ed eseguirvi <code>chrome.commands.getAll(console.log)</code>. Uno <code>shortcut</code> non vuoto significa assegnata.</p>
+
+<h2>Cosa questo non dimostra</h2>
+<ul>
+<li>Una build di Chromium (145.0.7632.6, build di Playwright) su Linux in WSL2. Google Chrome, Microsoft Edge, Windows e macOS non sono stati misurati; il risultato può differire.</li>
+<li>Altre estensioni installate che rivendicano gli stessi tasti possono cambiare il risultato; qui ogni tasto era proposto da una sola estensione.</li>
+<li><code>getAll()</code> riporta l’assegnazione, non che una pressione raggiunga l’estensione.</li>
+<li>Perché un tasto non venga assegnato non è stato indagato.</li>
+<li>Gli utenti possono cambiare le scorciatoie nel browser in qualsiasi momento.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Metodo e dati grezzi</h2>
+<p>Metodo: vedi sopra. 26 estensioni minime, sette per avvio del browser, tre esecuzioni complete con profili nuovi, nessun tasto premuto. I dati grezzi contengono la versione del browser, la data, la procedura e il risultato di ogni lettera in ogni esecuzione. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Dati grezzi: /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). Lo script usato non è pubblicato. Le affermazioni descrivono una misura alla data indicata; le versioni dei browser cambiano. Non si afferma nulla su altre estensioni né sulle intenzioni di un produttore di browser. Le traduzioni diverse da inglese e tedesco sono state fatte con assistenza automatica e non controllate da madrelingua. Le correzioni tramite il contatto della pagina About vengono recepite e annotate qui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="ja" lang="ja">
+<header>
+  <h1>Chromium が拡張機能に割り当てる Alt+Shift+文字 のショートカット:ある測定で26中17</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 は、「保存して次のページを開く」に Alt+Shift+N を使ってビルドされました。拡張機能は読み込まれ、何も失敗しませんでしたが、ブラウザーはそのキーを割り当てていませんでした。このノートでは、手作業で確認した6文字の代わりに、26文字すべてを測定します。</p>
+  <p class="meta-line">2026年12月1日に測定 · Linux 上の Chromium 145.0.7632.6 · 生データは CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">生データ (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">26中17</div><div class="l">割り当てられた文字</div></div><div class="kf"><div class="n">9</div><div class="l">割り当てられず:A B C N P T W X Z</div></div><div class="kf"><div class="n">3 / 3</div><div class="l">結果が同一だった実行</div></div><div class="kf"><div class="n">1</div><div class="l">測定したブラウザービルド</div></div></div>
+<h2>なぜ測定したか</h2>
+<p>拡張機能は、マニフェスト(<code>commands</code>、<code>suggested_key</code>)でショートカットを提案します。ブラウザーはそれを割り当てることも、キーなしのままにすることもでき、画面上は何も教えてくれません。2.72.0 は Alt+Shift+N を提案し、コマンドはショートカットなしで現れました。これはバージョンのアップロード前に気づかれ、2.73.0 は Alt+Shift+J を使います。2.73.0 の変更履歴には6文字(N、J、K、U、P、L)の確認が記録されていますが、生データはありません。このノートは26文字すべてについてそれを繰り返し、生データを残します。</p>
+
+<h2>結果</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">結果</th><th scope="col">文字</th><th scope="col">数</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">割り当てられた</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">割り当てられなかった</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>新しいブラウザープロファイルで行った3回の実行すべてで、同じ分かれ方になりました。6文字については11月27日の記録と一致します:N と P は割り当てられず、J、K、U、L は割り当てられました。</p>
+
+<h2>この拡張機能にとっての意味</h2>
+<p>Full Page PDF Snap は Alt+Shift+Y(取得)、Alt+Shift+J(保存して次のページを開く)、Alt+Shift+M(シリーズ)を提案します。この測定では Y、J、M は割り当てられました。取り下げた 2.72.0 のキー N は割り当てられていません。</p>
+
+<h2>方法</h2>
+<p>文字ごとに使い捨ての拡張機能(Manifest V3)を1つ作り、それぞれが Alt+Shift+&lt;文字&gt; を提案するコマンドを1つだけ持ちます。ブラウザーの起動1回につき7つの拡張機能、つまり26文字で4回の起動で、パッケージ化せずに、永続プロファイルで、仮想ディスプレイ上に読み込みました。各拡張機能について拡張機能のページを開き、<code>chrome.commands.getAll()</code> を読みました。<code>shortcut</code> が空なら、キーは割り当てられていません。キーは押していません。全体の走査を3回行いました。</p>
+
+<h2>自分で再現する</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>パッケージ化せずに読み込み、拡張機能内の任意のページ(たとえばその中の HTML ファイル)を開いて、そこで <code>chrome.commands.getAll(console.log)</code> を実行します。<code>shortcut</code> が空でなければ割り当て済みです。</p>
+
+<h2>この測定が示さないこと</h2>
+<ul>
+<li>WSL2 上の Linux にある Chromium の1つのビルド(145.0.7632.6、Playwright ビルド)だけです。Google Chrome、Microsoft Edge、Windows、macOS は測定しておらず、そこでは結果が異なる可能性があります。</li>
+<li>同じキーを要求する他のインストール済み拡張機能があると結果が変わりえます。ここでは各キーを提案したのは1つの拡張機能だけでした。</li>
+<li><code>getAll()</code> が報告するのは割り当てであり、キー入力が拡張機能に届くことではありません。</li>
+<li>キーが割り当てられない理由は調べていません。</li>
+<li>ユーザーはいつでもブラウザーでショートカットを変更できます。</li>
+</ul>
+
+<h2 id="methode-rohdaten">方法と生データ</h2>
+<p>方法:上記を参照。最小構成の拡張機能26個、ブラウザーの起動1回につき7個、新しいプロファイルでの完全な実行を3回、キーは押していません。生データには、ブラウザーのバージョン、日付、手順、各実行での各文字の結果が入っています。 <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">生データ (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      生データ:/data/2026-12-01-chromium-alt-shift-shortcuts.json(CC BY 4.0)。使用したスクリプトは公開していません。記述は上記の日付の1回の測定についてであり、ブラウザーのバージョンは変わります。他の拡張機能やブラウザー開発元の意図については何も述べません。英語とドイツ語以外の翻訳は機械の支援によるもので、ネイティブスピーカーの確認は受けていません。About ページの連絡先から寄せられた訂正は反映し、ここに記録します。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="pt-BR" lang="pt-BR">
+<header>
+  <h1>Quais atalhos Alt+Shift+letra o Chromium atribui a uma extensão: 17 de 26 em uma medição</h1>
+  <p class="standfirst">O Full Page PDF Snap 2.72.0 foi compilado com Alt+Shift+N para «salvar e abrir a próxima página». A extensão carregava e nada falhava, mas o navegador não tinha atribuído a tecla. Esta nota mede as 26 letras, em vez das seis conferidas à mão.</p>
+  <p class="meta-line">Medido em 1º de dezembro de 2026 · Chromium 145.0.7632.6 no Linux · dados brutos sob CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Dados brutos (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 de 26</div><div class="l">letras atribuídas</div></div><div class="kf"><div class="n">9</div><div class="l">não atribuídas: A B C N P T W X Z</div></div><div class="kf"><div class="n">3 de 3</div><div class="l">execuções com resultado idêntico</div></div><div class="kf"><div class="n">1</div><div class="l">compilação de navegador medida</div></div></div>
+<h2>Por que se mediu</h2>
+<p>Uma extensão sugere um atalho no manifesto (<code>commands</code>, <code>suggested_key</code>). O navegador pode atribuí-lo ou deixar o comando sem tecla — e nada na tela diz o que aconteceu. A 2.72.0 sugeriu Alt+Shift+N; o comando apareceu sem atalho. Foi percebido antes do envio da versão, e a 2.73.0 usa Alt+Shift+J. O registro de mudanças da 2.73.0 anota uma checagem de seis letras (N, J, K, U, P, L), mas nenhum dado bruto. Esta nota a repete para as 26 e guarda os dados brutos.</p>
+
+<h2>Resultado</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Resultado</th><th scope="col">Letras</th><th scope="col">Quantidade</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Atribuídas</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">Não atribuídas</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>Nas três execuções, cada uma com um perfil de navegador novo, saiu a mesma divisão. Para seis letras ela coincide com a anotação de 27 de novembro: N e P não atribuídas; J, K, U e L atribuídas.</p>
+
+<h2>O que isso significa para esta extensão</h2>
+<p>O Full Page PDF Snap sugere Alt+Shift+Y (captura), Alt+Shift+J (salvar e abrir a próxima página) e Alt+Shift+M (série). Nesta medição, Y, J e M estão atribuídas. N, a tecla da 2.72.0 retirada, não está.</p>
+
+<h2>Método</h2>
+<p>Uma extensão descartável (Manifest V3) por letra, cada uma com um único comando que sugere Alt+Shift+&lt;letra&gt;. Sete extensões por inicialização do navegador, portanto quatro inicializações para 26 letras, carregadas sem empacotar, num perfil persistente, numa tela virtual. Para cada extensão abriu-se uma página da extensão e leu-se <code>chrome.commands.getAll()</code>: um <code>shortcut</code> vazio significa que a tecla não foi atribuída. Nenhuma tecla foi pressionada. A varredura completa rodou três vezes.</p>
+
+<h2>Repita você mesmo</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>Carregue-a sem empacotar, abra qualquer página da extensão (por exemplo um arquivo HTML dentro dela) e execute ali <code>chrome.commands.getAll(console.log)</code>. Um <code>shortcut</code> não vazio significa atribuída.</p>
+
+<h2>O que isto não mostra</h2>
+<ul>
+<li>Uma compilação do Chromium (145.0.7632.6, compilação do Playwright) no Linux sob WSL2. Google Chrome, Microsoft Edge, Windows e macOS não foram medidos; o resultado pode diferir.</li>
+<li>Outras extensões instaladas que reivindiquem as mesmas teclas podem mudar o resultado; aqui cada tecla era sugerida por uma só extensão.</li>
+<li><code>getAll()</code> informa a atribuição, não que uma tecla pressionada chegue à extensão.</li>
+<li>Por que uma tecla não é atribuída não foi investigado.</li>
+<li>Os usuários podem mudar os atalhos no navegador a qualquer momento.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Método e dados brutos</h2>
+<p>Método: veja acima. 26 extensões mínimas, sete por inicialização do navegador, três execuções completas com perfis novos, nenhuma tecla pressionada. Os dados brutos contêm a versão do navegador, a data, o procedimento e o resultado de cada letra em cada execução. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Dados brutos (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Dados brutos: /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). O script usado não é publicado. As afirmações descrevem uma medição na data indicada; as versões dos navegadores mudam. Nada se afirma sobre outras extensões nem sobre as intenções de qualquer fabricante de navegador. Traduções além de inglês e alemão foram feitas com auxílio automático e não revisadas por falantes nativos. Correções enviadas pelo contato da página About são acolhidas e registradas aqui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="ru" lang="ru">
+<header>
+  <h1>Какие сочетания Alt+Shift+буква Chromium назначает расширению: 17 из 26 в одном измерении</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 была собрана с Alt+Shift+N для «сохранить и открыть следующую страницу». Расширение загружалось, ничего не падало, но браузер не назначил клавишу. Эта заметка измеряет все 26 букв вместо шести, проверенных вручную.</p>
+  <p class="meta-line">Измерено 1 декабря 2026 · Chromium 145.0.7632.6 под Linux · исходные данные под CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Исходные данные (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">17 из 26</div><div class="l">букв назначено</div></div><div class="kf"><div class="n">9</div><div class="l">не назначено: A B C N P T W X Z</div></div><div class="kf"><div class="n">3 из 3</div><div class="l">прогонов с одинаковым результатом</div></div><div class="kf"><div class="n">1</div><div class="l">измеренная сборка браузера</div></div></div>
+<h2>Зачем это измерялось</h2>
+<p>Расширение предлагает сочетание в манифесте (<code>commands</code>, <code>suggested_key</code>). Браузер может назначить его или оставить команду без клавиши — и на экране ничего не говорит о том, что произошло. 2.72.0 предложила Alt+Shift+N; команда появилась без сочетания. Это заметили до загрузки версии, и в 2.73.0 используется Alt+Shift+J. В журнале изменений 2.73.0 записана проверка шести букв (N, J, K, U, P, L), но нет исходных данных. Эта заметка повторяет её для всех 26 и сохраняет исходные данные.</p>
+
+<h2>Результат</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">Результат</th><th scope="col">Буквы</th><th scope="col">Число</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">Назначены</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">Не назначены</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>Во всех трёх прогонах, каждый с новым профилем браузера, получилось одно и то же разделение. Для шести букв оно совпадает с записью от 27 ноября: N и P не назначены, J, K, U и L назначены.</p>
+
+<h2>Что это значит для этого расширения</h2>
+<p>Full Page PDF Snap предлагает Alt+Shift+Y (захват), Alt+Shift+J (сохранить и открыть следующую страницу) и Alt+Shift+M (серия). В этом измерении Y, J и M назначены. N — клавиша отозванной 2.72.0 — нет.</p>
+
+<h2>Метод</h2>
+<p>Одноразовое расширение (Manifest V3) на каждую букву, у каждого одна команда, предлагающая Alt+Shift+&lt;буква&gt;. По семь расширений на запуск браузера, то есть четыре запуска на 26 букв, загружены распакованными, в постоянном профиле, на виртуальном экране. Для каждого расширения открывалась страница расширения и читался <code>chrome.commands.getAll()</code>: пустое <code>shortcut</code> означает, что клавиша не назначена. Ни одна клавиша не нажималась. Весь обход выполнен три раза.</p>
+
+<h2>Повторите сами</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>Загрузите распакованным, откройте любую страницу расширения (например, HTML-файл внутри него) и выполните там <code>chrome.commands.getAll(console.log)</code>. Непустое <code>shortcut</code> означает «назначено».</p>
+
+<h2>Чего это не показывает</h2>
+<ul>
+<li>Одну сборку Chromium (145.0.7632.6, сборка Playwright) под Linux в WSL2. Google Chrome, Microsoft Edge, Windows и macOS не измерялись; там результат может отличаться.</li>
+<li>Другие установленные расширения, претендующие на те же клавиши, могут изменить исход; здесь каждую клавишу предлагало только одно расширение.</li>
+<li><code>getAll()</code> сообщает о назначении, а не о том, что нажатие доходит до расширения.</li>
+<li>Почему клавиша не назначена, не изучалось.</li>
+<li>Пользователи могут в любой момент изменить сочетания в браузере.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Метод и исходные данные</h2>
+<p>Метод: см. выше. 26 минимальных расширений, по семь на запуск браузера, три полных прогона с новыми профилями, ни одна клавиша не нажималась. В исходных данных — версия браузера, дата, порядок действий и результат по каждой букве в каждом прогоне. <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">Исходные данные (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Исходные данные: /data/2026-12-01-chromium-alt-shift-shortcuts.json (CC BY 4.0). Использованный скрипт не опубликован. Утверждения описывают одно измерение в указанный день; версии браузеров меняются. О других расширениях и о намерениях каких-либо производителей браузеров ничего не утверждается. Переводы, кроме английского и немецкого, выполнены с машинной помощью и не проверены носителями языка. Исправления через контакт на странице About принимаются и отмечаются здесь.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="zh-CN" lang="zh-CN">
+<header>
+  <h1>Chromium 会给扩展分配哪些 Alt+Shift+字母 快捷键:一次测量中 26 个里有 17 个</h1>
+  <p class="standfirst">Full Page PDF Snap 2.72.0 曾用 Alt+Shift+N 作为“保存并打开下一页”。扩展能正常加载,也没有任何失败,但浏览器并没有分配这个按键。本文测量全部 26 个字母,而不是手工检查过的 6 个。</p>
+  <p class="meta-line">2026 年 12 月 1 日测量 · Linux 上的 Chromium 145.0.7632.6 · 原始数据采用 CC BY 4.0 · <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">原始数据 (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">26 中 17</div><div class="l">个字母被分配</div></div><div class="kf"><div class="n">9</div><div class="l">个未分配:A B C N P T W X Z</div></div><div class="kf"><div class="n">3/3</div><div class="l">次运行结果相同</div></div><div class="kf"><div class="n">1</div><div class="l">个被测量的浏览器构建</div></div></div>
+<h2>为什么要测量</h2>
+<p>扩展在清单中建议一个快捷键(<code>commands</code>、<code>suggested_key</code>)。浏览器可以分配它,也可以让命令没有按键——而屏幕上没有任何迹象说明是哪种情况。2.72.0 建议了 Alt+Shift+N,命令出现时没有快捷键。这在版本上传之前被发现,2.73.0 使用 Alt+Shift+J。2.73.0 的更新日志记录了对 6 个字母(N、J、K、U、P、L)的检查,但没有原始数据。本文对全部 26 个字母重复这项检查,并保留原始数据。</p>
+
+<h2>结果</h2>
+<div class="tblwrap"><table>
+  <thead><tr><th scope="col">结果</th><th scope="col">字母</th><th scope="col">数量</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" class="win">已分配</th><td class="num">D E F G H I J K L M O Q R S U V Y</td><td class="num">17</td></tr>
+    <tr><th scope="row" class="lose">未分配</th><td class="num">A B C N P T W X Z</td><td class="num">9</td></tr>
+  </tbody>
+</table></div>
+<p>三次运行(每次都使用全新的浏览器配置文件)得到了相同的划分。对其中 6 个字母,它与 11 月 27 日的更新日志条目一致:N 和 P 未分配,J、K、U 和 L 已分配。</p>
+
+<h2>这对该扩展意味着什么</h2>
+<p>Full Page PDF Snap 建议 Alt+Shift+Y(截取)、Alt+Shift+J(保存并打开下一页)和 Alt+Shift+M(系列)。在这次测量中,Y、J 和 M 已分配。被撤回的 2.72.0 所用的 N 没有分配。</p>
+
+<h2>方法</h2>
+<p>每个字母一个一次性扩展(Manifest V3),每个扩展只有一个命令,建议 Alt+Shift+&lt;字母&gt;。每次启动浏览器加载七个扩展,因此 26 个字母共启动四次;以未打包方式加载,使用持久配置文件,在虚拟显示器上运行。对每个扩展,打开一个扩展页面并读取 <code>chrome.commands.getAll()</code>:<code>shortcut</code> 为空表示该键没有被分配。没有按任何键。整轮扫描进行了三次。</p>
+
+<h2>自己复现</h2>
+<pre>{
+  "manifest_version": 3, "name": "Shortcut test N", "version": "1.0",
+  "background": { "service_worker": "sw.js" },
+  "commands": { "test": { "suggested_key": { "default": "Alt+Shift+N" },
+                          "description": "Test" } }
+}</pre>
+<p>以未打包方式加载它,打开扩展内的任意页面(例如其中的一个 HTML 文件),并在那里运行 <code>chrome.commands.getAll(console.log)</code>。<code>shortcut</code> 不为空表示已分配。</p>
+
+<h2>这项测量没有说明什么</h2>
+<ul>
+<li>只有一个 Chromium 构建(145.0.7632.6,Playwright 构建),运行在 WSL2 下的 Linux 上。Google Chrome、Microsoft Edge、Windows 和 macOS 没有测量;结果在那里可能不同。</li>
+<li>其他已安装、争用同样按键的扩展可能改变结果;这里每个按键只由一个扩展建议。</li>
+<li><code>getAll()</code> 报告的是分配情况,而不是按键能到达扩展。</li>
+<li>为什么某个键没有被分配,没有进行调查。</li>
+<li>用户可以随时在浏览器中更改快捷键。</li>
+</ul>
+
+<h2 id="methode-rohdaten">方法与原始数据</h2>
+<p>方法:见上文。26 个最小扩展,每次启动浏览器加载七个,使用全新配置文件完整运行三次,没有按任何键。原始数据包含浏览器版本、日期、步骤,以及每次运行中每个字母的结果。 <a href="/data/2026-12-01-chromium-alt-shift-shortcuts.json">原始数据 (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      原始数据:/data/2026-12-01-chromium-alt-shift-shortcuts.json(CC BY 4.0)。所用脚本未公开。这些陈述描述的是所注日期的一次测量;浏览器版本会变化。对其他扩展或任何浏览器厂商的意图不作任何陈述。英语和德语以外的译文借助机器翻译完成,未经母语者审校。通过 About 页面联系方式提出的更正会被采纳并在此注明。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">Measurements</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+</div>
+</body>
+</html>

@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 import texte_artikel_entwicklung as t
+import texte_methode_rohdaten as mr
 
 HIER = Path(__file__).resolve().parent
 VORLAGE = HIER / "docs/notes/a-download-that-never-arrives/index.html"
@@ -40,6 +41,8 @@ def block(lang, L):
 </header>
 {tabelle(lang, L)}
 {L["body_nachher"].strip()}
+
+{mr.block(lang, "verlauf", "/data/2026-12-01-version-history-2-16-to-2-73.json")}
 
 <footer>
       {html.escape(L["footer"])}

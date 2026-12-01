@@ -20,8 +20,8 @@
     },
     "in_firefox_store": {
       "2.68.1": "from 2026-11-26 (superseded)",
-      "2.70.0": "since 2026-11-26 22:02 UTC, current as of 2026-12-01",
-      "2.73.0": "built and accepted, not uploaded as of 2026-12-01"
+      "2.70.0": "2026-11-26 22:02 UTC to 2026-12-01 18:17 UTC",
+      "2.73.0": "since 2026-12-01 18:17 UTC; the store file matches the accepted package apart from signature files and manifest formatting (checked 2026-12-01); the agent tasks were not run again on it"
     },
     "rows": [
       [
@@ -263,5 +263,6 @@
     "follow_up_s": 3.5,
     "note": "one measurement on the local test server, machine load about 4"
   },
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "updated": "2026-12-01 (store state of 2.73.0 added)"
 }

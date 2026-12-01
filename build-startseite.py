@@ -77,7 +77,7 @@ def block(l):
       <p class="dbeleg">{d["dbeleg"]}</p>
       </div>
       <div class="dknopf">
-        <a class="dprim" href="https://addons.mozilla.org/firefox/downloads/file/5313191/full_page_pdf_snap_webpagesave-2.70.0.xpi">{d["ddownload"]}</a>
+        <a class="dprim" href="https://addons.mozilla.org/firefox/downloads/file/5337221/full_page_pdf_snap_webpagesave-2.73.0.xpi">{d["ddownload"]}</a>
         <p class="dklein">{d["dversion"]}</p>
         <p class="dklein">
           <a href="https://github.com/Bubu89/full-page-pdf-snap/releases/download/v2.16.0/full-page-pdf-snap-2.16.0.xpi">{d["dohne"]}</a>{d["dohne2"]} ·

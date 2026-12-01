@@ -1,0 +1,114 @@
+{
+  "title": "Full Page PDF Snap: version history 2.16.0 to 2.73.0 with the measured value of each step",
+  "published": "2026-12-01",
+  "measured": "2026-12-01",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "question": "Which steps did the extension take from 2.16.0 (1 August 2026) to 2.73.0 (27 November 2026), what problem did each answer, and what was measured?",
+  "method": {
+    "sources": "The extension's own changelog (entries 2.16.0 to 2.73.0) and its acceptance reports of 25 to 27 November 2026. The extension changelog after 2.44.0 and the acceptance reports are not public yet; the public repository shows 2.44.0. Measured values are single measurements under the conditions named in the changelog entry, not averages.",
+    "assessment": "'New' is meant only against the extension's own earlier versions; no market comparison was made.",
+    "store_state": "Firefox store 2.73.0 since 2026-12-01 18:17 UTC (2.70.0 before that); the store file matches the accepted package apart from signature files and manifest formatting."
+  },
+  "rows": [
+    {
+      "date": "2026-08-01",
+      "version": "2.16.0",
+      "measured_value": "–",
+      "change_en": "First signed release on GitHub (Firefox 2.16.0, Chrome 2.14.0). The extension scrolls a page and stitches the screenshots into one continuous PDF."
+    },
+    {
+      "date": "2026-08-04",
+      "version": "2.28.0",
+      "measured_value": "113 kB / 1,327 kB · OCR 989 / 987",
+      "change_en": "Colour-depth setting. On a page of text, black and white costs nothing that matters; on a page of photographs it does — so it is a setting, not a default."
+    },
+    {
+      "date": "2026-08-05 · 2026-08-17",
+      "version": "2.30.0 · 2.34.0",
+      "measured_value": "1 request per capture",
+      "change_en": "Time anchor (2.30.0): before saving, a public random value from the drand network is written into the capture, so the capture cannot be older than that value — independent of the device clock. Always on since 2.34.0; one network request per capture."
+    },
+    {
+      "date": "2026-08-18",
+      "version": "2.38.0",
+      "measured_value": "4 cases",
+      "change_en": "Citation file in six styles and an RIS record beside the PDF, and a pointer inside the PDF to them. Firefox had refused the side file because it was handed over as a data: address."
+    },
+    {
+      "date": "2026-08-17 → 09-27",
+      "version": "→ 2.43.0",
+      "measured_value": "2 unit tests red",
+      "change_en": "Setback: Chrome captured as a vector PDF with real text from 17 August; since 2.43.0 the vector path is no longer wired in. Two unit tests still expect it."
+    },
+    {
+      "date": "2026-09-29",
+      "version": "2.48.0",
+      "measured_value": "17 s / 50 s · 0/276",
+      "change_en": "One pass instead of two in Firefox. The second pass scrolled screen by screen and was slow."
+    },
+    {
+      "date": "2026-09-29",
+      "version": "2.51.0",
+      "measured_value": "372 KB / 1,202 KB · OCR 71.7 / 71.1 %",
+      "change_en": "Compact mode: text as a palette image, photos as JPEG. Measured on one 4,000-pixel section of one page."
+    },
+    {
+      "date": "2026-09-29",
+      "version": "2.52.0",
+      "measured_value": "–",
+      "change_en": "Firefox asks for access to all websites at installation, because one-pass whole-page capture requires it. A wider permission, chosen by the developer, in exchange for a capture that is not stopped by a prompt."
+    },
+    {
+      "date": "2026-11-24",
+      "version": "2.61.0",
+      "measured_value": "15–27 s → –",
+      "change_en": "Agent page agent.html: capture without a key press, result as JSON. An outside tester had needed 15 to 27 s per page, of which 4 to 7 s were the capture itself."
+    },
+    {
+      "date": "2026-11-25",
+      "version": "2.65.0",
+      "measured_value": "97.5 s → 28.0 s → 19.6 s",
+      "change_en": "Text mode without a PDF, and parallel runs in the command-line wrapper. Six pages: PDF one after another 97.5 s, text 28.0 s, text three in parallel 19.6 s (load 3 to 4)."
+    },
+    {
+      "date": "2026-11-25 → 11-26",
+      "version": "2.66.0–2.67.2",
+      "measured_value": "9 errors caught",
+      "change_en": "Facts for agents: products with a check that each price is visible on the page, a navigation map, a sidecar file with the SHA-256 of the PDF file (written by the non-public command-line wrapper), declining consent banners. The suites caught nine errors in two days."
+    },
+    {
+      "date": "2026-11-26",
+      "version": "2.68.0–2.68.2",
+      "measured_value": "2.68.1 passed before upload; 2.68.2, 2.70.0 after",
+      "change_en": "Release gate: no “upload” without a green acceptance report for exactly that build. 2.68.0 itself still went out before its own acceptance had passed, and so did 2.68.2 and 2.70.0 (both passed afterwards)."
+    },
+    {
+      "date": "2026-11-26",
+      "version": "2.69.0–2.70.0",
+      "measured_value": "13 of 13 agent tasks",
+      "change_en": "Paging from page numbers and range bars, filters, a minimum pause per site, loading more in text mode, keeping Firefox open between calls. 2.69.0 was built but not fully accepted and not uploaded."
+    },
+    {
+      "date": "2026-11-27",
+      "version": "2.71.0",
+      "measured_value": "–",
+      "change_en": "Products from visible lists when a page has no structured data (marked list-dom: read as displayed, not a seller's statement); an address that is a PDF is loaded as it is. Reached the store with 2.73.0 on 1 December (2.71.0 was not uploaded on its own)."
+    },
+    {
+      "date": "2026-11-27",
+      "version": "2.72.0 → 2.73.0",
+      "measured_value": "63 / 63 · 86 / 86",
+      "change_en": "Shortcuts for people: save and open the next page, save a series. 2.72.0 was built with a key Chromium does not assign and never uploaded; 2.73.0 passed its acceptance on 27 November and reached the Firefox store on 1 December."
+    }
+  ],
+  "setbacks": [
+    "Chrome vector-PDF path not wired in since 2.43.0 (27 September 2026); two unit tests red",
+    "2.67.0 built package failed its own suite, never uploaded",
+    "2.69.0 built, not fully accepted, not uploaded",
+    "2.72.0 built with a key Chromium does not assign, never uploaded",
+    "2.68.0, 2.68.2 and 2.70.0 reached the store before their full acceptance had ended",
+    "Chrome key-press suite needed a repeat in the 2.68.2 acceptance (4 of 5, then 5 of 5)"
+  ],
+  "limitations": "Self-reported by the project. Dates are those of the changelog entries; the time anchor was added in 2.30.0 (5 August) and made permanent in 2.34.0 (17 August)."
+}

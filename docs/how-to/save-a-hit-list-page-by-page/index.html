@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save a hit list page by page with a keyboard shortcut — Proving Lab</title>
+<meta name="description" content="Alt+Shift+J saves a page and opens the next one, Alt+Shift+M saves a series of up to 20 pages in a row. Steps, stop conditions, Firefox and Chrome differences and what was tested. Available from 2.73.0, in the Firefox store since 1 December 2026.">
+<meta name="keywords" content="Full Page PDF Snap, keyboard shortcut, Alt+Shift+J, Alt+Shift+M, save page by page, hit list, series, 2.73.0">
+<link rel="canonical" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
+<link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
+<link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
+<link rel="service-doc" href="/llms.txt" type="text/plain">
+<link rel="icon" href="../../icon-128.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Save a hit list page by page with a keyboard shortcut">
+<meta property="og:description" content="Alt+Shift+J saves a page and opens the next one, Alt+Shift+M saves a series of up to 20 pages in a row. Steps, stop conditions, Firefox and Chrome differences and what was tested. Available from 2.73.0, in the Firefox store since 1 December 2026.">
+<meta property="og:url" content="https://provinglab.dev/how-to/save-a-hit-list-page-by-page/">
+<meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
+<meta property="article:published_time" content="2026-12-01">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Save a hit list page by page with a keyboard shortcut",
+  "description": "Alt+Shift+J saves a page and opens the next one, Alt+Shift+M saves a series of up to 20 pages in a row. Steps, stop conditions, Firefox and Chrome differences and what was tested. Available from 2.73.0, in the Firefox store since 1 December 2026.",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "ja",
+    "pt-BR",
+    "ru",
+    "zh-CN"
+  ],
+  "url": "https://provinglab.dev/how-to/save-a-hit-list-page-by-page/",
+  "author": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Proving Lab",
+    "url": "https://provinglab.dev/"
+  },
+  "about": {
+    "@type": "Dataset",
+    "name": "Page-by-page shortcuts of Full Page PDF Snap 2.73.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://provinglab.dev/data/2026-12-01-page-by-page-shortcuts.json"
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Page-by-page shortcuts of Full Page PDF Snap 2.73.0",
+  "description": "Alt+Shift+J saves a page and opens the next one, Alt+Shift+M saves a series of up to 20 pages in a row. Steps, stop conditions, Firefox and Chrome differences and what was tested. Available from 2.73.0, in the Firefox store since 1 December 2026.",
+  "url": "https://provinglab.dev/data/2026-12-01-page-by-page-shortcuts.json",
+  "identifier": "https://provinglab.dev/data/2026-12-01-page-by-page-shortcuts.json",
+  "datePublished": "2026-12-01",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+  :root{ --bg:#141320; --bg2:#1c1b28; --card:#232232; --line:#33324a;
+    --tx:#f2f2f7; --dim:#a8a8bc; --acc:#4c7aff; --good:#3fbf87; --warn:#e0a24f; --bad:#e2695c; }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f7fb; --bg2:#ffffff; --card:#ffffff; --line:#e2e2ee;
+           --tx:#16162a; --dim:#5a5a72; --good:#17724f; --warn:#8a5a12; --bad:#a83a2e; } }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);line-height:1.7;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px;margin:0 auto;padding:0 24px}
+  a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--card);
+       padding:2px 6px;border-radius:3px;border:1px solid var(--line)}
+  .crumb{padding:26px 0 0;font-size:.85rem;color:var(--dim)}
+  header{padding:34px 0 36px;border-bottom:1px solid var(--line);margin-bottom:32px}
+  h1{font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.16;letter-spacing:-.025em;
+     margin-bottom:18px;text-wrap:balance}
+  .standfirst{font-size:1.12rem;color:var(--dim);max-width:60ch}
+  .meta-line{margin-top:20px;font-size:.85rem;color:var(--dim)}
+  h2{font-size:1.4rem;line-height:1.25;margin:46px 0 14px;letter-spacing:-.015em;text-wrap:balance}
+  h3{font-size:1.04rem;margin:28px 0 8px}
+  p{margin-bottom:17px} ul,ol{margin:0 0 18px 24px} li{margin-bottom:9px}
+  .privhint{background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+    padding:14px 18px;margin:22px 0 0;font-size:.88rem;color:var(--dim);line-height:1.6}
+  .privhint strong{color:var(--tx)}
+  .keyfig{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+  .kf{flex:1 1 160px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .kf .n{font-size:1.8rem;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .kf .l{font-size:.82rem;color:var(--dim);margin-top:6px}
+  .kf.a .n{color:var(--good)} .kf.b .n{color:var(--warn)}
+  .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--bg2);font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;
+           color:var(--dim);font-weight:600;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .win{color:var(--good);font-weight:600} .lose{color:var(--bad)}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px 18px;
+      overflow-x:auto;margin:18px 0;font-size:.84rem;line-height:1.6}
+  .box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+       border-radius:0 8px 8px 0;padding:18px 20px;margin:26px 0}
+  .box h3{margin-top:0} .box p:last-child{margin-bottom:0}
+  .faq{margin:44px 0 0}
+  .faq details{border-top:1px solid var(--line);padding:14px 0}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+ ";color:var(--acc);font-weight:700}
+  .faq details[open] summary::before{content:"− "}
+  .faq details p{margin:12px 0 0;color:var(--dim);font-size:.95rem}
+  .related{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:44px 0 0}
+  .related h3{margin-top:0} .related ul{margin-bottom:0}
+  footer{margin-top:52px;padding:24px 0 64px;border-top:1px solid var(--line);
+    font-size:.83rem;color:var(--dim);line-height:1.6}
+
+  /* --- Durchgehende Kopfnavigation --- */
+  .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
+    border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(8px)}
+  .topnav .inner{max-width:1080px;margin:0 auto;padding:11px 24px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .topnav .brand{font-weight:700;letter-spacing:-.01em;font-size:.98rem;
+    color:var(--tx);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+  .topnav .brand:hover{text-decoration:none;color:var(--acc)}
+  .topnav .brand img{width:22px;height:22px;border-radius:5px}
+  .topnav a.n{font-size:.9rem;color:var(--dim);text-decoration:none;padding:3px 0;
+    border-bottom:2px solid transparent}
+  .topnav a.n:hover{color:var(--tx);text-decoration:none}
+  /* Abgesetzter Knopf: von jeder Seite ein Klick bis zur Installation. */
+  .topnav a.dl{font-size:.86rem;font-weight:600;padding:6px 14px;border-radius:7px;
+    background:var(--acc);color:#fff;text-decoration:none;border-bottom:0;white-space:nowrap}
+  .topnav a.dl:hover{text-decoration:none;filter:brightness(1.08)}
+  .topnav a.n[aria-current="page"]{color:var(--tx);border-bottom-color:var(--acc)}
+  @media (max-width:640px){
+    .topnav .inner{gap:14px;padding:10px 18px}
+    .topnav .brand{width:100%;margin-right:0}
+    .topnav a.n{font-size:.85rem}
+  }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
+</style>
+<script src="/agent-tools.js" defer></script>
+<script src="/site-lang.js" defer></script>
+</head>
+<body>
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../../"><img src="../../icon-128.png" alt="" width="128" height="128">Proving&nbsp;Lab</a>
+    <a class="n" href="../../notes/">Notes</a>
+    <a class="n" href="../../measurements/">Measurements</a>
+    <a class="n" href="../../how-to/" aria-current="page">How&nbsp;to</a>
+    <a class="n" href="../../recipes/">Recipes</a>
+    <a class="n" href="../../for-agents/">For&nbsp;agents</a>
+    <a class="n" href="../../mitmachen/">Mitmachen</a>
+    <a class="n" href="../../tools/">Tools</a>
+    <a class="n" href="../../about/">About</a>
+    <a class="n" href="../../deutsch/" hreflang="de" lang="de" title="Deutschsprachige Fassungen">Deutsch</a>
+      <a class="dl" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Download</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<div data-lang="en" class="on" lang="en">
+<header>
+  <h1>Save a hit list page by page with a keyboard shortcut (from version 2.73.0)</h1>
+  <p class="standfirst">For hit lists, forum threads and chapters that run over many pages: two keyboard shortcuts save a page and move on to the next, without clicking “next” and saving again by hand. Only steps that the changelog and the code of 2.73.0 support are described here.</p>
+  <p class="meta-line">Written 1 December 2026 from the changelog and code of 2.73.0 · tested on four chained local test pages in Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Raw data (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">shortcuts: next page, series</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">pages per series: default · maximum</div></div><div class="kf"><div class="n">3 of 3</div><div class="l">pages saved in the series test (Firefox, local test pages)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">in the Firefox store since 1 December 2026</div></div></div>
+<div class="box"><h3>Status: in the Firefox store since 1 December 2026</h3><p>These shortcuts exist from version 2.73.0, built and accepted on 27 November 2026 and in the Firefox store since 1 December 2026 (19:17 local time). The store file matches the accepted package apart from the signature files and the formatting of the manifest (checked on 1 December 2026). Earlier versions, including 2.70.0, do not have them.</p></div>
+
+<h2>What the shortcuts do</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Shortcut</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Shift+Y</td><td>Saves the whole page as a PDF, as before.</td></tr>
+<tr><td class="num">Alt+Shift+J</td><td>Saves this page as a PDF, then opens the next page in the same tab. Press it again there to continue.</td></tr>
+<tr><td class="num">Alt+Shift+M</td><td>Saves up to N pages in a row and follows the page's own “next” sign. The folder or PDF is opened only after the last page; at the end a notice names the number of pages saved and, if it stopped early, the reason.</td></tr>
+</tbody></table></div>
+
+<h2>Steps</h2>
+<ol>
+<li>Open the first page of the hit list, forum thread or chapter.</li>
+<li>Press <code>Alt+Shift+M</code> for a series, or <code>Alt+Shift+J</code> to go one page at a time (press it on every page).</li>
+<li>For a series, wait for the notice. It reads “N page(s) saved.” and, if the series ended before N, the reason.</li>
+<li>To change N, open the extension's options and set “Pages per series (keyboard shortcut)”: 1 to 20, default 5. The same place shows the shortcuts the browser actually assigned to the two commands.</li>
+</ol>
+
+<h2>How the next page is found</h2>
+<p>The extension uses the same navigation map that agents get: a <code>rel="next"</code> link, numbered page bars and range bars such as “1–50 | 51–100”. Nothing is guessed. If a page offers no such sign, the notice says “No next page found.”</p>
+
+<h2>When it stops</h2>
+<ul>
+<li>no next page is found;</li>
+<li>the next address was already saved in this run (a loop);</li>
+<li>the page is a login or payment page — notice: “Stopped before a login or payment page.”;</li>
+<li>a capture fails;</li>
+<li>N pages are saved.</li>
+</ul>
+<p>A key press while the previous page is still being saved shows “A capture is already running”.</p>
+
+<h2>Firefox and Chrome</h2>
+<p>Following pages without a new key press needs access to all websites. Firefox asks for it at installation (since 2.52.0) and it can be switched off in Firefox's extension settings; Chrome does not hold it. Without it, a series saves one page, opens no further one and says: “For more pages, press the shortcut again on the next page (this browser does not open the following pages to the extension).” <code>Alt+Shift+J</code> works page by page in both browsers.</p>
+
+<h2>What was tested, and what was not</h2>
+<ul>
+<li><strong>Tested:</strong> a real Firefox without a window, the built package installed temporarily, four chained local test pages. The commands were triggered through their key elements in the browser window, the path a key press takes, not by a physical key press. “Next page” on page 1: one PDF and page 2 open. Series of 3: three PDFs, stop on page 4. “Next page” on the last page: saved, no navigation. Full acceptance of 2.73.0 on 27 November 2026: all suites passed.</li>
+<li><strong>Not tested:</strong> a series in Chrome, real public pages with the shortcuts, Firefox for Android.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>It depends on the page declaring its next page; a hit list without such a sign ends after one page.</li>
+<li>After each page the extension waits for it to load and 0.8 seconds more. There is no minimum pause per website in the shortcut; for longer series mind the terms of the site you visit.</li>
+<li>Every capture is built on your device and the page is not uploaded. Every capture also fetches a public time anchor from the drand network, which sees your IP address and the time.</li>
+<li>Capture only what you may legitimately access.</li>
+<li>2.72.0 had suggested <code>Alt+Shift+N</code>; Chromium does not assign it, so 2.73.0 uses <code>Alt+Shift+J</code> — see <a href="../../measurements/chromium-alt-shift-shortcuts/">the measurement</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Method and raw data</h2>
+<p>Method: each statement was checked against the changelog entries of 2.72.0 and 2.73.0, the code of 2.73.0 (commit 06c676c) and the acceptance report of 27 November 2026; the tests ran in a real Firefox on four chained local test pages. The raw data hold the commands, the setting, the stop conditions, the messages and the test cases. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Raw data (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Based on the changelog entries 2.72.0 and 2.73.0, the code of 2.73.0 (background.js, options.html, locale files) and the acceptance report of 27 November 2026. “New” means new compared with the extension&#x27;s own earlier versions; nothing is said about other products. Translations other than English and German are machine-assisted and not checked by native speakers. Corrections via the contact on the About page are taken up and noted here.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="de" lang="de">
+<header>
+  <h1>Eine Trefferliste Seite für Seite per Tastenkürzel sichern (ab Version 2.73.0)</h1>
+  <p class="standfirst">Für Trefferlisten, Forenstränge und Kapitel über viele Seiten: Zwei Tastenkürzel sichern eine Seite und gehen zur nächsten, ohne dass man „weiter“ klickt und von Hand neu sichert. Beschrieben sind nur Schritte, die das Änderungsprotokoll und der Code von 2.73.0 tragen.</p>
+  <p class="meta-line">Geschrieben am 1. Dezember 2026 aus Änderungsprotokoll und Code von 2.73.0 · getestet an vier verketteten lokalen Testseiten in Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Rohdaten (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">Kürzel: nächste Seite, Serie</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">Seiten je Serie: Standard · Höchstwert</div></div><div class="kf"><div class="n">3 von 3</div><div class="l">Seiten im Serientest gesichert (Firefox, lokale Testseiten)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">seit 1. Dezember 2026 im Firefox-Store</div></div></div>
+<div class="box"><h3>Stand: seit 1. Dezember 2026 im Firefox-Store</h3><p>Diese Kürzel gibt es ab Version 2.73.0, gebaut und abgenommen am 27. November 2026 und seit dem 1. Dezember 2026 (19:17 Uhr) im Firefox-Store. Die Store-Datei entspricht dem abgenommenen Paket bis auf die Signaturdateien und die Formatierung des Manifests (geprüft am 1. Dezember 2026). Frühere Fassungen, auch 2.70.0, haben sie nicht.</p></div>
+
+<h2>Was die Kürzel tun</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Kürzel</th><th scope="col">Was geschieht</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Umschalt+Y</td><td>Sichert die ganze Seite als PDF, wie bisher.</td></tr>
+<tr><td class="num">Alt+Umschalt+J</td><td>Sichert diese Seite als PDF und öffnet danach die nächste Seite im selben Tab. Dort erneut drücken, um weiterzumachen.</td></tr>
+<tr><td class="num">Alt+Umschalt+M</td><td>Sichert bis zu N Seiten am Stück und folgt dem „weiter“-Hinweis der Seite selbst. Ordner oder PDF öffnen sich erst nach der letzten Seite; am Ende nennt eine Meldung die Zahl der gesicherten Seiten und, wenn früher Schluss war, den Grund.</td></tr>
+</tbody></table></div>
+
+<h2>Schritte</h2>
+<ol>
+<li>Die erste Seite der Trefferliste, des Forenstrangs oder des Kapitels öffnen.</li>
+<li><code>Alt+Umschalt+M</code> für eine Serie drücken, oder <code>Alt+Umschalt+J</code>, um Seite für Seite zu gehen (auf jeder Seite erneut drücken).</li>
+<li>Bei einer Serie die Meldung abwarten. Sie lautet „N Seite(n) gesichert.“ und nennt, wenn die Serie vor N endete, den Grund.</li>
+<li>N ändern: in den Optionen der Erweiterung „Seiten je Serie (Tastenkürzel)“ einstellen, 1 bis 20, Standard 5. Dort stehen auch die Kürzel, die der Browser den beiden Befehlen tatsächlich zugewiesen hat.</li>
+</ol>
+
+<h2>Wie die nächste Seite gefunden wird</h2>
+<p>Die Erweiterung nutzt dieselbe Navigationskarte, die Agenten bekommen: einen <code>rel="next"</code>-Verweis, nummerierte Seitenleisten und Bereichsleisten wie „1–50 | 51–100“. Geraten wird nichts. Bietet eine Seite kein solches Zeichen, sagt die Meldung „Keine nächste Seite gefunden.“</p>
+
+<h2>Wann Schluss ist</h2>
+<ul>
+<li>keine nächste Seite gefunden;</li>
+<li>die nächste Adresse wurde in diesem Lauf schon gesichert (eine Schleife);</li>
+<li>die Seite ist eine Anmelde- oder Zahlungsseite — Meldung: „Angehalten vor einer Anmelde- oder Zahlungsseite.“;</li>
+<li>eine Aufnahme schlägt fehl;</li>
+<li>N Seiten sind gesichert.</li>
+</ul>
+<p>Ein Tastendruck, während die vorige Seite noch gesichert wird, zeigt „Aufnahme läuft bereits“.</p>
+
+<h2>Firefox und Chrome</h2>
+<p>Folgeseiten ohne neuen Tastendruck brauchen den Zugriff auf alle Websites. Firefox fragt ihn bei der Installation ab (seit 2.52.0), er lässt sich in den Firefox-Erweiterungseinstellungen abschalten; Chrome hat ihn nicht. Ohne ihn sichert eine Serie eine Seite, öffnet keine weitere und sagt: „Für weitere Seiten das Kürzel auf der nächsten Seite erneut drücken (dieser Browser gibt die Folgeseiten der Erweiterung nicht frei).“ <code>Alt+Umschalt+J</code> geht in beiden Browsern Seite für Seite.</p>
+
+<h2>Was getestet wurde und was nicht</h2>
+<ul>
+<li><strong>Getestet:</strong> ein echter Firefox ohne Fenster, das gebaute Paket vorübergehend installiert, vier verkettete lokale Testseiten. Die Befehle wurden über ihre Tastenelemente im Browserfenster ausgelöst, den Weg, den ein Tastendruck nimmt, nicht durch einen körperlichen Tastendruck. „Nächste Seite“ auf Seite 1: ein PDF, Seite 2 offen. Serie mit 3: drei PDFs, Halt auf Seite 4. „Nächste Seite“ auf der letzten Seite: gesichert, keine Navigation. Volle Abnahme von 2.73.0 am 27. November 2026: alle Reihen bestanden.</li>
+<li><strong>Nicht getestet:</strong> eine Serie in Chrome, echte öffentliche Seiten mit den Kürzeln, Firefox für Android.</li>
+</ul>
+
+<h2>Grenzen</h2>
+<ul>
+<li>Es hängt daran, dass die Seite ihre nächste Seite angibt; eine Trefferliste ohne ein solches Zeichen endet nach einer Seite.</li>
+<li>Nach jeder Seite wartet die Erweiterung, bis sie geladen ist, und 0,8 Sekunden länger. Einen Mindestabstand je Website gibt es beim Kürzel nicht; bei längeren Serien die Nutzungsbedingungen der besuchten Seite beachten.</li>
+<li>Jede Aufnahme entsteht auf Ihrem Gerät, die Seite wird nicht hochgeladen. Jede Aufnahme holt außerdem einen öffentlichen Zeitanker vom drand-Netz, das IP-Adresse und Uhrzeit sieht.</li>
+<li>Nur aufnehmen, was Sie rechtmäßig abrufen dürfen.</li>
+<li>2.72.0 hatte <code>Alt+Umschalt+N</code> vorgeschlagen; Chromium vergibt es nicht, deshalb nutzt 2.73.0 <code>Alt+Umschalt+J</code> — siehe <a href="../../measurements/chromium-alt-shift-shortcuts/">die Messung</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Methode und Rohdaten</h2>
+<p>Methode: Jede Aussage wurde gegen die Änderungsprotokoll-Einträge von 2.72.0 und 2.73.0, den Code von 2.73.0 (Commit 06c676c) und den Abnahmebericht vom 27. November 2026 geprüft; die Tests liefen in einem echten Firefox an vier verketteten lokalen Testseiten. Die Rohdaten enthalten die Befehle, die Einstellung, die Haltebedingungen, die Meldungen und die Testfälle. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Rohdaten (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Grundlage sind die Änderungsprotokoll-Einträge 2.72.0 und 2.73.0, der Code von 2.73.0 (background.js, options.html, Sprachdateien) und der Abnahmebericht vom 27. November 2026. „Neu“ heißt neu gegenüber den eigenen früheren Fassungen der Erweiterung; über andere Produkte wird nichts ausgesagt. Übersetzungen außer Englisch und Deutsch sind maschinengestützt und nicht muttersprachlich geprüft. Korrekturen über den Kontakt auf der Seite „Offenlegung“ werden übernommen und hier vermerkt.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="es" lang="es">
+<header>
+  <h1>Guardar una lista de resultados página a página con un atajo de teclado (desde la versión 2.73.0)</h1>
+  <p class="standfirst">Para listas de resultados, hilos de foro y capítulos de muchas páginas: dos atajos guardan una página y pasan a la siguiente, sin pulsar «siguiente» y guardar a mano cada vez. Solo se describen pasos que respaldan el registro de cambios y el código de 2.73.0.</p>
+  <p class="meta-line">Escrito el 1 de diciembre de 2026 a partir del registro de cambios y del código de 2.73.0 · probado con cuatro páginas de prueba locales encadenadas en Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Datos brutos (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">atajos: página siguiente, serie</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">páginas por serie: valor por defecto · máximo</div></div><div class="kf"><div class="n">3 de 3</div><div class="l">páginas guardadas en la prueba de serie (Firefox, páginas de prueba locales)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">en la tienda de Firefox desde el 1 de diciembre de 2026</div></div></div>
+<div class="box"><h3>Estado: en la tienda de Firefox desde el 1 de diciembre de 2026</h3><p>Estos atajos existen desde la versión 2.73.0, compilada y aceptada el 27 de noviembre de 2026 y en la tienda de Firefox desde el 1 de diciembre de 2026 (19:17, hora local). El archivo de la tienda coincide con el paquete aceptado salvo los archivos de firma y el formato del manifiesto (comprobado el 1 de diciembre de 2026). Las versiones anteriores, incluida la 2.70.0, no los tienen.</p></div>
+
+<h2>Qué hacen los atajos</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Atajo</th><th scope="col">Qué ocurre</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Mayús+Y</td><td>Guarda la página entera como PDF, como hasta ahora.</td></tr>
+<tr><td class="num">Alt+Mayús+J</td><td>Guarda esta página como PDF y abre la siguiente en la misma pestaña. Púlselo de nuevo allí para continuar.</td></tr>
+<tr><td class="num">Alt+Mayús+M</td><td>Guarda hasta N páginas seguidas siguiendo el indicador «siguiente» de la propia página. La carpeta o el PDF se abren solo tras la última página; al final un aviso indica cuántas páginas se guardaron y, si paró antes, el motivo.</td></tr>
+</tbody></table></div>
+
+<h2>Pasos</h2>
+<ol>
+<li>Abra la primera página de la lista de resultados, del hilo del foro o del capítulo.</li>
+<li>Pulse <code>Alt+Mayús+M</code> para una serie, o <code>Alt+Mayús+J</code> para ir de página en página (púlselo en cada página).</li>
+<li>En una serie, espere el aviso. Dice «N página(s) guardada(s).» y, si la serie terminó antes de N, el motivo.</li>
+<li>Para cambiar N, abra las opciones de la extensión y ajuste «Páginas por serie (atajo de teclado)»: de 1 a 20, por defecto 5. Ahí también se ven los atajos que el navegador asignó realmente a los dos comandos.</li>
+</ol>
+
+<h2>Cómo se encuentra la página siguiente</h2>
+<p>La extensión usa el mismo mapa de navegación que reciben los agentes: un enlace <code>rel="next"</code>, barras de páginas numeradas y barras de rangos como «1–50 | 51–100». No se adivina nada. Si una página no ofrece ninguna de esas señales, el aviso dice «No se encontró una página siguiente.»</p>
+
+<h2>Cuándo se detiene</h2>
+<ul>
+<li>no se encuentra una página siguiente;</li>
+<li>la dirección siguiente ya se guardó en esta ejecución (un bucle);</li>
+<li>la página es de inicio de sesión o de pago — aviso: «Detenido antes de una página de inicio de sesión o de pago.»;</li>
+<li>falla una captura;</li>
+<li>se guardan N páginas.</li>
+</ul>
+<p>Si se pulsa una tecla mientras la página anterior aún se guarda, aparece «Ya hay una captura en curso».</p>
+
+<h2>Firefox y Chrome</h2>
+<p>Seguir las páginas sin una nueva pulsación necesita acceso a todos los sitios web. Firefox lo pide al instalar (desde 2.52.0) y puede desactivarse en los ajustes de extensiones de Firefox; Chrome no lo tiene. Sin él, una serie guarda una página, no abre ninguna más y dice: «Para más páginas, pulse de nuevo el atajo en la página siguiente (este navegador no abre las páginas siguientes a la extensión).» <code>Alt+Mayús+J</code> funciona página a página en ambos navegadores.</p>
+
+<h2>Qué se probó y qué no</h2>
+<ul>
+<li><strong>Probado:</strong> un Firefox real sin ventana, el paquete compilado instalado temporalmente, cuatro páginas de prueba locales encadenadas. Los comandos se activaron mediante sus elementos de tecla en la ventana del navegador, el camino que sigue una pulsación, no con una pulsación física. «Página siguiente» en la página 1: un PDF y la página 2 abierta. Serie de 3: tres PDF, parada en la página 4. «Página siguiente» en la última página: guardada, sin navegación. Aceptación completa de 2.73.0 el 27 de noviembre de 2026: todas las baterías superadas.</li>
+<li><strong>No probado:</strong> una serie en Chrome, páginas públicas reales con los atajos, Firefox para Android.</li>
+</ul>
+
+<h2>Límites</h2>
+<ul>
+<li>Depende de que la página indique su página siguiente; una lista de resultados sin esa señal termina tras una página.</li>
+<li>Tras cada página, la extensión espera a que cargue y 0,8 segundos más. El atajo no tiene una pausa mínima por sitio web; en series largas, respete las condiciones del sitio que visita.</li>
+<li>Cada captura se genera en su dispositivo y la página no se sube. Cada captura también obtiene un ancla temporal pública de la red drand, que ve su dirección IP y la hora.</li>
+<li>Capture solo lo que puede consultar legítimamente.</li>
+<li>2.72.0 había propuesto <code>Alt+Mayús+N</code>; Chromium no lo asigna, así que 2.73.0 usa <code>Alt+Mayús+J</code> — véase <a href="../../measurements/chromium-alt-shift-shortcuts/">la medición</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Método y datos brutos</h2>
+<p>Método: cada afirmación se comprobó contra las entradas 2.72.0 y 2.73.0 del registro de cambios, el código de 2.73.0 (commit 06c676c) y el informe de aceptación del 27 de noviembre de 2026; las pruebas se hicieron en un Firefox real con cuatro páginas de prueba locales encadenadas. Los datos brutos contienen los comandos, el ajuste, las condiciones de parada, los avisos y los casos de prueba. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Datos brutos (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Base: las entradas 2.72.0 y 2.73.0 del registro de cambios, el código de 2.73.0 (background.js, options.html, archivos de idioma) y el informe de aceptación del 27 de noviembre de 2026. «Nuevo» significa nuevo respecto a las versiones anteriores de la propia extensión; no se afirma nada sobre otros productos. Las traducciones distintas del inglés y el alemán se hicieron con ayuda automática y no las han revisado hablantes nativos. Las correcciones a través del contacto de la página About se recogen y se anotan aquí.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="fr" lang="fr">
+<header>
+  <h1>Enregistrer une liste de résultats page par page avec un raccourci clavier (à partir de la version 2.73.0)</h1>
+  <p class="standfirst">Pour les listes de résultats, fils de forum et chapitres répartis sur de nombreuses pages : deux raccourcis enregistrent une page et passent à la suivante, sans cliquer sur « suivant » puis enregistrer à la main. Seules sont décrites les étapes que le journal des modifications et le code de 2.73.0 étayent.</p>
+  <p class="meta-line">Rédigé le 1er décembre 2026 d’après le journal des modifications et le code de 2.73.0 · testé sur quatre pages de test locales enchaînées dans Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Données brutes (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">raccourcis : page suivante, série</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">pages par série : défaut · maximum</div></div><div class="kf"><div class="n">3 sur 3</div><div class="l">pages enregistrées dans le test de série (Firefox, pages de test locales)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">dans le store Firefox depuis le 1er décembre 2026</div></div></div>
+<div class="box"><h3>État : dans le store Firefox depuis le 1er décembre 2026</h3><p>Ces raccourcis existent à partir de la version 2.73.0, construite et acceptée le 27 novembre 2026 et dans le store Firefox depuis le 1er décembre 2026 (19 h 17, heure locale). Le fichier du store correspond au paquet accepté, à part les fichiers de signature et la mise en forme du manifeste (vérifié le 1er décembre 2026). Les versions antérieures, dont la 2.70.0, ne les ont pas.</p></div>
+
+<h2>Ce que font les raccourcis</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Raccourci</th><th scope="col">Ce qui se passe</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Maj+Y</td><td>Enregistre la page entière en PDF, comme avant.</td></tr>
+<tr><td class="num">Alt+Maj+J</td><td>Enregistre cette page en PDF, puis ouvre la page suivante dans le même onglet. Appuyez de nouveau là pour continuer.</td></tr>
+<tr><td class="num">Alt+Maj+M</td><td>Enregistre jusqu’à N pages à la suite en suivant l’indication « suivant » de la page elle-même. Le dossier ou le PDF ne s’ouvre qu’après la dernière page ; à la fin, un message indique le nombre de pages enregistrées et, en cas d’arrêt anticipé, la raison.</td></tr>
+</tbody></table></div>
+
+<h2>Étapes</h2>
+<ol>
+<li>Ouvrez la première page de la liste de résultats, du fil de forum ou du chapitre.</li>
+<li>Appuyez sur <code>Alt+Maj+M</code> pour une série, ou sur <code>Alt+Maj+J</code> pour avancer page par page (à refaire sur chaque page).</li>
+<li>Pour une série, attendez le message. Il dit « N page(s) enregistrée(s). » et, si la série s’est arrêtée avant N, la raison.</li>
+<li>Pour changer N, ouvrez les options de l’extension et réglez « Pages par série (raccourci clavier) » : de 1 à 20, 5 par défaut. On y voit aussi les raccourcis que le navigateur a réellement attribués aux deux commandes.</li>
+</ol>
+
+<h2>Comment la page suivante est trouvée</h2>
+<p>L’extension utilise la même carte de navigation que celle donnée aux agents : un lien <code>rel="next"</code>, des barres de pages numérotées et des barres de plages comme « 1–50 | 51–100 ». Rien n’est deviné. Si une page n’offre aucun de ces signes, le message dit « Aucune page suivante trouvée. »</p>
+
+<h2>Quand elle s’arrête</h2>
+<ul>
+<li>aucune page suivante n’est trouvée ;</li>
+<li>l’adresse suivante a déjà été enregistrée lors de ce passage (une boucle) ;</li>
+<li>la page est une page de connexion ou de paiement — message : « Arrêté avant une page de connexion ou de paiement. » ;</li>
+<li>une capture échoue ;</li>
+<li>N pages sont enregistrées.</li>
+</ul>
+<p>Une frappe pendant que la page précédente est encore en cours d’enregistrement affiche « Une capture est déjà en cours ».</p>
+
+<h2>Firefox et Chrome</h2>
+<p>Suivre les pages sans nouvelle frappe exige l’accès à tous les sites web. Firefox le demande à l’installation (depuis 2.52.0) et il peut être désactivé dans les réglages d’extensions de Firefox ; Chrome ne l’a pas. Sans lui, une série enregistre une page, n’en ouvre aucune autre et dit : « Pour d'autres pages, appuyez à nouveau sur le raccourci sur la page suivante (ce navigateur n'ouvre pas les pages suivantes à l'extension). » <code>Alt+Maj+J</code> fonctionne page par page dans les deux navigateurs.</p>
+
+<h2>Ce qui a été testé, et ce qui ne l’a pas été</h2>
+<ul>
+<li><strong>Testé :</strong> un vrai Firefox sans fenêtre, le paquet construit installé temporairement, quatre pages de test locales enchaînées. Les commandes ont été déclenchées par leurs éléments de touche dans la fenêtre du navigateur, le chemin qu’emprunte une frappe, et non par une frappe physique. « Page suivante » sur la page 1 : un PDF et la page 2 ouverte. Série de 3 : trois PDF, arrêt sur la page 4. « Page suivante » sur la dernière page : enregistrée, aucune navigation. Recette complète de 2.73.0 le 27 novembre 2026 : toutes les séries réussies.</li>
+<li><strong>Non testé :</strong> une série dans Chrome, de vraies pages publiques avec les raccourcis, Firefox pour Android.</li>
+</ul>
+
+<h2>Limites</h2>
+<ul>
+<li>Cela dépend de ce que la page indique sa page suivante ; une liste de résultats sans ce signe s’arrête après une page.</li>
+<li>Après chaque page, l’extension attend son chargement puis 0,8 seconde de plus. Le raccourci n’a pas de pause minimale par site web ; pour de longues séries, respectez les conditions du site visité.</li>
+<li>Chaque capture est produite sur votre appareil et la page n’est pas envoyée. Chaque capture récupère aussi une ancre temporelle publique auprès du réseau drand, qui voit votre adresse IP et l’heure.</li>
+<li>Ne capturez que ce que vous avez légitimement le droit de consulter.</li>
+<li>2.72.0 avait proposé <code>Alt+Maj+N</code> ; Chromium ne l’attribue pas, c’est pourquoi 2.73.0 utilise <code>Alt+Maj+J</code> — voir <a href="../../measurements/chromium-alt-shift-shortcuts/">la mesure</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Méthode et données brutes</h2>
+<p>Méthode : chaque énoncé a été vérifié contre les entrées 2.72.0 et 2.73.0 du journal des modifications, le code de 2.73.0 (commit 06c676c) et le rapport de recette du 27 novembre 2026 ; les tests ont tourné dans un vrai Firefox sur quatre pages de test locales enchaînées. Les données brutes contiennent les commandes, le réglage, les conditions d’arrêt, les messages et les cas de test. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Données brutes (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Base : les entrées 2.72.0 et 2.73.0 du journal des modifications, le code de 2.73.0 (background.js, options.html, fichiers de langue) et le rapport de recette du 27 novembre 2026. « Nouveau » signifie nouveau par rapport aux versions antérieures de l’extension elle-même ; rien n’est affirmé sur d’autres produits. Les traductions autres que l’anglais et l’allemand ont été faites avec une aide automatique et n’ont pas été relues par des locuteurs natifs. Les corrections envoyées via le contact de la page About sont reprises et signalées ici.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="it" lang="it">
+<header>
+  <h1>Salvare un elenco di risultati pagina per pagina con una scorciatoia da tastiera (dalla versione 2.73.0)</h1>
+  <p class="standfirst">Per elenchi di risultati, discussioni di forum e capitoli su molte pagine: due scorciatoie salvano una pagina e passano alla successiva, senza cliccare «avanti» e salvare a mano ogni volta. Sono descritti solo passaggi sostenuti dal registro delle modifiche e dal codice della 2.73.0.</p>
+  <p class="meta-line">Scritto il 1° dicembre 2026 dal registro delle modifiche e dal codice della 2.73.0 · provato su quattro pagine di prova locali concatenate in Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">scorciatoie: pagina successiva, serie</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">pagine per serie: predefinito · massimo</div></div><div class="kf"><div class="n">3 su 3</div><div class="l">pagine salvate nella prova di serie (Firefox, pagine di prova locali)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">nello store di Firefox dal 1° dicembre 2026</div></div></div>
+<div class="box"><h3>Stato: nello store di Firefox dal 1° dicembre 2026</h3><p>Queste scorciatoie esistono dalla versione 2.73.0, compilata e accettata il 27 novembre 2026 e nello store di Firefox dal 1° dicembre 2026 (19:17, ora locale). Il file dello store corrisponde al pacchetto accettato, a parte i file di firma e la formattazione del manifest (verificato il 1° dicembre 2026). Le versioni precedenti, compresa la 2.70.0, non le hanno.</p></div>
+
+<h2>Cosa fanno le scorciatoie</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Scorciatoia</th><th scope="col">Cosa succede</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Maiusc+Y</td><td>Salva l’intera pagina come PDF, come prima.</td></tr>
+<tr><td class="num">Alt+Maiusc+J</td><td>Salva questa pagina come PDF, poi apre la successiva nella stessa scheda. Premila di nuovo lì per continuare.</td></tr>
+<tr><td class="num">Alt+Maiusc+M</td><td>Salva fino a N pagine di seguito seguendo l’indicazione «avanti» della pagina stessa. La cartella o il PDF si aprono solo dopo l’ultima pagina; alla fine un avviso indica quante pagine sono state salvate e, se si è fermata prima, il motivo.</td></tr>
+</tbody></table></div>
+
+<h2>Passaggi</h2>
+<ol>
+<li>Apri la prima pagina dell’elenco di risultati, della discussione o del capitolo.</li>
+<li>Premi <code>Alt+Maiusc+M</code> per una serie, oppure <code>Alt+Maiusc+J</code> per andare pagina per pagina (da premere su ogni pagina).</li>
+<li>Per una serie, attendi l’avviso. Dice «N pagina/e salvata/e.» e, se la serie è finita prima di N, il motivo.</li>
+<li>Per cambiare N, apri le opzioni dell’estensione e imposta «Pagine per serie (scorciatoia da tastiera)»: da 1 a 20, predefinito 5. Lì si vedono anche le scorciatoie che il browser ha effettivamente assegnato ai due comandi.</li>
+</ol>
+
+<h2>Come si trova la pagina successiva</h2>
+<p>L’estensione usa la stessa mappa di navigazione che ricevono gli agenti: un collegamento <code>rel="next"</code>, barre di pagine numerate e barre di intervalli come «1–50 | 51–100». Non si indovina nulla. Se una pagina non offre alcun segno del genere, l’avviso dice «Nessuna pagina successiva trovata.»</p>
+
+<h2>Quando si ferma</h2>
+<ul>
+<li>non si trova una pagina successiva;</li>
+<li>l’indirizzo successivo è già stato salvato in questo passaggio (un ciclo);</li>
+<li>la pagina è di accesso o di pagamento — avviso: «Interrotto prima di una pagina di accesso o di pagamento.»;</li>
+<li>una cattura fallisce;</li>
+<li>sono state salvate N pagine.</li>
+</ul>
+<p>Un tasto premuto mentre la pagina precedente è ancora in salvataggio mostra «Una cattura è già in corso».</p>
+
+<h2>Firefox e Chrome</h2>
+<p>Seguire le pagine senza una nuova pressione richiede l’accesso a tutti i siti web. Firefox lo chiede all’installazione (dalla 2.52.0) e può essere disattivato nelle impostazioni delle estensioni di Firefox; Chrome non lo ha. Senza, una serie salva una pagina, non ne apre altre e dice: «Per altre pagine premi di nuovo la scorciatoia sulla pagina successiva (questo browser non apre le pagine successive all'estensione).» <code>Alt+Maiusc+J</code> funziona pagina per pagina in entrambi i browser.</p>
+
+<h2>Cosa è stato provato e cosa no</h2>
+<ul>
+<li><strong>Provato:</strong> un Firefox reale senza finestra, il pacchetto compilato installato temporaneamente, quattro pagine di prova locali concatenate. I comandi sono stati attivati tramite i loro elementi tasto nella finestra del browser, il percorso che segue una pressione, non con una pressione fisica. «Pagina successiva» sulla pagina 1: un PDF e la pagina 2 aperta. Serie di 3: tre PDF, arresto sulla pagina 4. «Pagina successiva» sull’ultima pagina: salvata, nessuna navigazione. Collaudo completo della 2.73.0 il 27 novembre 2026: tutte le batterie superate.</li>
+<li><strong>Non provato:</strong> una serie in Chrome, pagine pubbliche reali con le scorciatoie, Firefox per Android.</li>
+</ul>
+
+<h2>Limiti</h2>
+<ul>
+<li>Dipende dal fatto che la pagina indichi la propria pagina successiva; un elenco senza questo segno termina dopo una pagina.</li>
+<li>Dopo ogni pagina l’estensione attende il caricamento e altri 0,8 secondi. La scorciatoia non ha una pausa minima per sito web; per serie lunghe, rispetta le condizioni del sito visitato.</li>
+<li>Ogni cattura viene creata sul tuo dispositivo e la pagina non viene caricata. Ogni cattura recupera inoltre un’àncora temporale pubblica dalla rete drand, che vede il tuo indirizzo IP e l’ora.</li>
+<li>Cattura solo ciò che puoi consultare legittimamente.</li>
+<li>La 2.72.0 aveva proposto <code>Alt+Maiusc+N</code>; Chromium non lo assegna, perciò la 2.73.0 usa <code>Alt+Maiusc+J</code> — vedi <a href="../../measurements/chromium-alt-shift-shortcuts/">la misura</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Metodo e dati grezzi</h2>
+<p>Metodo: ogni affermazione è stata verificata rispetto alle voci 2.72.0 e 2.73.0 del registro delle modifiche, al codice della 2.73.0 (commit 06c676c) e al rapporto di collaudo del 27 novembre 2026; i test sono girati in un Firefox reale su quattro pagine di prova locali concatenate. I dati grezzi contengono i comandi, l’impostazione, le condizioni di arresto, gli avvisi e i casi di prova. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Base: le voci 2.72.0 e 2.73.0 del registro delle modifiche, il codice della 2.73.0 (background.js, options.html, file di lingua) e il rapporto di collaudo del 27 novembre 2026. «Nuovo» significa nuovo rispetto alle versioni precedenti dell’estensione stessa; non si afferma nulla su altri prodotti. Le traduzioni diverse da inglese e tedesco sono state fatte con assistenza automatica e non controllate da madrelingua. Le correzioni tramite il contatto della pagina About vengono recepite e annotate qui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="ja" lang="ja">
+<header>
+  <h1>キーボードショートカットで検索結果一覧を1ページずつ保存する(バージョン 2.73.0 以降)</h1>
+  <p class="standfirst">多くのページにわたる検索結果、フォーラムのスレッド、章のために:2つのショートカットで、「次へ」を押して手で保存し直すことなく、ページを保存して次へ進めます。ここには、2.73.0 の変更履歴とコードが裏づける手順だけを記します。</p>
+  <p class="meta-line">2026年12月1日、2.73.0 の変更履歴とコードをもとに作成 · Firefox で連結した4つのローカルテストページでテスト · <a href="/data/2026-12-01-page-by-page-shortcuts.json">生データ (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">ショートカット:次のページ、シリーズ</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">シリーズのページ数:既定 · 最大</div></div><div class="kf"><div class="n">3 / 3</div><div class="l">シリーズテストで保存されたページ(Firefox、ローカルテストページ)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">2026年12月1日から Firefox ストアに</div></div></div>
+<div class="box"><h3>状況:2026年12月1日から Firefox ストアにあります</h3><p>これらのショートカットは、2026年11月27日にビルド・受け入れ済みで、2026年12月1日(現地時間 19:17)から Firefox ストアにあるバージョン 2.73.0 からあります。ストアのファイルは、署名ファイルとマニフェストの整形を除いて、受け入れ済みパッケージと一致しました(2026年12月1日に確認)。2.70.0 を含む以前の版にはありません。</p></div>
+
+<h2>ショートカットの働き</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">ショートカット</th><th scope="col">起きること</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Shift+Y</td><td>これまでどおり、ページ全体を PDF として保存します。</td></tr>
+<tr><td class="num">Alt+Shift+J</td><td>このページを PDF として保存し、同じタブで次のページを開きます。続けるには、そこでもう一度押します。</td></tr>
+<tr><td class="num">Alt+Shift+M</td><td>ページ自身の「次へ」の目印をたどって、最大 N ページを続けて保存します。フォルダーや PDF は最後のページのあとにだけ開きます。最後に、保存したページ数と、途中で止まった場合はその理由を通知します。</td></tr>
+</tbody></table></div>
+
+<h2>手順</h2>
+<ol>
+<li>検索結果一覧、フォーラムのスレッド、または章の最初のページを開きます。</li>
+<li>シリーズなら <code>Alt+Shift+M</code>、1ページずつなら <code>Alt+Shift+J</code> を押します(各ページで押します)。</li>
+<li>シリーズでは通知を待ちます。「N ページを保存しました。」と表示され、N より前に終わった場合は理由も表示されます。</li>
+<li>N を変えるには、拡張機能のオプションで「シリーズごとのページ数(キーボードショートカット)」を設定します。1〜20、既定は5です。同じ場所に、ブラウザーが2つのコマンドに実際に割り当てたショートカットも表示されます。</li>
+</ol>
+
+<h2>次のページの見つけ方</h2>
+<p>拡張機能は、エージェントが受け取るのと同じナビゲーションマップを使います。<code>rel="next"</code> のリンク、番号付きのページバー、「1–50 | 51–100」のような範囲バーです。推測はしません。そうした目印がなければ、「次のページが見つかりませんでした。」と通知します。</p>
+
+<h2>止まる場合</h2>
+<ul>
+<li>次のページが見つからない;</li>
+<li>次のアドレスがこの実行ですでに保存済み(ループ);</li>
+<li>ログインまたは支払いのページ — 通知:「ログインまたは支払いページの手前で停止しました。」;</li>
+<li>取得が失敗した;</li>
+<li>N ページを保存した。</li>
+</ul>
+<p>前のページを保存している最中にキーを押すと、「取得はすでに実行中です」と表示されます。</p>
+
+<h2>Firefox と Chrome</h2>
+<p>新たにキーを押さずに続きのページへ進むには、すべてのウェブサイトへのアクセスが必要です。Firefox はインストール時にこれを求め(2.52.0 以降)、Firefox の拡張機能設定でオフにできます。Chrome にはありません。これがない場合、シリーズは1ページを保存し、それ以上は開かず、「続きのページは、次のページでもう一度ショートカットを押してください(このブラウザーは続きのページを拡張機能に開放していません)。」と表示します。<code>Alt+Shift+J</code> は両方のブラウザーで1ページずつ動作します。</p>
+
+<h2>何をテストし、何をテストしていないか</h2>
+<ul>
+<li><strong>テスト済み:</strong>ウィンドウなしの実際の Firefox、ビルド済みパッケージを一時的にインストール、連結した4つのローカルテストページ。コマンドは、物理的なキー入力ではなく、キー入力が通る経路であるブラウザーウィンドウ内のキー要素を通じて起動しました。1ページ目で「次のページ」:PDF が1つ、2ページ目が開く。3ページのシリーズ:PDF が3つ、4ページ目で停止。最後のページで「次のページ」:保存され、移動なし。2026年11月27日の 2.73.0 の完全な受け入れ:すべてのテスト群が合格。</li>
+<li><strong>未テスト:</strong>Chrome でのシリーズ、実際の公開ページでのショートカット、Android 版 Firefox。</li>
+</ul>
+
+<h2>限界</h2>
+<ul>
+<li>ページが自分の次のページを示していることが前提です。そうした目印のない一覧は1ページで終わります。</li>
+<li>各ページのあと、拡張機能は読み込みの完了と、さらに0.8秒を待ちます。ショートカットにはウェブサイトごとの最小間隔がありません。長いシリーズでは、訪問先サイトの利用条件に注意してください。</li>
+<li>各取得はお使いの端末上で作られ、ページはアップロードされません。ただし各取得は、公開の時刻アンカーを drand ネットワークから取得し、そのネットワークには IP アドレスと時刻が見えます。</li>
+<li>正当にアクセスできるものだけを取得してください。</li>
+<li>2.72.0 は <code>Alt+Shift+N</code> を提案していましたが、Chromium はこれを割り当てないため、2.73.0 は <code>Alt+Shift+J</code> を使います — <a href="../../measurements/chromium-alt-shift-shortcuts/">測定</a>を参照。</li>
+</ul>
+
+<h2 id="methode-rohdaten">方法と生データ</h2>
+<p>方法:各記述を、変更履歴の 2.72.0 と 2.73.0 の項目、2.73.0 のコード(コミット 06c676c)、2026年11月27日の受け入れ報告と照合しました。テストは実際の Firefox で、連結した4つのローカルテストページを使って行いました。生データには、コマンド、設定、停止条件、通知、テストケースが入っています。 <a href="/data/2026-12-01-page-by-page-shortcuts.json">生データ (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      根拠は、変更履歴の 2.72.0 と 2.73.0 の項目、2.73.0 のコード(background.js、options.html、言語ファイル)、2026年11月27日の受け入れ報告です。「新しい」とは拡張機能自身の過去の版と比べて新しいという意味で、他の製品については何も述べません。英語とドイツ語以外の翻訳は機械の支援によるもので、ネイティブスピーカーの確認は受けていません。About ページの連絡先から寄せられた訂正は反映し、ここに記録します。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="pt-BR" lang="pt-BR">
+<header>
+  <h1>Salvar uma lista de resultados página por página com um atalho de teclado (a partir da versão 2.73.0)</h1>
+  <p class="standfirst">Para listas de resultados, tópicos de fórum e capítulos de muitas páginas: dois atalhos salvam uma página e passam à seguinte, sem clicar em «próxima» e salvar à mão a cada vez. Só são descritos passos que o registro de mudanças e o código da 2.73.0 sustentam.</p>
+  <p class="meta-line">Escrito em 1º de dezembro de 2026 a partir do registro de mudanças e do código da 2.73.0 · testado em quatro páginas de teste locais encadeadas no Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Dados brutos (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">atalhos: próxima página, série</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">páginas por série: padrão · máximo</div></div><div class="kf"><div class="n">3 de 3</div><div class="l">páginas salvas no teste de série (Firefox, páginas de teste locais)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">na loja do Firefox desde 1º de dezembro de 2026</div></div></div>
+<div class="box"><h3>Situação: na loja do Firefox desde 1º de dezembro de 2026</h3><p>Estes atalhos existem a partir da versão 2.73.0, compilada e aceita em 27 de novembro de 2026 e na loja do Firefox desde 1º de dezembro de 2026 (19:17, horário local). O arquivo da loja corresponde ao pacote aceito, exceto os arquivos de assinatura e a formatação do manifesto (conferido em 1º de dezembro de 2026). As versões anteriores, inclusive a 2.70.0, não os têm.</p></div>
+
+<h2>O que os atalhos fazem</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Atalho</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Shift+Y</td><td>Salva a página inteira como PDF, como antes.</td></tr>
+<tr><td class="num">Alt+Shift+J</td><td>Salva esta página como PDF e abre a próxima na mesma aba. Pressione de novo lá para continuar.</td></tr>
+<tr><td class="num">Alt+Shift+M</td><td>Salva até N páginas seguidas, seguindo o sinal «próxima» da própria página. A pasta ou o PDF só se abrem depois da última página; no fim, um aviso informa quantas páginas foram salvas e, se parou antes, o motivo.</td></tr>
+</tbody></table></div>
+
+<h2>Passos</h2>
+<ol>
+<li>Abra a primeira página da lista de resultados, do tópico de fórum ou do capítulo.</li>
+<li>Pressione <code>Alt+Shift+M</code> para uma série, ou <code>Alt+Shift+J</code> para ir de página em página (pressione em cada página).</li>
+<li>Numa série, espere o aviso. Ele diz «N página(s) salva(s).» e, se a série terminou antes de N, o motivo.</li>
+<li>Para mudar N, abra as opções da extensão e ajuste «Páginas por série (atalho de teclado)»: de 1 a 20, padrão 5. No mesmo lugar aparecem os atalhos que o navegador realmente atribuiu aos dois comandos.</li>
+</ol>
+
+<h2>Como a próxima página é encontrada</h2>
+<p>A extensão usa o mesmo mapa de navegação que os agentes recebem: um link <code>rel="next"</code>, barras de páginas numeradas e barras de intervalos como «1–50 | 51–100». Nada é adivinhado. Se uma página não oferece nenhum desses sinais, o aviso diz «Nenhuma próxima página encontrada.»</p>
+
+<h2>Quando para</h2>
+<ul>
+<li>nenhuma próxima página é encontrada;</li>
+<li>o próximo endereço já foi salvo nesta execução (um laço);</li>
+<li>a página é de login ou de pagamento — aviso: «Interrompido antes de uma página de login ou de pagamento.»;</li>
+<li>uma captura falha;</li>
+<li>N páginas foram salvas.</li>
+</ul>
+<p>Uma tecla pressionada enquanto a página anterior ainda está sendo salva mostra «Já existe uma captura em andamento».</p>
+
+<h2>Firefox e Chrome</h2>
+<p>Seguir as páginas sem nova tecla exige acesso a todos os sites. O Firefox o pede na instalação (desde a 2.52.0) e ele pode ser desligado nas configurações de extensões do Firefox; o Chrome não o tem. Sem ele, uma série salva uma página, não abre nenhuma outra e diz: «Para mais páginas, pressione o atalho novamente na próxima página (este navegador não libera as páginas seguintes para a extensão).» <code>Alt+Shift+J</code> funciona página a página nos dois navegadores.</p>
+
+<h2>O que foi testado e o que não foi</h2>
+<ul>
+<li><strong>Testado:</strong> um Firefox real sem janela, o pacote compilado instalado temporariamente, quatro páginas de teste locais encadeadas. Os comandos foram acionados pelos seus elementos de tecla na janela do navegador, o caminho que uma tecla percorre, não por uma tecla física. «Próxima página» na página 1: um PDF e a página 2 aberta. Série de 3: três PDFs, parada na página 4. «Próxima página» na última página: salva, sem navegação. Aceitação completa da 2.73.0 em 27 de novembro de 2026: todas as baterias passaram.</li>
+<li><strong>Não testado:</strong> uma série no Chrome, páginas públicas reais com os atalhos, Firefox para Android.</li>
+</ul>
+
+<h2>Limites</h2>
+<ul>
+<li>Depende de a página indicar a sua próxima página; uma lista de resultados sem esse sinal termina após uma página.</li>
+<li>Depois de cada página, a extensão espera o carregamento e mais 0,8 segundo. O atalho não tem pausa mínima por site; em séries longas, respeite os termos do site visitado.</li>
+<li>Cada captura é montada no seu dispositivo e a página não é enviada. Cada captura também busca uma âncora de tempo pública na rede drand, que vê o seu endereço IP e a hora.</li>
+<li>Capture apenas o que você pode acessar legitimamente.</li>
+<li>A 2.72.0 havia proposto <code>Alt+Shift+N</code>; o Chromium não o atribui, por isso a 2.73.0 usa <code>Alt+Shift+J</code> — veja <a href="../../measurements/chromium-alt-shift-shortcuts/">a medição</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Método e dados brutos</h2>
+<p>Método: cada afirmação foi conferida com as entradas 2.72.0 e 2.73.0 do registro de mudanças, o código da 2.73.0 (commit 06c676c) e o relatório de aceitação de 27 de novembro de 2026; os testes rodaram num Firefox real com quatro páginas de teste locais encadeadas. Os dados brutos contêm os comandos, o ajuste, as condições de parada, os avisos e os casos de teste. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Dados brutos (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Base: as entradas 2.72.0 e 2.73.0 do registro de mudanças, o código da 2.73.0 (background.js, options.html, arquivos de idioma) e o relatório de aceitação de 27 de novembro de 2026. «Novo» significa novo em relação às versões anteriores da própria extensão; nada se afirma sobre outros produtos. Traduções além de inglês e alemão foram feitas com auxílio automático e não revisadas por falantes nativos. Correções enviadas pelo contato da página About são acolhidas e registradas aqui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="ru" lang="ru">
+<header>
+  <h1>Сохранять список результатов постранично с помощью сочетания клавиш (начиная с версии 2.73.0)</h1>
+  <p class="standfirst">Для списков результатов, веток форума и глав на много страниц: два сочетания клавиш сохраняют страницу и переходят к следующей, без ручного нажатия «далее» и повторного сохранения. Описаны только шаги, которые подтверждают журнал изменений и код версии 2.73.0.</p>
+  <p class="meta-line">Написано 1 декабря 2026 по журналу изменений и коду 2.73.0 · проверено на четырёх связанных локальных тестовых страницах в Firefox · <a href="/data/2026-12-01-page-by-page-shortcuts.json">Исходные данные (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">сочетания: следующая страница, серия</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">страниц в серии: по умолчанию · максимум</div></div><div class="kf"><div class="n">3 из 3</div><div class="l">страниц сохранено в тесте серии (Firefox, локальные тестовые страницы)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">в магазине Firefox с 1 декабря 2026</div></div></div>
+<div class="box"><h3>Статус: в магазине Firefox с 1 декабря 2026</h3><p>Эти сочетания есть с версии 2.73.0, собранной и принятой 27 ноября 2026 года и находящейся в магазине Firefox с 1 декабря 2026 (19:17 по местному времени). Файл из магазина совпадает с принятым пакетом, кроме файлов подписи и форматирования манифеста (проверено 1 декабря 2026). В более ранних версиях, включая 2.70.0, их нет.</p></div>
+
+<h2>Что делают сочетания</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">Сочетание</th><th scope="col">Что происходит</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Shift+Y</td><td>Сохраняет всю страницу как PDF, как и раньше.</td></tr>
+<tr><td class="num">Alt+Shift+J</td><td>Сохраняет эту страницу как PDF, затем открывает следующую в той же вкладке. Нажмите снова там, чтобы продолжить.</td></tr>
+<tr><td class="num">Alt+Shift+M</td><td>Сохраняет до N страниц подряд, следуя собственному признаку «далее» страницы. Папка или PDF открываются только после последней страницы; в конце сообщение называет число сохранённых страниц и, если остановка была раньше, причину.</td></tr>
+</tbody></table></div>
+
+<h2>Шаги</h2>
+<ol>
+<li>Откройте первую страницу списка результатов, ветки форума или главы.</li>
+<li>Нажмите <code>Alt+Shift+M</code> для серии или <code>Alt+Shift+J</code>, чтобы идти страница за страницей (нажимать на каждой странице).</li>
+<li>Для серии дождитесь сообщения. Оно гласит «Сохранено страниц: N.» и, если серия закончилась раньше N, указывает причину.</li>
+<li>Чтобы изменить N, откройте настройки расширения и задайте «Страниц в серии (сочетание клавиш)»: от 1 до 20, по умолчанию 5. Там же показаны сочетания, которые браузер действительно назначил двум командам.</li>
+</ol>
+
+<h2>Как находится следующая страница</h2>
+<p>Расширение использует ту же карту навигации, которую получают агенты: ссылку <code>rel="next"</code>, нумерованные панели страниц и панели диапазонов вроде «1–50 | 51–100». Ничего не угадывается. Если на странице нет такого признака, сообщение гласит «Следующая страница не найдена.»</p>
+
+<h2>Когда оно останавливается</h2>
+<ul>
+<li>следующая страница не найдена;</li>
+<li>следующий адрес уже сохранялся в этом проходе (цикл);</li>
+<li>страница — вход или оплата; сообщение: «Остановлено перед страницей входа или оплаты.»;</li>
+<li>захват не удался;</li>
+<li>сохранено N страниц.</li>
+</ul>
+<p>Нажатие клавиш, пока предыдущая страница ещё сохраняется, показывает «Съёмка уже выполняется».</p>
+
+<h2>Firefox и Chrome</h2>
+<p>Чтобы переходить по страницам без нового нажатия, нужен доступ ко всем сайтам. Firefox запрашивает его при установке (с версии 2.52.0), его можно отключить в настройках расширений Firefox; у Chrome его нет. Без него серия сохраняет одну страницу, не открывает следующих и сообщает: «Для следующих страниц нажмите сочетание клавиш ещё раз на следующей странице (этот браузер не открывает расширению следующие страницы).» <code>Alt+Shift+J</code> работает постранично в обоих браузерах.</p>
+
+<h2>Что проверено и что нет</h2>
+<ul>
+<li><strong>Проверено:</strong> настоящий Firefox без окна, собранный пакет установлен временно, четыре связанные локальные тестовые страницы. Команды запускались через их элементы клавиш в окне браузера — путём, которым идёт нажатие, а не физическим нажатием. «Следующая страница» на странице 1: один PDF и открыта страница 2. Серия из 3: три PDF, остановка на странице 4. «Следующая страница» на последней странице: сохранена, перехода нет. Полная приёмка 2.73.0 27 ноября 2026: все наборы пройдены.</li>
+<li><strong>Не проверено:</strong> серия в Chrome, настоящие публичные страницы с этими сочетаниями, Firefox для Android.</li>
+</ul>
+
+<h2>Ограничения</h2>
+<ul>
+<li>Всё зависит от того, указывает ли страница свою следующую страницу; список результатов без такого признака заканчивается после одной страницы.</li>
+<li>После каждой страницы расширение ждёт загрузки и ещё 0,8 секунды. Минимальной паузы на сайт у сочетания нет; при длинных сериях учитывайте условия посещаемого сайта.</li>
+<li>Каждый захват создаётся на вашем устройстве, страница не выгружается. Каждый захват также получает публичный якорь времени от сети drand, которая видит ваш IP-адрес и время.</li>
+<li>Сохраняйте только то, к чему у вас есть законный доступ.</li>
+<li>В 2.72.0 предлагалось <code>Alt+Shift+N</code>; Chromium его не назначает, поэтому в 2.73.0 используется <code>Alt+Shift+J</code> — см. <a href="../../measurements/chromium-alt-shift-shortcuts/">измерение</a>.</li>
+</ul>
+
+<h2 id="methode-rohdaten">Метод и исходные данные</h2>
+<p>Метод: каждое утверждение сверено с записями 2.72.0 и 2.73.0 журнала изменений, кодом 2.73.0 (коммит 06c676c) и отчётом о приёмке от 27 ноября 2026 года; тесты шли в настоящем Firefox на четырёх связанных локальных тестовых страницах. В исходных данных — команды, настройка, условия остановки, сообщения и тестовые случаи. <a href="/data/2026-12-01-page-by-page-shortcuts.json">Исходные данные (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      Основа: записи 2.72.0 и 2.73.0 журнала изменений, код 2.73.0 (background.js, options.html, языковые файлы) и отчёт о приёмке от 27 ноября 2026 года. «Новое» означает новое по сравнению с прежними версиями самого расширения; о других продуктах ничего не утверждается. Переводы, кроме английского и немецкого, выполнены с машинной помощью и не проверены носителями языка. Исправления через контакт на странице About принимаются и отмечаются здесь.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+<div data-lang="zh-CN" lang="zh-CN">
+<header>
+  <h1>用键盘快捷键逐页保存搜索结果列表(自版本 2.73.0 起)</h1>
+  <p class="standfirst">适用于跨多页的搜索结果、论坛主题和章节:两个快捷键保存一页并进入下一页,无需再手动点“下一页”后重新保存。这里只描述更新日志和 2.73.0 代码能够支撑的步骤。</p>
+  <p class="meta-line">2026 年 12 月 1 日根据更新日志和 2.73.0 代码撰写 · 在 Firefox 中用四个相连的本地测试页测试 · <a href="/data/2026-12-01-page-by-page-shortcuts.json">原始数据 (JSON, CC BY 4.0)</a></p>
+</header>
+<div class="keyfig"><div class="kf"><div class="n">2</div><div class="l">快捷键:下一页、系列</div></div><div class="kf"><div class="n">5 · 20</div><div class="l">每个系列的页数:默认 · 最大</div></div><div class="kf"><div class="n">3/3</div><div class="l">系列测试中保存的页数(Firefox,本地测试页)</div></div><div class="kf"><div class="n">2.73.0</div><div class="l">自 2026 年 12 月 1 日起在 Firefox 商店</div></div></div>
+<div class="box"><h3>状态:自 2026 年 12 月 1 日起已在 Firefox 商店</h3><p>这些快捷键自版本 2.73.0 起提供,该版本于 2026 年 11 月 27 日构建并验收,自 2026 年 12 月 1 日(当地时间 19:17)起在 Firefox 商店中。商店文件与已验收的包一致,仅签名文件和 manifest 的格式不同(2026 年 12 月 1 日核对)。包括 2.70.0 在内的早期版本没有这些快捷键。</p></div>
+
+<h2>快捷键的作用</h2>
+<div class="tblwrap"><table>
+<thead><tr><th scope="col">快捷键</th><th scope="col">效果</th></tr></thead>
+<tbody>
+<tr><td class="num">Alt+Shift+Y</td><td>像以前一样,把整页保存为 PDF。</td></tr>
+<tr><td class="num">Alt+Shift+J</td><td>把当前页保存为 PDF,然后在同一标签页中打开下一页。要继续,在那里再按一次。</td></tr>
+<tr><td class="num">Alt+Shift+M</td><td>沿着页面自带的“下一页”标记,连续保存最多 N 页。文件夹或 PDF 只在最后一页之后才打开;结束时提示会给出已保存的页数,以及提前停止时的原因。</td></tr>
+</tbody></table></div>
+
+<h2>步骤</h2>
+<ol>
+<li>打开搜索结果列表、论坛主题或章节的第一页。</li>
+<li>要保存系列,按 <code>Alt+Shift+M</code>;要逐页前进,按 <code>Alt+Shift+J</code>(每页都按一次)。</li>
+<li>保存系列时,等待提示。提示为“已保存 N 个页面。”;如果系列在 N 之前结束,还会给出原因。</li>
+<li>要修改 N,打开扩展的选项,设置“每个系列的页数(键盘快捷键)”:1 到 20,默认 5。同一处还会显示浏览器实际分配给这两个命令的快捷键。</li>
+</ol>
+
+<h2>如何找到下一页</h2>
+<p>扩展使用与智能体相同的导航图:<code>rel="next"</code> 链接、带编号的页码栏,以及类似“1–50 | 51–100”的区间栏。不会猜测。如果页面没有这类标记,提示会说“未找到下一页。”</p>
+
+<h2>何时停止</h2>
+<ul>
+<li>找不到下一页;</li>
+<li>下一个地址在本次运行中已保存过(循环);</li>
+<li>页面是登录或付款页面——提示:“已在登录或付款页面之前停止。”;</li>
+<li>某次截取失败;</li>
+<li>已保存 N 页。</li>
+</ul>
+<p>在上一页仍在保存时再按键,会显示“已有捕获正在进行”。</p>
+
+<h2>Firefox 与 Chrome</h2>
+<p>不重新按键就跟随后续页面,需要访问所有网站的权限。Firefox 在安装时请求该权限(自 2.52.0 起),可在 Firefox 的扩展设置中关闭;Chrome 没有该权限。没有它时,系列只保存一页、不再打开其他页,并提示:“如需更多页面,请在下一页再次按快捷键(此浏览器不向扩展开放后续页面)。”<code>Alt+Shift+J</code> 在两种浏览器中都可逐页使用。</p>
+
+<h2>测试了什么,没测试什么</h2>
+<ul>
+<li><strong>已测试:</strong>无窗口的真实 Firefox,临时安装构建好的包,四个相连的本地测试页。命令是通过浏览器窗口中的按键元素触发的——这是按键所走的路径,而不是物理按键。第 1 页上的“下一页”:一个 PDF,第 2 页被打开。3 页的系列:三个 PDF,在第 4 页停止。最后一页上的“下一页”:已保存,不跳转。2026 年 11 月 27 日对 2.73.0 的完整验收:所有套件通过。</li>
+<li><strong>未测试:</strong>Chrome 中的系列、在真实公开页面上使用这些快捷键、Android 版 Firefox。</li>
+</ul>
+
+<h2>局限</h2>
+<ul>
+<li>取决于页面是否标明了自己的下一页;没有这类标记的列表在一页之后结束。</li>
+<li>每页之后,扩展等待页面加载完成,再多等 0.8 秒。快捷键没有按网站设置的最小间隔;系列较长时,请留意所访问网站的使用条款。</li>
+<li>每次截取都在你的设备上生成,页面不会被上传。每次截取还会从 drand 网络获取公开的时间锚,该网络能看到你的 IP 地址和时间。</li>
+<li>只截取你有权合法访问的内容。</li>
+<li>2.72.0 曾建议使用 <code>Alt+Shift+N</code>;Chromium 不分配它,所以 2.73.0 使用 <code>Alt+Shift+J</code>——见<a href="../../measurements/chromium-alt-shift-shortcuts/">这项测量</a>。</li>
+</ul>
+
+<h2 id="methode-rohdaten">方法与原始数据</h2>
+<p>方法:每项陈述都对照了更新日志中 2.72.0 和 2.73.0 的条目、2.73.0 的代码(提交 06c676c)以及 2026 年 11 月 27 日的验收报告;测试在真实 Firefox 中用四个相连的本地测试页进行。原始数据包含命令、设置、停止条件、提示信息和测试用例。 <a href="/data/2026-12-01-page-by-page-shortcuts.json">原始数据 (JSON, CC BY 4.0)</a></p>
+
+<footer>
+      依据:更新日志中 2.72.0 和 2.73.0 的条目、2.73.0 的代码(background.js、options.html、语言文件)以及 2026 年 11 月 27 日的验收报告。“新”指相对于扩展自身早期版本而言;对其他产品不作任何陈述。英语和德语以外的译文借助机器翻译完成,未经母语者审校。通过 About 页面联系方式提出的更正会被采纳并在此注明。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../">How to</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer>
+</div>
+</div>
+</body>
+</html>

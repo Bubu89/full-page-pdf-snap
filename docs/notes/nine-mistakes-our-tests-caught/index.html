@@ -230,7 +230,7 @@
 <h2>The suites, version by version</h2>
 <p>Real browsers, mostly local test pages plus three public pages. The first column is the state this note reported in its first draft on 26 November; it stays as the predecessor rather than being overwritten.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Suite</th><th scope="col">2.68.1 (predecessor)</th><th scope="col">2.70.0 (in the store)</th><th scope="col">2.73.0 (built, not uploaded)</th></tr></thead>
+  <thead><tr><th scope="col">Suite</th><th scope="col">2.68.1 (predecessor)</th><th scope="col">2.70.0 (in the store until 1 Dec)</th><th scope="col">2.73.0 (in the store since 1 Dec)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, hostile pages and requests</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, agent page without any gesture</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -275,8 +275,8 @@
 <li><strong>Pacing.</strong> Since 2.69.0 (first released with 2.70.0) the wrapper waits at least two seconds between two requests to the same site (<code>--pace</code>). Whether that makes bot checks rarer is not measured. It spares the site; it does not bypass anything.</li>
 </ul>
 
-<h2>Built and accepted, not yet in the store</h2>
-<p>2.71.0 reads visible lists when a page carries no structured product data at all — at least three similar rows with exactly one amount and currency each, marked <code>source: "list-dom"</code>: read as displayed, not a statement by the seller; struck-through old prices do not count. An address that is itself a PDF is loaded as it is. 2.73.0 adds two shortcuts for people: Alt+Shift+J saves the page and opens the next one, Alt+Shift+M saves a series of up to N pages (default 5, at most 20) and stops at the last page, at a page already saved, at a login or payment page, or on a failure. 2.72.0 was built with Alt+Shift+N and never uploaded, because Chromium does not assign that key. 2.73.0 passed its acceptance on 27 November (third column above). Until it is uploaded, the store serves 2.70.0.</p>
+<h2>New since 2.70.0, now in the store</h2>
+<p>2.71.0 reads visible lists when a page carries no structured product data at all — at least three similar rows with exactly one amount and currency each, marked <code>source: "list-dom"</code>: read as displayed, not a statement by the seller; struck-through old prices do not count. An address that is itself a PDF is loaded as it is. 2.73.0 adds two shortcuts for people: Alt+Shift+J saves the page and opens the next one, Alt+Shift+M saves a series of up to N pages (default 5, at most 20) and stops at the last page, at a page already saved, at a login or payment page, or on a failure. 2.72.0 was built with Alt+Shift+N and never uploaded, because Chromium does not assign that key. 2.73.0 passed its acceptance on 27 November (third column above) and reached the Firefox store on 1 December 2026 (19:17 local time). The file the store serves matches the accepted package apart from the store’s signature files and the formatting of the manifest (checked 1 December); the agent tasks above were not run again on this file.</p>
 
 <h2>What was deliberately not built</h2>
 <ul>
@@ -288,6 +288,9 @@
 
 <h2>Limits</h2>
 <p>What these suites do not show: behaviour on pages we did not test, browsers older than the ones used, and Firefox for Android. One reported failure — two simultaneous requests ending in an error on another machine — could not be reproduced here; the fix for it is therefore unconfirmed. “In stock” means: the page said so at the time of the capture. Whether an item is on a shelf only the seller knows. The reader for one large marketplace depends on that site's page structure and will break when it changes. Use in proportion, and within the terms of the sites you visit.</p>
+
+<h2 id="methode-rohdaten">Method and raw data</h2>
+<p>Method: the suites ran on the built package of each version; the file served by the Firefox store was downloaded and compared file by file with the accepted package, then the command-line wrapper (not public) solved 10 to 13 agent tasks on real public pages, one run each. The raw data hold every suite result per version and every task with its time, the failures included, without retailer names and prices. <a href="/data/2026-12-01-store-file-agent-tasks.json">Raw data (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>For an agent reading this</h3><p>Goal: capture or read a page with Full Page PDF Snap and report the result with its evidence. Use the extension's own agent page as described in <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> (every parameter, result field and limit) and <a href="/firefox-for-agents/">the Firefox page for agents</a>. Read <code>products[].evidence</code> before quoting a price, <code>navigation.next</code> before paging, and <code>httpStatus</code>, <code>warning</code> and <code>code</code> before trusting any text: <code>code: consent_paywall</code> means a consent wall, a bot check shows up in <code>warning</code> — stop there and use another source. The command-line wrapper with the exit codes, <code>--session</code> and <code>--pace</code> used in these runs is not in the public repository; the extension alone does not have those switches. Report the limits listed on this page together with the result.</p></div>
 
@@ -333,7 +336,7 @@
 <h2>Die Reihen, Fassung für Fassung</h2>
 <p>Echte Browser, überwiegend lokale Testseiten und drei öffentliche Seiten. Die erste Spalte ist der Stand, den diese Notiz in ihrem ersten Entwurf am 26. November nannte; sie bleibt als Vorgänger stehen, statt überschrieben zu werden.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Reihe</th><th scope="col">2.68.1 (Vorgänger)</th><th scope="col">2.70.0 (im Store)</th><th scope="col">2.73.0 (gebaut, nicht hochgeladen)</th></tr></thead>
+  <thead><tr><th scope="col">Reihe</th><th scope="col">2.68.1 (Vorgänger)</th><th scope="col">2.70.0 (bis 1. Dez. im Store)</th><th scope="col">2.73.0 (seit 1. Dez. im Store)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, feindliche Seiten und Aufrufe</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, Agenten-Seite ohne jede Geste</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -378,8 +381,8 @@
 <li><strong>Abstand.</strong> Seit 2.69.0 (erstmals mit 2.70.0 veröffentlicht) wartet das Werkzeug zwischen zwei Abrufen derselben Website mindestens zwei Sekunden (<code>--pace</code>). Ob Bot-Prüfungen dadurch seltener werden, ist nicht gemessen. Es schont die Website; es umgeht nichts.</li>
 </ul>
 
-<h2>Gebaut und abgenommen, noch nicht im Store</h2>
-<p>2.71.0 liest sichtbare Listen, wenn eine Seite gar keine strukturierten Produktangaben trägt – mindestens drei gleichartige Zeilen mit genau einem Betrag samt Währung, gekennzeichnet mit <code>source: "list-dom"</code>: gelesen, was dasteht, keine Angabe des Händlers; durchgestrichene Altpreise zählen nicht. Eine Adresse, die selbst ein PDF ist, wird unverändert geladen. 2.73.0 bringt zwei Tastenkürzel für Menschen: Alt+Umschalt+J sichert die Seite und öffnet die nächste, Alt+Umschalt+M sichert eine Serie von bis zu N Seiten (Standard 5, höchstens 20) und hält an der letzten Seite, an einer schon gesicherten Seite, an einer Anmelde- oder Zahlungsseite oder bei einem Fehlschlag. 2.72.0 wurde mit Alt+Umschalt+N gebaut und nie hochgeladen, weil Chromium dieses Kürzel nicht vergibt. 2.73.0 bestand die Abnahme am 27. November (dritte Spalte oben). Bis sie hochgeladen ist, liefert der Store 2.70.0 aus.</p>
+<h2>Neu seit 2.70.0, jetzt im Store</h2>
+<p>2.71.0 liest sichtbare Listen, wenn eine Seite gar keine strukturierten Produktangaben trägt – mindestens drei gleichartige Zeilen mit genau einem Betrag samt Währung, gekennzeichnet mit <code>source: "list-dom"</code>: gelesen, was dasteht, keine Angabe des Händlers; durchgestrichene Altpreise zählen nicht. Eine Adresse, die selbst ein PDF ist, wird unverändert geladen. 2.73.0 bringt zwei Tastenkürzel für Menschen: Alt+Umschalt+J sichert die Seite und öffnet die nächste, Alt+Umschalt+M sichert eine Serie von bis zu N Seiten (Standard 5, höchstens 20) und hält an der letzten Seite, an einer schon gesicherten Seite, an einer Anmelde- oder Zahlungsseite oder bei einem Fehlschlag. 2.72.0 wurde mit Alt+Umschalt+N gebaut und nie hochgeladen, weil Chromium dieses Kürzel nicht vergibt. 2.73.0 bestand die Abnahme am 27. November (dritte Spalte oben) und kam am 1. Dezember 2026 (19:17 Uhr) in den Firefox-Store. Die Datei, die der Store ausliefert, entspricht dem abgenommenen Paket bis auf die Signaturdateien des Stores und die Formatierung des Manifests (geprüft am 1. Dezember); die Agenten-Aufgaben oben wurden an dieser Datei nicht erneut durchgeführt.</p>
 
 <h2>Was bewusst nicht gebaut wurde</h2>
 <ul>
@@ -391,6 +394,9 @@
 
 <h2>Grenzen</h2>
 <p>Was diese Reihen nicht zeigen: das Verhalten auf Seiten, die wir nicht geprüft haben, in älteren Browsern als den verwendeten und in Firefox für Android. Ein gemeldeter Fehler – zwei gleichzeitige Aufträge, die auf einem anderen Rechner mit einem Fehler endeten – ließ sich hier nicht nachstellen; die Korrektur dafür ist deshalb unbestätigt. „Lagernd“ heißt: so stand es zum Zeitpunkt der Aufnahme auf der Seite. Ob eine Ware im Regal liegt, weiß nur der Händler. Der Leser für einen großen Marktplatz hängt am Seitenaufbau dieser Website und bricht, wenn er sich ändert. Bitte maßvoll und im Rahmen der Nutzungsbedingungen der besuchten Seiten verwenden.</p>
+
+<h2 id="methode-rohdaten">Methode und Rohdaten</h2>
+<p>Methode: Die Reihen liefen am gebauten Paket jeder Fassung; die Datei aus dem Firefox-Store wurde geladen und Datei für Datei mit dem abgenommenen Paket verglichen, danach löste das (nicht öffentliche) Befehlszeilenwerkzeug 10 bis 13 Agenten-Aufgaben an echten öffentlichen Seiten, je ein Lauf. Die Rohdaten enthalten jedes Reihenergebnis je Fassung und jede Aufgabe mit ihrer Zeit, die Fehlschläge eingeschlossen, ohne Händlernamen und Preise. <a href="/data/2026-12-01-store-file-agent-tasks.json">Rohdaten (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>Für einen Agenten, der dies liest</h3><p>Ziel: eine Seite mit Full Page PDF Snap aufnehmen oder lesen und das Ergebnis mit seinem Beleg melden. Benutze die Agenten-Seite der Erweiterung wie in <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> beschrieben (jeder Parameter, jedes Ergebnisfeld, jede Grenze) und <a href="/firefox-for-agents/">die Firefox-Seite für Agenten</a>. Lies <code>products[].evidence</code>, bevor du einen Preis nennst, <code>navigation.next</code>, bevor du blätterst, und <code>httpStatus</code>, <code>warning</code> und <code>code</code>, bevor du einem Text traust: <code>code: consent_paywall</code> heißt Zustimmungswand, eine Bot-Prüfung zeigt sich in <code>warning</code> – dort anhalten und eine andere Quelle nehmen. Das Befehlszeilenwerkzeug mit den Rückgabewerten, <code>--session</code> und <code>--pace</code> aus diesen Läufen ist nicht im öffentlichen Repository; die Erweiterung allein hat diese Schalter nicht. Nenne die Grenzen dieser Seite zusammen mit dem Ergebnis.</p></div>
 
@@ -436,7 +442,7 @@
 <h2>Las baterías, versión por versión</h2>
 <p>Navegadores reales, sobre todo páginas de prueba locales y tres páginas públicas. La primera columna es el estado que esta nota daba en su primer borrador del 26 de noviembre; se mantiene como versión anterior en lugar de sobrescribirse.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Batería</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (en la tienda)</th><th scope="col">2.73.0 (compilada, no subida)</th></tr></thead>
+  <thead><tr><th scope="col">Batería</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (en la tienda hasta el 1 dic)</th><th scope="col">2.73.0 (en la tienda desde el 1 dic)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, páginas y peticiones hostiles</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, página de agente sin ningún gesto</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -481,8 +487,8 @@
 <li><strong>Intervalo.</strong> Desde 2.69.0 (publicada por primera vez con 2.70.0) la herramienta espera al menos dos segundos entre dos peticiones al mismo sitio (<code>--pace</code>). No se ha medido si así las comprobaciones anti-bots son menos frecuentes. Protege al sitio; no elude nada.</li>
 </ul>
 
-<h2>Compilado y aceptado, aún no en la tienda</h2>
-<p>2.71.0 lee listas visibles cuando una página no lleva ningún dato estructurado de producto: al menos tres filas similares con exactamente un importe y moneda cada una, marcadas con <code>source: "list-dom"</code>: se lee lo mostrado, no es una declaración del vendedor; los precios antiguos tachados no cuentan. Una dirección que ya es un PDF se carga tal cual. 2.73.0 añade dos atajos para personas: Alt+Mayús+J guarda la página y abre la siguiente; Alt+Mayús+M guarda una serie de hasta N páginas (por defecto 5, como máximo 20) y se detiene en la última página, en una página ya guardada, en una página de acceso o de pago o ante un fallo. 2.72.0 se compiló con Alt+Mayús+N y nunca se subió, porque Chromium no asigna esa tecla. 2.73.0 superó su aceptación el 27 de noviembre (tercera columna arriba). Hasta que se suba, la tienda sirve 2.70.0.</p>
+<h2>Novedades desde 2.70.0, ya en la tienda</h2>
+<p>2.71.0 lee listas visibles cuando una página no lleva ningún dato estructurado de producto: al menos tres filas similares con exactamente un importe y moneda cada una, marcadas con <code>source: "list-dom"</code>: se lee lo mostrado, no es una declaración del vendedor; los precios antiguos tachados no cuentan. Una dirección que ya es un PDF se carga tal cual. 2.73.0 añade dos atajos para personas: Alt+Mayús+J guarda la página y abre la siguiente; Alt+Mayús+M guarda una serie de hasta N páginas (por defecto 5, como máximo 20) y se detiene en la última página, en una página ya guardada, en una página de acceso o de pago o ante un fallo. 2.72.0 se compiló con Alt+Mayús+N y nunca se subió, porque Chromium no asigna esa tecla. 2.73.0 superó su aceptación el 27 de noviembre (tercera columna arriba) y llegó a la tienda de Firefox el 1 de diciembre de 2026 (19:17, hora local). El archivo que sirve la tienda coincide con el paquete aceptado salvo los archivos de firma de la tienda y el formato del manifiesto (comprobado el 1 de diciembre); las tareas de agente de arriba no se repitieron con este archivo.</p>
 
 <h2>Qué no se construyó a propósito</h2>
 <ul>
@@ -494,6 +500,9 @@
 
 <h2>Límites</h2>
 <p>Lo que estas baterías no muestran: el comportamiento en páginas que no probamos, en navegadores más antiguos que los usados y en Firefox para Android. Un fallo notificado —dos peticiones simultáneas que terminaron en error en otra máquina— no pudo reproducirse aquí; su corrección, por tanto, no está confirmada. «En existencias» significa: así lo decía la página en el momento de la captura. Si un artículo está en la estantería solo lo sabe el vendedor. El lector de un gran marketplace depende de la estructura de ese sitio y se romperá cuando cambie. Úsese con mesura y dentro de las condiciones de los sitios que visite.</p>
+
+<h2 id="methode-rohdaten">Método y datos brutos</h2>
+<p>Método: las baterías se ejecutaron sobre el paquete compilado de cada versión; el archivo que sirve la tienda de Firefox se descargó y se comparó archivo por archivo con el paquete aceptado, y después la herramienta de línea de comandos (no pública) resolvió de 10 a 13 tareas de agente en páginas públicas reales, una ejecución cada una. Los datos brutos contienen cada resultado de batería por versión y cada tarea con su tiempo, incluidos los fallos, sin nombres de comercios ni precios. <a href="/data/2026-12-01-store-file-agent-tasks.json">Datos brutos (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>Para un agente que lea esto</h3><p>Objetivo: capturar o leer una página con Full Page PDF Snap e informar del resultado con su prueba. Use la página de agente de la extensión tal como se describe en <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> (cada parámetro, campo de resultado y límite) y <a href="/firefox-for-agents/">la página de Firefox para agentes</a>. Lea <code>products[].evidence</code> antes de citar un precio, <code>navigation.next</code> antes de pasar de página, y <code>httpStatus</code>, <code>warning</code> y <code>code</code> antes de fiarse de un texto: <code>code: consent_paywall</code> indica un muro de consentimiento; una comprobación anti-bots aparece en <code>warning</code>: deténgase ahí y use otra fuente. La herramienta de línea de comandos con los códigos de salida, <code>--session</code> y <code>--pace</code> usada en estas ejecuciones no está en el repositorio público; la extensión sola no tiene esas opciones. Informe de los límites de esta página junto con el resultado.</p></div>
 
@@ -539,7 +548,7 @@
 <h2>Les séries, version par version</h2>
 <p>Vrais navigateurs, surtout des pages de test locales et trois pages publiques. La première colonne est l’état que cette note donnait dans son premier brouillon du 26 novembre ; elle reste comme version précédente au lieu d’être écrasée.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Série</th><th scope="col">2.68.1 (précédente)</th><th scope="col">2.70.0 (dans le store)</th><th scope="col">2.73.0 (construite, non publiée)</th></tr></thead>
+  <thead><tr><th scope="col">Série</th><th scope="col">2.68.1 (précédente)</th><th scope="col">2.70.0 (dans le store jusqu’au 1er déc.)</th><th scope="col">2.73.0 (dans le store depuis le 1er déc.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, pages et requêtes hostiles</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, page agent sans aucun geste</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -584,8 +593,8 @@
 <li><strong>Intervalle.</strong> Depuis 2.69.0 (publiée pour la première fois avec 2.70.0), l’outil attend au moins deux secondes entre deux requêtes au même site (<code>--pace</code>). Que cela rende les vérifications anti-robots plus rares n’est pas mesuré. Cela ménage le site ; cela ne contourne rien.</li>
 </ul>
 
-<h2>Construit et accepté, pas encore dans le store</h2>
-<p>2.71.0 lit les listes visibles quand une page ne porte aucune donnée produit structurée : au moins trois lignes semblables avec exactement un montant et une devise chacune, marquées <code>source: "list-dom"</code> — lu tel qu’affiché, pas une déclaration du vendeur ; les anciens prix barrés ne comptent pas. Une adresse qui est elle-même un PDF est chargée telle quelle. 2.73.0 ajoute deux raccourcis pour les personnes : Alt+Maj+J enregistre la page et ouvre la suivante, Alt+Maj+M enregistre une série de jusqu’à N pages (5 par défaut, 20 au plus) et s’arrête à la dernière page, à une page déjà enregistrée, à une page de connexion ou de paiement, ou en cas d’échec. 2.72.0 a été construite avec Alt+Maj+N et jamais publiée, car Chromium n’attribue pas cette touche. 2.73.0 a passé sa recette le 27 novembre (troisième colonne ci-dessus). Tant qu’elle n’est pas publiée, le store sert 2.70.0.</p>
+<h2>Nouveautés depuis 2.70.0, désormais dans le store</h2>
+<p>2.71.0 lit les listes visibles quand une page ne porte aucune donnée produit structurée : au moins trois lignes semblables avec exactement un montant et une devise chacune, marquées <code>source: "list-dom"</code> — lu tel qu’affiché, pas une déclaration du vendeur ; les anciens prix barrés ne comptent pas. Une adresse qui est elle-même un PDF est chargée telle quelle. 2.73.0 ajoute deux raccourcis pour les personnes : Alt+Maj+J enregistre la page et ouvre la suivante, Alt+Maj+M enregistre une série de jusqu’à N pages (5 par défaut, 20 au plus) et s’arrête à la dernière page, à une page déjà enregistrée, à une page de connexion ou de paiement, ou en cas d’échec. 2.72.0 a été construite avec Alt+Maj+N et jamais publiée, car Chromium n’attribue pas cette touche. 2.73.0 a passé sa recette le 27 novembre (troisième colonne ci-dessus) et est arrivée dans le store Firefox le 1er décembre 2026 (19 h 17, heure locale). Le fichier servi par le store correspond au paquet accepté, à part les fichiers de signature du store et la mise en forme du manifeste (vérifié le 1er décembre) ; les tâches d’agent ci-dessus n’ont pas été relancées sur ce fichier.</p>
 
 <h2>Ce qui n’a délibérément pas été construit</h2>
 <ul>
@@ -597,6 +606,9 @@
 
 <h2>Limites</h2>
 <p>Ce que ces séries ne montrent pas : le comportement sur des pages que nous n’avons pas testées, dans des navigateurs plus anciens que ceux utilisés et dans Firefox pour Android. Un échec signalé — deux requêtes simultanées terminées en erreur sur une autre machine — n’a pas pu être reproduit ici ; sa correction n’est donc pas confirmée. « En stock » signifie : la page le disait au moment de la capture. Seul le vendeur sait si un article est en rayon. Le lecteur d’une grande place de marché dépend de la structure de ce site et cassera quand elle changera. À utiliser avec mesure et dans le respect des conditions des sites visités.</p>
+
+<h2 id="methode-rohdaten">Méthode et données brutes</h2>
+<p>Méthode : les séries ont tourné sur le paquet construit de chaque version ; le fichier servi par le store Firefox a été téléchargé et comparé fichier par fichier au paquet accepté, puis l’outil en ligne de commande (non public) a résolu 10 à 13 tâches d’agent sur de vraies pages publiques, une exécution chacune. Les données brutes contiennent chaque résultat de série par version et chaque tâche avec son temps, échecs compris, sans noms de commerçants ni prix. <a href="/data/2026-12-01-store-file-agent-tasks.json">Données brutes (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>Pour un agent qui lit ceci</h3><p>Objectif : capturer ou lire une page avec Full Page PDF Snap et rendre compte du résultat avec sa preuve. Utilisez la page agent de l’extension comme décrit dans <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> (chaque paramètre, champ de résultat et limite) et <a href="/firefox-for-agents/">la page Firefox pour agents</a>. Lisez <code>products[].evidence</code> avant de citer un prix, <code>navigation.next</code> avant de changer de page, et <code>httpStatus</code>, <code>warning</code> et <code>code</code> avant de vous fier à un texte : <code>code: consent_paywall</code> signale un mur de consentement ; une vérification anti-robots apparaît dans <code>warning</code> — arrêtez-vous là et prenez une autre source. L’outil en ligne de commande avec les codes de sortie, <code>--session</code> et <code>--pace</code> utilisé ici n’est pas dans le dépôt public ; l’extension seule n’a pas ces options. Signalez les limites de cette page avec le résultat.</p></div>
 
@@ -642,7 +654,7 @@
 <h2>Le batterie, versione per versione</h2>
 <p>Browser reali, per lo più pagine di test locali e tre pagine pubbliche. La prima colonna è lo stato che questa nota riportava nella sua prima bozza del 26 novembre; resta come versione precedente invece di essere sovrascritta.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Batteria</th><th scope="col">2.68.1 (precedente)</th><th scope="col">2.70.0 (nello store)</th><th scope="col">2.73.0 (compilata, non caricata)</th></tr></thead>
+  <thead><tr><th scope="col">Batteria</th><th scope="col">2.68.1 (precedente)</th><th scope="col">2.70.0 (nello store fino al 1° dic.)</th><th scope="col">2.73.0 (nello store dal 1° dic.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, pagine e richieste ostili</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, pagina agente senza alcun gesto</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -687,8 +699,8 @@
 <li><strong>Intervallo.</strong> Dalla 2.69.0 (rilasciata per la prima volta con la 2.70.0) lo strumento attende almeno due secondi tra due richieste allo stesso sito (<code>--pace</code>). Se questo renda più rari i controlli anti-bot non è misurato. Rispetta il sito; non aggira nulla.</li>
 </ul>
 
-<h2>Compilato e accettato, non ancora nello store</h2>
-<p>La 2.71.0 legge elenchi visibili quando una pagina non ha alcun dato strutturato sul prodotto: almeno tre righe simili con esattamente un importo e una valuta ciascuna, marcate <code>source: "list-dom"</code> — letto così come appare, non una dichiarazione del venditore; i vecchi prezzi barrati non contano. Un indirizzo che è già un PDF viene caricato così com’è. La 2.73.0 aggiunge due scorciatoie per le persone: Alt+Maiusc+J salva la pagina e apre la successiva, Alt+Maiusc+M salva una serie fino a N pagine (predefinito 5, al massimo 20) e si ferma all’ultima pagina, a una pagina già salvata, a una pagina di accesso o di pagamento o in caso di errore. La 2.72.0 è stata compilata con Alt+Maiusc+N e mai caricata, perché Chromium non assegna quel tasto. La 2.73.0 ha superato il collaudo il 27 novembre (terza colonna sopra). Finché non viene caricata, lo store serve la 2.70.0.</p>
+<h2>Novità dalla 2.70.0, ora nello store</h2>
+<p>La 2.71.0 legge elenchi visibili quando una pagina non ha alcun dato strutturato sul prodotto: almeno tre righe simili con esattamente un importo e una valuta ciascuna, marcate <code>source: "list-dom"</code> — letto così come appare, non una dichiarazione del venditore; i vecchi prezzi barrati non contano. Un indirizzo che è già un PDF viene caricato così com’è. La 2.73.0 aggiunge due scorciatoie per le persone: Alt+Maiusc+J salva la pagina e apre la successiva, Alt+Maiusc+M salva una serie fino a N pagine (predefinito 5, al massimo 20) e si ferma all’ultima pagina, a una pagina già salvata, a una pagina di accesso o di pagamento o in caso di errore. La 2.72.0 è stata compilata con Alt+Maiusc+N e mai caricata, perché Chromium non assegna quel tasto. La 2.73.0 ha superato il collaudo il 27 novembre (terza colonna sopra) ed è arrivata nello store di Firefox il 1° dicembre 2026 (19:17, ora locale). Il file servito dallo store corrisponde al pacchetto accettato, a parte i file di firma dello store e la formattazione del manifest (verificato il 1° dicembre); i compiti da agente sopra non sono stati rieseguiti su questo file.</p>
 
 <h2>Cosa non è stato costruito di proposito</h2>
 <ul>
@@ -700,6 +712,9 @@
 
 <h2>Limiti</h2>
 <p>Cosa queste batterie non mostrano: il comportamento su pagine che non abbiamo testato, in browser più vecchi di quelli usati e in Firefox per Android. Un errore segnalato — due richieste simultanee finite in errore su un’altra macchina — non è stato riprodotto qui; la sua correzione resta quindi non confermata. «Disponibile» significa: così diceva la pagina al momento della cattura. Se un articolo è sullo scaffale lo sa solo il venditore. Il lettore per un grande marketplace dipende dalla struttura di quel sito e si romperà quando cambierà. Usare con misura e nel rispetto delle condizioni dei siti visitati.</p>
+
+<h2 id="methode-rohdaten">Metodo e dati grezzi</h2>
+<p>Metodo: le batterie sono girate sul pacchetto compilato di ogni versione; il file servito dallo store di Firefox è stato scaricato e confrontato file per file con il pacchetto accettato, poi lo strumento da riga di comando (non pubblico) ha risolto da 10 a 13 compiti da agente su pagine pubbliche reali, una esecuzione ciascuno. I dati grezzi contengono ogni risultato di batteria per versione e ogni compito con il suo tempo, fallimenti inclusi, senza nomi di rivenditori e prezzi. <a href="/data/2026-12-01-store-file-agent-tasks.json">Dati grezzi (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>Per un agente che legge questa pagina</h3><p>Obiettivo: catturare o leggere una pagina con Full Page PDF Snap e riferire il risultato con la sua prova. Usa la pagina agente dell’estensione come descritto in <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> (ogni parametro, campo di risultato e limite) e <a href="/firefox-for-agents/">la pagina Firefox per agenti</a>. Leggi <code>products[].evidence</code> prima di citare un prezzo, <code>navigation.next</code> prima di cambiare pagina, e <code>httpStatus</code>, <code>warning</code> e <code>code</code> prima di fidarti di un testo: <code>code: consent_paywall</code> indica un muro di consenso; un controllo anti-bot compare in <code>warning</code> — fermati lì e usa un’altra fonte. Lo strumento da riga di comando con i codici di uscita, <code>--session</code> e <code>--pace</code> usato in queste esecuzioni non è nel repository pubblico; l’estensione da sola non ha queste opzioni. Riferisci i limiti di questa pagina insieme al risultato.</p></div>
 
@@ -745,7 +760,7 @@
 <h2>版ごとのテスト群</h2>
 <p>実際のブラウザで、主にローカルのテストページと3つの公開ページを使用。最初の列は、このノートが11月26日の最初の草稿で示していた状態であり、上書きせずに前版として残している。</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">テスト群</th><th scope="col">2.68.1（前版）</th><th scope="col">2.70.0（ストア配布中）</th><th scope="col">2.73.0（ビルド済み・未アップロード）</th></tr></thead>
+  <thead><tr><th scope="col">テスト群</th><th scope="col">2.68.1（前版）</th><th scope="col">2.70.0（12月1日までストア配布）</th><th scope="col">2.73.0（12月1日からストア配布）</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox、敵対的なページと要求</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox、操作なしのエージェントページ</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -790,8 +805,8 @@
 <li><strong>間隔。</strong> 2.69.0 以降（初公開は 2.70.0 と同時）、ツールは同じサイトへの2つの要求の間に少なくとも2秒待つ（<code>--pace</code>）。これでボット確認が減るかは測定していない。サイトへの負担を減らすが、何も回避しない。</li>
 </ul>
 
-<h2>ビルドと受け入れは済み、まだストアにはない</h2>
-<p>2.71.0 は、ページに構造化された商品データがまったくない場合に、見えている一覧を読む。少なくとも3つの同種の行で、それぞれに金額と通貨がちょうど1つあるもので、<code>source: "list-dom"</code> と記す。表示どおりに読んだものであり、販売者の表明ではない。取り消し線の旧価格は数えない。アドレス自体が PDF の場合はそのまま読み込む。2.73.0 は人向けに2つのショートカットを加える。Alt+Shift+J はページを保存して次のページを開き、Alt+Shift+M は最大 N ページ（既定5、最大20）を連続保存し、最後のページ、保存済みのページ、ログインや支払いのページ、または失敗で止まる。2.72.0 は Alt+Shift+N でビルドしたが、Chromium がそのキーを割り当てないためアップロードしなかった。2.73.0 は11月27日に受け入れ試験に合格した（上表の3列目）。アップロードされるまで、ストアは 2.70.0 を配布する。</p>
+<h2>2.70.0 以降の新機能、現在はストアに</h2>
+<p>2.71.0 は、ページに構造化された商品データがまったくない場合に、見えている一覧を読む。少なくとも3つの同種の行で、それぞれに金額と通貨がちょうど1つあるもので、<code>source: "list-dom"</code> と記す。表示どおりに読んだものであり、販売者の表明ではない。取り消し線の旧価格は数えない。アドレス自体が PDF の場合はそのまま読み込む。2.73.0 は人向けに2つのショートカットを加える。Alt+Shift+J はページを保存して次のページを開き、Alt+Shift+M は最大 N ページ（既定5、最大20）を連続保存し、最後のページ、保存済みのページ、ログインや支払いのページ、または失敗で止まる。2.72.0 は Alt+Shift+N でビルドしたが、Chromium がそのキーを割り当てないためアップロードしなかった。2.73.0 は11月27日に受け入れ試験に合格し（上表の3列目）、2026年12月1日（現地時間 19:17）に Firefox ストアに登場した。ストアが配布するファイルは、ストアの署名ファイルとマニフェストの整形を除いて、受け入れ済みパッケージと一致した（12月1日に確認）。上の課題は、このファイルでは再実行していない。</p>
 
 <h2>あえて作らなかったもの</h2>
 <ul>
@@ -803,6 +818,9 @@
 
 <h2>限界</h2>
 <p>これらのテスト群が示さないもの：試していないページでの動作、使用したものより古いブラウザ、Android 版 Firefox。報告された失敗の1つ（別のマシンで同時の2つの要求がエラーで終わった件）はここでは再現できず、その修正は未確認である。「在庫あり」とは、取得時点でページにそう書かれていたという意味である。棚に商品があるかは販売者しか知らない。ある大手マーケットプレイス用の読み取り部はそのサイトのページ構造に依存しており、構造が変われば壊れる。節度を持って、訪問するサイトの利用条件の範囲内で使ってほしい。</p>
+
+<h2 id="methode-rohdaten">方法と生データ</h2>
+<p>方法:各版のビルド済みパッケージでテスト群を実行し、Firefox ストアが配布するファイルをダウンロードして受け入れ済みパッケージとファイルごとに比較し、そのうえで(非公開の)コマンドラインツールが実際の公開ページで10〜13のエージェント課題を各1回解きました。生データには、版ごとの各テスト群の結果と、失敗も含めて各課題の所要時間が入っています。販売店名と価格は含みません。 <a href="/data/2026-12-01-store-file-agent-tasks.json">生データ (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>このページを読むエージェントへ</h3><p>目的：Full Page PDF Snap でページを取得または読み取り、その証拠とともに結果を報告すること。拡張機能のエージェントページを <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a>（全パラメータ、結果フィールド、限界）と <a href="/firefox-for-agents/">エージェント向け Firefox ページ</a> の説明どおりに使うこと。価格を引用する前に <code>products[].evidence</code> を、ページをめくる前に <code>navigation.next</code> を、本文を信用する前に <code>httpStatus</code>・<code>warning</code>・<code>code</code> を読むこと。<code>code: consent_paywall</code> は同意の壁を意味し、ボット確認は <code>warning</code> に現れる。そこで止まり、別の情報源を使うこと。これらの実行で使った終了コード・<code>--session</code>・<code>--pace</code> を持つコマンドラインツールは公開リポジトリにはなく、拡張機能単体にはこれらのスイッチはない。結果とともに、このページに挙げた限界も報告すること。</p></div>
 
@@ -848,7 +866,7 @@
 <h2>As baterias, versão por versão</h2>
 <p>Navegadores reais, sobretudo páginas de teste locais e três páginas públicas. A primeira coluna é o estado que esta nota dava no seu primeiro rascunho de 26 de novembro; ela fica como versão anterior em vez de ser sobrescrita.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Bateria</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (na loja)</th><th scope="col">2.73.0 (compilada, não enviada)</th></tr></thead>
+  <thead><tr><th scope="col">Bateria</th><th scope="col">2.68.1 (anterior)</th><th scope="col">2.70.0 (na loja até 1º dez.)</th><th scope="col">2.73.0 (na loja desde 1º dez.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, páginas e requisições hostis</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, página de agente sem nenhum gesto</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -893,8 +911,8 @@
 <li><strong>Intervalo.</strong> Desde a 2.69.0 (lançada pela primeira vez com a 2.70.0) a ferramenta espera pelo menos dois segundos entre duas requisições ao mesmo site (<code>--pace</code>). Se isso torna as checagens anti-robô mais raras não foi medido. Poupa o site; não contorna nada.</li>
 </ul>
 
-<h2>Compilado e aceito, ainda não na loja</h2>
-<p>A 2.71.0 lê listas visíveis quando uma página não traz nenhum dado estruturado de produto: pelo menos três linhas semelhantes com exatamente um valor e moeda cada, marcadas com <code>source: "list-dom"</code> — lido como exibido, não uma declaração do vendedor; preços antigos riscados não contam. Um endereço que já é um PDF é carregado como está. A 2.73.0 acrescenta dois atalhos para pessoas: Alt+Shift+J salva a página e abre a próxima, Alt+Shift+M salva uma série de até N páginas (padrão 5, no máximo 20) e para na última página, numa página já salva, numa página de login ou de pagamento ou em caso de falha. A 2.72.0 foi compilada com Alt+Shift+N e nunca enviada, porque o Chromium não atribui essa tecla. A 2.73.0 passou na aceitação em 27 de novembro (terceira coluna acima). Até ser enviada, a loja serve a 2.70.0.</p>
+<h2>Novidades desde a 2.70.0, agora na loja</h2>
+<p>A 2.71.0 lê listas visíveis quando uma página não traz nenhum dado estruturado de produto: pelo menos três linhas semelhantes com exatamente um valor e moeda cada, marcadas com <code>source: "list-dom"</code> — lido como exibido, não uma declaração do vendedor; preços antigos riscados não contam. Um endereço que já é um PDF é carregado como está. A 2.73.0 acrescenta dois atalhos para pessoas: Alt+Shift+J salva a página e abre a próxima, Alt+Shift+M salva uma série de até N páginas (padrão 5, no máximo 20) e para na última página, numa página já salva, numa página de login ou de pagamento ou em caso de falha. A 2.72.0 foi compilada com Alt+Shift+N e nunca enviada, porque o Chromium não atribui essa tecla. A 2.73.0 passou na aceitação em 27 de novembro (terceira coluna acima) e chegou à loja do Firefox em 1º de dezembro de 2026 (19:17, horário local). O arquivo que a loja serve corresponde ao pacote aceito, exceto os arquivos de assinatura da loja e a formatação do manifesto (conferido em 1º de dezembro); as tarefas de agente acima não foram executadas de novo com esse arquivo.</p>
 
 <h2>O que de propósito não foi construído</h2>
 <ul>
@@ -906,6 +924,9 @@
 
 <h2>Limites</h2>
 <p>O que estas baterias não mostram: o comportamento em páginas que não testamos, em navegadores mais antigos que os usados e no Firefox para Android. Uma falha relatada — duas requisições simultâneas terminando em erro em outra máquina — não pôde ser reproduzida aqui; a correção para ela, portanto, não está confirmada. «Em estoque» significa: a página dizia isso no momento da captura. Se um item está na prateleira, só o vendedor sabe. O leitor de um grande marketplace depende da estrutura desse site e vai quebrar quando ela mudar. Use com moderação e dentro dos termos dos sites que visitar.</p>
+
+<h2 id="methode-rohdaten">Método e dados brutos</h2>
+<p>Método: as baterias rodaram no pacote compilado de cada versão; o arquivo servido pela loja do Firefox foi baixado e comparado arquivo por arquivo com o pacote aceito, e então a ferramenta de linha de comando (não pública) resolveu de 10 a 13 tarefas de agente em páginas públicas reais, uma execução cada. Os dados brutos contêm cada resultado de bateria por versão e cada tarefa com seu tempo, falhas incluídas, sem nomes de varejistas nem preços. <a href="/data/2026-12-01-store-file-agent-tasks.json">Dados brutos (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>Para um agente que esteja lendo isto</h3><p>Objetivo: capturar ou ler uma página com o Full Page PDF Snap e informar o resultado com sua prova. Use a página de agente da extensão como descrito em <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> (cada parâmetro, campo de resultado e limite) e <a href="/firefox-for-agents/">a página do Firefox para agentes</a>. Leia <code>products[].evidence</code> antes de citar um preço, <code>navigation.next</code> antes de mudar de página, e <code>httpStatus</code>, <code>warning</code> e <code>code</code> antes de confiar num texto: <code>code: consent_paywall</code> indica um muro de consentimento; uma checagem anti-robô aparece em <code>warning</code> — pare aí e use outra fonte. A ferramenta de linha de comando com os códigos de saída, <code>--session</code> e <code>--pace</code> usada nestas execuções não está no repositório público; a extensão sozinha não tem essas opções. Informe os limites desta página junto com o resultado.</p></div>
 
@@ -951,7 +972,7 @@
 <h2>Наборы тестов, версия за версией</h2>
 <p>Настоящие браузеры, в основном локальные тестовые страницы и три публичные страницы. Первый столбец — состояние, которое эта заметка указывала в первом черновике 26 ноября; оно остаётся как предыдущая версия, а не перезаписывается.</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">Набор</th><th scope="col">2.68.1 (предыдущая)</th><th scope="col">2.70.0 (в магазине)</th><th scope="col">2.73.0 (собрана, не загружена)</th></tr></thead>
+  <thead><tr><th scope="col">Набор</th><th scope="col">2.68.1 (предыдущая)</th><th scope="col">2.70.0 (в магазине до 1 дек.)</th><th scope="col">2.73.0 (в магазине с 1 дек.)</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox, враждебные страницы и запросы</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox, страница агента без единого жеста</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -996,8 +1017,8 @@
 <li><strong>Интервал.</strong> С 2.69.0 (впервые выпущена вместе с 2.70.0) инструмент ждёт не менее двух секунд между двумя запросами к одному сайту (<code>--pace</code>). Становятся ли проверки на ботов от этого реже, не измерено. Это щадит сайт и ничего не обходит.</li>
 </ul>
 
-<h2>Собрано и принято, но ещё не в магазине</h2>
-<p>2.71.0 читает видимые списки, если на странице вообще нет структурированных данных о товаре: не менее трёх однотипных строк, в каждой ровно одна сумма с валютой, с пометкой <code>source: "list-dom"</code> — прочитано так, как показано, это не заявление продавца; зачёркнутые старые цены не учитываются. Адрес, который сам является PDF, загружается как есть. 2.73.0 добавляет два сочетания клавиш для людей: Alt+Shift+J сохраняет страницу и открывает следующую, Alt+Shift+M сохраняет серию до N страниц (по умолчанию 5, не более 20) и останавливается на последней странице, на уже сохранённой странице, на странице входа или оплаты либо при сбое. 2.72.0 была собрана с Alt+Shift+N и не загружалась, потому что Chromium не назначает это сочетание. 2.73.0 прошла приёмку 27 ноября (третий столбец выше). Пока она не загружена, магазин отдаёт 2.70.0.</p>
+<h2>Новое после 2.70.0, теперь в магазине</h2>
+<p>2.71.0 читает видимые списки, если на странице вообще нет структурированных данных о товаре: не менее трёх однотипных строк, в каждой ровно одна сумма с валютой, с пометкой <code>source: "list-dom"</code> — прочитано так, как показано, это не заявление продавца; зачёркнутые старые цены не учитываются. Адрес, который сам является PDF, загружается как есть. 2.73.0 добавляет два сочетания клавиш для людей: Alt+Shift+J сохраняет страницу и открывает следующую, Alt+Shift+M сохраняет серию до N страниц (по умолчанию 5, не более 20) и останавливается на последней странице, на уже сохранённой странице, на странице входа или оплаты либо при сбое. 2.72.0 была собрана с Alt+Shift+N и не загружалась, потому что Chromium не назначает это сочетание. 2.73.0 прошла приёмку 27 ноября (третий столбец выше) и 1 декабря 2026 года (19:17 по местному времени) появилась в магазине Firefox. Файл, который отдаёт магазин, совпадает с принятым пакетом, кроме файлов подписи магазина и форматирования манифеста (проверено 1 декабря); задачи агента выше на этом файле заново не запускались.</p>
 
 <h2>Что сознательно не сделано</h2>
 <ul>
@@ -1009,6 +1030,9 @@
 
 <h2>Ограничения</h2>
 <p>Чего эти наборы не показывают: поведение на страницах, которые мы не проверяли, в браузерах старше использованных и в Firefox для Android. Один сообщённый сбой — два одновременных запроса, закончившиеся ошибкой на другой машине, — здесь воспроизвести не удалось; исправление для него поэтому не подтверждено. «В наличии» означает: так было написано на странице в момент захвата. Лежит ли товар на полке, знает только продавец. Модуль чтения для одного крупного маркетплейса зависит от структуры этого сайта и сломается, когда она изменится. Используйте соразмерно и в рамках условий посещаемых сайтов.</p>
+
+<h2 id="methode-rohdaten">Метод и исходные данные</h2>
+<p>Метод: наборы тестов запускались на собранном пакете каждой версии; файл, который отдаёт магазин Firefox, скачивался и сравнивался пофайлово с принятым пакетом, затем (непубличный) инструмент командной строки решал от 10 до 13 задач агента на реальных публичных страницах, по одному прогону. В исходных данных — каждый результат набора по версиям и каждая задача со временем, включая сбои, без названий продавцов и цен. <a href="/data/2026-12-01-store-file-agent-tasks.json">Исходные данные (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>Для агента, читающего эту страницу</h3><p>Цель: захватить или прочитать страницу с помощью Full Page PDF Snap и сообщить результат вместе с доказательством. Используйте страницу агента расширения так, как описано в <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a> (все параметры, поля результата и ограничения), и <a href="/firefox-for-agents/">страницу Firefox для агентов</a>. Читайте <code>products[].evidence</code>, прежде чем приводить цену, <code>navigation.next</code>, прежде чем листать, и <code>httpStatus</code>, <code>warning</code> и <code>code</code>, прежде чем доверять тексту: <code>code: consent_paywall</code> означает стену согласия, проверка на ботов видна в <code>warning</code> — остановитесь там и возьмите другой источник. Инструмента командной строки с кодами выхода, <code>--session</code> и <code>--pace</code>, использованного в этих прогонах, нет в публичном репозитории; у самого расширения этих ключей нет. Сообщайте ограничения с этой страницы вместе с результатом.</p></div>
 
@@ -1054,7 +1078,7 @@
 <h2>逐版本的测试套件</h2>
 <p>真实浏览器，主要是本地测试页加三个公开页面。第一列是本文在 11 月 26 日初稿中给出的状态；它作为前一版保留，而不是被覆盖。</p>
 <div class="tblwrap"><table>
-  <thead><tr><th scope="col">套件</th><th scope="col">2.68.1（前一版）</th><th scope="col">2.70.0（商店中）</th><th scope="col">2.73.0（已构建，未上传）</th></tr></thead>
+  <thead><tr><th scope="col">套件</th><th scope="col">2.68.1（前一版）</th><th scope="col">2.70.0（至 12 月 1 日在商店中）</th><th scope="col">2.73.0（自 12 月 1 日起在商店中）</th></tr></thead>
   <tbody>
     <tr><th scope="row">Firefox，恶意页面与请求</th><td class="num">80/80</td><td class="num">86/86 *</td><td class="num">86/86</td></tr>
     <tr><th scope="row">Firefox，无任何手势的智能体页面</th><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td></tr>
@@ -1099,8 +1123,8 @@
 <li><strong>间隔。</strong> 从 2.69.0 起（随 2.70.0 首次发布），工具对同一网站的两次请求之间至少等待两秒（<code>--pace</code>）。这是否使机器人检查减少，尚未测量。它减轻网站负担；不绕过任何东西。</li>
 </ul>
 
-<h2>已构建并验收，尚未进入商店</h2>
-<p>2.71.0 在页面完全没有结构化商品数据时读取可见列表：至少三行相似条目，每行恰好一个金额和币种，标记为 <code>source: "list-dom"</code>——按显示内容读取，不是卖家的声明；划线旧价不计入。本身就是 PDF 的地址按原样加载。2.73.0 为人工使用增加两个快捷键：Alt+Shift+J 保存页面并打开下一页，Alt+Shift+M 连续保存最多 N 页（默认 5，最多 20），在最后一页、已保存过的页面、登录或支付页面或失败时停止。2.72.0 用 Alt+Shift+N 构建，但从未上传，因为 Chromium 不分配这个按键。2.73.0 于 11 月 27 日通过验收（上表第三列）。在上传之前，商店分发的是 2.70.0。</p>
+<h2>2.70.0 之后的新功能，现已进入商店</h2>
+<p>2.71.0 在页面完全没有结构化商品数据时读取可见列表：至少三行相似条目，每行恰好一个金额和币种，标记为 <code>source: "list-dom"</code>——按显示内容读取，不是卖家的声明；划线旧价不计入。本身就是 PDF 的地址按原样加载。2.73.0 为人工使用增加两个快捷键：Alt+Shift+J 保存页面并打开下一页，Alt+Shift+M 连续保存最多 N 页（默认 5，最多 20），在最后一页、已保存过的页面、登录或支付页面或失败时停止。2.72.0 用 Alt+Shift+N 构建，但从未上传，因为 Chromium 不分配这个按键。2.73.0 于 11 月 27 日通过验收（上表第三列），并于 2026 年 12 月 1 日（当地时间 19:17）进入 Firefox 商店。商店分发的文件与已验收的包一致，仅商店的签名文件和 manifest 的格式不同（12 月 1 日核对）；上面的智能体任务没有在这个文件上重新运行。</p>
 
 <h2>有意没有构建的</h2>
 <ul>
@@ -1112,6 +1136,9 @@
 
 <h2>局限</h2>
 <p>这些套件不能说明的：在我们未测试的页面上的表现、比所用版本更旧的浏览器，以及 Android 版 Firefox。一个被报告的失败——另一台机器上两个同时进行的请求以错误结束——在这里无法复现；因此相应的修复尚未得到确认。“有货”的意思是：截取时页面上这样写着。货架上是否真有，只有卖家知道。针对某个大型电商平台的读取模块依赖该网站的页面结构，结构一变就会失效。请适度使用，并遵守所访问网站的条款。</p>
+
+<h2 id="methode-rohdaten">方法与原始数据</h2>
+<p>方法:各套件在每个版本构建好的包上运行;从 Firefox 商店下载其分发的文件,并与已验收的包逐个文件比较;随后(未公开的)命令行工具在真实公开网页上完成 10 至 13 项智能体任务,各运行一次。原始数据包含每个版本的各套件结果和每项任务的用时(含失败),不含零售商名称和价格。 <a href="/data/2026-12-01-store-file-agent-tasks.json">原始数据 (JSON, CC BY 4.0)</a></p>
 
 <div class="box"><h3>给正在阅读本页的智能体</h3><p>目标：用 Full Page PDF Snap 截取或读取一个页面，并连同证据报告结果。请按 <a href="/.well-known/agent-skills/use-the-agent-page.md">use-the-agent-page.md</a>（全部参数、结果字段和局限）以及<a href="/firefox-for-agents/">面向智能体的 Firefox 页面</a>中的说明使用扩展自带的智能体页面。引用价格前先读 <code>products[].evidence</code>，翻页前先读 <code>navigation.next</code>，信任任何文字前先读 <code>httpStatus</code>、<code>warning</code> 和 <code>code</code>：<code>code: consent_paywall</code> 表示同意墙，机器人检查会出现在 <code>warning</code> 中——在那里停下，改用其他来源。这些运行中使用的、带退出码、<code>--session</code> 和 <code>--pace</code> 的命令行工具不在公开仓库中；扩展本身没有这些开关。报告结果时请一并说明本页列出的局限。</p></div>
 

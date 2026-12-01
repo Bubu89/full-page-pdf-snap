@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://provinglab.dev/measurements/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://provinglab.dev/how-to/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -290,6 +290,18 @@
   </url>
   <url>
     <loc>https://provinglab.dev/notes/from-2-16-to-2-73/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://provinglab.dev/how-to/save-a-hit-list-page-by-page/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://provinglab.dev/measurements/chromium-alt-shift-shortcuts/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

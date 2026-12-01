@@ -1,0 +1,82 @@
+{
+  "title": "Full Page PDF Snap 2.73.0: page-by-page shortcuts (Alt+Shift+J, Alt+Shift+M) — behaviour, settings, tests",
+  "published": "2026-12-01",
+  "measured": "2026-11-27",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "question": "What do the keyboard shortcuts for saving a hit list page by page do in version 2.73.0, when do they stop, and what was tested?",
+  "method": {
+    "sources": "Extension changelog entries 2.72.0 and 2.73.0 (27 November 2026), extension source of version 2.73.0 (commit 06c676c: background.js, options.html, options.js, locale files, manifest), test script tools/seitenweise-echt.py and the acceptance report of 27 November 2026 17:49. The extension changelog and source of 2.73.0 are not public yet (the public repository shows 2.44.0).",
+    "tests": "Real Firefox without a window, built package installed temporarily, four chained local test pages (rel=next). The commands were triggered through their key elements in the browser window, the path a key press takes, not by a physical key press. PDFs in the download folder and the tab address were counted.",
+    "control": "Full acceptance of 2.73.0 on 27 November 2026 (Firefox hostile suite 86/86, agent page 10/10, manual key 3/3, command line 63/63, Chrome hostile 34/34, Chrome key and status 5/5; two known unit-test failures unchanged).",
+    "store_state": "2.73.0 reached the Firefox store on 2026-12-01 at 18:17 UTC (19:17 local time); the store file matches the accepted package apart from signature files and manifest formatting (checked 2026-12-01). Before that the store served 2.70.0."
+  },
+  "facts": {
+    "commands": [
+      {
+        "name": "capture-full-page",
+        "suggested_key": "Alt+Shift+Y",
+        "description_en": "Save the whole page as PDF"
+      },
+      {
+        "name": "capture-next-page",
+        "suggested_key": "Alt+Shift+J",
+        "description_en": "Save this page as PDF and open the next one"
+      },
+      {
+        "name": "capture-series",
+        "suggested_key": "Alt+Shift+M",
+        "description_en": "Save several pages in a row as PDF (series)"
+      }
+    ],
+    "setting": {
+      "id": "serieSeiten",
+      "label_en": "Pages per series (keyboard shortcut)",
+      "default": 5,
+      "min": 1,
+      "max": 20
+    },
+    "next_page_source": "Navigation map shared with the agent page: rel=next link, numbered page bars, range bars (nothing is guessed).",
+    "stop_conditions": [
+      "no next page found",
+      "next address already saved in this run",
+      "login or payment page",
+      "a capture fails",
+      "N pages saved"
+    ],
+    "messages_en": {
+      "done": "$COUNT$ page(s) saved.",
+      "no_next": "No next page found.",
+      "sensitive": "Stopped before a login or payment page.",
+      "single_only": "For more pages, press the shortcut again on the next page (this browser does not open the following pages to the extension).",
+      "busy": "A capture is already running"
+    },
+    "wait_after_page_load_ms": 800,
+    "follow_up_pages_need": "Access to all websites (Firefox: requested at installation since 2.52.0, can be switched off; Chrome: not held, one page per key press)."
+  },
+  "tests": [
+    {
+      "case": "next page on page 1 of 4",
+      "result": "1 PDF saved, page 2 open"
+    },
+    {
+      "case": "series of 3 starting on page 1",
+      "result": "3 PDFs saved, stopped on page 4"
+    },
+    {
+      "case": "next page on the last page",
+      "result": "page saved, no navigation"
+    },
+    {
+      "case": "key pressed while the previous page is still loading",
+      "result": "notice that a capture is already running (seen in the first test run without a pause)"
+    }
+  ],
+  "not_tested": [
+    "a series in Chrome",
+    "real public pages with the shortcuts",
+    "Firefox for Android",
+    "a physical key press (commands were triggered through their key elements)"
+  ],
+  "limitations": "Depends on the page declaring its next page. No minimum pause per website in the shortcut. Every capture also fetches a public time anchor from the drand network (IP address and time visible there)."
+}

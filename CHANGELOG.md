@@ -1,3 +1,27 @@
+## 2026-12-01 (6) — Website: store version 2.73.0, a how-to and a measurement on the new shortcuts, "Method and raw data" (no new build)
+
+Why: the Firefox store received 2.73.0 on 1 December 2026 at 19:17 local time (18:17 UTC). The store file was
+compared with the accepted package: the zip checksum matches the acceptance record; the store file differs only in
+the store's signature files and the formatting of the manifest (identical content). Pages that said "built, not
+uploaded" or pointed at 2.70.0 as the current version were brought up to date; the 24 and 13 agent tasks stay
+attributed to the 2.70.0 file (not run again on 2.73.0).
+
+- New how-to `how-to/save-a-hit-list-page-by-page/` (nine languages): Alt+Shift+J and Alt+Shift+M, steps, stop
+  conditions, Firefox/Chrome differences, what was and was not tested. Raw data `data/2026-12-01-page-by-page-shortcuts.json`.
+- New measurement `measurements/chromium-alt-shift-shortcuts/` (nine languages): all 26 letters, three complete
+  runs with fresh profiles, Chromium 145.0.7632.6; 17 assigned, 9 not (A B C N P T W X Z). Raw data
+  `data/2026-12-01-chromium-alt-shift-shortcuts.json`. Measured today because the changelog entry of 27 November left no raw data.
+- Every new page ends with a visible section "Method and raw data" with a link to its raw file
+  (`texte_methode_rohdaten.py`); new raw file `data/2026-12-01-version-history-2-16-to-2-73.json`.
+- Store state 2.73.0: home page, tool page, `/for-agents/`, `/firefox-for-agents/` (SHA-256 of the store file,
+  list reading since 2.71.0), `use-the-agent-page.md` (checksum in the skill index updated), llms files, privacy
+  page, the two notes of today and the datasets.
+- Listed in the how-to and measurements indexes, the home page, feed, sitemap and llms files.
+- Side effects of the full acceptance run (rewritten how-to page, refreshed crawler data) were reverted.
+
+Open from the full acceptance run: builder-drift (text modules older than the pages), two links not answering 200,
+one of 34 agent-tool checks.
+
 ## 2026-12-01 (5) — Website: sources of the corrected statements brought in line (no new build)
 
 - `texte_indexseiten.py` (tools block) and `texte_startseite.py` (description, key figures, evidence line,

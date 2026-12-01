@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 import texte_artikel_agentenfakten as t
+import texte_methode_rohdaten as mr
 
 HIER = Path(__file__).resolve().parent
 VORLAGE = HIER / "docs/notes/a-download-that-never-arrives/index.html"
@@ -63,6 +64,8 @@ def block(lang, L):
 </header>
 <div class="keyfig">{figs}</div>
 {body.strip()}
+
+{mr.block(lang, "tests", t.DATEN)}
 
 <div class="box"><h3>{t.AGENT[lang][0]}</h3><p>{t.AGENT[lang][1]}</p></div>
 

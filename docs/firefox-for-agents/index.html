@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Full Page PDF Snap for AI agents: Firefox version — Proving Lab</title>
-<meta name="description" content="Firefox extension for agents: page PDFs with checksum, prices with on-page evidence, navigation map, load-more. Version 2.70.0 — install from Firefox Add-ons.">
-<meta name="keywords" content="Firefox extension for AI agents, agent.html, full page PDF, price evidence, navigation map, load more, addons.mozilla.org, Full Page PDF Snap 2.70.0">
+<meta name="description" content="Firefox extension for agents: page PDFs with checksum, prices with on-page evidence, navigation map, load-more. Version 2.73.0 — install from Firefox Add-ons.">
+<meta name="keywords" content="Firefox extension for AI agents, agent.html, full page PDF, price evidence, navigation map, load more, addons.mozilla.org, Full Page PDF Snap 2.73.0">
 <link rel="canonical" href="https://provinglab.dev/firefox-for-agents/">
 <link rel="alternate" hreflang="en" href="https://provinglab.dev/firefox-for-agents/">
 <link rel="alternate" hreflang="de" href="https://provinglab.dev/firefox-for-agents/">
@@ -19,7 +19,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Full Page PDF Snap for AI agents: Firefox version">
-<meta property="og:description" content="The Firefox extension Full Page PDF Snap gives agents a searchable PDF of a web page with a checksum of its image data, prices with on-page evidence, a navigation map and lists that load more. The current version (2.70.0, 26 November 2026) is on Firefox Add-ons — install it there; this site does not host the file.">
+<meta property="og:description" content="The Firefox extension Full Page PDF Snap gives agents a searchable PDF of a web page with a checksum of its image data, prices with on-page evidence, a navigation map and lists that load more. The current version (2.73.0, 1 December 2026) is on Firefox Add-ons — install it there; this site does not host the file.">
 <meta property="og:url" content="https://provinglab.dev/firefox-for-agents/">
 <meta property="og:image" content="https://provinglab.dev/screenshots/01_capture_en.png">
 <meta property="article:published_time" content="2026-11-27">
@@ -33,8 +33,8 @@
   "applicationCategory": "BrowserApplication",
   "applicationSubCategory": "Browser extension for AI agents and people",
   "operatingSystem": "Firefox; Windows, macOS, Linux",
-  "softwareVersion": "2.70.0",
-  "dateModified": "2026-11-26",
+  "softwareVersion": "2.73.0",
+  "dateModified": "2026-12-01",
   "downloadUrl": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/",
   "installUrl": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/",
   "url": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/",
@@ -196,7 +196,7 @@
 <p class="crumb"><a href="../">Proving Lab</a> · <a href="../for-agents/">For agents</a> · Firefox extension</p>
 <h1 data-lang-of="en">Full Page PDF Snap for AI agents: the current Firefox version</h1>
 <div class="box">
-  <p><strong>Where to get it:</strong> the current version is <strong>2.70.0</strong> (in the Firefox store since 26 November 2026).
+  <p><strong>Where to get it:</strong> the current version is <strong>2.73.0</strong> (in the Firefox store since 1 December 2026).
   Install it from Firefox Add-ons: <a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/</a></p>
   <p>This site does not host the extension file. The store page always carries the newest version; the number on this page is the state of 27 November 2026.</p>
 </div>
@@ -231,6 +231,7 @@ As an example of the difference: instead of “the shop says 115 €”, the ans
 <h2>What was tested, and what failed</h2>
 <p>On 26 November 2026 the file the Firefox store serves for 2.70.0 was downloaded and compared file by file with the package that went through our test suites: identical.
 Its SHA-256 is <code>0cd81288445610b86eff72b56adb8c21626ba933b654722b61aa9547294f31b5</code> — anyone can check that against the file from the store.</p>
+<p>On 1 December 2026 the same comparison was made for 2.73.0, which reached the store that day: identical to the accepted package apart from the store’s signature files and the formatting of the manifest (its content is identical). The store file’s SHA-256 is <code>3854bc2f008ccc6bfb94eea5ae4a23189d9c1f9e9a19cba1181b2fa9b2018ac5</code>. The 24 tasks below were run with the 2.70.0 file and were not repeated for 2.73.0.</p>
 <p>With that store file, 24 tasks against live public pages were run through a command-line wrapper around the agent page; all 24 gave the expected result:
 product page as PDF with consent banner declined (2 shops), marketplace product in text mode, site search with result list, scholarly article as citable PDF, error page reported as such, login page refused,
 news portal with a consent wall reported as such, two pages in parallel, private network address refused, paging via a range bar, loading more on an endless-scroll page, reusing an open Firefox,
@@ -239,12 +240,12 @@ database record with DOI, an address that is itself a PDF file, a redirect, blac
 The wrapper and the test suites are not in the public repository yet; the logs are kept by the author and can be requested via an issue.</p>
 <p>What did not go smoothly, also on 26 November 2026: our suite of 86 hostile cases against local fixtures passed 59 of 86 on its first run and 86 of 86 on the repeat; the cause of the first run has not been established.
 A counter bug in our own test script made one suite report “6 of 6” instead of its full count; no case failed, but that run is not a clean record and the suite is being rerun.
-<em>Update 1 December 2026:</em> the counter was fixed in 2.71.0, and the full suite passed 63 of 63 on the 2.73.0 build of 27 November; the hostile suite there passed 86 of 86 on the first run. 2.73.0 is built and accepted but not yet in the store, so for the store version 2.70.0 the “6 of 6” above remains the record. The previous statement is kept as written. Details, all suites by version and thirteen agent tasks on the store file: <a href="../notes/nine-mistakes-our-tests-caught/">Nine mistakes our tests caught</a>.
+<em>Update 1 December 2026:</em> the counter was fixed in 2.71.0, and the full suite passed 63 of 63 on the 2.73.0 build of 27 November; the hostile suite there passed 86 of 86 on the first run. 2.73.0 reached the Firefox store on 1 December 2026, so for the current store version the 63 of 63 is the record; the “6 of 6” above belongs to 2.70.0. The previous statement is kept as written. Details, all suites by version and thirteen agent tasks on the store file: <a href="../notes/nine-mistakes-our-tests-caught/">Nine mistakes our tests caught</a>.
 These are single runs on one machine, not averages.</p>
 <h2>Limits</h2>
 <ul>
 <li>“In stock” means: the page said so at the time of the request. Whether the item is on the shelf, only the seller knows.</li>
-<li>Pages without machine-readable product data return no products in 2.70.0; the extension does not guess a price from running text.</li>
+<li>Pages without machine-readable product data return no products in 2.70.0. Since 2.71.0 (in the store with 2.73.0) visible lists are read as products marked <code>source: "list-dom"</code> — read as displayed, not a statement by the seller; the extension does not guess a price from running text.</li>
 <li>The extension reports a bot check through its warning and the HTTP status; our test wrapper waits and looks again twice, then reports it. Nothing is done to get past it — use another source.</li>
 <li>The Firefox build asks for access to all websites at installation; Firefox exposes whole-page capture only to extensions that hold it. The Chrome build holds no such access and needs a real key press per capture.</li>
 <li>No orders, no carts, no logins on anyone's behalf.</li>
@@ -258,7 +259,7 @@ Privacy: <a href="/privacy.html">privacy statement</a>. Corrections via an issue
 <p class="crumb"><a href="../">Proving Lab</a> · <a href="../for-agents/">Für Agenten</a> · Firefox-Erweiterung</p>
 <h1 data-lang-of="de">Full Page PDF Snap für KI-Agenten: die aktuelle Firefox-Fassung</h1>
 <div class="box">
-  <p><strong>Wo es sie gibt:</strong> Aktuell ist Version <strong>2.70.0</strong> (im Firefox-Store seit 26. November 2026).
+  <p><strong>Wo es sie gibt:</strong> Aktuell ist Version <strong>2.73.0</strong> (im Firefox-Store seit 1. Dezember 2026).
   Installiert wird sie über Firefox Add-ons: <a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/</a></p>
   <p>Diese Website stellt die Erweiterungsdatei nicht bereit. Die Store-Seite führt immer die neueste Fassung; die Nummer hier ist der Stand vom 27. November 2026.</p>
 </div>
@@ -293,6 +294,7 @@ Ein Beispiel für den Unterschied: Aus „der Shop sagt 115 €“ wird „115 �
 <h2>Was geprüft wurde und was nicht glatt lief</h2>
 <p>Am 26. November 2026 wurde die Datei, die der Firefox-Store für 2.70.0 ausliefert, heruntergeladen und Datei für Datei mit dem Paket verglichen, das durch unsere Testreihen ging: identisch.
 Ihre SHA-256-Prüfsumme lautet <code>0cd81288445610b86eff72b56adb8c21626ba933b654722b61aa9547294f31b5</code> – das lässt sich an der Datei aus dem Store nachprüfen.</p>
+<p>Am 1. Dezember 2026 wurde derselbe Vergleich für 2.73.0 gemacht, die an diesem Tag in den Store kam: identisch mit dem abgenommenen Paket bis auf die Signaturdateien des Stores und die Formatierung des Manifests (dessen Inhalt gleich ist). Die SHA-256 der Store-Datei lautet <code>3854bc2f008ccc6bfb94eea5ae4a23189d9c1f9e9a19cba1181b2fa9b2018ac5</code>. Die 24 Aufgaben unten liefen mit der Datei von 2.70.0 und wurden für 2.73.0 nicht wiederholt.</p>
 <p>Mit dieser Store-Datei liefen 24 Aufgaben an öffentlichen Seiten über ein Befehlszeilenwerkzeug rund um die Agenten-Seite; alle 24 lieferten das erwartete Ergebnis:
 Produktseite als PDF mit abgelehntem Banner (2 Shops), Marktplatz-Produkt im Textmodus, Suche der Website mit Trefferliste, Fachartikel als zitierbares PDF, Fehlerseite als solche gemeldet, Anmeldeseite abgewiesen,
 Nachrichtenportal mit Zustimmungswand als solche gemeldet, zwei Seiten parallel, Adresse im privaten Netz abgewiesen, Blättern über eine Bereichsleiste, Nachladen bei Endlos-Scrollen, offener Firefox wiederverwendet,
@@ -301,12 +303,12 @@ Datenbankeintrag mit DOI, Adresse, die selbst eine PDF-Datei ist, Weiterleitung,
 Das Werkzeug und die Testreihen stehen noch nicht im öffentlichen Repository; die Protokolle liegen beim Autor und können über ein Issue angefragt werden.</p>
 <p>Was nicht glatt lief, ebenfalls am 26. November 2026: Unsere Reihe mit 86 feindlichen Fällen an lokalen Testseiten bestand im ersten Lauf 59 von 86 und in der Wiederholung 86 von 86; die Ursache des ersten Laufs ist nicht geklärt.
 Ein Zählfehler in unserem eigenen Testskript ließ eine Reihe „6 von 6“ statt ihrer vollen Zahl melden; kein Fall scheiterte, aber dieser Lauf ist kein sauberer Nachweis und die Reihe wird wiederholt.
-<em>Nachtrag 1. Dezember 2026:</em> Der Zähler ist seit 2.71.0 behoben, und die volle Reihe bestand am Bau 2.73.0 vom 27. November mit 63 von 63; die feindliche Reihe bestand dort im ersten Lauf mit 86 von 86. 2.73.0 ist gebaut und abgenommen, aber noch nicht im Store; für die Store-Fassung 2.70.0 bleibt das „6 von 6“ oben der Nachweis. Die vorige Aussage bleibt wie geschrieben stehen. Einzelheiten, alle Reihen je Fassung und dreizehn Agenten-Aufgaben an der Store-Datei: <a href="../notes/nine-mistakes-our-tests-caught/">Neun Fehler, die unsere Tests fanden</a>.
+<em>Nachtrag 1. Dezember 2026:</em> Der Zähler ist seit 2.71.0 behoben, und die volle Reihe bestand am Bau 2.73.0 vom 27. November mit 63 von 63; die feindliche Reihe bestand dort im ersten Lauf mit 86 von 86. 2.73.0 kam am 1. Dezember 2026 in den Firefox-Store, damit gilt für die aktuelle Store-Fassung die Zahl 63 von 63; das „6 von 6“ oben gehört zu 2.70.0. Die vorige Aussage bleibt wie geschrieben stehen. Einzelheiten, alle Reihen je Fassung und dreizehn Agenten-Aufgaben an der Store-Datei: <a href="../notes/nine-mistakes-our-tests-caught/">Neun Fehler, die unsere Tests fanden</a>.
 Es sind Einzelläufe auf einem Rechner, keine Mittelwerte.</p>
 <h2>Grenzen</h2>
 <ul>
 <li>„Lagernd“ heißt: So stand es zum Zeitpunkt des Abrufs auf der Seite. Ob die Ware im Regal liegt, weiß nur der Händler.</li>
-<li>Seiten ohne maschinenlesbare Produktangaben liefern in 2.70.0 keine Produkte; die Erweiterung rät keinen Preis aus dem Fließtext.</li>
+<li>Seiten ohne maschinenlesbare Produktangaben liefern in 2.70.0 keine Produkte. Seit 2.71.0 (im Store mit 2.73.0) werden sichtbare Listen als Produkte gelesen, gekennzeichnet mit <code>source: "list-dom"</code> — gelesen, was dasteht, keine Angabe des Händlers; die Erweiterung rät keinen Preis aus dem Fließtext.</li>
 <li>Die Erweiterung meldet eine Bot-Prüfung über ihre Warnung und den HTTP-Status; unser Testwerkzeug wartet, sieht zweimal nach und meldet sie dann. Es wird nichts unternommen, um an ihr vorbeizukommen – dann eine andere Quelle nehmen.</li>
 <li>Die Firefox-Fassung verlangt bei der Installation Zugriff auf alle Websites; Firefox gibt die Aufnahme ganzer Seiten nur Erweiterungen mit dieser Berechtigung frei. Die Chrome-Fassung hält diesen Zugriff nicht und braucht je Aufnahme einen echten Tastendruck.</li>
 <li>Keine Bestellungen, keine Warenkörbe, keine Anmeldungen im Namen von irgendwem.</li>
