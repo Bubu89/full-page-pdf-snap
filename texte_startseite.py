@@ -39,26 +39,13 @@ TEXTE["en"] = {
         '      down. Where something went wrong, that is written down first.'
     ),
     "dmark": "The tool built here",
-    "dtext": (
-        "Save a whole webpage as one continuous PDF — the entire scrolling page on a single "
-        "sheet. Nothing cropped at the edge, and no page break cutting through a table or a "
-        "sentence. Everything happens in your browser: no upload, no account, no data "
-        "collection. MIT licensed, free of charge, Firefox and Chrome."
-    ),
-    "dzahlen": [
-        "<b>One sheet</b>, not 26 pages",
-        "<b>Works behind a login</b>",
-        "<b>Stays on your device</b>",
-    ],
-    "dbeleg": (
-        'Every claim here is measured and dated:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">one sheet against 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">92.6&nbsp;% of the text readable by OCR</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">zero network requests</a>.'
-    ),
+    "dtext": "Save a whole webpage as one continuous PDF — the entire scrolling page on a single sheet. Nothing cropped at the edge, and no page break cutting through a table or a sentence. Capture and PDF assembly happen in your browser: the page is not uploaded, there is no account and no analytics; each capture makes one network request for a public time value (drand, which sees your IP address and the time). Pages that keep growing end at 40,000 px and are reported as cut off. MIT licensed, free of charge, Firefox and Chrome.",
+    "dzahlen": ["<b>One sheet</b>, not 26 pages", "<b>Works behind a login</b>", "<b>Page not uploaded</b>"],
+    "dbeleg": "Every claim here is measured and dated: <a href=\"measurements/print-to-pdf-vs-screenshot/\">one sheet against 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">92.6&nbsp;% of the text readable by OCR</a>, <a href=\"privacy.html\">one automatic network request of its own (two more only on your explicit action)</a>.",
     "ddownload": "Download for Firefox",
-    "dversion": "Version 2.33.4 — signed by Mozilla. Installs in one step, desktop and Android.",
+    "dversion": "Version 2.70.0 — signed by Mozilla. Installs in one step, desktop and Android.",
     "dohne": "Without any store",
+    "dohne2": " (older version 2.16.0, no updates)",
     "dchrome": "Chrome and Edge",
     "dwas": "What it does",
     "notes_h2": "Notes",
@@ -410,26 +397,13 @@ TEXTE["de"] = {
         '      Was schiefging, wird zuerst aufgeschrieben.'
     ),
     "dmark": "Das hier gebaute Werkzeug",
-    "dtext": (
-        "Speichert eine ganze Webseite als ein fortlaufendes PDF — die komplette scrollende "
-        "Seite auf einem einzigen Blatt. Nichts am Rand abgeschnitten, kein Seitenumbruch "
-        "mitten durch Tabelle oder Satz. Alles passiert in Ihrem Browser: kein Upload, kein "
-        "Konto, keine Datenerhebung. MIT-lizenziert, kostenlos, Firefox und Chrome."
-    ),
-    "dzahlen": [
-        "<b>Ein Blatt</b>, nicht 26 Seiten",
-        "<b>Funktioniert hinter einem Login</b>",
-        "<b>Bleibt auf Ihrem Gerät</b>",
-    ],
-    "dbeleg": (
-        'Jede Aussage hier ist gemessen und datiert:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">ein Blatt gegen 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">92,6&nbsp;% des Textes per OCR lesbar</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">null Netzwerkanfragen</a>.'
-    ),
+    "dtext": "Speichert eine ganze Webseite als ein fortlaufendes PDF — die komplette scrollende Seite auf einem einzigen Blatt. Nichts am Rand abgeschnitten, kein Seitenumbruch mitten durch Tabelle oder Satz. Aufnahme und PDF-Erzeugung passieren in Ihrem Browser: Die Seite wird nicht hochgeladen, es gibt kein Konto und keine Analyse; jede Aufnahme stellt eine Netzwerkanfrage nach einem öffentlichen Zeitwert (drand, das IP-Adresse und Uhrzeit sieht). Seiten, die weiterwachsen, enden bei 40.000 px und werden als abgeschnitten gemeldet. MIT-lizenziert, kostenlos, Firefox und Chrome.",
+    "dzahlen": ["<b>Ein Blatt</b>, nicht 26 Seiten", "<b>Funktioniert hinter einem Login</b>", "<b>Seite wird nicht hochgeladen</b>"],
+    "dbeleg": "Jede Aussage hier ist gemessen und datiert: <a href=\"measurements/print-to-pdf-vs-screenshot/\">ein Blatt gegen 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">92,6&nbsp;% des Textes per OCR lesbar</a>, <a href=\"privacy.html\">eine automatische eigene Netzwerkanfrage (zwei weitere nur auf Ihre ausdrückliche Handlung)</a>.",
     "ddownload": "Für Firefox herunterladen",
-    "dversion": "Version 2.33.4 — von Mozilla signiert. Installiert in einem Schritt, Desktop und Android.",
+    "dversion": "Version 2.70.0 — von Mozilla signiert. Installiert in einem Schritt, Desktop und Android.",
     "dohne": "Ganz ohne Store",
+    "dohne2": " (ältere Fassung 2.16.0, ohne Updates)",
     "dchrome": "Chrome und Edge",
     "dwas": "Was sie kann",
     "notes_h2": "Notizen",
@@ -788,26 +762,13 @@ TEXTE["es"] = {
         '      se escribe primero.'
     ),
     "dmark": "La herramienta construida aquí",
-    "dtext": (
-        "Guarda una página web entera como un PDF continuo — toda la página desplazable en una "
-        "sola hoja. Nada recortado en los bordes y ningún salto de página atravesando una tabla "
-        "o una frase. Todo ocurre en tu navegador: sin subidas, sin cuenta, sin recolección de "
-        "datos. Licencia MIT, gratuita, Firefox y Chrome."
-    ),
-    "dzahlen": [
-        "<b>Una hoja</b>, no 26 páginas",
-        "<b>Funciona tras un inicio de sesión</b>",
-        "<b>Se queda en tu dispositivo</b>",
-    ],
-    "dbeleg": (
-        'Cada afirmación aquí está medida y fechada:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">una hoja contra 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">el 92,6&nbsp;% del texto legible por OCR</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">cero peticiones de red</a>.'
-    ),
+    "dtext": "Guarda una página web entera como un PDF continuo — toda la página desplazable en una sola hoja. Nada recortado en los bordes y ningún salto de página atravesando una tabla o una frase. La captura y el PDF se hacen en tu navegador: la página no se sube, no hay cuenta ni análisis; cada captura hace una petición de red para obtener un valor de tiempo público (drand, que ve tu dirección IP y la hora). Las páginas que siguen creciendo terminan en 40.000 px y se notifican como cortadas. Licencia MIT, gratuita, Firefox y Chrome.",
+    "dzahlen": ["<b>Una hoja</b>, no 26 páginas", "<b>Funciona tras un inicio de sesión</b>", "<b>La página no se sube</b>"],
+    "dbeleg": "Cada afirmación aquí está medida y fechada: <a href=\"measurements/print-to-pdf-vs-screenshot/\">una hoja contra 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">el 92,6&nbsp;% del texto legible por OCR</a>, <a href=\"privacy.html\">una petición de red propia automática (dos más solo por su acción expresa)</a>.",
     "ddownload": "Descargar para Firefox",
-    "dversion": "Versión 2.33.4 — firmada por Mozilla. Se instala en un paso, escritorio y Android.",
+    "dversion": "Versión 2.70.0 — firmada por Mozilla. Se instala en un paso, escritorio y Android.",
     "dohne": "Sin ninguna tienda",
+    "dohne2": " (versión anterior 2.16.0, sin actualizaciones)",
     "dchrome": "Chrome y Edge",
     "dwas": "Qué hace",
     "notes_h2": "Notas",
@@ -1166,26 +1127,13 @@ TEXTE["fr"] = {
         '      mal tourné est écrit d\'abord.'
     ),
     "dmark": "L'outil construit ici",
-    "dtext": (
-        "Enregistre une page web entière en un PDF continu — toute la page défilante sur une seule "
-        "feuille. Rien de rogné au bord, aucun saut de page traversant un tableau ou une phrase. "
-        "Tout se passe dans votre navigateur : aucun téléversement, aucun compte, aucune collecte "
-        "de données. Licence MIT, gratuit, Firefox et Chrome."
-    ),
-    "dzahlen": [
-        "<b>Une feuille</b>, pas 26 pages",
-        "<b>Fonctionne derrière un identifiant</b>",
-        "<b>Reste sur votre appareil</b>",
-    ],
-    "dbeleg": (
-        'Chaque affirmation ici est mesurée et datée :\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">une feuille contre 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">92,6&nbsp;% du texte lisible par OCR</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">zéro requête réseau</a>.'
-    ),
+    "dtext": "Enregistre une page web entière en un PDF continu — toute la page défilante sur une seule feuille. Rien de rogné au bord, aucun saut de page traversant un tableau ou une phrase. La capture et le PDF se font dans votre navigateur : la page n’est pas envoyée, il n’y a ni compte ni analyse ; chaque capture fait une requête réseau pour une valeur de temps publique (drand, qui voit votre adresse IP et l’heure). Les pages qui continuent de grandir s’arrêtent à 40 000 px et sont signalées comme tronquées. Licence MIT, gratuit, Firefox et Chrome.",
+    "dzahlen": ["<b>Une feuille</b>, pas 26 pages", "<b>Fonctionne derrière un identifiant</b>", "<b>La page n’est pas envoyée</b>"],
+    "dbeleg": "Chaque affirmation ici est mesurée et datée : <a href=\"measurements/print-to-pdf-vs-screenshot/\">une feuille contre 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">92,6&nbsp;% du texte lisible par OCR</a>, <a href=\"privacy.html\">une requête réseau propre automatique (deux autres seulement sur votre action explicite)</a>.",
     "ddownload": "Télécharger pour Firefox",
-    "dversion": "Version 2.33.4 — signée par Mozilla. S'installe en une étape, bureau et Android.",
+    "dversion": "Version 2.70.0 — signée par Mozilla. S'installe en une étape, bureau et Android.",
     "dohne": "Sans aucune boutique",
+    "dohne2": " (ancienne version 2.16.0, sans mises à jour)",
     "dchrome": "Chrome et Edge",
     "dwas": "Ce qu'elle fait",
     "notes_h2": "Notes",
@@ -1548,26 +1496,13 @@ TEXTE["it"] = {
         '      storto viene scritto per primo.'
     ),
     "dmark": "Lo strumento costruito qui",
-    "dtext": (
-        "Salva un'intera pagina web come un PDF continuo — tutta la pagina scorrevole su un unico "
-        "foglio. Niente tagliato ai bordi e nessuna interruzione di pagina che attraversi una "
-        "tabella o una frase. Tutto avviene nel tuo browser: nessun caricamento, nessun account, "
-        "nessuna raccolta dati. Licenza MIT, gratuito, Firefox e Chrome."
-    ),
-    "dzahlen": [
-        "<b>Un foglio</b>, non 26 pagine",
-        "<b>Funziona dietro un login</b>",
-        "<b>Resta sul tuo dispositivo</b>",
-    ],
-    "dbeleg": (
-        'Ogni affermazione qui è misurata e datata:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">un foglio contro 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">il 92,6&nbsp;% del testo leggibile via OCR</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">zero richieste di rete</a>.'
-    ),
+    "dtext": "Salva un'intera pagina web come un PDF continuo — tutta la pagina scorrevole su un unico foglio. Niente tagliato ai bordi e nessuna interruzione di pagina che attraversi una tabella o una frase. Cattura e PDF avvengono nel tuo browser: la pagina non viene caricata, non c’è account né analisi; ogni cattura fa una richiesta di rete per un valore di tempo pubblico (drand, che vede il tuo indirizzo IP e l’ora). Le pagine che continuano a crescere si fermano a 40.000 px e vengono segnalate come tagliate. Licenza MIT, gratuito, Firefox e Chrome.",
+    "dzahlen": ["<b>Un foglio</b>, non 26 pagine", "<b>Funziona dietro un login</b>", "<b>La pagina non viene caricata</b>"],
+    "dbeleg": "Ogni affermazione qui è misurata e datata: <a href=\"measurements/print-to-pdf-vs-screenshot/\">un foglio contro 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">il 92,6&nbsp;% del testo leggibile via OCR</a>, <a href=\"privacy.html\">una richiesta di rete propria automatica (altre due solo per sua azione esplicita)</a>.",
     "ddownload": "Scarica per Firefox",
-    "dversion": "Versione 2.33.4 — firmata da Mozilla. Si installa in un passaggio, desktop e Android.",
+    "dversion": "Versione 2.70.0 — firmata da Mozilla. Si installa in un passaggio, desktop e Android.",
     "dohne": "Senza alcuno store",
+    "dohne2": " (versione precedente 2.16.0, senza aggiornamenti)",
     "dchrome": "Chrome ed Edge",
     "dwas": "Cosa fa",
     "notes_h2": "Note",
@@ -1924,26 +1859,13 @@ TEXTE["ja"] = {
         '      あります。再計算できない数字は書きません。うまくいかなかったことは、まず書きます。'
     ),
     "dmark": "ここで作ったツール",
-    "dtext": (
-        "ウェブページ全体を1つの連続した PDF として保存します — スクロールするページ全体を"
-        "1枚のシートに。端で切れることも、表や文の途中で改ページされることもありません。"
-        "すべてはブラウザの中で完結します: アップロードなし、アカウントなし、データ収集なし。"
-        "MIT ライセンス、無料、Firefox と Chrome に対応。"
-    ),
-    "dzahlen": [
-        "<b>1枚のシート</b>、26ページではなく",
-        "<b>ログインの後ろでも動作</b>",
-        "<b>デバイスから出ない</b>",
-    ],
-    "dbeleg": (
-        'ここにある主張はすべて測定され、日付が付いています:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">1枚対26ページ</a>、\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">テキストの92.6&nbsp;%をOCRで読取可能</a>、\n'
-        '        <a href="measurements/pdf-extension-permissions/">ネットワークリクエストゼロ</a>。'
-    ),
+    "dtext": "ウェブページ全体を1つの連続した PDF として保存します — スクロールするページ全体を1枚のシートに。端で切れることも、表や文の途中で改ページされることもありません。取得と PDF の作成はブラウザの中で行われます: ページはアップロードされず、アカウントも解析もありません。ただし取得のたびに公開の時刻値を得るためのネットワーク要求が1回あります(drand。IP アドレスと時刻が相手に見えます)。伸び続けるページは 40,000 px で打ち切られ、切り取りとして報告されます。MIT ライセンス、無料、Firefox と Chrome に対応。",
+    "dzahlen": ["<b>1枚のシート</b>、26ページではなく", "<b>ログインの後ろでも動作</b>", "<b>ページはアップロードされない</b>"],
+    "dbeleg": "ここにある主張はすべて測定され、日付が付いています: <a href=\"measurements/print-to-pdf-vs-screenshot/\">1枚対26ページ</a>、 <a href=\"measurements/webpage-to-pdf-for-ocr/\">テキストの92.6&nbsp;%をOCRで読取可能</a>、 <a href=\"privacy.html\">自動のネットワークリクエストは自前で1つ（ほかの2つはユーザーが明示的に操作したときだけ）</a>。",
     "ddownload": "Firefox 版をダウンロード",
-    "dversion": "バージョン 2.33.4 — Mozilla による署名済み。デスクトップでも Android でもワンステップでインストール。",
+    "dversion": "バージョン 2.70.0 — Mozilla による署名済み。デスクトップでも Android でもワンステップでインストール。",
     "dohne": "ストアを使わない方法",
+    "dohne2": "（旧版 2.16.0、更新なし）",
     "dchrome": "Chrome と Edge",
     "dwas": "機能の詳細",
     "notes_h2": "ノート",
@@ -2290,26 +2212,13 @@ TEXTE["pt-BR"] = {
         '      escrito primeiro.'
     ),
     "dmark": "A ferramenta construída aqui",
-    "dtext": (
-        "Salva uma página da web inteira como um PDF contínuo — toda a página rolável numa única "
-        "folha. Nada cortado nas bordas e nenhuma quebra de página atravessando uma tabela ou uma "
-        "frase. Tudo acontece no seu navegador: sem upload, sem conta, sem coleta de dados. "
-        "Licença MIT, gratuito, Firefox e Chrome."
-    ),
-    "dzahlen": [
-        "<b>Uma folha</b>, não 26 páginas",
-        "<b>Funciona atrás de um login</b>",
-        "<b>Fica no seu dispositivo</b>",
-    ],
-    "dbeleg": (
-        'Cada afirmação aqui é medida e datada:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">uma folha contra 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">92,6&nbsp;% do texto legível por OCR</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">zero requisições de rede</a>.'
-    ),
+    "dtext": "Salva uma página da web inteira como um PDF contínuo — toda a página rolável numa única folha. Nada cortado nas bordas e nenhuma quebra de página atravessando uma tabela ou uma frase. A captura e o PDF acontecem no seu navegador: a página não é enviada, não há conta nem análise; cada captura faz uma requisição de rede por um valor de tempo público (drand, que vê o seu endereço IP e a hora). Páginas que continuam crescendo terminam em 40.000 px e são informadas como cortadas. Licença MIT, gratuito, Firefox e Chrome.",
+    "dzahlen": ["<b>Uma folha</b>, não 26 páginas", "<b>Funciona atrás de um login</b>", "<b>A página não é enviada</b>"],
+    "dbeleg": "Cada afirmação aqui é medida e datada: <a href=\"measurements/print-to-pdf-vs-screenshot/\">uma folha contra 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">92,6&nbsp;% do texto legível por OCR</a>, <a href=\"privacy.html\">uma requisição de rede própria automática (duas outras só por ação explícita sua)</a>.",
     "ddownload": "Baixar para Firefox",
-    "dversion": "Versão 2.33.4 — assinada pela Mozilla. Instala em um passo, desktop e Android.",
+    "dversion": "Versão 2.70.0 — assinada pela Mozilla. Instala em um passo, desktop e Android.",
     "dohne": "Sem nenhuma loja",
+    "dohne2": " (versão anterior 2.16.0, sem atualizações)",
     "dchrome": "Chrome e Edge",
     "dwas": "O que ela faz",
     "notes_h2": "Notas",
@@ -2666,26 +2575,13 @@ TEXTE["ru"] = {
         '      записывается первым.'
     ),
     "dmark": "Инструмент, построенный здесь",
-    "dtext": (
-        "Сохраняет веб-страницу целиком одним непрерывным PDF — вся прокручиваемая страница на "
-        "одном листе. Ничего не обрезано по краям, и ни один разрыв страницы не проходит через "
-        "таблицу или предложение. Всё происходит в вашем браузере: без выгрузки, без учётной "
-        "записи, без сбора данных. Лицензия MIT, бесплатно, Firefox и Chrome."
-    ),
-    "dzahlen": [
-        "<b>Один лист</b>, а не 26 страниц",
-        "<b>Работает за логином</b>",
-        "<b>Остаётся на вашем устройстве</b>",
-    ],
-    "dbeleg": (
-        'Каждое утверждение здесь измерено и датировано:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">один лист против 26</a>,\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">92,6&nbsp;% текста читается OCR</a>,\n'
-        '        <a href="measurements/pdf-extension-permissions/">ноль сетевых запросов</a>.'
-    ),
+    "dtext": "Сохраняет веб-страницу целиком одним непрерывным PDF — вся прокручиваемая страница на одном листе. Ничего не обрезано по краям, и ни один разрыв страницы не проходит через таблицу или предложение. Захват и создание PDF происходят в вашем браузере: страница не выгружается, нет учётной записи и аналитики; каждый захват делает один сетевой запрос за публичным значением времени (drand, который видит ваш IP-адрес и время). Страницы, которые продолжают расти, обрываются на 40 000 px и помечаются как обрезанные. Лицензия MIT, бесплатно, Firefox и Chrome.",
+    "dzahlen": ["<b>Один лист</b>, а не 26 страниц", "<b>Работает за логином</b>", "<b>Страница не выгружается</b>"],
+    "dbeleg": "Каждое утверждение здесь измерено и датировано: <a href=\"measurements/print-to-pdf-vs-screenshot/\">один лист против 26</a>, <a href=\"measurements/webpage-to-pdf-for-ocr/\">92,6&nbsp;% текста читается OCR</a>, <a href=\"privacy.html\">один собственный автоматический сетевой запрос (ещё два — только по вашему явному действию)</a>.",
     "ddownload": "Скачать для Firefox",
-    "dversion": "Версия 2.33.4 — подписана Mozilla. Устанавливается в один шаг, компьютер и Android.",
+    "dversion": "Версия 2.70.0 — подписана Mozilla. Устанавливается в один шаг, компьютер и Android.",
     "dohne": "Совсем без магазина",
+    "dohne2": " (старая версия 2.16.0, без обновлений)",
     "dchrome": "Chrome и Edge",
     "dwas": "Что она умеет",
     "notes_h2": "Заметки",
@@ -3035,25 +2931,13 @@ TEXTE["zh-CN"] = {
         '      不写下来;出了差错的事情最先写下来。'
     ),
     "dmark": "这里打造的工具",
-    "dtext": (
-        "把整个网页保存为一份连续的 PDF——整个可滚动的页面在一张纸上。边缘无裁切,也没有"
-        "穿过表格或句子的分页符。一切都在你的浏览器中发生:无上传、无账户、无数据收集。"
-        "MIT 许可,免费,支持 Firefox 和 Chrome。"
-    ),
-    "dzahlen": [
-        "<b>一张纸</b>,而不是 26 页",
-        "<b>在登录之后也能用</b>",
-        "<b>留在你的设备上</b>",
-    ],
-    "dbeleg": (
-        '这里的每一项主张都经过测量并注明日期:\n'
-        '        <a href="measurements/print-to-pdf-vs-screenshot/">一张纸对 26 页</a>、\n'
-        '        <a href="measurements/webpage-to-pdf-for-ocr/">92.6% 的文本可被 OCR 读取</a>、\n'
-        '        <a href="measurements/pdf-extension-permissions/">零网络请求</a>。'
-    ),
+    "dtext": "把整个网页保存为一份连续的 PDF——整个可滚动的页面在一张纸上。边缘无裁切,也没有穿过表格或句子的分页符。截取和生成 PDF 都在你的浏览器中完成:页面不会被上传,没有账户,也没有统计分析;每次截取会发出一次网络请求,获取公开的时间值(drand,对方能看到你的 IP 地址和时间)。持续增长的页面在 40,000 px 处截断,并报告为已截断。MIT 许可,免费,支持 Firefox 和 Chrome。",
+    "dzahlen": ["<b>一张纸</b>,而不是 26 页", "<b>在登录之后也能用</b>", "<b>页面不会被上传</b>"],
+    "dbeleg": "这里的每一项主张都经过测量并注明日期: <a href=\"measurements/print-to-pdf-vs-screenshot/\">一张纸对 26 页</a>、 <a href=\"measurements/webpage-to-pdf-for-ocr/\">92.6% 的文本可被 OCR 读取</a>、 <a href=\"privacy.html\">一次自动的自身网络请求（另外两次仅在你明确操作时发生）</a>。",
     "ddownload": "下载 Firefox 版",
-    "dversion": "版本 2.33.4——由 Mozilla 签名。桌面端和 Android 均可一步安装。",
+    "dversion": "版本 2.70.0——由 Mozilla 签名。桌面端和 Android 均可一步安装。",
     "dohne": "完全不经过商店",
+    "dohne2": "（旧版 2.16.0，不会更新）",
     "dchrome": "Chrome 和 Edge",
     "dwas": "功能介绍",
     "notes_h2": "笔记",

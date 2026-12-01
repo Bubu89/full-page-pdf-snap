@@ -997,8 +997,8 @@ TEXTE["tools"]["en"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Downloads an entire webpage as one seamless PDF — the complete scrolling page on a single continuous sheet, no page breaks, nothing cropped. Runs entirely on the device: no upload, no account, no data collection, and <code>activeTab</code> instead of access to every site you visit. Works in Firefox on desktop and Android, and in Chrome.",
-         "figures": ["<b>92.6&nbsp;%</b> of text survives OCR", "<b>0</b> network requests", "<b>MIT</b> licence"],
+         "text": "Downloads an entire webpage as one seamless PDF — the complete scrolling page on a single continuous sheet, no page breaks, nothing cropped at the edge. Captures and builds the PDF on the device: no upload of the page, no account, no analytics; one time-anchor request to the public drand network per capture (it sees the IP address and the time). Pages that keep growing end at 40,000 px and are reported as cut off. On Chrome it asks only for the current tab (<code>activeTab</code>); on Firefox, since version 2.52.0, it asks for access to all websites at installation — needed for Firefox's one-pass whole-page capture. Works in Firefox on desktop and Android, and in Chrome.",
+         "figures": ["<b>92.6&nbsp;%</b> of text survives OCR", "<b>1</b> network request (time anchor)", "<b>MIT</b> licence"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Download for Firefox"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Without any store"},
@@ -1039,8 +1039,8 @@ TEXTE["tools"]["de"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Lädt eine ganze Webseite als ein nahtloses PDF herunter — die komplette scrollende Seite auf einem einzigen fortlaufenden Blatt, keine Seitenumbrüche, nichts abgeschnitten. Läuft vollständig auf dem Gerät: kein Upload, kein Konto, keine Datenerhebung, und <code>activeTab</code> statt Zugriff auf jede besuchte Seite. Funktioniert in Firefox auf Desktop und Android sowie in Chrome.",
-         "figures": ["<b>92,6&nbsp;%</b> des Textes überlebt OCR", "<b>0</b> Netzwerkanfragen", "<b>MIT</b>-Lizenz"],
+         "text": "Lädt eine ganze Webseite als ein nahtloses PDF herunter — die komplette scrollende Seite auf einem einzigen fortlaufenden Blatt, keine Seitenumbrüche, nichts am Rand abgeschnitten. Aufnahme und PDF entstehen auf dem Gerät: kein Upload der Seite, kein Konto, keine Analyse; je Aufnahme eine Anfrage an das öffentliche drand-Netz (es sieht IP-Adresse und Uhrzeit). Seiten, die weiterwachsen, enden bei 40.000 px und werden als abgeschnitten gemeldet. Auf Chrome fragt sie nur nach dem aktuellen Tab (<code>activeTab</code>); auf Firefox fragt sie seit Version 2.52.0 bei der Installation nach Zugriff auf alle Websites — nötig für die Einmal-Erfassung der ganzen Seite in Firefox. Funktioniert in Firefox auf Desktop und Android sowie in Chrome.",
+         "figures": ["<b>92,6&nbsp;%</b> des Textes überlebt OCR", "<b>1</b> Netzwerkanfrage (Zeitanker)", "<b>MIT</b>-Lizenz"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Für Firefox herunterladen"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Ganz ohne Store"},
@@ -1081,8 +1081,8 @@ TEXTE["tools"]["es"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Descarga una página web entera como un PDF sin costuras — toda la página desplazable en una sola hoja continua, sin saltos de página, nada recortado. Funciona enteramente en el dispositivo: sin subidas, sin cuenta, sin recolección de datos, y <code>activeTab</code> en lugar de acceso a cada sitio que visitas. Funciona en Firefox en escritorio y Android, y en Chrome.",
-         "figures": ["el <b>92,6&nbsp;%</b> del texto sobrevive al OCR", "<b>0</b> peticiones de red", "licencia <b>MIT</b>"],
+         "text": "Descarga una página web entera como un PDF sin costuras — toda la página desplazable en una sola hoja continua, sin saltos de página, nada recortado en los bordes. Captura y genera el PDF en el dispositivo: la página no se sube, sin cuenta, sin análisis; una petición por captura a la red pública drand (ve la dirección IP y la hora). Las páginas que siguen creciendo terminan en 40.000 px y se notifican como cortadas. En Chrome solo pide la pestaña actual (<code>activeTab</code>); en Firefox, desde la versión 2.52.0, pide acceso a todos los sitios al instalarla — necesario para la captura de página completa en un solo paso de Firefox. Funciona en Firefox en escritorio y Android, y en Chrome.",
+         "figures": ["el <b>92,6&nbsp;%</b> del texto sobrevive al OCR", "<b>1</b> petición de red (ancla de tiempo)", "licencia <b>MIT</b>"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Descargar para Firefox"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Sin ninguna tienda"},
@@ -1123,8 +1123,8 @@ TEXTE["tools"]["fr"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Télécharge une page web entière en un PDF sans couture — toute la page défilante sur une seule feuille continue, sans sauts de page, rien de rogné. Tourne entièrement sur l'appareil : aucun téléversement, aucun compte, aucune collecte de données, et <code>activeTab</code> plutôt qu'un accès à chaque site visité. Fonctionne dans Firefox sur bureau et Android, et dans Chrome.",
-         "figures": ["<b>92,6&nbsp;%</b> du texte survit à l'OCR", "<b>0</b> requête réseau", "licence <b>MIT</b>"],
+         "text": "Télécharge une page web entière en un PDF sans couture — toute la page défilante sur une seule feuille continue, sans sauts de page, rien de rogné au bord. Capture et produit le PDF sur l’appareil : la page n’est pas envoyée, aucun compte, aucune analyse ; une requête par capture vers le réseau public drand (il voit l’adresse IP et l’heure). Les pages qui continuent de grandir s’arrêtent à 40 000 px et sont signalées comme tronquées. Sur Chrome, elle ne demande que l'onglet actif (<code>activeTab</code>) ; sur Firefox, depuis la version 2.52.0, elle demande l'accès à tous les sites dès l'installation — nécessaire pour la capture en un seul passage de Firefox. Fonctionne dans Firefox sur bureau et Android, et dans Chrome.",
+         "figures": ["<b>92,6&nbsp;%</b> du texte survit à l'OCR", "<b>1</b> requête réseau (ancre temporelle)", "licence <b>MIT</b>"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Télécharger pour Firefox"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Sans aucune boutique"},
@@ -1165,8 +1165,8 @@ TEXTE["tools"]["it"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Scarica un'intera pagina web come un PDF senza cuciture — tutta la pagina scorrevole su un unico foglio continuo, senza interruzioni di pagina, niente di ritagliato. Funziona interamente sul dispositivo: nessun caricamento, nessun account, nessuna raccolta dati, e <code>activeTab</code> invece dell'accesso a ogni sito visitato. Funziona in Firefox su desktop e Android, e in Chrome.",
-         "figures": ["il <b>92,6&nbsp;%</b> del testo sopravvive all'OCR", "<b>0</b> richieste di rete", "licenza <b>MIT</b>"],
+         "text": "Scarica un'intera pagina web come un PDF senza cuciture — tutta la pagina scorrevole su un unico foglio continuo, senza interruzioni di pagina, niente di ritagliato ai bordi. Cattura e crea il PDF sul dispositivo: la pagina non viene caricata, nessun account, nessuna analisi; una richiesta per cattura alla rete pubblica drand (vede indirizzo IP e ora). Le pagine che continuano a crescere si fermano a 40.000 px e vengono segnalate come tagliate. Su Chrome chiede solo la scheda attiva (<code>activeTab</code>); su Firefox, dalla versione 2.52.0, chiede l'accesso a tutti i siti all'installazione — necessario per la cattura in un solo passaggio di Firefox. Funziona in Firefox su desktop e Android, e in Chrome.",
+         "figures": ["il <b>92,6&nbsp;%</b> del testo sopravvive all'OCR", "<b>1</b> richiesta di rete (ancora temporale)", "licenza <b>MIT</b>"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Scarica per Firefox"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Senza alcuno store"},
@@ -1207,8 +1207,8 @@ TEXTE["tools"]["ja"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "ウェブページ全体を継ぎ目のない1つの PDF としてダウンロードします — スクロールするページ全体が1枚の連続したシートに。改ページなし、切り取りなし。完全にデバイス上で動作: アップロードなし、アカウントなし、データ収集なし、訪問するすべてのサイトへのアクセスではなく <code>activeTab</code>。デスクトップと Android の Firefox、および Chrome で動作します。",
-         "figures": ["テキストの <b>92.6&nbsp;%</b> が OCR を通過", "ネットワークリクエスト <b>0</b>", "<b>MIT</b> ライセンス"],
+         "text": "ウェブページ全体を継ぎ目のない1つの PDF としてダウンロードします — スクロールするページ全体が1枚の連続したシートに。改ページなし、端の切り取りなし。取得と PDF の作成はデバイス上で行われます: ページのアップロードなし、アカウントなし、解析なし。取得ごとに公開 drand ネットワークへ要求が1回あります(IP アドレスと時刻が見えます)。伸び続けるページは 40,000 px で打ち切られ、切り取りとして報告されます。Chrome では現在のタブのみ(<code>activeTab</code>)を要求し、Firefox ではバージョン 2.52.0 以降、インストール時にすべてのサイトへのアクセスを要求します — Firefox のワンパス全ページキャプチャに必要なためです。デスクトップと Android の Firefox、および Chrome で動作します。",
+         "figures": ["テキストの <b>92.6&nbsp;%</b> が OCR を通過", "ネットワークリクエスト <b>1</b>回(タイムアンカー)", "<b>MIT</b> ライセンス"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Firefox 版をダウンロード"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "ストアを使わない方法"},
@@ -1249,8 +1249,8 @@ TEXTE["tools"]["pt-BR"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Baixa uma página da web inteira como um PDF sem emendas — toda a página rolável numa única folha contínua, sem quebras de página, nada cortado. Roda inteiramente no dispositivo: sem upload, sem conta, sem coleta de dados, e <code>activeTab</code> em vez de acesso a cada site visitado. Funciona no Firefox no desktop e no Android, e no Chrome.",
-         "figures": ["<b>92,6&nbsp;%</b> do texto sobrevive ao OCR", "<b>0</b> requisições de rede", "licença <b>MIT</b>"],
+         "text": "Baixa uma página da web inteira como um PDF sem emendas — toda a página rolável numa única folha contínua, sem quebras de página, nada cortado nas bordas. Captura e gera o PDF no dispositivo: a página não é enviada, sem conta, sem análise; uma requisição por captura à rede pública drand (vê o endereço IP e a hora). Páginas que continuam crescendo terminam em 40.000 px e são informadas como cortadas. No Chrome pede apenas a aba atual (<code>activeTab</code>); no Firefox, desde a versão 2.52.0, pede acesso a todos os sites na instalação — necessário para a captura de página inteira em uma única passada do Firefox. Funciona no Firefox no desktop e no Android, e no Chrome.",
+         "figures": ["<b>92,6&nbsp;%</b> do texto sobrevive ao OCR", "<b>1</b> requisição de rede (âncora de tempo)", "licença <b>MIT</b>"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Baixar para Firefox"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Sem nenhuma loja"},
@@ -1291,8 +1291,8 @@ TEXTE["tools"]["ru"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "Скачивает веб-страницу целиком одним бесшовным PDF — вся прокручиваемая страница на одном непрерывном листе, без разрывов страниц, без обрезки. Работает полностью на устройстве: без выгрузки, без учётной записи, без сбора данных, и <code>activeTab</code> вместо доступа к каждому посещаемому сайту. Работает в Firefox на компьютере и Android, и в Chrome.",
-         "figures": ["<b>92,6&nbsp;%</b> текста переживает OCR", "<b>0</b> сетевых запросов", "лицензия <b>MIT</b>"],
+         "text": "Скачивает веб-страницу целиком одним бесшовным PDF — вся прокручиваемая страница на одном непрерывном листе, без разрывов страниц, без обрезки по краям. Захват и PDF создаются на устройстве: страница не выгружается, без учётной записи, без аналитики; один запрос за захват к публичной сети drand (она видит IP-адрес и время). Страницы, которые продолжают расти, обрываются на 40 000 px и помечаются как обрезанные. В Chrome запрашивается только текущая вкладка (<code>activeTab</code>); в Firefox с версии 2.52.0 доступ ко всем сайтам запрашивается при установке — это нужно для однопроходного захвата всей страницы в Firefox. Работает в Firefox на компьютере и Android, и в Chrome.",
+         "figures": ["<b>92,6&nbsp;%</b> текста переживает OCR", "<b>1</b> сетевой запрос (временной якорь)", "лицензия <b>MIT</b>"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "Скачать для Firefox"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "Совсем без магазина"},
@@ -1333,8 +1333,8 @@ TEXTE["tools"]["zh-CN"] = {
     "items": [
         {"href": "full-page-pdf-snap/",
          "title": "Full Page PDF Snap",
-         "text": "把整个网页下载为一份无缝 PDF——整个可滚动页面在一张连续的纸上,无分页符、无裁切。完全在设备上运行:无上传、无账户、无数据收集,只请求 <code>activeTab</code> 而非访问你浏览的每个网站。支持桌面端和 Android 的 Firefox,以及 Chrome。",
-         "figures": ["<b>92.6&nbsp;%</b> 的文本通过 OCR", "网络请求 <b>0</b>", "<b>MIT</b> 许可"],
+         "text": "把整个网页下载为一份无缝 PDF——整个可滚动页面在一张连续的纸上,无分页符、边缘无裁切。截取和生成 PDF 在设备上完成:页面不上传,无账户,无统计分析;每次截取向公开的 drand 网络发出一次请求(对方能看到 IP 地址和时间)。持续增长的页面在 40,000 px 处截断,并报告为已截断。在 Chrome 上仅请求当前标签页(<code>activeTab</code>);在 Firefox 上,自 2.52.0 版起,安装时即请求访问所有网站——这是 Firefox 一次性整页截取所需的权限。支持桌面端和 Android 的 Firefox,以及 Chrome。",
+         "figures": ["<b>92.6&nbsp;%</b> 的文本通过 OCR", "网络请求 <b>1</b> 次(时间锚点)", "<b>MIT</b> 许可"],
          "links": [
              {"class": "erst", "href": "https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/", "text": "下载 Firefox 版"},
              {"href": "https://github.com/Bubu89/full-page-pdf-snap/releases/latest", "text": "完全不经过商店"},

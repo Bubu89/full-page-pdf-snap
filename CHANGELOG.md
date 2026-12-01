@@ -1,3 +1,18 @@
+## 2026-12-01 (5) — Website: sources of the corrected statements brought in line (no new build)
+
+- `texte_indexseiten.py` (tools block) and `texte_startseite.py` (description, key figures, evidence line,
+  version line, "without a store" label and suffix) now carry the wording that is live; `build-startseite.py`
+  links the 2.70.0 store file and the older 2.16.0 file. A dry run of the home-page builder reproduces the
+  nine download blocks exactly. The note lists in both source modules are still older than the pages (later
+  entries were added by hand), so the home page, notes and measurements indexes must not be rebuilt from
+  them yet.
+- `/privacy.html`: meta and JSON-LD description now read "No analytics, no tracking; one time-anchor request
+  per capture to the public drand network (the service sees IP address and time)."; `build-meta-nachschlag.py`
+  keywords likewise.
+- Italian and Russian sentence "everything happens in your browser" in two how-to pages now says the capture
+  happens in the browser and the page content is not uploaded.
+- `llms.txt` and `llms-full.txt` carry the identical sentence on the 40,000 px limit.
+
 ## 2026-12-01 (4) — Website: remaining outdated statements aligned with the code (nine languages, no new build)
 
 Why: the tool page and others still said "runs entirely on the device", "no data collection", "nothing cut

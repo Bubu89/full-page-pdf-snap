@@ -93,7 +93,7 @@ KEYWORDS = {
         "AI agent, extension install, consent, automation, Firefox, Chrome",
     "notes/who-actually-reads-this/index.html":
         "crawler logs, web analytics, GPTBot, ClaudeBot, reader statistics",
-    "privacy.html": "privacy policy, no data collection, no tracking, "
+    "privacy.html": "privacy policy, no tracking, time anchor, "
                     "browser extension, activeTab",
     "recipes/index.html": "recipes, citation workflow, web source, RIS, "
                           "BibTeX, reading list",
