@@ -81,7 +81,7 @@ REGISTER = {
 }
 # Key figure tiles (.kf) on article pages, per page, in the order of the English text
 KACHELN = {
-    "for-agents": "snss",   # 10/20 (a) | 0.4 s | 1 stopped by a bot defence (b) | 5 declare no citation data (b)
+    "for-agents": "nnss",   # 10/20 is the 3 Aug run, descriptive, neutral (corrected 1 Dec 2026) | 0.4 s | 1 stopped by a bot defence (b) | 5 declare no citation data (b)
     "nine-mistakes-our-tests-caught": "ngnn",
     "save-a-hit-list-page-by-page": "nngn",
     "chromium-alt-shift-shortcuts": "nngn",
@@ -90,7 +90,7 @@ KACHELN = {
 # The home page shows other figures for some items than the index pages (shortened lists); own entries, same criteria
 REGISTER["home"] = {
     "firefox-and-chrome": "nnn",
-    "for-students": "ngs",                           # 61 % coverage | 100 % against 79 % (a) | 6 of 20 handed back (a: 30 % done by the tool)
+    "for-students": "ngn",                           # 61 % coverage | 100 % against 79 % (a) | 6 of 20 handed back: descriptive, neutral (corrected 1 Dec 2026)
     "reading-list-to-bibliography": "gss",           # 14/20 against 10/20 (a) | 1 bot defence (b) | 5 pages without data (b)
     "mitmachen": "nnn",
 }

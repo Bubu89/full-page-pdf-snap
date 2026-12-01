@@ -1,3 +1,19 @@
+## 2026-12-01 (8) — Website: P1-P4 of the 51-page review, browser split, "Tested with" block (no new build)
+
+Why: the review by holo-9a found withdrawn figures, drand-contradicting statements and stale store states. All fixes are statements
+tied to raw data or the code; no new measurement was run.
+
+- P1: print-to-pdf (5 Aug values, FAQ = JSON-LD), reading-list (14 of 20 on 4 Aug on top, 10 of 20 as the 3 Aug run), drand stated
+  in OCR/permission measurements, "solved in 2.54.0", install-without-a-click 4.1 s (the 9.4 s was not in the raw data), disclaimer
+  (one date, drand sentence), how-to (Alt+Shift+Y, umlauts, J/M link), mitmachen (English meta), five notes with dated version notice.
+- P2: `versionsstand.py` is the single source for Firefox/Chrome (marker `<!--vs-->`) and the MCP line (`<!--mcp-->`, server 1.29.0,
+  12 tools, read from the live server on 1 Dec 2026); `extension-versions.json` regenerated (carries the MCP block).
+  2.63.0 row: PDF bookmarks from headings (at most 300) and the 40,000 px limit (source: extension changelog, commit c471419).
+- P3: dateModified/inLanguage/hreflang on the hub pages. P4: "6 of 20 handed back" and the 10/20 tile (3 Aug run) neutral.
+- Block "Tested with (as of 1 December 2026)" (`geprueft.py`, `texte_geprueft.py`): seven rows with date, sample and raw data link,
+  untested combinations stated; a test result is no assurance. Agent tasks 13 of 13 are on the store file 2.70.0, not 2.73.0.
+- Not done tonight: "Stand heute" boxes on the older pages, the further rubric articles, the "friendlier" guideline.
+
 ## 2026-12-01 (7) — Website: fixed colour rule for key figures (no new build)
 
 Why: every key figure on the overview pages was green, so the colour said nothing; on /for-agents/ "10/20" was
