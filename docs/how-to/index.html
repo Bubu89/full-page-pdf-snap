@@ -39,7 +39,9 @@
     color:var(--dim);letter-spacing:.04em;margin-bottom:7px}
   .figures{display:flex;flex-wrap:wrap;gap:16px;font-family:ui-monospace,Menlo,Consolas,monospace;
     font-size:.8rem;color:var(--dim)}
-  .figures b{color:var(--good);font-weight:600;font-variant-numeric:tabular-nums}
+  .figures b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+  .figures .kz-gut b{color:var(--good)} .figures .kz-gut b::before{content:"\2713\00a0"}
+  .figures .kz-schlecht b{color:var(--warn)} .figures .kz-schlecht b::before{content:"\25B2\00a0"}
   footer{padding:36px 0 60px;color:var(--dim);font-size:.85rem}
   .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
     border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(8px)}
@@ -108,25 +110,25 @@
   <p class="date">1 December 2026</p>
   <h2><a href="save-a-hit-list-page-by-page/">Save a hit list page by page with a keyboard shortcut</a></h2>
   <p>Alt+Shift+J saves a page and opens the next one, Alt+Shift+M saves a series of up to 20 pages in a row. Steps, stop conditions, Firefox and Chrome differences and what was tested. Available from 2.73.0, in the Firefox store since 1 December 2026.</p>
-  <div class="figures"><span><b>2</b> shortcuts: next page, series</span><span><b>5 · 20</b> pages per series: default · maximum</span><span><b>3 of 3</b> pages saved in the series test (Firefox, local test pages)</span><span><b>2.73.0</b> in the Firefox store since 1 December 2026</span></div>
+  <div class="figures"><span><b>2</b> shortcuts: next page, series</span><span><b>5 · 20</b> pages per series: default · maximum</span><span class="kz-gut"><b>3 of 3</b> pages saved in the series test (Firefox, local test pages)</span><span><b>2.73.0</b> in the Firefox store since 1 December 2026</span></div>
 </div>
 <div class="item">
   <p class="date">23 October 2026</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Retrieval date and bibliography: citing web sources, measured rather than asserted</a></h2>
   <p>Why a reference list carries a retrieval date, how much a tool takes off your hands when you build the bibliography, and where it hands the work back — summarised from this site's citation measurements. Every figure carries its date and links to its raw data.</p>
-  <div class="figures"><span><b>19.3 %</b> of cited sources gone</span><span><b>14/20</b> complete records</span><span><b>5/11</b> German-language platforms</span><span><b>0</b> wrong records, against 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19.3 %</b> of cited sources gone</span><span><b>14/20</b> complete records</span><span class="kz-schlecht"><b>5/11</b> German-language platforms</span><span class="kz-gut"><b>0</b> wrong records, against 3</span></div>
 </div>
 <div class="item">
   <p class="date">15 August 2026</p>
   <h2><a href="firefox-and-chrome/">For researchers and students: the add-on in Firefox and Chrome</a></h2>
   <p>How to set the extension up in Firefox and Chrome, and how the capture–cite–archive workflow runs in practice. Install routes first, then the workflow, then the settings that matter — and an honest list of what it does not do.</p>
-  <div class="figures"><span><b>4</b> settings that matter</span><span><b>18</b> XMP fields</span><span><b>92.6 %</b> recovered at 150 dpi</span><span><b>0</b> host permissions (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> settings that matter</span><span><b>18</b> XMP fields</span><span><b>92.6 %</b> recovered at 150 dpi</span><span class="kz-gut"><b>0</b> host permissions (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 August 2026</p>
   <h2><a href="for-students/">For students: a source that cites itself, survives, and can be read by a machine</a></h2>
   <p>Three things go wrong with a web source in a term paper: it disappears before the deadline, its citation has to be typed out by hand, and the file you kept is a picture no tool can search. What a full-page capture does about each of the three — and where it hands the work back to you.</p>
-  <div class="figures"><span><b>18</b> works, drawn at random</span><span><b>100 %</b> accurate, against 79 %</span><span><b>0</b> wrong records, against 3</span><span><b>14/20</b> complete records</span></div>
+  <div class="figures"><span><b>18</b> works, drawn at random</span><span class="kz-gut"><b>100 %</b> accurate, against 79 %</span><span class="kz-gut"><b>0</b> wrong records, against 3</span><span><b>14/20</b> complete records</span></div>
 </div>
 <div class="item">
   <p class="date">3 August 2026</p>
@@ -147,25 +149,25 @@
   <p class="date">1. Dezember 2026</p>
   <h2><a href="save-a-hit-list-page-by-page/">Trefferliste Seite für Seite per Tastenkürzel sichern</a></h2>
   <p>Alt+Shift+J sichert eine Seite und öffnet die nächste, Alt+Shift+M sichert eine Serie von bis zu 20 Seiten am Stück. Schritte, Haltebedingungen, Unterschiede zwischen Firefox und Chrome und was getestet wurde. Ab 2.73.0, seit 1. Dezember 2026 im Firefox-Store.</p>
-  <div class="figures"><span><b>2</b> Kürzel: nächste Seite, Serie</span><span><b>5 · 20</b> Seiten je Serie: Standard · Höchstwert</span><span><b>3 von 3</b> Seiten im Serientest gesichert (Firefox, lokale Testseiten)</span><span><b>2.73.0</b> seit 1. Dezember 2026 im Firefox-Store</span></div>
+  <div class="figures"><span><b>2</b> Kürzel: nächste Seite, Serie</span><span><b>5 · 20</b> Seiten je Serie: Standard · Höchstwert</span><span class="kz-gut"><b>3 von 3</b> Seiten im Serientest gesichert (Firefox, lokale Testseiten)</span><span><b>2.73.0</b> seit 1. Dezember 2026 im Firefox-Store</span></div>
 </div>
 <div class="item">
   <p class="date">23. Oktober 2026</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Abrufdatum und Literaturverzeichnis: Internetquellen zitieren, gemessen statt behauptet</a></h2>
   <p>Wozu das Abrufdatum im Literaturverzeichnis steht, wie viel ein Werkzeug beim Erstellen des Literaturverzeichnisses abnimmt und an welcher Stelle es die Arbeit an Sie zurückgibt — zusammengefasst aus den Zitations-Messungen dieser Seite. Jede Zahl trägt ihr Datum und verweist auf ihre Rohdaten.</p>
-  <div class="figures"><span><b>19,3 %</b> der zitierten Quellen weg</span><span><b>14/20</b> vollständige Nachweise</span><span><b>5/11</b> deutschsprachige Plattformen</span><span><b>0</b> falsche Nachweise, gegen 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19,3 %</b> der zitierten Quellen weg</span><span><b>14/20</b> vollständige Nachweise</span><span class="kz-schlecht"><b>5/11</b> deutschsprachige Plattformen</span><span class="kz-gut"><b>0</b> falsche Nachweise, gegen 3</span></div>
 </div>
 <div class="item">
   <p class="date">15. August 2026</p>
   <h2><a href="firefox-and-chrome/">Für Wissenschaftler:innen und Studierende: die Erweiterung in Firefox und Chrome</a></h2>
   <p>Wie die Erweiterung in Firefox und Chrome eingerichtet wird und wie der Ablauf aufnehmen–zitieren–archivieren in der Praxis läuft. Zuerst die Installationswege, dann der Arbeitsfluss, dann die Einstellungen, die zählen — und eine ehrliche Liste dessen, was sie nicht tut.</p>
-  <div class="figures"><span><b>4</b> Einstellungen, die zählen</span><span><b>18</b> XMP-Felder</span><span><b>92,6 %</b> erkannt bei 150 dpi</span><span><b>0</b> Host-Berechtigungen (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> Einstellungen, die zählen</span><span><b>18</b> XMP-Felder</span><span><b>92,6 %</b> erkannt bei 150 dpi</span><span class="kz-gut"><b>0</b> Host-Berechtigungen (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10. August 2026</p>
   <h2><a href="for-students/">Für Studierende: eine Quelle, die sich selbst zitiert, überlebt und maschinenlesbar ist</a></h2>
   <p>Drei Dinge gehen mit einer Webquelle in einer Seminararbeit schief: Sie verschwindet vor der Abgabe, ihre Zitation muss von Hand abgetippt werden, und die aufgehobene Datei ist ein Bild, das kein Werkzeug durchsucht. Was eine Ganzseiten-Aufnahme gegen jedes der drei tut — und wo die Arbeit an Sie zurückgeht.</p>
-  <div class="figures"><span><b>18</b> Werke, zufällig gezogen</span><span><b>100 %</b> zutreffend, gegen 79 %</span><span><b>0</b> falsche Datensätze, gegen 3</span><span><b>14/20</b> vollständige Datensätze</span></div>
+  <div class="figures"><span><b>18</b> Werke, zufällig gezogen</span><span class="kz-gut"><b>100 %</b> zutreffend, gegen 79 %</span><span class="kz-gut"><b>0</b> falsche Datensätze, gegen 3</span><span><b>14/20</b> vollständige Datensätze</span></div>
 </div>
 <div class="item">
   <p class="date">3. August 2026</p>
@@ -186,25 +188,25 @@
   <p class="date">1 de diciembre de 2026</p>
   <h2><a href="save-a-hit-list-page-by-page/">Guardar una lista de resultados página a página con un atajo</a></h2>
   <p>Alt+Mayús+J guarda una página y abre la siguiente; Alt+Mayús+M guarda una serie de hasta 20 páginas seguidas. Pasos, condiciones de parada, diferencias entre Firefox y Chrome y qué se probó. Disponible desde 2.73.0, en la tienda de Firefox desde el 1 de diciembre de 2026.</p>
-  <div class="figures"><span><b>2</b> atajos: página siguiente, serie</span><span><b>5 · 20</b> páginas por serie: valor por defecto · máximo</span><span><b>3 de 3</b> páginas guardadas en la prueba de serie (Firefox, páginas de prueba locales)</span><span><b>2.73.0</b> en la tienda de Firefox desde el 1 de diciembre de 2026</span></div>
+  <div class="figures"><span><b>2</b> atajos: página siguiente, serie</span><span><b>5 · 20</b> páginas por serie: valor por defecto · máximo</span><span class="kz-gut"><b>3 de 3</b> páginas guardadas en la prueba de serie (Firefox, páginas de prueba locales)</span><span><b>2.73.0</b> en la tienda de Firefox desde el 1 de diciembre de 2026</span></div>
 </div>
 <div class="item">
   <p class="date">23 de octubre de 2026</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Fecha de consulta y bibliografía: citar fuentes web, medido en lugar de afirmado</a></h2>
   <p>Para qué sirve la fecha de consulta en la bibliografía, cuánto trabajo le quita una herramienta al elaborarla y en qué punto se lo devuelve — resumido a partir de las mediciones de citas de este sitio. Cada cifra lleva su fecha y enlaza con sus datos brutos.</p>
-  <div class="figures"><span><b>19,3 %</b> de las fuentes citadas, desaparecidas</span><span><b>14/20</b> referencias completas</span><span><b>5/11</b> plataformas en alemán</span><span><b>0</b> referencias erróneas, frente a 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19,3 %</b> de las fuentes citadas, desaparecidas</span><span><b>14/20</b> referencias completas</span><span class="kz-schlecht"><b>5/11</b> plataformas en alemán</span><span class="kz-gut"><b>0</b> referencias erróneas, frente a 3</span></div>
 </div>
 <div class="item">
   <p class="date">15 de agosto de 2026</p>
   <h2><a href="firefox-and-chrome/">Para investigadores y estudiantes: la extensión en Firefox y Chrome</a></h2>
   <p>Cómo configurar la extensión en Firefox y Chrome y cómo funciona en la práctica el ciclo capturar–citar–archivar. Primero las vías de instalación, después el flujo de trabajo, luego los ajustes que importan — y una lista honesta de lo que no hace.</p>
-  <div class="figures"><span><b>4</b> ajustes que importan</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span><b>0</b> permisos de host (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> ajustes que importan</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span class="kz-gut"><b>0</b> permisos de host (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 de agosto de 2026</p>
   <h2><a href="for-students/">Para estudiantes: una fuente que se cita sola, sobrevive y es legible por una máquina</a></h2>
   <p>Tres cosas fallan con una fuente web en un trabajo académico: desaparece antes de la entrega, su cita hay que teclearla a mano, y el archivo que guardó es una imagen en la que ninguna herramienta puede buscar. Lo que hace una captura de página completa con cada una de las tres — y dónde le devuelve el trabajo a usted.</p>
-  <div class="figures"><span><b>18</b> obras, al azar</span><span><b>100 %</b> exacto, frente a 79 %</span><span><b>0</b> registros erróneos, frente a 3</span><span><b>14/20</b> registros completos</span></div>
+  <div class="figures"><span><b>18</b> obras, al azar</span><span class="kz-gut"><b>100 %</b> exacto, frente a 79 %</span><span class="kz-gut"><b>0</b> registros erróneos, frente a 3</span><span><b>14/20</b> registros completos</span></div>
 </div>
 <div class="item">
   <p class="date">3 de agosto de 2026</p>
@@ -225,25 +227,25 @@
   <p class="date">1 décembre 2026</p>
   <h2><a href="save-a-hit-list-page-by-page/">Enregistrer une liste de résultats page par page avec un raccourci</a></h2>
   <p>Alt+Maj+J enregistre une page et ouvre la suivante ; Alt+Maj+M enregistre une série de jusqu’à 20 pages à la suite. Étapes, conditions d’arrêt, différences entre Firefox et Chrome et ce qui a été testé. Disponible à partir de 2.73.0, dans le store Firefox depuis le 1er décembre 2026.</p>
-  <div class="figures"><span><b>2</b> raccourcis : page suivante, série</span><span><b>5 · 20</b> pages par série : défaut · maximum</span><span><b>3 sur 3</b> pages enregistrées dans le test de série (Firefox, pages de test locales)</span><span><b>2.73.0</b> dans le store Firefox depuis le 1er décembre 2026</span></div>
+  <div class="figures"><span><b>2</b> raccourcis : page suivante, série</span><span><b>5 · 20</b> pages par série : défaut · maximum</span><span class="kz-gut"><b>3 sur 3</b> pages enregistrées dans le test de série (Firefox, pages de test locales)</span><span><b>2.73.0</b> dans le store Firefox depuis le 1er décembre 2026</span></div>
 </div>
 <div class="item">
   <p class="date">23 octobre 2026</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Date de consultation et bibliographie : citer des sources web, mesuré plutôt qu’affirmé</a></h2>
   <p>À quoi sert la date de consultation dans la bibliographie, quelle part du travail un outil prend en charge pour la constituer et à quel moment il vous le rend — d’après les mesures de citation de ce site. Chaque chiffre porte sa date et renvoie à ses données brutes.</p>
-  <div class="figures"><span><b>19,3 %</b> des sources citées disparues</span><span><b>14/20</b> références complètes</span><span><b>5/11</b> plateformes germanophones</span><span><b>0</b> référence erronée, contre 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19,3 %</b> des sources citées disparues</span><span><b>14/20</b> références complètes</span><span class="kz-schlecht"><b>5/11</b> plateformes germanophones</span><span class="kz-gut"><b>0</b> référence erronée, contre 3</span></div>
 </div>
 <div class="item">
   <p class="date">15 août 2026</p>
   <h2><a href="firefox-and-chrome/">Pour les chercheuses, chercheurs et étudiant·e·s : l'extension dans Firefox et Chrome</a></h2>
   <p>Comment configurer l'extension dans Firefox et Chrome et comment se déroule en pratique le cycle capturer–citer–archiver. D'abord les voies d'installation, puis le flux de travail, ensuite les réglages qui comptent — et une liste honnête de ce qu'elle ne fait pas.</p>
-  <div class="figures"><span><b>4</b> réglages qui comptent</span><span><b>18</b> champs XMP</span><span><b>92,6 %</b> récupéré à 150 dpi</span><span><b>0</b> permission d'hôte (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> réglages qui comptent</span><span><b>18</b> champs XMP</span><span><b>92,6 %</b> récupéré à 150 dpi</span><span class="kz-gut"><b>0</b> permission d'hôte (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 août 2026</p>
   <h2><a href="for-students/">Pour les étudiants : une source qui se cite elle-même, survit et se laisse lire par une machine</a></h2>
   <p>Trois choses tournent mal avec une source web dans un travail universitaire : elle disparaît avant la remise, sa citation doit être saisie à la main, et le fichier que vous avez gardé est une image dans laquelle aucun outil ne peut chercher. Ce qu'une capture pleine page fait pour chacune des trois — et où le travail vous revient.</p>
-  <div class="figures"><span><b>18</b> travaux tirés au hasard</span><span><b>100 %</b> d'exactitude, contre 79 %</span><span><b>0</b> notice erronée, contre 3</span><span><b>14/20</b> notices complètes</span></div>
+  <div class="figures"><span><b>18</b> travaux tirés au hasard</span><span class="kz-gut"><b>100 %</b> d'exactitude, contre 79 %</span><span class="kz-gut"><b>0</b> notice erronée, contre 3</span><span><b>14/20</b> notices complètes</span></div>
 </div>
 <div class="item">
   <p class="date">3 août 2026</p>
@@ -264,25 +266,25 @@
   <p class="date">1 dicembre 2026</p>
   <h2><a href="save-a-hit-list-page-by-page/">Salvare un elenco di risultati pagina per pagina con una scorciatoia</a></h2>
   <p>Alt+Maiusc+J salva una pagina e apre la successiva; Alt+Maiusc+M salva una serie di fino a 20 pagine di seguito. Passaggi, condizioni di arresto, differenze tra Firefox e Chrome e cosa è stato provato. Disponibile dalla 2.73.0, nello store di Firefox dal 1° dicembre 2026.</p>
-  <div class="figures"><span><b>2</b> scorciatoie: pagina successiva, serie</span><span><b>5 · 20</b> pagine per serie: predefinito · massimo</span><span><b>3 su 3</b> pagine salvate nella prova di serie (Firefox, pagine di prova locali)</span><span><b>2.73.0</b> nello store di Firefox dal 1° dicembre 2026</span></div>
+  <div class="figures"><span><b>2</b> scorciatoie: pagina successiva, serie</span><span><b>5 · 20</b> pagine per serie: predefinito · massimo</span><span class="kz-gut"><b>3 su 3</b> pagine salvate nella prova di serie (Firefox, pagine di prova locali)</span><span><b>2.73.0</b> nello store di Firefox dal 1° dicembre 2026</span></div>
 </div>
 <div class="item">
   <p class="date">23 ottobre 2026</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Data di consultazione e bibliografia: citare fonti web, misurato invece che affermato</a></h2>
   <p>A che cosa serve la data di consultazione in bibliografia, quanto lavoro uno strumento toglie nel compilarla e in quale punto lo restituisce a voi — riassunto dalle misurazioni sulle citazioni di questo sito. Ogni cifra porta la sua data e rimanda ai dati grezzi.</p>
-  <div class="figures"><span><b>19,3 %</b> delle fonti citate scomparse</span><span><b>14/20</b> riferimenti completi</span><span><b>5/11</b> piattaforme in lingua tedesca</span><span><b>0</b> riferimenti errati, contro 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19,3 %</b> delle fonti citate scomparse</span><span><b>14/20</b> riferimenti completi</span><span class="kz-schlecht"><b>5/11</b> piattaforme in lingua tedesca</span><span class="kz-gut"><b>0</b> riferimenti errati, contro 3</span></div>
 </div>
 <div class="item">
   <p class="date">15 agosto 2026</p>
   <h2><a href="firefox-and-chrome/">Per ricercatori, ricercatrici e studenti: l'estensione in Firefox e Chrome</a></h2>
   <p>Come configurare l'estensione in Firefox e Chrome e come funziona in pratica il ciclo catturare–citare–archiviare. Prima le vie di installazione, poi il flusso di lavoro, quindi le impostazioni che contano — e una lista onesta di ciò che non fa.</p>
-  <div class="figures"><span><b>4</b> impostazioni che contano</span><span><b>18</b> campi XMP</span><span><b>92,6 %</b> recuperato a 150 dpi</span><span><b>0</b> permessi host (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> impostazioni che contano</span><span><b>18</b> campi XMP</span><span><b>92,6 %</b> recuperato a 150 dpi</span><span class="kz-gut"><b>0</b> permessi host (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 agosto 2026</p>
   <h2><a href="for-students/">Per studenti: una fonte che si cita da sola, sopravvive ed è leggibile da una macchina</a></h2>
   <p>Tre cose vanno storte con una fonte web in una tesina: sparisce prima della consegna, la citazione va battuta a mano, e il file conservato è un'immagine in cui nessuno strumento può cercare. Che cosa fa una cattura a pagina intera per ciascuna delle tre — e dove il lavoro torna a voi.</p>
-  <div class="figures"><span><b>18</b> opere estratte a caso</span><span><b>100 %</b> corretto, contro 79 %</span><span><b>0</b> record errati, contro 3</span><span><b>14/20</b> record completi</span></div>
+  <div class="figures"><span><b>18</b> opere estratte a caso</span><span class="kz-gut"><b>100 %</b> corretto, contro 79 %</span><span class="kz-gut"><b>0</b> record errati, contro 3</span><span><b>14/20</b> record completi</span></div>
 </div>
 <div class="item">
   <p class="date">3 agosto 2026</p>
@@ -303,25 +305,25 @@
   <p class="date">2026年12月1日</p>
   <h2><a href="save-a-hit-list-page-by-page/">検索結果一覧をショートカットで1ページずつ保存する</a></h2>
   <p>Alt+Shift+J はページを保存して次のページを開き、Alt+Shift+M は最大20ページを続けて保存します。手順、停止条件、Firefox と Chrome の違い、何をテストしたか。2.73.0 から利用でき、2026年12月1日から Firefox ストアにあります。</p>
-  <div class="figures"><span><b>2</b> ショートカット:次のページ、シリーズ</span><span><b>5 · 20</b> シリーズのページ数:既定 · 最大</span><span><b>3 / 3</b> シリーズテストで保存されたページ(Firefox、ローカルテストページ)</span><span><b>2.73.0</b> 2026年12月1日から Firefox ストアに</span></div>
+  <div class="figures"><span><b>2</b> ショートカット:次のページ、シリーズ</span><span><b>5 · 20</b> シリーズのページ数:既定 · 最大</span><span class="kz-gut"><b>3 / 3</b> シリーズテストで保存されたページ(Firefox、ローカルテストページ)</span><span><b>2.73.0</b> 2026年12月1日から Firefox ストアに</span></div>
 </div>
 <div class="item">
   <p class="date">2026年10月23日</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">参照日と参考文献リスト：ウェブ資料の引用を、主張ではなく測定で</a></h2>
   <p>参考文献リストに参照日（ドイツ語で Abrufdatum）を書く理由、文献リスト作りでツールがどこまで肩代わりし、どこで作業をあなたに返すのか ― 本サイトの引用に関する測定をまとめました。すべての数値に日付があり、元データにリンクしています。</p>
-  <div class="figures"><span>引用元の <b>19.3 %</b> が消失</span><span>完全な記録 <b>14/20</b></span><span>ドイツ語圏プラットフォーム <b>5/11</b></span><span>誤った記録 <b>0</b>（対して 3）</span></div>
+  <div class="figures"><span class="kz-schlecht">引用元の <b>19.3 %</b> が消失</span><span>完全な記録 <b>14/20</b></span><span class="kz-schlecht">ドイツ語圏プラットフォーム <b>5/11</b></span><span class="kz-gut">誤った記録 <b>0</b>（対して 3）</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月15日</p>
   <h2><a href="firefox-and-chrome/">研究者・学生の方へ: Firefox と Chrome での拡張機能</a></h2>
   <p>Firefox と Chrome で拡張機能をセットアップする方法と、キャプチャ→引用→アーカイブの流れの実践。まずインストール経路、次にワークフロー、そして重要な設定 — 最後に、できないことの正直なリスト。</p>
-  <div class="figures"><span><b>4</b> つの重要な設定</span><span><b>18</b> の XMP フィールド</span><span>150 dpi で <b>92.6 %</b> 復元</span><span><b>0</b> ホスト権限(Chrome)</span></div>
+  <div class="figures"><span><b>4</b> つの重要な設定</span><span><b>18</b> の XMP フィールド</span><span>150 dpi で <b>92.6 %</b> 復元</span><span class="kz-gut"><b>0</b> ホスト権限(Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月10日</p>
   <h2><a href="for-students/">学生のために：自分で出典を名乗り、消えず、機械が読めるソース</a></h2>
   <p>レポートのウェブ出典では三つのことが起きます。締切前にページが消える、書誌情報を手で打ち直すことになる、そして保存したファイルは画像なのでどの道具でも検索できない。ページ全体のキャプチャがこの三つに何をするのか——そしてどこで作業があなたに戻ってくるのか。</p>
-  <div class="figures"><span>無作為に選んだ <b>18</b> 件</span><span>正確さ <b>100 %</b>、対 79 %</span><span>誤りのある記録 <b>0</b> 件、対 3 件</span><span><b>14/20</b> 件が完全な書誌</span></div>
+  <div class="figures"><span>無作為に選んだ <b>18</b> 件</span><span class="kz-gut">正確さ <b>100 %</b>、対 79 %</span><span class="kz-gut">誤りのある記録 <b>0</b> 件、対 3 件</span><span><b>14/20</b> 件が完全な書誌</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月3日</p>
@@ -342,25 +344,25 @@
   <p class="date">1 de dezembro de 2026</p>
   <h2><a href="save-a-hit-list-page-by-page/">Salvar uma lista de resultados página por página com um atalho</a></h2>
   <p>Alt+Shift+J salva uma página e abre a próxima; Alt+Shift+M salva uma série de até 20 páginas seguidas. Passos, condições de parada, diferenças entre Firefox e Chrome e o que foi testado. Disponível a partir da 2.73.0, na loja do Firefox desde 1º de dezembro de 2026.</p>
-  <div class="figures"><span><b>2</b> atalhos: próxima página, série</span><span><b>5 · 20</b> páginas por série: padrão · máximo</span><span><b>3 de 3</b> páginas salvas no teste de série (Firefox, páginas de teste locais)</span><span><b>2.73.0</b> na loja do Firefox desde 1º de dezembro de 2026</span></div>
+  <div class="figures"><span><b>2</b> atalhos: próxima página, série</span><span><b>5 · 20</b> páginas por série: padrão · máximo</span><span class="kz-gut"><b>3 de 3</b> páginas salvas no teste de série (Firefox, páginas de teste locais)</span><span><b>2.73.0</b> na loja do Firefox desde 1º de dezembro de 2026</span></div>
 </div>
 <div class="item">
   <p class="date">23 de outubro de 2026</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Data de acesso e bibliografia: citar fontes da web, medido em vez de afirmado</a></h2>
   <p>Para que serve a data de acesso na bibliografia, quanto trabalho uma ferramenta tira das suas mãos ao montá-la e em que ponto o devolve — resumido das medições de citação deste site. Cada número traz a sua data e leva aos dados brutos.</p>
-  <div class="figures"><span><b>19,3 %</b> das fontes citadas sumiram</span><span><b>14/20</b> referências completas</span><span><b>5/11</b> plataformas em alemão</span><span><b>0</b> referências erradas, contra 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19,3 %</b> das fontes citadas sumiram</span><span><b>14/20</b> referências completas</span><span class="kz-schlecht"><b>5/11</b> plataformas em alemão</span><span class="kz-gut"><b>0</b> referências erradas, contra 3</span></div>
 </div>
 <div class="item">
   <p class="date">15 de agosto de 2026</p>
   <h2><a href="firefox-and-chrome/">Para pesquisadores e estudantes: a extensão no Firefox e no Chrome</a></h2>
   <p>Como configurar a extensão no Firefox e no Chrome e como funciona na prática o ciclo capturar–citar–arquivar. Primeiro as vias de instalação, depois o fluxo de trabalho, em seguida as configurações que importam — e uma lista honesta do que ela não faz.</p>
-  <div class="figures"><span><b>4</b> configurações que importam</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span><b>0</b> permissões de host (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> configurações que importam</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span class="kz-gut"><b>0</b> permissões de host (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 de agosto de 2026</p>
   <h2><a href="for-students/">Para estudantes: uma fonte que se cita sozinha, sobrevive e é legível por uma máquina</a></h2>
   <p>Três coisas dão errado com uma fonte da web num trabalho acadêmico: ela some antes da entrega, a citação precisa ser digitada à mão, e o arquivo que você guardou é uma imagem em que nenhuma ferramenta consegue buscar. O que uma captura de página inteira faz com cada uma das três — e onde o trabalho volta para você.</p>
-  <div class="figures"><span><b>18</b> obras, sorteadas ao acaso</span><span><b>100 %</b> de acerto, contra 79 %</span><span><b>0</b> registros errados, contra 3</span><span><b>14/20</b> registros completos</span></div>
+  <div class="figures"><span><b>18</b> obras, sorteadas ao acaso</span><span class="kz-gut"><b>100 %</b> de acerto, contra 79 %</span><span class="kz-gut"><b>0</b> registros errados, contra 3</span><span><b>14/20</b> registros completos</span></div>
 </div>
 <div class="item">
   <p class="date">3 de agosto de 2026</p>
@@ -381,25 +383,25 @@
   <p class="date">1 декабря 2026 г.</p>
   <h2><a href="save-a-hit-list-page-by-page/">Сохранять список результатов постранично сочетанием клавиш</a></h2>
   <p>Alt+Shift+J сохраняет страницу и открывает следующую, Alt+Shift+M сохраняет серию до 20 страниц подряд. Шаги, условия остановки, различия Firefox и Chrome и что было проверено. Доступно с 2.73.0, в магазине Firefox с 1 декабря 2026.</p>
-  <div class="figures"><span><b>2</b> сочетания: следующая страница, серия</span><span><b>5 · 20</b> страниц в серии: по умолчанию · максимум</span><span><b>3 из 3</b> страниц сохранено в тесте серии (Firefox, локальные тестовые страницы)</span><span><b>2.73.0</b> в магазине Firefox с 1 декабря 2026</span></div>
+  <div class="figures"><span><b>2</b> сочетания: следующая страница, серия</span><span><b>5 · 20</b> страниц в серии: по умолчанию · максимум</span><span class="kz-gut"><b>3 из 3</b> страниц сохранено в тесте серии (Firefox, локальные тестовые страницы)</span><span><b>2.73.0</b> в магазине Firefox с 1 декабря 2026</span></div>
 </div>
 <div class="item">
   <p class="date">23 октября 2026 г.</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">Дата обращения и список литературы: как цитировать веб-источники — измерено, а не заявлено</a></h2>
   <p>Зачем в списке литературы стоит дата обращения, какую часть работы над списком берёт на себя инструмент и в какой момент он возвращает её вам — по материалам измерений цитирования на этом сайте. У каждой цифры есть дата и ссылка на исходные данные.</p>
-  <div class="figures"><span><b>19,3 %</b> цитируемых источников исчезли</span><span><b>14/20</b> полных записей</span><span><b>5/11</b> немецкоязычных платформ</span><span><b>0</b> ошибочных записей против 3</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>19,3 %</b> цитируемых источников исчезли</span><span><b>14/20</b> полных записей</span><span class="kz-schlecht"><b>5/11</b> немецкоязычных платформ</span><span class="kz-gut"><b>0</b> ошибочных записей против 3</span></div>
 </div>
 <div class="item">
   <p class="date">15 августа 2026 г.</p>
   <h2><a href="firefox-and-chrome/">Исследователям и студентам: расширение в Firefox и Chrome</a></h2>
   <p>Как настроить расширение в Firefox и Chrome и как на практике выглядит цикл «захват–цитирование–архив». Сначала способы установки, затем рабочий процесс, потом важные настройки — и честный список того, чего расширение не делает.</p>
-  <div class="figures"><span><b>4</b> важные настройки</span><span><b>18</b> полей XMP</span><span><b>92,6 %</b> распознано при 150 dpi</span><span><b>0</b> host-разрешений (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> важные настройки</span><span><b>18</b> полей XMP</span><span><b>92,6 %</b> распознано при 150 dpi</span><span class="kz-gut"><b>0</b> host-разрешений (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 августа 2026 г.</p>
   <h2><a href="for-students/">Студентам: источник, который сам себя цитирует, не исчезает и читается машиной</a></h2>
   <p>С веб-источником в курсовой случаются три вещи: он исчезает до сдачи, описание для списка литературы приходится набирать вручную, а сохранённый файл — картинка, по которой ни один инструмент не ищет. Что делает снимок всей страницы с каждой из трёх — и где работа возвращается к вам.</p>
-  <div class="figures"><span><b>18</b> работ, выбранных случайно</span><span><b>100 %</b> точности, против 79 %</span><span><b>0</b> ошибочных записей, против 3</span><span><b>14/20</b> полных записей</span></div>
+  <div class="figures"><span><b>18</b> работ, выбранных случайно</span><span class="kz-gut"><b>100 %</b> точности, против 79 %</span><span class="kz-gut"><b>0</b> ошибочных записей, против 3</span><span><b>14/20</b> полных записей</span></div>
 </div>
 <div class="item">
   <p class="date">3 августа 2026 г.</p>
@@ -420,25 +422,25 @@
   <p class="date">2026年12月1日</p>
   <h2><a href="save-a-hit-list-page-by-page/">用快捷键逐页保存搜索结果列表</a></h2>
   <p>Alt+Shift+J 保存当前页并打开下一页,Alt+Shift+M 连续保存最多 20 页。步骤、停止条件、Firefox 与 Chrome 的差异以及测试了什么。自 2.73.0 起可用,自 2026 年 12 月 1 日起已在 Firefox 商店。</p>
-  <div class="figures"><span><b>2</b> 快捷键:下一页、系列</span><span><b>5 · 20</b> 每个系列的页数:默认 · 最大</span><span><b>3/3</b> 系列测试中保存的页数(Firefox,本地测试页)</span><span><b>2.73.0</b> 自 2026 年 12 月 1 日起在 Firefox 商店</span></div>
+  <div class="figures"><span><b>2</b> 快捷键:下一页、系列</span><span><b>5 · 20</b> 每个系列的页数:默认 · 最大</span><span class="kz-gut"><b>3/3</b> 系列测试中保存的页数(Firefox,本地测试页)</span><span><b>2.73.0</b> 自 2026 年 12 月 1 日起在 Firefox 商店</span></div>
 </div>
 <div class="item">
   <p class="date">2026 年 10 月 23 日</p>
   <h2><a href="abrufdatum-literaturverzeichnis/">访问日期与参考文献：引用网络来源，靠测量而非断言</a></h2>
   <p>为什么参考文献里要写访问日期（德语 Abrufdatum）、编制参考文献时工具能替你分担多少、又在哪里把工作交还给你 —— 本页汇总了本站有关引用的测量。每个数字都带有日期，并链接到原始数据。</p>
-  <div class="figures"><span>被引来源 <b>19.3 %</b> 已消失</span><span><b>14/20</b> 条完整记录</span><span><b>5/11</b> 个德语平台</span><span><b>0</b> 条错误记录，对方为 3</span></div>
+  <div class="figures"><span class="kz-schlecht">被引来源 <b>19.3 %</b> 已消失</span><span><b>14/20</b> 条完整记录</span><span class="kz-schlecht"><b>5/11</b> 个德语平台</span><span class="kz-gut"><b>0</b> 条错误记录，对方为 3</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月15日</p>
   <h2><a href="firefox-and-chrome/">致研究人员和学生:Firefox 与 Chrome 中的扩展</a></h2>
   <p>如何在 Firefox 和 Chrome 中配置该扩展,以及“捕获—引用—归档”流程的实际操作。先讲安装途径,再讲工作流,然后是关键设置——最后是一份诚实说明它不做什么的清单。</p>
-  <div class="figures"><span><b>4</b> 项关键设置</span><span><b>18</b> 个 XMP 字段</span><span>150 dpi 下复原 <b>92.6 %</b></span><span><b>0</b> 项主机权限(Chrome)</span></div>
+  <div class="figures"><span><b>4</b> 项关键设置</span><span><b>18</b> 个 XMP 字段</span><span>150 dpi 下复原 <b>92.6 %</b></span><span class="kz-gut"><b>0</b> 项主机权限(Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月10日</p>
   <h2><a href="for-students/">写给学生：一份自带出处、不会消失、机器能读的来源</a></h2>
   <p>论文里的网页来源常出三种问题:交稿前页面就没了,著录信息得一个字一个字敲,保存下来的文件是一张图、任何工具都搜不了。整页捕获对这三件事各自做了什么——以及它在哪里把活儿退回给你。</p>
-  <div class="figures"><span>随机抽取的 <b>18</b> 篇</span><span>准确率 <b>100 %</b>,对比 79 %</span><span>错误记录 <b>0</b> 条,对比 3 条</span><span><b>14/20</b> 条完整记录</span></div>
+  <div class="figures"><span>随机抽取的 <b>18</b> 篇</span><span class="kz-gut">准确率 <b>100 %</b>,对比 79 %</span><span class="kz-gut">错误记录 <b>0</b> 条,对比 3 条</span><span><b>14/20</b> 条完整记录</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月3日</p>

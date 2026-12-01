@@ -4,6 +4,8 @@
 Head, styles and navigation are taken from an existing nine-language note so the page matches the site.
 The page did not exist before this builder (1 December 2026); later hand edits on the page win over this
 builder (see AGENTS.md / builder drift check).
+
+After building, run python3 kennzahlen-faerben.py (fixed colour rule for key figures, see kennzahlen.py).
 """
 import html
 import json

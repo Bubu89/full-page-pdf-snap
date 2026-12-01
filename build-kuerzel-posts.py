@@ -7,6 +7,8 @@
 Head, styles and navigation are taken from an existing nine-language page so the pages match the site.
 Each page ends with the visible section "Method and raw data" (texte_methode_rohdaten.py).
 Later hand edits on the pages win over this builder.
+
+After building, run python3 kennzahlen-faerben.py (fixed colour rule for key figures, see kennzahlen.py).
 """
 import html
 import json

@@ -71,7 +71,9 @@
   .item p{color:var(--dim);font-size:.96rem;margin-bottom:10px}
   .figures{display:flex;flex-wrap:wrap;gap:18px;font-family:ui-monospace,Menlo,Consolas,monospace;
     font-size:.82rem;color:var(--dim)}
-  .figures b{color:var(--good);font-weight:600;font-variant-numeric:tabular-nums}
+  .figures b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+  .figures .kz-gut b{color:var(--good)} .figures .kz-gut b::before{content:"\2713\00a0"}
+  .figures .kz-schlecht b{color:var(--warn)} .figures .kz-schlecht b::before{content:"\25B2\00a0"}
   .date{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:var(--dim);
     letter-spacing:.04em;margin-bottom:8px}
 
@@ -233,19 +235,19 @@
         <p class="date">1 December 2026</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Save a hit list page by page with a keyboard shortcut</a></h3>
         <p>Alt+Shift+J saves a page and opens the next one, Alt+Shift+M saves a series of up to 20 pages in a row. Steps, stop conditions, Firefox and Chrome differences and what was tested. Available from 2.73.0, in the Firefox store since 1 December 2026.</p>
-        <div class="figures"><span><b>2</b> shortcuts: next page, series</span><span><b>5 · 20</b> pages per series: default · maximum</span><span><b>3 of 3</b> pages saved in the series test (Firefox, local test pages)</span><span><b>2.73.0</b> in the Firefox store since 1 December 2026</span></div>
+        <div class="figures"><span><b>2</b> shortcuts: next page, series</span><span><b>5 · 20</b> pages per series: default · maximum</span><span class="kz-gut"><b>3 of 3</b> pages saved in the series test (Firefox, local test pages)</span><span><b>2.73.0</b> in the Firefox store since 1 December 2026</span></div>
       </div>
       <div class="item">
         <p class="date">1 December 2026</p>
         <h3><a href="notes/from-2-16-to-2-73/">From 2.16 to 2.73: what changed, version by version</a></h3>
         <p>Four months of a browser extension in one table: from stitching screenshots to a time anchor, citation files, a one-pass capture, an agent page and checked facts — each step with the problem it answered, the measured value, and the setbacks.</p>
-        <div class="figures"><span><b>15</b> steps from 2.16.0 to 2.73.0</span><span><b>3</b> versions built and never uploaded</span><span><b>17 s</b> instead of 50 s, one pass</span></div>
+        <div class="figures"><span><b>15</b> steps from 2.16.0 to 2.73.0</span><span class="kz-schlecht"><b>3</b> versions built and never uploaded</span><span class="kz-gut"><b>17 s</b> instead of 50 s, one pass</span></div>
       </div>
       <div class="item">
         <p class="date">1 December 2026</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Nine mistakes our tests caught, and what the store version measures now</a></h3>
         <p>Full Page PDF Snap 2.66 to 2.73: nine errors the project&#x27;s own test suites found in two days, the release gate that came out of it, and the store file run through 13 agent tasks on real pages — 9 of 10 before, 13 of 13 for 2.70.0.</p>
-        <div class="figures"><span><b>9</b> mistakes caught before or after release</span><span><b>13 of 13</b> agent tasks, store file 2.70.0</span><span><b>9 of 10</b> the two runs before</span><span><b>2.3 s</b> follow-up call with Firefox kept open</span></div>
+        <div class="figures"><span><b>9</b> mistakes caught before or after release</span><span class="kz-gut"><b>13 of 13</b> agent tasks, store file 2.70.0</span><span><b>9 of 10</b> the two runs before</span><span><b>2.3 s</b> follow-up call with Firefox kept open</span></div>
       </div>
       <div class="item">
         <p class="date">15 August 2026</p>
@@ -256,11 +258,7 @@
           capture–cite–archive workflow and the four settings that matter for papers. In
           nine languages.
         </p>
-        <div class="figures">
-          <span><b>2</b> browsers, 4 install routes</span>
-          <span><b>18</b> XMP fields in the PDF</span>
-          <span><b>2</b> ways the RIS record travels</span>
-        </div>
+        <div class="figures"><span><b>2</b> browsers, 4 install routes</span><span><b>18</b> XMP fields in the PDF</span><span><b>2</b> ways the RIS record travels</span></div>
       </div>
       <div class="item">
         <p class="date">10 August 2026</p>
@@ -271,11 +269,7 @@
           can search. What a capture does about each — including the six sources in
           twenty it hands straight back to you. In nine languages.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> coverage, same as Citoid</span>
-          <span><b>100 %</b> accurate against its 79 %</span>
-          <span><b>6 of 20</b> handed back</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> coverage, same as Citoid</span><span class="kz-gut"><b>100 %</b> accurate against its 79 %</span><span class="kz-schlecht"><b>6 of 20</b> handed back</span></div>
       </div>
       <div class="item">
         <p class="date">3 August 2026</p>
@@ -285,11 +279,7 @@
           exposes an API for it. What an agent can do instead, the command-line flag that
           loads nothing and says nothing, and where the work divides between the two.
         </p>
-        <div class="figures">
-          <span><b>3</b> things an agent can do</span>
-          <span><b>1</b> flag that fails silently</span>
-          <span><b>0</b> ways to install for someone</span>
-        </div>
+        <div class="figures"><span><b>3</b> things an agent can do</span><span class="kz-schlecht"><b>1</b> flag that fails silently</span><span class="kz-schlecht"><b>0</b> ways to install for someone</span></div>
       </div>
       <div class="item">
         <p class="date">3 August 2026</p>
@@ -299,11 +289,7 @@
           a refusal aimed at the network, or a page that declares nothing about itself. Each
           needs different work, and only one is solved by opening the page in a browser.
         </p>
-        <div class="figures">
-          <span><b>3</b> causes</span>
-          <span><b>1</b> solved by a browser</span>
-          <span><b>2</b> requests to tell them apart</span>
-        </div>
+        <div class="figures"><span><b>3</b> causes</span><span><b>1</b> solved by a browser</span><span><b>2</b> requests to tell them apart</span></div>
       </div>
       <div class="item">
         <p class="date">2 August 2026</p>
@@ -313,11 +299,7 @@
           reader to AI clients over JSON-RPC — no key, no account. What that is actually
           good for, and where a plain text file on the same domain already does the job.
         </p>
-        <div class="figures">
-          <span><b>4</b> tools</span>
-          <span><b>1,300</b> tokens total</span>
-          <span><b>1,988</b> in llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> tools</span><span><b>1,300</b> tokens total</span><span><b>1,988</b> in llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1 August 2026</p>
@@ -327,10 +309,7 @@
           22 local paths one commit from a public repository, and three more. Sorted by what
           actually caught them — two were caught by luck, one by nothing at all.
         </p>
-        <div class="figures">
-          <span><b>3 of 6</b> caught by checking an external source</span>
-          <span><b>1</b> still untested in production</span>
-        </div>
+        <div class="figures"><span><b>3 of 6</b> caught by checking an external source</span><span class="kz-schlecht"><b>1</b> still untested in production</span></div>
       </div>
     </div>
   </div>
@@ -346,7 +325,7 @@
         <p class="date">1 December 2026</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Which Alt+Shift shortcuts Chromium assigns to an extension</a></h3>
         <p>Alt+Shift+A to Alt+Shift+Z suggested by 26 test extensions in one Chromium build: 17 assigned, 9 not (A B C N P T W X Z), identical in three runs. Method, raw data, a way to repeat it and what it does not show.</p>
-        <div class="figures"><span><b>17 of 26</b> letters assigned</span><span><b>9</b> not assigned: A B C N P T W X Z</span><span><b>3 of 3</b> runs with identical results</span><span><b>1</b> browser build measured</span></div>
+        <div class="figures"><span><b>17 of 26</b> letters assigned</span><span><b>9</b> not assigned: A B C N P T W X Z</span><span class="kz-gut"><b>3 of 3</b> runs with identical results</span><span><b>1</b> browser build measured</span></div>
       </div>
       <div class="item">
         <p class="date">3 August 2026</p>
@@ -369,11 +348,7 @@
           Journal publishers yield records either way; statistics portals, chambers of
           commerce and newspapers yield none, and not because they defend themselves.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> complete records</span>
-          <span><b>1</b> bot defence</span>
-          <span><b>5</b> pages with nothing to declare</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> complete records</span><span class="kz-schlecht"><b>1</b> bot defence</span><span class="kz-schlecht"><b>5</b> pages with nothing to declare</span></div>
       </div>
       <div class="item">
         <p class="date">3 August 2026</p>
@@ -383,11 +358,7 @@
           two thirds, and the rest named precisely enough to fetch by hand instead of
           invented.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> done by the agent</span>
-          <span><b>1.09 s</b> per source</span>
-          <span><b>4</b> named, not guessed</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> done by the agent</span><span><b>1.09 s</b> per source</span><span><b>4</b> named, not guessed</span></div>
       </div>
       <div class="item">
         <p class="date">2 August 2026</p>
@@ -397,11 +368,7 @@
           18 works drawn at random: equal coverage, and not one refusal reported as a
           success.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> fields complete</span>
-          <span><b>0</b> false block reports</span>
-          <span><b>0.35 s</b> median</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> fields complete</span><span class="kz-gut"><b>0</b> false block reports</span><span><b>0.35 s</b> median</span></div>
       </div>
       <div class="item">
         <p class="date">1 August 2026</p>
@@ -411,11 +378,7 @@
           article through both routes — and the answer is narrower, and more useful, than either
           side usually admits.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> pages</span>
-          <span><b>9</b> breaks cut a sentence</span>
-          <span>capture leads on text: <b>91.5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> pages</span><span><b>9</b> breaks cut a sentence</span><span>capture leads on text: <b>91.5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1 August 2026</p>
@@ -424,11 +387,7 @@
           A full-page screenshot PDF run through Tesseract and compared against the source
           article. Includes the resolution threshold where recognition collapses.
         </p>
-        <div class="figures">
-          <span><b>92.6 %</b> vocabulary recovered</span>
-          <span><b>8/8</b> critical values</span>
-          <span><b>72 dpi</b> collapse point</span>
-        </div>
+        <div class="figures"><span><b>92.6 %</b> vocabulary recovered</span><span class="kz-gut"><b>8/8</b> critical values</span><span class="kz-schlecht"><b>72 dpi</b> collapse point</span></div>
       </div>
       <div class="item">
         <p class="date">1 August 2026</p>
@@ -438,10 +397,7 @@
           30 seconds — and the consequence nobody mentions: server-side converters cannot
           reach pages behind a login.
         </p>
-        <div class="figures">
-          <span><b>8</b> extensions surveyed</span>
-          <span>raw data published</span>
-        </div>
+        <div class="figures"><span><b>8</b> extensions surveyed</span><span>raw data published</span></div>
       </div>
       <div class="item">
         <p class="date">1 August 2026</p>
@@ -450,10 +406,7 @@
           One year after Mozilla warned about phished developer accounts: why the useful
           question is not who you trust, but what a compromised extension could reach.
         </p>
-        <div class="figures">
-          <span>worst-case permission table</span>
-          <span>assessment checklist</span>
-        </div>
+        <div class="figures"><span>worst-case permission table</span><span>assessment checklist</span></div>
       </div>
     </div>
   </div>
@@ -523,11 +476,7 @@
           an error or a bot check rather than a work. No account and no key. Speaks MCP for
           AI clients and plain HTTP for everything else.
         </p>
-        <div class="figures">
-          <span><b>7 of 10</b> scholarly sources complete</span>
-          <span><b>0.45 s</b> median</span>
-          <span><b>3 Aug 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 of 10</b> scholarly sources complete</span><span><b>0.45 s</b> median</span><span><b>3 Aug 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Recipes: a reading list into a reference list</a></h3>
@@ -559,11 +508,7 @@
           blocks against a data-centre address. From a home network the rate should be
           higher, and that is unmeasured.
         </p>
-        <div class="figures">
-          <span><b>4</b> named weak spots</span>
-          <span><b>9</b> datasets, CC BY 4.0</span>
-          <span>open tasks on <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> named weak spots</span><span><b>9</b> datasets, CC BY 4.0</span><span>open tasks on <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">For AI agents: rules, construction, limits</a></h3>
@@ -668,19 +613,19 @@
         <p class="date">1. Dezember 2026</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Trefferliste Seite für Seite per Tastenkürzel sichern</a></h3>
         <p>Alt+Shift+J sichert eine Seite und öffnet die nächste, Alt+Shift+M sichert eine Serie von bis zu 20 Seiten am Stück. Schritte, Haltebedingungen, Unterschiede zwischen Firefox und Chrome und was getestet wurde. Ab 2.73.0, seit 1. Dezember 2026 im Firefox-Store.</p>
-        <div class="figures"><span><b>2</b> Kürzel: nächste Seite, Serie</span><span><b>5 · 20</b> Seiten je Serie: Standard · Höchstwert</span><span><b>3 von 3</b> Seiten im Serientest gesichert (Firefox, lokale Testseiten)</span><span><b>2.73.0</b> seit 1. Dezember 2026 im Firefox-Store</span></div>
+        <div class="figures"><span><b>2</b> Kürzel: nächste Seite, Serie</span><span><b>5 · 20</b> Seiten je Serie: Standard · Höchstwert</span><span class="kz-gut"><b>3 von 3</b> Seiten im Serientest gesichert (Firefox, lokale Testseiten)</span><span><b>2.73.0</b> seit 1. Dezember 2026 im Firefox-Store</span></div>
       </div>
       <div class="item">
         <p class="date">1. Dezember 2026</p>
         <h3><a href="notes/from-2-16-to-2-73/">Von 2.16 bis 2.73: was sich geändert hat, Fassung für Fassung</a></h3>
         <p>Vier Monate einer Browser-Erweiterung in einer Tabelle: vom Zusammensetzen von Bildschirmfotos zu Zeitanker, Zitationsdatei, Aufnahme in einem Durchgang, Agenten-Seite und geprüften Fakten – jeder Schritt mit dem Problem, das er löste, dem Messwert und den Rückschlägen.</p>
-        <div class="figures"><span><b>15</b> Schritte von 2.16.0 bis 2.73.0</span><span><b>3</b> Fassungen gebaut und nie hochgeladen</span><span><b>17 s</b> statt 50 s, ein Durchgang</span></div>
+        <div class="figures"><span><b>15</b> Schritte von 2.16.0 bis 2.73.0</span><span class="kz-schlecht"><b>3</b> Fassungen gebaut und nie hochgeladen</span><span class="kz-gut"><b>17 s</b> statt 50 s, ein Durchgang</span></div>
       </div>
       <div class="item">
         <p class="date">1. Dezember 2026</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Neun Fehler, die unsere Tests fanden, und was die Store-Fassung jetzt misst</a></h3>
         <p>Full Page PDF Snap 2.66 bis 2.73: neun Fehler, die die eigenen Testreihen in zwei Tagen fanden, die Sperre vor dem Hochladen, die daraus wurde, und die Store-Datei in 13 Agenten-Aufgaben an echten Seiten — vorher 9 von 10, mit 2.70.0 13 von 13.</p>
-        <div class="figures"><span><b>9</b> Fehler vor oder nach der Freigabe gefunden</span><span><b>13 von 13</b> Agenten-Aufgaben, Store-Datei 2.70.0</span><span><b>9 von 10</b> die beiden Läufe davor</span><span><b>2,3 s</b> Folgeaufruf bei offen gehaltenem Firefox</span></div>
+        <div class="figures"><span><b>9</b> Fehler vor oder nach der Freigabe gefunden</span><span class="kz-gut"><b>13 von 13</b> Agenten-Aufgaben, Store-Datei 2.70.0</span><span><b>9 von 10</b> die beiden Läufe davor</span><span><b>2,3 s</b> Folgeaufruf bei offen gehaltenem Firefox</span></div>
       </div>
       <div class="item">
         <p class="date">15. August 2026</p>
@@ -691,11 +636,7 @@
           Pfade —, dann der Ablauf aufnehmen–zitieren–archivieren und die vier
           Einstellungen, die für Arbeiten zählen. In neun Sprachen.
         </p>
-        <div class="figures">
-          <span><b>2</b> Browser, 4 Installationswege</span>
-          <span><b>18</b> XMP-Felder im PDF</span>
-          <span><b>2</b> Wege für den RIS-Datensatz</span>
-        </div>
+        <div class="figures"><span><b>2</b> Browser, 4 Installationswege</span><span><b>18</b> XMP-Felder im PDF</span><span><b>2</b> Wege für den RIS-Datensatz</span></div>
       </div>
       <div class="item">
         <p class="date">10. August 2026</p>
@@ -707,11 +648,7 @@
           einschließlich der sechs von zwanzig Quellen, die sie an Sie zurückgibt. In neun
           Sprachen.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> Abdeckung, gleichauf mit Citoid</span>
-          <span><b>100 %</b> richtig gegenüber deren 79 %</span>
-          <span><b>6 von 20</b> zurückgegeben</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> Abdeckung, gleichauf mit Citoid</span><span class="kz-gut"><b>100 %</b> richtig gegenüber deren 79 %</span><span class="kz-schlecht"><b>6 von 20</b> zurückgegeben</span></div>
       </div>
       <div class="item">
         <p class="date">3. August 2026</p>
@@ -721,11 +658,7 @@
           bietet eine API dafür. Was ein Agent stattdessen kann, der Kommandozeilen-Schalter,
           der nichts lädt und nichts sagt, und wo die Arbeit zwischen beiden aufgeteilt ist.
         </p>
-        <div class="figures">
-          <span><b>3</b> Dinge, die ein Agent kann</span>
-          <span><b>1</b> Schalter, der still versagt</span>
-          <span><b>0</b> Wege, für jemanden zu installieren</span>
-        </div>
+        <div class="figures"><span><b>3</b> Dinge, die ein Agent kann</span><span class="kz-schlecht"><b>1</b> Schalter, der still versagt</span><span class="kz-schlecht"><b>0</b> Wege, für jemanden zu installieren</span></div>
       </div>
       <div class="item">
         <p class="date">3. August 2026</p>
@@ -735,11 +668,7 @@
           eine Bot-Abwehr, eine Weigerung gegen das Netzwerk oder eine Seite, die nichts
           über sich erklärt. Jede braucht andere Arbeit, und nur eine löst das Öffnen im Browser.
         </p>
-        <div class="figures">
-          <span><b>3</b> Ursachen</span>
-          <span><b>1</b> durch einen Browser gelöst</span>
-          <span><b>2</b> Anfragen zur Unterscheidung</span>
-        </div>
+        <div class="figures"><span><b>3</b> Ursachen</span><span><b>1</b> durch einen Browser gelöst</span><span><b>2</b> Anfragen zur Unterscheidung</span></div>
       </div>
       <div class="item">
         <p class="date">2. August 2026</p>
@@ -750,11 +679,7 @@
           wirklich taugt, und wo eine schlichte Textdatei auf derselben Domain die Aufgabe
           schon erledigt.
         </p>
-        <div class="figures">
-          <span><b>4</b> Werkzeuge</span>
-          <span><b>1.300</b> Token insgesamt</span>
-          <span><b>1.988</b> in llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> Werkzeuge</span><span><b>1.300</b> Token insgesamt</span><span><b>1.988</b> in llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1. August 2026</p>
@@ -765,10 +690,7 @@
           und drei weitere. Sortiert danach, was sie tatsächlich erwischt hat: zwei wurden
           durch Glück gefunden, eine durch gar nichts.
         </p>
-        <div class="figures">
-          <span><b>3 von 6</b> durch Prüfen einer externen Quelle erwischt</span>
-          <span><b>1</b> noch immer ungetestet im Produktivbetrieb</span>
-        </div>
+        <div class="figures"><span><b>3 von 6</b> durch Prüfen einer externen Quelle erwischt</span><span class="kz-schlecht"><b>1</b> noch immer ungetestet im Produktivbetrieb</span></div>
       </div>
     </div>
   </div>
@@ -784,7 +706,7 @@
         <p class="date">1. Dezember 2026</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Welche Alt+Umschalt-Kürzel Chromium einer Erweiterung zuweist</a></h3>
         <p>Alt+Umschalt+A bis Alt+Umschalt+Z, von 26 Testerweiterungen in einem Chromium-Bau vorgeschlagen: 17 zugewiesen, 9 nicht (A B C N P T W X Z), in drei Läufen gleich. Methode, Rohdaten, eine Wiederholung und was die Messung nicht zeigt.</p>
-        <div class="figures"><span><b>17 von 26</b> Buchstaben zugewiesen</span><span><b>9</b> nicht zugewiesen: A B C N P T W X Z</span><span><b>3 von 3</b> Läufe mit gleichem Ergebnis</span><span><b>1</b> gemessener Browser-Bau</span></div>
+        <div class="figures"><span><b>17 von 26</b> Buchstaben zugewiesen</span><span><b>9</b> nicht zugewiesen: A B C N P T W X Z</span><span class="kz-gut"><b>3 von 3</b> Läufe mit gleichem Ergebnis</span><span><b>1</b> gemessener Browser-Bau</span></div>
       </div>
       <div class="item">
         <p class="date">3. August 2026</p>
@@ -808,11 +730,7 @@
           Datensätze in beiden Fällen; Statistikportale, Kammern und Zeitungen liefern keine,
           und nicht, weil sie sich verteidigen.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> vollständige Datensätze</span>
-          <span><b>1</b> Bot-Abwehr</span>
-          <span><b>5</b> Seiten ohne etwas zu erklären</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> vollständige Datensätze</span><span class="kz-schlecht"><b>1</b> Bot-Abwehr</span><span class="kz-schlecht"><b>5</b> Seiten ohne etwas zu erklären</span></div>
       </div>
       <div class="item">
         <p class="date">3. August 2026</p>
@@ -822,11 +740,7 @@
           RIS für zwei Drittel, und der Rest präzise genug benannt, um ihn von Hand zu holen
           statt zu erfinden.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> vom Agenten erledigt</span>
-          <span><b>1,09 s</b> pro Quelle</span>
-          <span><b>4</b> benannt, nicht geraten</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> vom Agenten erledigt</span><span><b>1,09 s</b> pro Quelle</span><span><b>4</b> benannt, nicht geraten</span></div>
       </div>
       <div class="item">
         <p class="date">2. August 2026</p>
@@ -836,11 +750,7 @@
           zufällig gezogene Werke: gleiche Abdeckung, und keine einzige Weigerung als
           Erfolg gemeldet.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> Felder vollständig</span>
-          <span><b>0</b> falsche Sperr-Meldungen</span>
-          <span><b>0,35 s</b> Median</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> Felder vollständig</span><span class="kz-gut"><b>0</b> falsche Sperr-Meldungen</span><span><b>0,35 s</b> Median</span></div>
       </div>
       <div class="item">
         <p class="date">1. August 2026</p>
@@ -850,11 +760,7 @@
           Derselbe Artikel durch beide Wege — und die Antwort ist enger und nützlicher,
           als beide Seiten üblicherweise zugeben.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> Seiten</span>
-          <span><b>9</b> Umbrüche durchtrennen einen Satz</span>
-          <span>Aufnahme führt beim Text: <b>91,5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> Seiten</span><span><b>9</b> Umbrüche durchtrennen einen Satz</span><span>Aufnahme führt beim Text: <b>91,5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1. August 2026</p>
@@ -863,11 +769,7 @@
           Ein Ganzseiten-Screenshot-PDF durch Tesseract, verglichen mit dem Ursprungsartikel.
           Einschließlich der Auflösungsschwelle, an der die Erkennung einbricht.
         </p>
-        <div class="figures">
-          <span><b>92,6 %</b> Wortschatz zurückgewonnen</span>
-          <span><b>8/8</b> kritische Werte</span>
-          <span><b>72 dpi</b> Einbruchstelle</span>
-        </div>
+        <div class="figures"><span><b>92,6 %</b> Wortschatz zurückgewonnen</span><span class="kz-gut"><b>8/8</b> kritische Werte</span><span class="kz-schlecht"><b>72 dpi</b> Einbruchstelle</span></div>
       </div>
       <div class="item">
         <p class="date">1. August 2026</p>
@@ -877,10 +779,7 @@
           30 Sekunden überprüft — und die Folge, die niemand erwähnt: Server-seitige
           Konverter erreichen keine Seiten hinter einem Login.
         </p>
-        <div class="figures">
-          <span><b>8</b> Erweiterungen untersucht</span>
-          <span>Rohdaten veröffentlicht</span>
-        </div>
+        <div class="figures"><span><b>8</b> Erweiterungen untersucht</span><span>Rohdaten veröffentlicht</span></div>
       </div>
       <div class="item">
         <p class="date">1. August 2026</p>
@@ -890,10 +789,7 @@
           Frage nicht ist, wem Sie vertrauen, sondern was eine kompromittierte Erweiterung
           erreichen könnte.
         </p>
-        <div class="figures">
-          <span>Worst-Case-Berechtigungstabelle</span>
-          <span>Bewertungs-Checkliste</span>
-        </div>
+        <div class="figures"><span>Worst-Case-Berechtigungstabelle</span><span>Bewertungs-Checkliste</span></div>
       </div>
     </div>
   </div>
@@ -965,11 +861,7 @@
           Kein Konto und kein Schlüssel. Spricht MCP für KI-Clients und schlichtes HTTP für
           alles andere.
         </p>
-        <div class="figures">
-          <span><b>7 von 10</b> wissenschaftliche Quellen vollständig</span>
-          <span><b>0,45 s</b> Median</span>
-          <span><b>3. Aug 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 von 10</b> wissenschaftliche Quellen vollständig</span><span><b>0,45 s</b> Median</span><span><b>3. Aug 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Rezepte: eine Leseliste in ein Literaturverzeichnis</a></h3>
@@ -1002,11 +894,7 @@
           Ablehnungen Sperren gegen eine Rechenzentrums-Adresse sind. Aus einem Heimnetz müsste
           die Quote höher liegen, und gemessen ist das nicht.
         </p>
-        <div class="figures">
-          <span><b>4</b> benannte Schwachstellen</span>
-          <span><b>9</b> Datensätze, CC BY 4.0</span>
-          <span>offene Aufgaben auf <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> benannte Schwachstellen</span><span><b>9</b> Datensätze, CC BY 4.0</span><span>offene Aufgaben auf <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">Für KI-Agenten: Regeln, Bauweise, Grenzen</a></h3>
@@ -1111,19 +999,19 @@
         <p class="date">1 de diciembre de 2026</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Guardar una lista de resultados página a página con un atajo</a></h3>
         <p>Alt+Mayús+J guarda una página y abre la siguiente; Alt+Mayús+M guarda una serie de hasta 20 páginas seguidas. Pasos, condiciones de parada, diferencias entre Firefox y Chrome y qué se probó. Disponible desde 2.73.0, en la tienda de Firefox desde el 1 de diciembre de 2026.</p>
-        <div class="figures"><span><b>2</b> atajos: página siguiente, serie</span><span><b>5 · 20</b> páginas por serie: valor por defecto · máximo</span><span><b>3 de 3</b> páginas guardadas en la prueba de serie (Firefox, páginas de prueba locales)</span><span><b>2.73.0</b> en la tienda de Firefox desde el 1 de diciembre de 2026</span></div>
+        <div class="figures"><span><b>2</b> atajos: página siguiente, serie</span><span><b>5 · 20</b> páginas por serie: valor por defecto · máximo</span><span class="kz-gut"><b>3 de 3</b> páginas guardadas en la prueba de serie (Firefox, páginas de prueba locales)</span><span><b>2.73.0</b> en la tienda de Firefox desde el 1 de diciembre de 2026</span></div>
       </div>
       <div class="item">
         <p class="date">1 de diciembre de 2026</p>
         <h3><a href="notes/from-2-16-to-2-73/">De 2.16 a 2.73: qué cambió, versión por versión</a></h3>
         <p>Cuatro meses de una extensión de navegador en una tabla: de unir capturas de pantalla a un ancla temporal, archivos de cita, captura en una pasada, una página para agentes y hechos comprobados — cada paso con el problema que resolvió, el valor medido y los retrocesos.</p>
-        <div class="figures"><span><b>15</b> pasos de 2.16.0 a 2.73.0</span><span><b>3</b> versiones compiladas y nunca subidas</span><span><b>17 s</b> en lugar de 50 s, una pasada</span></div>
+        <div class="figures"><span><b>15</b> pasos de 2.16.0 a 2.73.0</span><span class="kz-schlecht"><b>3</b> versiones compiladas y nunca subidas</span><span class="kz-gut"><b>17 s</b> en lugar de 50 s, una pasada</span></div>
       </div>
       <div class="item">
         <p class="date">1 de diciembre de 2026</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Nueve errores que encontraron nuestras pruebas y lo que mide ahora la versión de la tienda</a></h3>
         <p>Full Page PDF Snap 2.66 a 2.73: nueve errores que las propias baterías de pruebas encontraron en dos días, el bloqueo antes de publicar que surgió de ellos y el archivo de la tienda en 13 tareas de agente sobre páginas reales: antes 9 de 10, con 2.70.0 13 de 13.</p>
-        <div class="figures"><span><b>9</b> errores encontrados antes o después de publicar</span><span><b>13 de 13</b> tareas de agente, archivo de tienda 2.70.0</span><span><b>9 de 10</b> las dos ejecuciones anteriores</span><span><b>2,3 s</b> llamada siguiente con Firefox abierto</span></div>
+        <div class="figures"><span><b>9</b> errores encontrados antes o después de publicar</span><span class="kz-gut"><b>13 de 13</b> tareas de agente, archivo de tienda 2.70.0</span><span><b>9 de 10</b> las dos ejecuciones anteriores</span><span><b>2,3 s</b> llamada siguiente con Firefox abierto</span></div>
       </div>
       <div class="item">
         <p class="date">15 de agosto de 2026</p>
@@ -1134,11 +1022,7 @@
           caminos sin tienda —, luego el flujo capturar–citar–archivar y los cuatro
           ajustes que importan para los trabajos. En nueve idiomas.
         </p>
-        <div class="figures">
-          <span><b>2</b> navegadores, 4 vías de instalación</span>
-          <span><b>18</b> campos XMP en el PDF</span>
-          <span><b>2</b> caminos para el registro RIS</span>
-        </div>
+        <div class="figures"><span><b>2</b> navegadores, 4 vías de instalación</span><span><b>18</b> campos XMP en el PDF</span><span><b>2</b> caminos para el registro RIS</span></div>
       </div>
       <div class="item">
         <p class="date">10 de agosto de 2026</p>
@@ -1149,11 +1033,7 @@
           herramienta busca. Qué hace una captura contra cada una — incluidas las seis
           fuentes de veinte que te devuelve. En nueve idiomas.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> de cobertura, igual que Citoid</span>
-          <span><b>100 %</b> correcto frente a su 79 %</span>
-          <span><b>6 de 20</b> devueltas</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> de cobertura, igual que Citoid</span><span class="kz-gut"><b>100 %</b> correcto frente a su 79 %</span><span class="kz-schlecht"><b>6 de 20</b> devueltas</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -1164,11 +1044,7 @@
           de línea de comandos que no carga nada y no dice nada, y dónde se divide el
           trabajo entre ambos.
         </p>
-        <div class="figures">
-          <span><b>3</b> cosas que un agente puede hacer</span>
-          <span><b>1</b> flag que falla en silencio</span>
-          <span><b>0</b> formas de instalar para otro</span>
-        </div>
+        <div class="figures"><span><b>3</b> cosas que un agente puede hacer</span><span class="kz-schlecht"><b>1</b> flag que falla en silencio</span><span class="kz-schlecht"><b>0</b> formas de instalar para otro</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -1179,11 +1055,7 @@
           declara nada de sí misma. Cada una necesita un trabajo distinto, y solo una se
           resuelve abriendo la página en un navegador.
         </p>
-        <div class="figures">
-          <span><b>3</b> causas</span>
-          <span><b>1</b> resuelta con un navegador</span>
-          <span><b>2</b> peticiones para distinguirlas</span>
-        </div>
+        <div class="figures"><span><b>3</b> causas</span><span><b>1</b> resuelta con un navegador</span><span><b>2</b> peticiones para distinguirlas</span></div>
       </div>
       <div class="item">
         <p class="date">2 de agosto de 2026</p>
@@ -1194,11 +1066,7 @@
           sirve realmente, y dónde un simple archivo de texto en el mismo dominio ya
           hace el trabajo.
         </p>
-        <div class="figures">
-          <span><b>4</b> herramientas</span>
-          <span><b>1.300</b> tokens en total</span>
-          <span><b>1.988</b> en llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> herramientas</span><span><b>1.300</b> tokens en total</span><span><b>1.988</b> en llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -1209,10 +1077,7 @@
           tres más. Ordenadas por lo que realmente las detectó: dos se encontraron por
           suerte, una por nada en absoluto.
         </p>
-        <div class="figures">
-          <span><b>3 de 6</b> detectadas comprobando una fuente externa</span>
-          <span><b>1</b> aún sin probar en producción</span>
-        </div>
+        <div class="figures"><span><b>3 de 6</b> detectadas comprobando una fuente externa</span><span class="kz-schlecht"><b>1</b> aún sin probar en producción</span></div>
       </div>
     </div>
   </div>
@@ -1228,7 +1093,7 @@
         <p class="date">1 de diciembre de 2026</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Qué atajos Alt+Mayús asigna Chromium a una extensión</a></h3>
         <p>De Alt+Mayús+A a Alt+Mayús+Z, propuestos por 26 extensiones de prueba en una compilación de Chromium: 17 asignados, 9 no (A B C N P T W X Z), idéntico en tres ejecuciones. Método, datos brutos, cómo repetirlo y lo que no demuestra.</p>
-        <div class="figures"><span><b>17 de 26</b> letras asignadas</span><span><b>9</b> no asignadas: A B C N P T W X Z</span><span><b>3 de 3</b> ejecuciones con resultado idéntico</span><span><b>1</b> compilación de navegador medida</span></div>
+        <div class="figures"><span><b>17 de 26</b> letras asignadas</span><span><b>9</b> no asignadas: A B C N P T W X Z</span><span class="kz-gut"><b>3 de 3</b> ejecuciones con resultado idéntico</span><span><b>1</b> compilación de navegador medida</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -1252,11 +1117,7 @@
           en ambos casos; los portales de estadística, las cámaras de comercio y los
           periódicos no dan ninguno, y no porque se defiendan.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> registros completos</span>
-          <span><b>1</b> defensa contra bots</span>
-          <span><b>5</b> páginas sin nada que declarar</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> registros completos</span><span class="kz-schlecht"><b>1</b> defensa contra bots</span><span class="kz-schlecht"><b>5</b> páginas sin nada que declarar</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -1266,11 +1127,7 @@
           para dos tercios, y el resto nombrado con la precisión suficiente para buscarlo
           a mano en lugar de inventarlo.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> hechas por el agente</span>
-          <span><b>1,09 s</b> por fuente</span>
-          <span><b>4</b> nombradas, no adivinadas</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> hechas por el agente</span><span><b>1,09 s</b> por fuente</span><span><b>4</b> nombradas, no adivinadas</span></div>
       </div>
       <div class="item">
         <p class="date">2 de agosto de 2026</p>
@@ -1280,11 +1137,7 @@
           En 18 obras extraídas al azar: cobertura igual, y ni una negativa informada
           como éxito.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> campos completos</span>
-          <span><b>0</b> informes de bloqueo falsos</span>
-          <span><b>0,35 s</b> de mediana</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> campos completos</span><span class="kz-gut"><b>0</b> informes de bloqueo falsos</span><span><b>0,35 s</b> de mediana</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -1294,11 +1147,7 @@
           artículo por ambas vías — y la respuesta es más estrecha y más útil de lo que
           cualquiera de los dos lados suele admitir.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> páginas</span>
-          <span><b>9</b> saltos cortan una frase</span>
-          <span>la captura gana en texto: <b>91,5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> páginas</span><span><b>9</b> saltos cortan una frase</span><span>la captura gana en texto: <b>91,5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -1307,11 +1156,7 @@
           Un PDF de captura de página completa pasado por Tesseract y comparado con el
           artículo fuente. Incluye el umbral de resolución donde el reconocimiento colapsa.
         </p>
-        <div class="figures">
-          <span><b>92,6 %</b> del vocabulario recuperado</span>
-          <span><b>8/8</b> valores críticos</span>
-          <span><b>72 dpi</b> punto de colapso</span>
-        </div>
+        <div class="figures"><span><b>92,6 %</b> del vocabulario recuperado</span><span class="kz-gut"><b>8/8</b> valores críticos</span><span class="kz-schlecht"><b>72 dpi</b> punto de colapso</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -1321,10 +1166,7 @@
           en 30 segundos — y la consecuencia que nadie menciona: los conversores del lado
           del servidor no alcanzan páginas tras un inicio de sesión.
         </p>
-        <div class="figures">
-          <span><b>8</b> extensiones examinadas</span>
-          <span>datos brutos publicados</span>
-        </div>
+        <div class="figures"><span><b>8</b> extensiones examinadas</span><span>datos brutos publicados</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -1334,10 +1176,7 @@
           por qué la pregunta útil no es en quién confías, sino qué podría alcanzar una
           extensión comprometida.
         </p>
-        <div class="figures">
-          <span>tabla de permisos en el peor caso</span>
-          <span>lista de verificación de evaluación</span>
-        </div>
+        <div class="figures"><span>tabla de permisos en el peor caso</span><span>lista de verificación de evaluación</span></div>
       </div>
     </div>
   </div>
@@ -1408,11 +1247,7 @@
           de pago, un error o una comprobación de bots en lugar de una obra. Sin cuenta y
           sin clave. Habla MCP para clientes de IA y HTTP simple para todo lo demás.
         </p>
-        <div class="figures">
-          <span><b>7 de 10</b> fuentes académicas completas</span>
-          <span><b>0,45 s</b> de mediana</span>
-          <span><b>3 ago 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 de 10</b> fuentes académicas completas</span><span><b>0,45 s</b> de mediana</span><span><b>3 ago 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Recetas: una lista de lectura convertida en bibliografía</a></h3>
@@ -1445,11 +1280,7 @@
           cuatro negativas son bloqueos contra una dirección de centro de datos. Desde una
           red doméstica la tasa debería ser mayor, y eso no está medido.
         </p>
-        <div class="figures">
-          <span><b>4</b> puntos débiles nombrados</span>
-          <span><b>9</b> conjuntos de datos, CC BY 4.0</span>
-          <span>tareas abiertas en <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> puntos débiles nombrados</span><span><b>9</b> conjuntos de datos, CC BY 4.0</span><span>tareas abiertas en <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">Para agentes de IA: reglas, construcción, límites</a></h3>
@@ -1554,19 +1385,19 @@
         <p class="date">1 décembre 2026</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Enregistrer une liste de résultats page par page avec un raccourci</a></h3>
         <p>Alt+Maj+J enregistre une page et ouvre la suivante ; Alt+Maj+M enregistre une série de jusqu’à 20 pages à la suite. Étapes, conditions d’arrêt, différences entre Firefox et Chrome et ce qui a été testé. Disponible à partir de 2.73.0, dans le store Firefox depuis le 1er décembre 2026.</p>
-        <div class="figures"><span><b>2</b> raccourcis : page suivante, série</span><span><b>5 · 20</b> pages par série : défaut · maximum</span><span><b>3 sur 3</b> pages enregistrées dans le test de série (Firefox, pages de test locales)</span><span><b>2.73.0</b> dans le store Firefox depuis le 1er décembre 2026</span></div>
+        <div class="figures"><span><b>2</b> raccourcis : page suivante, série</span><span><b>5 · 20</b> pages par série : défaut · maximum</span><span class="kz-gut"><b>3 sur 3</b> pages enregistrées dans le test de série (Firefox, pages de test locales)</span><span><b>2.73.0</b> dans le store Firefox depuis le 1er décembre 2026</span></div>
       </div>
       <div class="item">
         <p class="date">1 décembre 2026</p>
         <h3><a href="notes/from-2-16-to-2-73/">De 2.16 à 2.73 : ce qui a changé, version par version</a></h3>
         <p>Quatre mois d’une extension de navigateur dans un tableau : de l’assemblage de captures d’écran à une ancre temporelle, des fichiers de citation, une capture en un seul passage, une page pour agents et des faits vérifiés — chaque étape avec le problème résolu, la valeur mesurée et les revers.</p>
-        <div class="figures"><span><b>15</b> étapes de 2.16.0 à 2.73.0</span><span><b>3</b> versions construites et jamais publiées</span><span><b>17 s</b> au lieu de 50 s, un passage</span></div>
+        <div class="figures"><span><b>15</b> étapes de 2.16.0 à 2.73.0</span><span class="kz-schlecht"><b>3</b> versions construites et jamais publiées</span><span class="kz-gut"><b>17 s</b> au lieu de 50 s, un passage</span></div>
       </div>
       <div class="item">
         <p class="date">1 décembre 2026</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Neuf erreurs trouvées par nos tests, et ce que mesure désormais la version du store</a></h3>
         <p>Full Page PDF Snap 2.66 à 2.73 : neuf erreurs trouvées en deux jours par les propres séries de tests du projet, le verrou avant publication qui en est né, et le fichier du store soumis à 13 tâches d’agent sur de vraies pages — avant 9 sur 10, avec 2.70.0 13 sur 13.</p>
-        <div class="figures"><span><b>9</b> erreurs trouvées avant ou après publication</span><span><b>13 sur 13</b> tâches d’agent, fichier du store 2.70.0</span><span><b>9 sur 10</b> les deux exécutions précédentes</span><span><b>2,3 s</b> appel suivant avec Firefox gardé ouvert</span></div>
+        <div class="figures"><span><b>9</b> erreurs trouvées avant ou après publication</span><span class="kz-gut"><b>13 sur 13</b> tâches d’agent, fichier du store 2.70.0</span><span><b>9 sur 10</b> les deux exécutions précédentes</span><span><b>2,3 s</b> appel suivant avec Firefox gardé ouvert</span></div>
       </div>
       <div class="item">
         <p class="date">15 août 2026</p>
@@ -1577,11 +1408,7 @@
           boutique —, puis le flux capturer–citer–archiver et les quatre réglages qui
           comptent pour les travaux. En neuf langues.
         </p>
-        <div class="figures">
-          <span><b>2</b> navigateurs, 4 voies d'installation</span>
-          <span><b>18</b> champs XMP dans le PDF</span>
-          <span><b>2</b> chemins pour l'enregistrement RIS</span>
-        </div>
+        <div class="figures"><span><b>2</b> navigateurs, 4 voies d'installation</span><span><b>18</b> champs XMP dans le PDF</span><span><b>2</b> chemins pour l'enregistrement RIS</span></div>
       </div>
       <div class="item">
         <p class="date">10 août 2026</p>
@@ -1592,11 +1419,7 @@
           qu'aucun outil ne fouille. Ce qu'une capture fait contre chacune — y compris les
           six sources sur vingt qu'elle vous rend. En neuf langues.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> de couverture, à égalité avec Citoid</span>
-          <span><b>100 %</b> exact contre ses 79 %</span>
-          <span><b>6 sur 20</b> rendues</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> de couverture, à égalité avec Citoid</span><span class="kz-gut"><b>100 %</b> exact contre ses 79 %</span><span class="kz-schlecht"><b>6 sur 20</b> rendues</span></div>
       </div>
       <div class="item">
         <p class="date">3 août 2026</p>
@@ -1607,11 +1430,7 @@
           à la place, le drapeau de ligne de commande qui ne charge rien et ne dit rien, et
           où le travail se partage entre les deux.
         </p>
-        <div class="figures">
-          <span><b>3</b> choses qu'un agent peut faire</span>
-          <span><b>1</b> drapeau qui échoue en silence</span>
-          <span><b>0</b> façon d'installer pour autrui</span>
-        </div>
+        <div class="figures"><span><b>3</b> choses qu'un agent peut faire</span><span class="kz-schlecht"><b>1</b> drapeau qui échoue en silence</span><span class="kz-schlecht"><b>0</b> façon d'installer pour autrui</span></div>
       </div>
       <div class="item">
         <p class="date">3 août 2026</p>
@@ -1622,11 +1441,7 @@
           elle-même. Chacune demande un travail différent, et une seule se résout en ouvrant
           la page dans un navigateur.
         </p>
-        <div class="figures">
-          <span><b>3</b> causes</span>
-          <span><b>1</b> résolue par un navigateur</span>
-          <span><b>2</b> requêtes pour les distinguer</span>
-        </div>
+        <div class="figures"><span><b>3</b> causes</span><span><b>1</b> résolue par un navigateur</span><span><b>2</b> requêtes pour les distinguer</span></div>
       </div>
       <div class="item">
         <p class="date">2 août 2026</p>
@@ -1637,11 +1452,7 @@
           cela sert vraiment, et où un simple fichier texte sur le même domaine fait déjà
           le travail.
         </p>
-        <div class="figures">
-          <span><b>4</b> outils</span>
-          <span><b>1 300</b> jetons au total</span>
-          <span><b>1 988</b> dans llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> outils</span><span><b>1 300</b> jetons au total</span><span><b>1 988</b> dans llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1 août 2026</p>
@@ -1652,10 +1463,7 @@
           plus. Triées selon ce qui les a réellement repérées : deux ont été trouvées par
           chance, une par rien du tout.
         </p>
-        <div class="figures">
-          <span><b>3 sur 6</b> repérées en vérifiant une source externe</span>
-          <span><b>1</b> encore non testée en production</span>
-        </div>
+        <div class="figures"><span><b>3 sur 6</b> repérées en vérifiant une source externe</span><span class="kz-schlecht"><b>1</b> encore non testée en production</span></div>
       </div>
     </div>
   </div>
@@ -1671,7 +1479,7 @@
         <p class="date">1 décembre 2026</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Quels raccourcis Alt+Maj Chromium attribue à une extension</a></h3>
         <p>De Alt+Maj+A à Alt+Maj+Z, proposés par 26 extensions de test dans une construction de Chromium : 17 attribués, 9 non (A B C N P T W X Z), identique sur trois passages. Méthode, données brutes, comment la refaire et ce qu’elle ne montre pas.</p>
-        <div class="figures"><span><b>17 sur 26</b> lettres attribuées</span><span><b>9</b> non attribuées : A B C N P T W X Z</span><span><b>3 sur 3</b> passages au résultat identique</span><span><b>1</b> construction de navigateur mesurée</span></div>
+        <div class="figures"><span><b>17 sur 26</b> lettres attribuées</span><span><b>9</b> non attribuées : A B C N P T W X Z</span><span class="kz-gut"><b>3 sur 3</b> passages au résultat identique</span><span><b>1</b> construction de navigateur mesurée</span></div>
       </div>
       <div class="item">
         <p class="date">3 août 2026</p>
@@ -1697,11 +1505,7 @@
           de commerce et les journaux n'en fournissent aucune, et ce n'est pas parce qu'ils
           se défendent.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> notices complètes</span>
-          <span><b>1</b> défense anti-robots</span>
-          <span><b>5</b> pages sans rien à déclarer</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> notices complètes</span><span class="kz-schlecht"><b>1</b> défense anti-robots</span><span class="kz-schlecht"><b>5</b> pages sans rien à déclarer</span></div>
       </div>
       <div class="item">
         <p class="date">3 août 2026</p>
@@ -1711,11 +1515,7 @@
           avec RIS pour les deux tiers, et le reste nommé assez précisément pour aller le
           chercher à la main au lieu de l'inventer.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> faites par l'agent</span>
-          <span><b>1,09 s</b> par source</span>
-          <span><b>4</b> nommées, pas devinées</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> faites par l'agent</span><span><b>1,09 s</b> par source</span><span><b>4</b> nommées, pas devinées</span></div>
       </div>
       <div class="item">
         <p class="date">2 août 2026</p>
@@ -1725,11 +1525,7 @@
           œuvres tirées au hasard : couverture égale, et pas un refus rapporté comme un
           succès.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> champs complets</span>
-          <span><b>0</b> faux rapport de blocage</span>
-          <span><b>0,35 s</b> de médiane</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> champs complets</span><span class="kz-gut"><b>0</b> faux rapport de blocage</span><span><b>0,35 s</b> de médiane</span></div>
       </div>
       <div class="item">
         <p class="date">1 août 2026</p>
@@ -1739,11 +1535,7 @@
           donc le coup ? Le même article par les deux voies — et la réponse est plus étroite,
           et plus utile, qu'aucun des deux camps ne l'admet d'ordinaire.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> pages</span>
-          <span><b>9</b> sauts coupent une phrase</span>
-          <span>la capture mène sur le texte : <b>91,5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> pages</span><span><b>9</b> sauts coupent une phrase</span><span>la capture mène sur le texte : <b>91,5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1 août 2026</p>
@@ -1752,11 +1544,7 @@
           Un PDF de capture pleine page passé dans Tesseract et comparé à l'article source.
           Avec le seuil de résolution où la reconnaissance s'effondre.
         </p>
-        <div class="figures">
-          <span><b>92,6 %</b> du vocabulaire récupéré</span>
-          <span><b>8/8</b> valeurs critiques</span>
-          <span><b>72 dpi</b> point d'effondrement</span>
-        </div>
+        <div class="figures"><span><b>92,6 %</b> du vocabulaire récupéré</span><span class="kz-gut"><b>8/8</b> valeurs critiques</span><span class="kz-schlecht"><b>72 dpi</b> point d'effondrement</span></div>
       </div>
       <div class="item">
         <p class="date">1 août 2026</p>
@@ -1766,10 +1554,7 @@
           vérifier en 30 secondes — et la conséquence que personne ne mentionne : les
           convertisseurs côté serveur n'atteignent pas les pages derrière un identifiant.
         </p>
-        <div class="figures">
-          <span><b>8</b> extensions examinées</span>
-          <span>données brutes publiées</span>
-        </div>
+        <div class="figures"><span><b>8</b> extensions examinées</span><span>données brutes publiées</span></div>
       </div>
       <div class="item">
         <p class="date">1 août 2026</p>
@@ -1779,10 +1564,7 @@
           pourquoi la question utile n'est pas qui vous croyez, mais ce qu'une extension
           compromise pourrait atteindre.
         </p>
-        <div class="figures">
-          <span>tableau des permissions au pire</span>
-          <span>liste de contrôle d'évaluation</span>
-        </div>
+        <div class="figures"><span>tableau des permissions au pire</span><span>liste de contrôle d'évaluation</span></div>
       </div>
     </div>
   </div>
@@ -1855,11 +1637,7 @@
           mur payant, une erreur ou un contrôle anti-robots plutôt qu'une œuvre. Ni compte ni
           clé. Parle MCP pour les clients IA et HTTP simple pour tout le reste.
         </p>
-        <div class="figures">
-          <span><b>7 sur 10</b> sources savantes complètes</span>
-          <span><b>0,45 s</b> de médiane</span>
-          <span><b>3 août 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 sur 10</b> sources savantes complètes</span><span><b>0,45 s</b> de médiane</span><span><b>3 août 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Recettes : une liste de lecture transformée en bibliographie</a></h3>
@@ -1892,11 +1670,7 @@
           des blocages contre une adresse de centre de données. Depuis un réseau domestique,
           le taux devrait être plus élevé, et cela n'est pas mesuré.
         </p>
-        <div class="figures">
-          <span><b>4</b> points faibles nommés</span>
-          <span><b>9</b> jeux de données, CC BY 4.0</span>
-          <span>tâches ouvertes sur <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> points faibles nommés</span><span><b>9</b> jeux de données, CC BY 4.0</span><span>tâches ouvertes sur <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">Pour les agents IA : règles, construction, limites</a></h3>
@@ -2001,19 +1775,19 @@
         <p class="date">1 dicembre 2026</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Salvare un elenco di risultati pagina per pagina con una scorciatoia</a></h3>
         <p>Alt+Maiusc+J salva una pagina e apre la successiva; Alt+Maiusc+M salva una serie di fino a 20 pagine di seguito. Passaggi, condizioni di arresto, differenze tra Firefox e Chrome e cosa è stato provato. Disponibile dalla 2.73.0, nello store di Firefox dal 1° dicembre 2026.</p>
-        <div class="figures"><span><b>2</b> scorciatoie: pagina successiva, serie</span><span><b>5 · 20</b> pagine per serie: predefinito · massimo</span><span><b>3 su 3</b> pagine salvate nella prova di serie (Firefox, pagine di prova locali)</span><span><b>2.73.0</b> nello store di Firefox dal 1° dicembre 2026</span></div>
+        <div class="figures"><span><b>2</b> scorciatoie: pagina successiva, serie</span><span><b>5 · 20</b> pagine per serie: predefinito · massimo</span><span class="kz-gut"><b>3 su 3</b> pagine salvate nella prova di serie (Firefox, pagine di prova locali)</span><span><b>2.73.0</b> nello store di Firefox dal 1° dicembre 2026</span></div>
       </div>
       <div class="item">
         <p class="date">1 dicembre 2026</p>
         <h3><a href="notes/from-2-16-to-2-73/">Da 2.16 a 2.73: cosa è cambiato, versione per versione</a></h3>
         <p>Quattro mesi di un’estensione del browser in una tabella: dall’unire schermate a un’àncora temporale, file di citazione, cattura in un solo passaggio, una pagina per agenti e fatti verificati — ogni passo con il problema risolto, il valore misurato e le battute d’arresto.</p>
-        <div class="figures"><span><b>15</b> passi da 2.16.0 a 2.73.0</span><span><b>3</b> versioni compilate e mai caricate</span><span><b>17 s</b> invece di 50 s, un passaggio</span></div>
+        <div class="figures"><span><b>15</b> passi da 2.16.0 a 2.73.0</span><span class="kz-schlecht"><b>3</b> versioni compilate e mai caricate</span><span class="kz-gut"><b>17 s</b> invece di 50 s, un passaggio</span></div>
       </div>
       <div class="item">
         <p class="date">1 dicembre 2026</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Nove errori trovati dai nostri test e cosa misura ora la versione dello store</a></h3>
         <p>Full Page PDF Snap da 2.66 a 2.73: nove errori trovati in due giorni dalle batterie di test del progetto, il blocco prima della pubblicazione che ne è nato e il file dello store messo alla prova su 13 compiti da agente su pagine reali — prima 9 su 10, con 2.70.0 13 su 13.</p>
-        <div class="figures"><span><b>9</b> errori trovati prima o dopo il rilascio</span><span><b>13 su 13</b> compiti da agente, file dello store 2.70.0</span><span><b>9 su 10</b> le due esecuzioni precedenti</span><span><b>2,3 s</b> chiamata successiva con Firefox tenuto aperto</span></div>
+        <div class="figures"><span><b>9</b> errori trovati prima o dopo il rilascio</span><span class="kz-gut"><b>13 su 13</b> compiti da agente, file dello store 2.70.0</span><span><b>9 su 10</b> le due esecuzioni precedenti</span><span><b>2,3 s</b> chiamata successiva con Firefox tenuto aperto</span></div>
       </div>
       <div class="item">
         <p class="date">15 agosto 2026</p>
@@ -2024,11 +1798,7 @@
           store —, poi il flusso catturare–citare–archiviare e le quattro impostazioni che
           contano per gli elaborati. In nove lingue.
         </p>
-        <div class="figures">
-          <span><b>2</b> browser, 4 vie di installazione</span>
-          <span><b>18</b> campi XMP nel PDF</span>
-          <span><b>2</b> percorsi per il record RIS</span>
-        </div>
+        <div class="figures"><span><b>2</b> browser, 4 vie di installazione</span><span><b>18</b> campi XMP nel PDF</span><span><b>2</b> percorsi per il record RIS</span></div>
       </div>
       <div class="item">
         <p class="date">10 agosto 2026</p>
@@ -2039,11 +1809,7 @@
           cerca. Cosa fa una cattura contro ciascuna — comprese le sei fonti su venti che
           ti restituisce. In nove lingue.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> di copertura, alla pari con Citoid</span>
-          <span><b>100 %</b> corretto contro il suo 79 %</span>
-          <span><b>6 su 20</b> restituite</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> di copertura, alla pari con Citoid</span><span class="kz-gut"><b>100 %</b> corretto contro il suo 79 %</span><span class="kz-schlecht"><b>6 su 20</b> restituite</span></div>
       </div>
       <div class="item">
         <p class="date">3 agosto 2026</p>
@@ -2054,11 +1820,7 @@
           riga di comando che non carica nulla e non dice nulla, e dove si divide il lavoro
           tra i due.
         </p>
-        <div class="figures">
-          <span><b>3</b> cose che un agente può fare</span>
-          <span><b>1</b> flag che fallisce in silenzio</span>
-          <span><b>0</b> modi di installare per altri</span>
-        </div>
+        <div class="figures"><span><b>3</b> cose che un agente può fare</span><span class="kz-schlecht"><b>1</b> flag che fallisce in silenzio</span><span class="kz-schlecht"><b>0</b> modi di installare per altri</span></div>
       </div>
       <div class="item">
         <p class="date">3 agosto 2026</p>
@@ -2069,11 +1831,7 @@
           di sé. Ognuna richiede un lavoro diverso, e solo una si risolve aprendo la pagina
           in un browser.
         </p>
-        <div class="figures">
-          <span><b>3</b> cause</span>
-          <span><b>1</b> risolta da un browser</span>
-          <span><b>2</b> richieste per distinguerle</span>
-        </div>
+        <div class="figures"><span><b>3</b> cause</span><span><b>1</b> risolta da un browser</span><span><b>2</b> richieste per distinguerle</span></div>
       </div>
       <div class="item">
         <p class="date">2 agosto 2026</p>
@@ -2084,11 +1842,7 @@
           serve davvero, e dove un semplice file di testo sullo stesso dominio fa già il
           lavoro.
         </p>
-        <div class="figures">
-          <span><b>4</b> strumenti</span>
-          <span><b>1.300</b> token in totale</span>
-          <span><b>1.988</b> in llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> strumenti</span><span><b>1.300</b> token in totale</span><span><b>1.988</b> in llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1 agosto 2026</p>
@@ -2099,10 +1853,7 @@
           e altre tre. Ordinate per ciò che le ha davvero intercettate: due sono state trovate
           per fortuna, una da nulla.
         </p>
-        <div class="figures">
-          <span><b>3 su 6</b> intercettate controllando una fonte esterna</span>
-          <span><b>1</b> ancora non testata in produzione</span>
-        </div>
+        <div class="figures"><span><b>3 su 6</b> intercettate controllando una fonte esterna</span><span class="kz-schlecht"><b>1</b> ancora non testata in produzione</span></div>
       </div>
     </div>
   </div>
@@ -2118,7 +1869,7 @@
         <p class="date">1 dicembre 2026</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Quali scorciatoie Alt+Maiusc Chromium assegna a un’estensione</a></h3>
         <p>Da Alt+Maiusc+A ad Alt+Maiusc+Z, proposte da 26 estensioni di prova in una build di Chromium: 17 assegnate, 9 no (A B C N P T W X Z), identico in tre esecuzioni. Metodo, dati grezzi, come ripeterla e cosa non dimostra.</p>
-        <div class="figures"><span><b>17 su 26</b> lettere assegnate</span><span><b>9</b> non assegnate: A B C N P T W X Z</span><span><b>3 su 3</b> esecuzioni con risultato identico</span><span><b>1</b> build di browser misurata</span></div>
+        <div class="figures"><span><b>17 su 26</b> lettere assegnate</span><span><b>9</b> non assegnate: A B C N P T W X Z</span><span class="kz-gut"><b>3 su 3</b> esecuzioni con risultato identico</span><span><b>1</b> build di browser misurata</span></div>
       </div>
       <div class="item">
         <p class="date">3 agosto 2026</p>
@@ -2142,11 +1893,7 @@
           record in entrambi i casi; i portali di statistica, le camere di commercio e i
           quotidiani non ne danno nessuno, e non perché si difendano.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> record completi</span>
-          <span><b>1</b> difesa anti-bot</span>
-          <span><b>5</b> pagine senza nulla da dichiarare</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> record completi</span><span class="kz-schlecht"><b>1</b> difesa anti-bot</span><span class="kz-schlecht"><b>5</b> pagine senza nulla da dichiarare</span></div>
       </div>
       <div class="item">
         <p class="date">3 agosto 2026</p>
@@ -2156,11 +1903,7 @@
           RIS per due terzi, e il resto nominato con precisione sufficiente per recuperarlo
           a mano invece di inventarlo.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> fatte dall'agente</span>
-          <span><b>1,09 s</b> per fonte</span>
-          <span><b>4</b> nominate, non indovinate</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> fatte dall'agente</span><span><b>1,09 s</b> per fonte</span><span><b>4</b> nominate, non indovinate</span></div>
       </div>
       <div class="item">
         <p class="date">2 agosto 2026</p>
@@ -2169,11 +1912,7 @@
           Il servizio Wikimedia costruito sui traduttori di Zotero è il riferimento. Su 18 opere
           estratte a caso: copertura uguale, e nemmeno un rifiuto riportato come successo.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> campi completi</span>
-          <span><b>0</b> falsi rapporti di blocco</span>
-          <span><b>0,35 s</b> di mediana</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> campi completi</span><span class="kz-gut"><b>0</b> falsi rapporti di blocco</span><span><b>0,35 s</b> di mediana</span></div>
       </div>
       <div class="item">
         <p class="date">1 agosto 2026</p>
@@ -2183,11 +1922,7 @@
           articolo per entrambe le vie — e la risposta è più stretta, e più utile, di quanto
           entrambe le parti ammettano di solito.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> pagine</span>
-          <span><b>9</b> interruzioni tagliano una frase</span>
-          <span>la cattura è in testa sul testo: <b>91,5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> pagine</span><span><b>9</b> interruzioni tagliano una frase</span><span>la cattura è in testa sul testo: <b>91,5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1 agosto 2026</p>
@@ -2196,11 +1931,7 @@
           Un PDF di cattura a pagina intera passato in Tesseract e confrontato con l'articolo
           sorgente. Include la soglia di risoluzione in cui il riconoscimento crolla.
         </p>
-        <div class="figures">
-          <span><b>92,6 %</b> del vocabolario recuperato</span>
-          <span><b>8/8</b> valori critici</span>
-          <span><b>72 dpi</b> punto di collasso</span>
-        </div>
+        <div class="figures"><span><b>92,6 %</b> del vocabolario recuperato</span><span class="kz-gut"><b>8/8</b> valori critici</span><span class="kz-schlecht"><b>72 dpi</b> punto di collasso</span></div>
       </div>
       <div class="item">
         <p class="date">1 agosto 2026</p>
@@ -2210,10 +1941,7 @@
           30 secondi — e la conseguenza che nessuno menziona: i convertitori lato server non
           raggiungono le pagine dietro un login.
         </p>
-        <div class="figures">
-          <span><b>8</b> estensioni esaminate</span>
-          <span>dati grezzi pubblicati</span>
-        </div>
+        <div class="figures"><span><b>8</b> estensioni esaminate</span><span>dati grezzi pubblicati</span></div>
       </div>
       <div class="item">
         <p class="date">1 agosto 2026</p>
@@ -2223,10 +1951,7 @@
           domanda utile non è di chi ti fidi, ma cosa potrebbe raggiungere un'estensione
           compromessa.
         </p>
-        <div class="figures">
-          <span>tabella dei permessi nel caso peggiore</span>
-          <span>checklist di valutazione</span>
-        </div>
+        <div class="figures"><span>tabella dei permessi nel caso peggiore</span><span>checklist di valutazione</span></div>
       </div>
     </div>
   </div>
@@ -2297,11 +2022,7 @@
           errore o un controllo anti-bot invece di un'opera. Nessun account e nessuna chiave.
           Parla MCP per i client IA e semplice HTTP per tutto il resto.
         </p>
-        <div class="figures">
-          <span><b>7 su 10</b> fonti accademiche complete</span>
-          <span><b>0,45 s</b> di mediana</span>
-          <span><b>3 ago 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 su 10</b> fonti accademiche complete</span><span><b>0,45 s</b> di mediana</span><span><b>3 ago 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Ricette: una lista di lettura trasformata in bibliografia</a></h3>
@@ -2334,11 +2055,7 @@
           rifiuti sono blocchi contro un indirizzo di data center. Da una rete domestica il
           tasso dovrebbe essere più alto, e questo non è misurato.
         </p>
-        <div class="figures">
-          <span><b>4</b> punti deboli nominati</span>
-          <span><b>9</b> set di dati, CC BY 4.0</span>
-          <span>compiti aperti su <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> punti deboli nominati</span><span><b>9</b> set di dati, CC BY 4.0</span><span>compiti aperti su <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">Per agenti IA: regole, costruzione, limiti</a></h3>
@@ -2441,19 +2158,19 @@
         <p class="date">2026年12月1日</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">検索結果一覧をショートカットで1ページずつ保存する</a></h3>
         <p>Alt+Shift+J はページを保存して次のページを開き、Alt+Shift+M は最大20ページを続けて保存します。手順、停止条件、Firefox と Chrome の違い、何をテストしたか。2.73.0 から利用でき、2026年12月1日から Firefox ストアにあります。</p>
-        <div class="figures"><span><b>2</b> ショートカット:次のページ、シリーズ</span><span><b>5 · 20</b> シリーズのページ数:既定 · 最大</span><span><b>3 / 3</b> シリーズテストで保存されたページ(Firefox、ローカルテストページ)</span><span><b>2.73.0</b> 2026年12月1日から Firefox ストアに</span></div>
+        <div class="figures"><span><b>2</b> ショートカット:次のページ、シリーズ</span><span><b>5 · 20</b> シリーズのページ数:既定 · 最大</span><span class="kz-gut"><b>3 / 3</b> シリーズテストで保存されたページ(Firefox、ローカルテストページ)</span><span><b>2.73.0</b> 2026年12月1日から Firefox ストアに</span></div>
       </div>
       <div class="item">
         <p class="date">2026年12月1日</p>
         <h3><a href="notes/from-2-16-to-2-73/">2.16 から 2.73 へ：版ごとの変化</a></h3>
         <p>ブラウザ拡張機能の4か月を1つの表に：スクリーンショットのつなぎ合わせから、時刻アンカー、引用ファイル、1回での取得、エージェント用ページ、検証済みの事実まで — 各段階で解決した問題、測定値、後退も含めて。</p>
-        <div class="figures"><span><b>15</b> 2.16.0 から 2.73.0 までの段階</span><span><b>3</b> ビルドしたが未アップロードの版</span><span><b>17 秒</b> 50 秒ではなく、1回の走査</span></div>
+        <div class="figures"><span><b>15</b> 2.16.0 から 2.73.0 までの段階</span><span class="kz-schlecht"><b>3</b> ビルドしたが未アップロードの版</span><span class="kz-gut"><b>17 秒</b> 50 秒ではなく、1回の走査</span></div>
       </div>
       <div class="item">
         <p class="date">2026年12月1日</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">テストが見つけた9つの誤りと、ストア版がいま測るもの</a></h3>
         <p>Full Page PDF Snap 2.66〜2.73：プロジェクト自身のテスト群が2日間で見つけた9つの誤り、そこから生まれた公開前の関門、そして実在のページでの13のエージェント課題にかけたストア配布ファイル — 以前は10件中9件、2.70.0では13件中13件。</p>
-        <div class="figures"><span><b>9</b> 公開前後に見つかった誤り</span><span><b>13件中13件</b> エージェント課題、ストア版 2.70.0</span><span><b>10件中9件</b> それ以前の2回</span><span><b>2.3 秒</b> Firefoxを開いたままの2回目の呼び出し</span></div>
+        <div class="figures"><span><b>9</b> 公開前後に見つかった誤り</span><span class="kz-gut"><b>13件中13件</b> エージェント課題、ストア版 2.70.0</span><span><b>10件中9件</b> それ以前の2回</span><span><b>2.3 秒</b> Firefoxを開いたままの2回目の呼び出し</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月15日</p>
@@ -2464,11 +2181,7 @@
           キャプチャ→引用→アーカイブのワークフローと、論文で重要な4つの設定。
           9か国語で提供。
         </p>
-        <div class="figures">
-          <span><b>2</b> ブラウザ、4つのインストール経路</span>
-          <span><b>18</b> の XMP フィールドを PDF に</span>
-          <span>RIS レコードの経路は <b>2</b> つ</span>
-        </div>
+        <div class="figures"><span><b>2</b> ブラウザ、4つのインストール経路</span><span><b>18</b> の XMP フィールドを PDF に</span><span>RIS レコードの経路は <b>2</b> つ</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月10日</p>
@@ -2478,11 +2191,7 @@
           必要がある、保存したファイルが検索できない画像である。キャプチャがそれぞれに
           何をするか — 20件中6件をあなたに返す部分も含めて。9か国語で提供。
         </p>
-        <div class="figures">
-          <span>カバレッジ <b>61%</b>、Citoid と同等</span>
-          <span>正確性 <b>100%</b>、相手の79%に対して</span>
-          <span><b>20件中6件</b> は返却</span>
-        </div>
+        <div class="figures"><span>カバレッジ <b>61%</b>、Citoid と同等</span><span class="kz-gut">正確性 <b>100%</b>、相手の79%に対して</span><span class="kz-schlecht"><b>20件中6件</b> は返却</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -2492,11 +2201,7 @@
           API を公開していません。エージェントが代わりにできること、何も読み込まず何も
           言わないコマンドラインフラグ、そして両者の仕事の分かれ目。
         </p>
-        <div class="figures">
-          <span>エージェントにできること <b>3</b> つ</span>
-          <span>静かに失敗するフラグ <b>1</b> つ</span>
-          <span>他人のためにインストールする方法は <b>0</b></span>
-        </div>
+        <div class="figures"><span>エージェントにできること <b>3</b> つ</span><span class="kz-schlecht">静かに失敗するフラグ <b>1</b> つ</span><span class="kz-schlecht">他人のためにインストールする方法は <b>0</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -2506,11 +2211,7 @@
           への拒否、あるいは自分について何も宣言しないページ。それぞれ必要な作業が異なり、
           ブラウザでページを開くことで解決するのは1つだけです。
         </p>
-        <div class="figures">
-          <span>原因は <b>3</b> つ</span>
-          <span>ブラウザで解決するのは <b>1</b> つ</span>
-          <span>見分けるのに必要なリクエストは <b>2</b> つ</span>
-        </div>
+        <div class="figures"><span>原因は <b>3</b> つ</span><span>ブラウザで解決するのは <b>1</b> つ</span><span>見分けるのに必要なリクエストは <b>2</b> つ</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月2日</p>
@@ -2521,11 +2222,7 @@
           役に立つのか、そして同じドメインの素のテキストファイルですでに用が足りるのは
           どこか。
         </p>
-        <div class="figures">
-          <span>ツール <b>4</b> つ</span>
-          <span>合計 <b>1,300</b> トークン</span>
-          <span>llms.txt では <b>1,988</b></span>
-        </div>
+        <div class="figures"><span>ツール <b>4</b> つ</span><span>合計 <b>1,300</b> トークン</span><span>llms.txt では <b>1,988</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -2535,10 +2232,7 @@
           リポジトリまであと1コミットだった22のローカルパス — あと3つ。実際に何が見つけたかで
           並べています — 2つは幸運で、1つは何によっても見つかりませんでした。
         </p>
-        <div class="figures">
-          <span><b>6件中3件</b> は外部ソースの確認で発見</span>
-          <span><b>1</b> つは本番でいまだ未テスト</span>
-        </div>
+        <div class="figures"><span><b>6件中3件</b> は外部ソースの確認で発見</span><span class="kz-schlecht"><b>1</b> つは本番でいまだ未テスト</span></div>
       </div>
     </div>
   </div>
@@ -2554,7 +2248,7 @@
         <p class="date">2026年12月1日</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Chromium が拡張機能に割り当てる Alt+Shift ショートカット</a></h3>
         <p>26個のテスト用拡張機能が1つの Chromium ビルドで Alt+Shift+A〜Alt+Shift+Z を提案:17が割り当てられ、9は割り当てられず(A B C N P T W X Z)、3回の実行で同一。方法、生データ、再現の仕方、この測定が示さないこと。</p>
-        <div class="figures"><span><b>26中17</b> 割り当てられた文字</span><span><b>9</b> 割り当てられず:A B C N P T W X Z</span><span><b>3 / 3</b> 結果が同一だった実行</span><span><b>1</b> 測定したブラウザービルド</span></div>
+        <div class="figures"><span><b>26中17</b> 割り当てられた文字</span><span><b>9</b> 割り当てられず:A B C N P T W X Z</span><span class="kz-gut"><b>3 / 3</b> 結果が同一だった実行</span><span><b>1</b> 測定したブラウザービルド</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -2577,11 +2271,7 @@
           学術出版社はどちらにしてもレコードを返します。統計ポータル、商工会議所、新聞は
           返しません — 防御しているからではありません。
         </p>
-        <div class="figures">
-          <span>完全なレコード <b>10/20</b></span>
-          <span>ボット防御 <b>1</b></span>
-          <span>宣言するものがないページ <b>5</b></span>
-        </div>
+        <div class="figures"><span class="kz-schlecht">完全なレコード <b>10/20</b></span><span class="kz-schlecht">ボット防御 <b>1</b></span><span class="kz-schlecht">宣言するものがないページ <b>5</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -2591,11 +2281,7 @@
           レコード、残りは手で取得できるだけ正確に — 捏造するのではなく — 名前を挙げて
           返されます。
         </p>
-        <div class="figures">
-          <span>エージェントが処理 <b>8/12</b></span>
-          <span>1ソースあたり <b>1.09秒</b></span>
-          <span>推測でなく指名 <b>4</b></span>
-        </div>
+        <div class="figures"><span class="kz-schlecht">エージェントが処理 <b>8/12</b></span><span>1ソースあたり <b>1.09秒</b></span><span>推測でなく指名 <b>4</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月2日</p>
@@ -2604,11 +2290,7 @@
           Zotero トランスレーター上に構築された Wikimedia のサービスが物差しです。ランダムに
           抽出した18の著作で: カバレッジは同等、拒否を成功と報告したことは一度もありません。
         </p>
-        <div class="figures">
-          <span>フィールド完全 <b>13/13</b></span>
-          <span>誤ったブロック報告 <b>0</b></span>
-          <span>中央値 <b>0.35秒</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut">フィールド完全 <b>13/13</b></span><span class="kz-gut">誤ったブロック報告 <b>0</b></span><span>中央値 <b>0.35秒</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -2618,11 +2300,7 @@
           どんなときか? 同じ記事を両方の経路で — 答えは、どちらの側も普段認めるより、
           狭く、そして有用です。
         </p>
-        <div class="figures">
-          <span>ページ数 <b>1 : 26</b></span>
-          <span>文を断ち切る改ページ <b>9</b></span>
-          <span>テキストではキャプチャが優位: <b>91.5%</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut">ページ数 <b>1 : 26</b></span><span>文を断ち切る改ページ <b>9</b></span><span>テキストではキャプチャが優位: <b>91.5%</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -2631,11 +2309,7 @@
           全ページスクリーンショット PDF を Tesseract にかけ、出典記事と比較しました。
           認識が崩壊する解像度の閾値も含まれています。
         </p>
-        <div class="figures">
-          <span>語彙の <b>92.6%</b> を回復</span>
-          <span>重要な値 <b>8/8</b></span>
-          <span>崩壊点 <b>72 dpi</b></span>
-        </div>
+        <div class="figures"><span>語彙の <b>92.6%</b> を回復</span><span class="kz-gut">重要な値 <b>8/8</b></span><span class="kz-schlecht">崩壊点 <b>72 dpi</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -2644,10 +2318,7 @@
           現在の PDF 拡張機能がマニフェストで宣言していること、30秒で検証する方法 — そして
           誰も言わない帰結: サーバーサイドのコンバーターはログインの後ろのページに届きません。
         </p>
-        <div class="figures">
-          <span>調査した拡張機能 <b>8</b> 件</span>
-          <span>生データ公開済み</span>
-        </div>
+        <div class="figures"><span>調査した拡張機能 <b>8</b> 件</span><span>生データ公開済み</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -2656,10 +2327,7 @@
           Mozilla が開発者アカウントのフィッシングを警告してから1年: 有用な問いは「誰を
           信頼するか」ではなく、「侵害された拡張機能が何に届きうるか」です。
         </p>
-        <div class="figures">
-          <span>最悪ケースの権限表</span>
-          <span>評価チェックリスト</span>
-        </div>
+        <div class="figures"><span>最悪ケースの権限表</span><span>評価チェックリスト</span></div>
       </div>
     </div>
   </div>
@@ -2728,11 +2396,7 @@
           エラー、ボットチェックだった場合は、名前付きの拒否を返します。アカウントもキーも
           不要。AI クライアントには MCP を、それ以外には素の HTTP を話します。
         </p>
-        <div class="figures">
-          <span>学術ソースの <b>10件中7件</b> が完全</span>
-          <span>中央値 <b>0.45秒</b></span>
-          <span><b>2026年8月3日</b></span>
-        </div>
+        <div class="figures"><span>学術ソースの <b>10件中7件</b> が完全</span><span>中央値 <b>0.45秒</b></span><span><b>2026年8月3日</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">レシピ: 読書リストを参考文献リストに</a></h3>
@@ -2763,11 +2427,7 @@
           10件のソースで、4件の拒否がデータセンターのアドレスへのブロックだった点から。
           家庭のネットワークからなら率はもっと高いはずで、それは未測定です。
         </p>
-        <div class="figures">
-          <span>挙げた弱点 <b>4</b> か所</span>
-          <span>データセット <b>9</b> 件、CC BY 4.0</span>
-          <span>未解決のタスクは <b>GitHub</b> に</span>
-        </div>
+        <div class="figures"><span>挙げた弱点 <b>4</b> か所</span><span>データセット <b>9</b> 件、CC BY 4.0</span><span>未解決のタスクは <b>GitHub</b> に</span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">AI エージェントへ: ルール、作り、限界</a></h3>
@@ -2871,19 +2531,19 @@
         <p class="date">1 de dezembro de 2026</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Salvar uma lista de resultados página por página com um atalho</a></h3>
         <p>Alt+Shift+J salva uma página e abre a próxima; Alt+Shift+M salva uma série de até 20 páginas seguidas. Passos, condições de parada, diferenças entre Firefox e Chrome e o que foi testado. Disponível a partir da 2.73.0, na loja do Firefox desde 1º de dezembro de 2026.</p>
-        <div class="figures"><span><b>2</b> atalhos: próxima página, série</span><span><b>5 · 20</b> páginas por série: padrão · máximo</span><span><b>3 de 3</b> páginas salvas no teste de série (Firefox, páginas de teste locais)</span><span><b>2.73.0</b> na loja do Firefox desde 1º de dezembro de 2026</span></div>
+        <div class="figures"><span><b>2</b> atalhos: próxima página, série</span><span><b>5 · 20</b> páginas por série: padrão · máximo</span><span class="kz-gut"><b>3 de 3</b> páginas salvas no teste de série (Firefox, páginas de teste locais)</span><span><b>2.73.0</b> na loja do Firefox desde 1º de dezembro de 2026</span></div>
       </div>
       <div class="item">
         <p class="date">1 de dezembro de 2026</p>
         <h3><a href="notes/from-2-16-to-2-73/">De 2.16 a 2.73: o que mudou, versão por versão</a></h3>
         <p>Quatro meses de uma extensão de navegador numa tabela: de juntar capturas de tela a uma âncora de tempo, arquivos de citação, captura numa única passada, uma página para agentes e fatos conferidos — cada passo com o problema que resolveu, o valor medido e os retrocessos.</p>
-        <div class="figures"><span><b>15</b> passos de 2.16.0 a 2.73.0</span><span><b>3</b> versões compiladas e nunca enviadas</span><span><b>17 s</b> em vez de 50 s, uma passada</span></div>
+        <div class="figures"><span><b>15</b> passos de 2.16.0 a 2.73.0</span><span class="kz-schlecht"><b>3</b> versões compiladas e nunca enviadas</span><span class="kz-gut"><b>17 s</b> em vez de 50 s, uma passada</span></div>
       </div>
       <div class="item">
         <p class="date">1 de dezembro de 2026</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Nove erros que nossos testes encontraram e o que a versão da loja mede agora</a></h3>
         <p>Full Page PDF Snap 2.66 a 2.73: nove erros que as próprias baterias de teste do projeto encontraram em dois dias, a trava antes de publicar que surgiu disso e o arquivo da loja em 13 tarefas de agente em páginas reais — antes 9 de 10, com 2.70.0 13 de 13.</p>
-        <div class="figures"><span><b>9</b> erros encontrados antes ou depois do lançamento</span><span><b>13 de 13</b> tarefas de agente, arquivo da loja 2.70.0</span><span><b>9 de 10</b> as duas execuções anteriores</span><span><b>2,3 s</b> chamada seguinte com o Firefox mantido aberto</span></div>
+        <div class="figures"><span><b>9</b> erros encontrados antes ou depois do lançamento</span><span class="kz-gut"><b>13 de 13</b> tarefas de agente, arquivo da loja 2.70.0</span><span><b>9 de 10</b> as duas execuções anteriores</span><span><b>2,3 s</b> chamada seguinte com o Firefox mantido aberto</span></div>
       </div>
       <div class="item">
         <p class="date">15 de agosto de 2026</p>
@@ -2894,11 +2554,7 @@
           depois o fluxo capturar–citar–arquivar e as quatro configurações que importam para
           os trabalhos. Em nove idiomas.
         </p>
-        <div class="figures">
-          <span><b>2</b> navegadores, 4 vias de instalação</span>
-          <span><b>18</b> campos XMP no PDF</span>
-          <span><b>2</b> caminhos para o registro RIS</span>
-        </div>
+        <div class="figures"><span><b>2</b> navegadores, 4 vias de instalação</span><span><b>18</b> campos XMP no PDF</span><span><b>2</b> caminhos para o registro RIS</span></div>
       </div>
       <div class="item">
         <p class="date">10 de agosto de 2026</p>
@@ -2909,11 +2565,7 @@
           nenhuma ferramenta pesquisa. O que uma captura faz contra cada uma — incluindo as
           seis fontes em vinte que ela devolve para você. Em nove idiomas.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> de cobertura, igual ao Citoid</span>
-          <span><b>100 %</b> correto contra os 79 % dele</span>
-          <span><b>6 de 20</b> devolvidas</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> de cobertura, igual ao Citoid</span><span class="kz-gut"><b>100 %</b> correto contra os 79 % dele</span><span class="kz-schlecht"><b>6 de 20</b> devolvidas</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -2923,11 +2575,7 @@
           expõe uma API para isso. O que um agente pode fazer em vez disso, a flag de linha de
           comando que não carrega nada e não diz nada, e onde o trabalho se divide entre os dois.
         </p>
-        <div class="figures">
-          <span><b>3</b> coisas que um agente pode fazer</span>
-          <span><b>1</b> flag que falha em silêncio</span>
-          <span><b>0</b> formas de instalar para outra pessoa</span>
-        </div>
+        <div class="figures"><span><b>3</b> coisas que um agente pode fazer</span><span class="kz-schlecht"><b>1</b> flag que falha em silêncio</span><span class="kz-schlecht"><b>0</b> formas de instalar para outra pessoa</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -2938,11 +2586,7 @@
           Cada uma exige um trabalho diferente, e só uma se resolve abrindo a página num
           navegador.
         </p>
-        <div class="figures">
-          <span><b>3</b> causas</span>
-          <span><b>1</b> resolvida por um navegador</span>
-          <span><b>2</b> requisições para distingui-las</span>
-        </div>
+        <div class="figures"><span><b>3</b> causas</span><span><b>1</b> resolvida por um navegador</span><span><b>2</b> requisições para distingui-las</span></div>
       </div>
       <div class="item">
         <p class="date">2 de agosto de 2026</p>
@@ -2953,11 +2597,7 @@
           realmente serve, e onde um simples arquivo de texto no mesmo domínio já faz o
           trabalho.
         </p>
-        <div class="figures">
-          <span><b>4</b> ferramentas</span>
-          <span><b>1.300</b> tokens no total</span>
-          <span><b>1.988</b> no llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> ferramentas</span><span><b>1.300</b> tokens no total</span><span><b>1.988</b> no llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -2968,10 +2608,7 @@
           Ordenadas pelo que realmente as detectou: duas foram encontradas por sorte, uma por
           nada.
         </p>
-        <div class="figures">
-          <span><b>3 de 6</b> detectadas verificando uma fonte externa</span>
-          <span><b>1</b> ainda não testada em produção</span>
-        </div>
+        <div class="figures"><span><b>3 de 6</b> detectadas verificando uma fonte externa</span><span class="kz-schlecht"><b>1</b> ainda não testada em produção</span></div>
       </div>
     </div>
   </div>
@@ -2987,7 +2624,7 @@
         <p class="date">1 de dezembro de 2026</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Quais atalhos Alt+Shift o Chromium atribui a uma extensão</a></h3>
         <p>De Alt+Shift+A a Alt+Shift+Z, sugeridos por 26 extensões de teste numa compilação do Chromium: 17 atribuídos, 9 não (A B C N P T W X Z), idêntico em três execuções. Método, dados brutos, como repetir e o que não mostra.</p>
-        <div class="figures"><span><b>17 de 26</b> letras atribuídas</span><span><b>9</b> não atribuídas: A B C N P T W X Z</span><span><b>3 de 3</b> execuções com resultado idêntico</span><span><b>1</b> compilação de navegador medida</span></div>
+        <div class="figures"><span><b>17 de 26</b> letras atribuídas</span><span><b>9</b> não atribuídas: A B C N P T W X Z</span><span class="kz-gut"><b>3 de 3</b> execuções com resultado idêntico</span><span><b>1</b> compilação de navegador medida</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -3011,11 +2648,7 @@
           portais de estatística, câmaras de comércio e jornais não entregam nenhum, e não porque
           se defendam.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> registros completos</span>
-          <span><b>1</b> defesa contra bots</span>
-          <span><b>5</b> páginas sem nada a declarar</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> registros completos</span><span class="kz-schlecht"><b>1</b> defesa contra bots</span><span class="kz-schlecht"><b>5</b> páginas sem nada a declarar</span></div>
       </div>
       <div class="item">
         <p class="date">3 de agosto de 2026</p>
@@ -3025,11 +2658,7 @@
           dois terços, e o resto nomeado com precisão suficiente para buscar à mão em vez de
           inventar.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> feitas pelo agente</span>
-          <span><b>1,09 s</b> por fonte</span>
-          <span><b>4</b> nomeadas, não adivinhadas</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> feitas pelo agente</span><span><b>1,09 s</b> por fonte</span><span><b>4</b> nomeadas, não adivinhadas</span></div>
       </div>
       <div class="item">
         <p class="date">2 de agosto de 2026</p>
@@ -3038,11 +2667,7 @@
           O serviço da Wikimedia construído sobre os tradutores do Zotero é o parâmetro. Em 18
           obras sorteadas ao acaso: cobertura igual, e nenhuma recusa relatada como sucesso.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> campos completos</span>
-          <span><b>0</b> falsos relatórios de bloqueio</span>
-          <span><b>0,35 s</b> de mediana</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> campos completos</span><span class="kz-gut"><b>0</b> falsos relatórios de bloqueio</span><span><b>0,35 s</b> de mediana</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -3052,11 +2677,7 @@
           pelas duas vias — e a resposta é mais estreita, e mais útil, do que qualquer um dos
           lados costuma admitir.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> páginas</span>
-          <span><b>9</b> quebras cortam uma frase</span>
-          <span>captura vence no texto: <b>91,5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> páginas</span><span><b>9</b> quebras cortam uma frase</span><span>captura vence no texto: <b>91,5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -3065,11 +2686,7 @@
           Um PDF de captura de página inteira passado pelo Tesseract e comparado com o artigo de
           origem. Inclui o limiar de resolução em que o reconhecimento colapsa.
         </p>
-        <div class="figures">
-          <span><b>92,6 %</b> do vocabulário recuperado</span>
-          <span><b>8/8</b> valores críticos</span>
-          <span><b>72 dpi</b> ponto de colapso</span>
-        </div>
+        <div class="figures"><span><b>92,6 %</b> do vocabulário recuperado</span><span class="kz-gut"><b>8/8</b> valores críticos</span><span class="kz-schlecht"><b>72 dpi</b> ponto de colapso</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -3079,10 +2696,7 @@
           30 segundos — e a consequência que ninguém menciona: conversores no lado do servidor
           não alcançam páginas atrás de um login.
         </p>
-        <div class="figures">
-          <span><b>8</b> extensões examinadas</span>
-          <span>dados brutos publicados</span>
-        </div>
+        <div class="figures"><span><b>8</b> extensões examinadas</span><span>dados brutos publicados</span></div>
       </div>
       <div class="item">
         <p class="date">1 de agosto de 2026</p>
@@ -3092,10 +2706,7 @@
           pergunta útil não é em quem você confia, mas o que uma extensão comprometida poderia
           alcançar.
         </p>
-        <div class="figures">
-          <span>tabela de permissões no pior caso</span>
-          <span>checklist de avaliação</span>
-        </div>
+        <div class="figures"><span>tabela de permissões no pior caso</span><span>checklist de avaliação</span></div>
       </div>
     </div>
   </div>
@@ -3166,11 +2777,7 @@
           ou uma verificação de bots em vez de uma obra. Sem conta e sem chave. Fala MCP para
           clientes de IA e HTTP simples para todo o resto.
         </p>
-        <div class="figures">
-          <span><b>7 de 10</b> fontes acadêmicas completas</span>
-          <span><b>0,45 s</b> de mediana</span>
-          <span><b>3 ago 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 de 10</b> fontes acadêmicas completas</span><span><b>0,45 s</b> de mediana</span><span><b>3 ago 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Receitas: uma lista de leitura transformada em bibliografia</a></h3>
@@ -3203,11 +2810,7 @@
           bloqueios contra um endereço de data center. De uma rede doméstica a taxa deveria
           ser maior, e isso não está medido.
         </p>
-        <div class="figures">
-          <span><b>4</b> pontos fracos nomeados</span>
-          <span><b>9</b> conjuntos de dados, CC BY 4.0</span>
-          <span>tarefas abertas no <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> pontos fracos nomeados</span><span><b>9</b> conjuntos de dados, CC BY 4.0</span><span>tarefas abertas no <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">Para agentes de IA: regras, construção, limites</a></h3>
@@ -3311,19 +2914,19 @@
         <p class="date">1 декабря 2026 г.</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">Сохранять список результатов постранично сочетанием клавиш</a></h3>
         <p>Alt+Shift+J сохраняет страницу и открывает следующую, Alt+Shift+M сохраняет серию до 20 страниц подряд. Шаги, условия остановки, различия Firefox и Chrome и что было проверено. Доступно с 2.73.0, в магазине Firefox с 1 декабря 2026.</p>
-        <div class="figures"><span><b>2</b> сочетания: следующая страница, серия</span><span><b>5 · 20</b> страниц в серии: по умолчанию · максимум</span><span><b>3 из 3</b> страниц сохранено в тесте серии (Firefox, локальные тестовые страницы)</span><span><b>2.73.0</b> в магазине Firefox с 1 декабря 2026</span></div>
+        <div class="figures"><span><b>2</b> сочетания: следующая страница, серия</span><span><b>5 · 20</b> страниц в серии: по умолчанию · максимум</span><span class="kz-gut"><b>3 из 3</b> страниц сохранено в тесте серии (Firefox, локальные тестовые страницы)</span><span><b>2.73.0</b> в магазине Firefox с 1 декабря 2026</span></div>
       </div>
       <div class="item">
         <p class="date">1 декабря 2026 г.</p>
         <h3><a href="notes/from-2-16-to-2-73/">От 2.16 до 2.73: что изменилось, версия за версией</a></h3>
         <p>Четыре месяца развития расширения браузера в одной таблице: от склейки снимков экрана к якорю времени, файлам цитирования, захвату за один проход, странице для агентов и проверенным фактам — каждый шаг с решённой проблемой, измеренным значением и неудачами.</p>
-        <div class="figures"><span><b>15</b> шагов от 2.16.0 до 2.73.0</span><span><b>3</b> версии собраны и не загружались</span><span><b>17 с</b> вместо 50 с, один проход</span></div>
+        <div class="figures"><span><b>15</b> шагов от 2.16.0 до 2.73.0</span><span class="kz-schlecht"><b>3</b> версии собраны и не загружались</span><span class="kz-gut"><b>17 с</b> вместо 50 с, один проход</span></div>
       </div>
       <div class="item">
         <p class="date">1 декабря 2026 г.</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">Девять ошибок, найденных нашими тестами, и что теперь измеряет версия из магазина</a></h3>
         <p>Full Page PDF Snap 2.66–2.73: девять ошибок, которые собственные наборы тестов проекта нашли за два дня, запрет на публикацию без приёмки, выросший из них, и файл из магазина на 13 задачах агента на реальных страницах — раньше 9 из 10, с 2.70.0 13 из 13.</p>
-        <div class="figures"><span><b>9</b> ошибок найдено до или после выпуска</span><span><b>13 из 13</b> задач агента, файл магазина 2.70.0</span><span><b>9 из 10</b> два предыдущих прогона</span><span><b>2,3 с</b> повторный вызов при открытом Firefox</span></div>
+        <div class="figures"><span><b>9</b> ошибок найдено до или после выпуска</span><span class="kz-gut"><b>13 из 13</b> задач агента, файл магазина 2.70.0</span><span><b>9 из 10</b> два предыдущих прогона</span><span><b>2,3 с</b> повторный вызов при открытом Firefox</span></div>
       </div>
       <div class="item">
         <p class="date">15 августа 2026 г.</p>
@@ -3334,11 +2937,7 @@
           «захват–цитирование–архив» и четыре настройки, важные для научных работ.
           На девяти языках.
         </p>
-        <div class="figures">
-          <span><b>2</b> браузера, 4 способа установки</span>
-          <span><b>18</b> полей XMP в PDF</span>
-          <span><b>2</b> пути для RIS-записи</span>
-        </div>
+        <div class="figures"><span><b>2</b> браузера, 4 способа установки</span><span><b>18</b> полей XMP в PDF</span><span><b>2</b> пути для RIS-записи</span></div>
       </div>
       <div class="item">
         <p class="date">10 августа 2026 г.</p>
@@ -3349,11 +2948,7 @@
           не ищет. Что захват делает против каждой — включая шесть источников из двадцати,
           которые он возвращает вам. На девяти языках.
         </p>
-        <div class="figures">
-          <span><b>61 %</b> покрытия, как у Citoid</span>
-          <span><b>100 %</b> точности против его 79 %</span>
-          <span><b>6 из 20</b> возвращены</span>
-        </div>
+        <div class="figures"><span><b>61 %</b> покрытия, как у Citoid</span><span class="kz-gut"><b>100 %</b> точности против его 79 %</span><span class="kz-schlecht"><b>6 из 20</b> возвращены</span></div>
       </div>
       <div class="item">
         <p class="date">3 августа 2026 г.</p>
@@ -3364,11 +2959,7 @@
           который ничего не загружает и ничего не говорит, и где между ними двоими делится
           работа.
         </p>
-        <div class="figures">
-          <span><b>3</b> вещи, которые агент может</span>
-          <span><b>1</b> флаг, который молча не срабатывает</span>
-          <span><b>0</b> способов установить за кого-то</span>
-        </div>
+        <div class="figures"><span><b>3</b> вещи, которые агент может</span><span class="kz-schlecht"><b>1</b> флаг, который молча не срабатывает</span><span class="kz-schlecht"><b>0</b> способов установить за кого-то</span></div>
       </div>
       <div class="item">
         <p class="date">3 августа 2026 г.</p>
@@ -3378,11 +2969,7 @@
           ботов, отказ, направленный на сеть, или страница, которая ничего о себе не заявляет.
           Каждая требует своей работы, и лишь одна решается открытием страницы в браузере.
         </p>
-        <div class="figures">
-          <span><b>3</b> причины</span>
-          <span><b>1</b> решается браузером</span>
-          <span><b>2</b> запроса, чтобы их различить</span>
-        </div>
+        <div class="figures"><span><b>3</b> причины</span><span><b>1</b> решается браузером</span><span><b>2</b> запроса, чтобы их различить</span></div>
       </div>
       <div class="item">
         <p class="date">2 августа 2026 г.</p>
@@ -3392,11 +2979,7 @@
           ИИ-клиентам по JSON-RPC — без ключа, без учётной записи. Для чего это на самом деле
           годится, и где обычный текстовый файл на том же домене уже справляется.
         </p>
-        <div class="figures">
-          <span><b>4</b> инструмента</span>
-          <span><b>1 300</b> токенов всего</span>
-          <span><b>1 988</b> в llms.txt</span>
-        </div>
+        <div class="figures"><span><b>4</b> инструмента</span><span><b>1 300</b> токенов всего</span><span><b>1 988</b> в llms.txt</span></div>
       </div>
       <div class="item">
         <p class="date">1 августа 2026 г.</p>
@@ -3406,10 +2989,7 @@
           публикации, 22 локальных пути в одном коммите от публичного репозитория — и ещё три.
           Отсортированы по тому, что их реально поймало: два нашлись по везению, один — ничем.
         </p>
-        <div class="figures">
-          <span><b>3 из 6</b> пойманы проверкой внешнего источника</span>
-          <span><b>1</b> до сих пор не проверен в продакшене</span>
-        </div>
+        <div class="figures"><span><b>3 из 6</b> пойманы проверкой внешнего источника</span><span class="kz-schlecht"><b>1</b> до сих пор не проверен в продакшене</span></div>
       </div>
     </div>
   </div>
@@ -3425,7 +3005,7 @@
         <p class="date">1 декабря 2026 г.</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Какие сочетания Alt+Shift Chromium назначает расширению</a></h3>
         <p>От Alt+Shift+A до Alt+Shift+Z, предложенные 26 тестовыми расширениями в одной сборке Chromium: 17 назначены, 9 нет (A B C N P T W X Z), результат одинаков в трёх прогонах. Метод, исходные данные, как повторить и чего это не показывает.</p>
-        <div class="figures"><span><b>17 из 26</b> букв назначено</span><span><b>9</b> не назначено: A B C N P T W X Z</span><span><b>3 из 3</b> прогонов с одинаковым результатом</span><span><b>1</b> измеренная сборка браузера</span></div>
+        <div class="figures"><span><b>17 из 26</b> букв назначено</span><span><b>9</b> не назначено: A B C N P T W X Z</span><span class="kz-gut"><b>3 из 3</b> прогонов с одинаковым результатом</span><span><b>1</b> измеренная сборка браузера</span></div>
       </div>
       <div class="item">
         <p class="date">3 августа 2026 г.</p>
@@ -3449,11 +3029,7 @@
           случаях; статистические порталы, торговые палаты и газеты не дают никаких — и не
           потому, что защищаются.
         </p>
-        <div class="figures">
-          <span><b>10/20</b> полных записей</span>
-          <span><b>1</b> защита от ботов</span>
-          <span><b>5</b> страниц без единого заявления</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>10/20</b> полных записей</span><span class="kz-schlecht"><b>1</b> защита от ботов</span><span class="kz-schlecht"><b>5</b> страниц без единого заявления</span></div>
       </div>
       <div class="item">
         <p class="date">3 августа 2026 г.</p>
@@ -3463,11 +3039,7 @@
           двух третей, а остальные названы достаточно точно, чтобы забрать их вручную вместо
           выдумывания.
         </p>
-        <div class="figures">
-          <span><b>8/12</b> сделано агентом</span>
-          <span><b>1,09 с</b> на источник</span>
-          <span><b>4</b> названы, а не угаданы</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht"><b>8/12</b> сделано агентом</span><span><b>1,09 с</b> на источник</span><span><b>4</b> названы, а не угаданы</span></div>
       </div>
       <div class="item">
         <p class="date">2 августа 2026 г.</p>
@@ -3477,11 +3049,7 @@
           извлечённых произведениях: одинаковое покрытие, и ни одного отказа, доложенного
           как успех.
         </p>
-        <div class="figures">
-          <span><b>13/13</b> полей заполнены</span>
-          <span><b>0</b> ложных сообщений о блокировке</span>
-          <span><b>0,35 с</b> медиана</span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>13/13</b> полей заполнены</span><span class="kz-gut"><b>0</b> ложных сообщений о блокировке</span><span><b>0,35 с</b> медиана</span></div>
       </div>
       <div class="item">
         <p class="date">1 августа 2026 г.</p>
@@ -3490,11 +3058,7 @@
           Firefox уже сохраняет страницы в PDF бесплатно. Так когда окупается захват? Одна и та
           же статья обоими путями — и ответ уже и полезнее, чем обычно признаёт любая из сторон.
         </p>
-        <div class="figures">
-          <span><b>1 : 26</b> страниц</span>
-          <span><b>9</b> разрывов режут предложение</span>
-          <span>захват ведёт по тексту: <b>91,5 %</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut"><b>1 : 26</b> страниц</span><span><b>9</b> разрывов режут предложение</span><span>захват ведёт по тексту: <b>91,5 %</b></span></div>
       </div>
       <div class="item">
         <p class="date">1 августа 2026 г.</p>
@@ -3503,11 +3067,7 @@
           PDF полностраничного скриншота прогнан через Tesseract и сравнён с исходной статьёй.
           Включая порог разрешения, на котором распознавание рушится.
         </p>
-        <div class="figures">
-          <span><b>92,6 %</b> словаря восстановлено</span>
-          <span><b>8/8</b> критических значений</span>
-          <span><b>72 dpi</b> точка обвала</span>
-        </div>
+        <div class="figures"><span><b>92,6 %</b> словаря восстановлено</span><span class="kz-gut"><b>8/8</b> критических значений</span><span class="kz-schlecht"><b>72 dpi</b> точка обвала</span></div>
       </div>
       <div class="item">
         <p class="date">1 августа 2026 г.</p>
@@ -3517,10 +3077,7 @@
           30 секунд — и следствие, о котором никто не говорит: серверные конвертеры не достают
           страницы за логином.
         </p>
-        <div class="figures">
-          <span><b>8</b> расширений исследовано</span>
-          <span>сырые данные опубликованы</span>
-        </div>
+        <div class="figures"><span><b>8</b> расширений исследовано</span><span>сырые данные опубликованы</span></div>
       </div>
       <div class="item">
         <p class="date">1 августа 2026 г.</p>
@@ -3530,10 +3087,7 @@
           полезный вопрос не «кому вы доверяете», а «до чего дотянется скомпрометированное
           расширение».
         </p>
-        <div class="figures">
-          <span>таблица разрешений наихудшего случая</span>
-          <span>контрольный список оценки</span>
-        </div>
+        <div class="figures"><span>таблица разрешений наихудшего случая</span><span>контрольный список оценки</span></div>
       </div>
     </div>
   </div>
@@ -3603,11 +3157,7 @@
           ошибкой или проверкой на бота, а не произведением. Ни учётной записи, ни ключа.
           Говорит на MCP для ИИ-клиентов и на простом HTTP для всего остального.
         </p>
-        <div class="figures">
-          <span><b>7 из 10</b> научных источников полные</span>
-          <span><b>0,45 с</b> медиана</span>
-          <span><b>3 авг 2026</b></span>
-        </div>
+        <div class="figures"><span><b>7 из 10</b> научных источников полные</span><span><b>0,45 с</b> медиана</span><span><b>3 авг 2026</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">Рецепты: список чтения в библиографию</a></h3>
@@ -3638,11 +3188,7 @@
           начиная с десяти из двадцати источников, чьи четыре отказа были блокировками адреса
           дата-центра. Из домашней сети показатель должен быть выше, и это не измерено.
         </p>
-        <div class="figures">
-          <span><b>4</b> названных слабых места</span>
-          <span><b>9</b> наборов данных, CC BY 4.0</span>
-          <span>открытые задачи на <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span><b>4</b> названных слабых места</span><span><b>9</b> наборов данных, CC BY 4.0</span><span>открытые задачи на <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">Для ИИ-агентов: правила, устройство, границы</a></h3>
@@ -3744,19 +3290,19 @@
         <p class="date">2026年12月1日</p>
         <h3><a href="how-to/save-a-hit-list-page-by-page/">用快捷键逐页保存搜索结果列表</a></h3>
         <p>Alt+Shift+J 保存当前页并打开下一页,Alt+Shift+M 连续保存最多 20 页。步骤、停止条件、Firefox 与 Chrome 的差异以及测试了什么。自 2.73.0 起可用,自 2026 年 12 月 1 日起已在 Firefox 商店。</p>
-        <div class="figures"><span><b>2</b> 快捷键:下一页、系列</span><span><b>5 · 20</b> 每个系列的页数:默认 · 最大</span><span><b>3/3</b> 系列测试中保存的页数(Firefox,本地测试页)</span><span><b>2.73.0</b> 自 2026 年 12 月 1 日起在 Firefox 商店</span></div>
+        <div class="figures"><span><b>2</b> 快捷键:下一页、系列</span><span><b>5 · 20</b> 每个系列的页数:默认 · 最大</span><span class="kz-gut"><b>3/3</b> 系列测试中保存的页数(Firefox,本地测试页)</span><span><b>2.73.0</b> 自 2026 年 12 月 1 日起在 Firefox 商店</span></div>
       </div>
       <div class="item">
         <p class="date">2026年12月1日</p>
         <h3><a href="notes/from-2-16-to-2-73/">从 2.16 到 2.73：逐版本的变化</a></h3>
         <p>一张表看一个浏览器扩展的四个月：从拼接截图，到时间锚、引用文件、一次完成截取、面向智能体的页面和经过核对的事实——每一步都写明解决的问题、测得的数值和挫折。</p>
-        <div class="figures"><span><b>15</b> 从 2.16.0 到 2.73.0 的步骤</span><span><b>3</b> 已构建但从未上传的版本</span><span><b>17 秒</b> 而非 50 秒，一遍完成</span></div>
+        <div class="figures"><span><b>15</b> 从 2.16.0 到 2.73.0 的步骤</span><span class="kz-schlecht"><b>3</b> 已构建但从未上传的版本</span><span class="kz-gut"><b>17 秒</b> 而非 50 秒，一遍完成</span></div>
       </div>
       <div class="item">
         <p class="date">2026年12月1日</p>
         <h3><a href="notes/nine-mistakes-our-tests-caught/">测试发现的九个错误，以及商店版本现在测出了什么</a></h3>
         <p>Full Page PDF Snap 2.66 至 2.73：项目自身测试套件两天内发现的九个错误、由此产生的发布前关卡，以及商店分发文件在真实网页上完成的 13 项智能体任务——此前 10 项中 9 项，2.70.0 为 13 项中 13 项。</p>
-        <div class="figures"><span><b>9</b> 发布前后发现的错误</span><span><b>13/13</b> 智能体任务，商店文件 2.70.0</span><span><b>9/10</b> 此前两次运行</span><span><b>2.3 秒</b> 保持 Firefox 打开时的后续调用</span></div>
+        <div class="figures"><span><b>9</b> 发布前后发现的错误</span><span class="kz-gut"><b>13/13</b> 智能体任务，商店文件 2.70.0</span><span><b>9/10</b> 此前两次运行</span><span><b>2.3 秒</b> 保持 Firefox 打开时的后续调用</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月15日</p>
@@ -3766,11 +3312,7 @@
           以及两条不经商店的路径——然后是“捕获—引用—归档”工作流,以及对论文至关重要
           的四项设置。以九种语言提供。
         </p>
-        <div class="figures">
-          <span><b>2</b> 款浏览器,4 条安装途径</span>
-          <span>PDF 中的 <b>18</b> 个 XMP 字段</span>
-          <span>RIS 记录的 <b>2</b> 条路径</span>
-        </div>
+        <div class="figures"><span><b>2</b> 款浏览器,4 条安装途径</span><span>PDF 中的 <b>18</b> 个 XMP 字段</span><span>RIS 记录的 <b>2</b> 条路径</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月10日</p>
@@ -3780,11 +3322,7 @@
           任何工具都无法搜索的图片。一次捕获对这三者各能做什么——包括 20 个来源中它
           交还给你的 6 个。以九种语言提供。
         </p>
-        <div class="figures">
-          <span>覆盖率 <b>61%</b>,与 Citoid 持平</span>
-          <span>准确率 <b>100%</b>,对其 79%</span>
-          <span><b>20 个中 6 个</b>被交还</span>
-        </div>
+        <div class="figures"><span>覆盖率 <b>61%</b>,与 Citoid 持平</span><span class="kz-gut">准确率 <b>100%</b>,对其 79%</span><span class="kz-schlecht"><b>20 个中 6 个</b>被交还</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -3793,11 +3331,7 @@
           向他人浏览器安装扩展,按设计是用户操作——没有任何商店为此提供 API。代理可以改做
           什么、那个什么都不加载也什么都不说的命令行参数,以及两者之间的工作如何划分。
         </p>
-        <div class="figures">
-          <span>代理能做的 <b>3</b> 件事</span>
-          <span><b>1</b> 个静默失败的参数</span>
-          <span>替他人安装的方式 <b>0</b> 种</span>
-        </div>
+        <div class="figures"><span>代理能做的 <b>3</b> 件事</span><span class="kz-schlecht"><b>1</b> 个静默失败的参数</span><span class="kz-schlecht">替他人安装的方式 <b>0</b> 种</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -3807,11 +3341,7 @@
           一个对自身毫无声明的页面。三者需要的处理各不相同,而其中只有一种靠用浏览器
           打开页面解决。
         </p>
-        <div class="figures">
-          <span>原因 <b>3</b> 种</span>
-          <span><b>1</b> 种靠浏览器解决</span>
-          <span>区分它们需要 <b>2</b> 次请求</span>
-        </div>
+        <div class="figures"><span>原因 <b>3</b> 种</span><span><b>1</b> 种靠浏览器解决</span><span>区分它们需要 <b>2</b> 次请求</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月2日</p>
@@ -3821,11 +3351,7 @@
           无需密钥、无需账户。它究竟有什么用,以及在哪些地方同域名下的一个纯文本文件
           就已经够用。
         </p>
-        <div class="figures">
-          <span>工具 <b>4</b> 个</span>
-          <span>合计 <b>1,300</b> token</span>
-          <span>llms.txt 中为 <b>1,988</b></span>
-        </div>
+        <div class="figures"><span>工具 <b>4</b> 个</span><span>合计 <b>1,300</b> token</span><span>llms.txt 中为 <b>1,988</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -3835,10 +3361,7 @@
           提交的 22 个本地路径——还有三件。按究竟是什么抓住了它们来排序:两个靠运气被
           发现,一个什么都没发现它。
         </p>
-        <div class="figures">
-          <span><b>6 件中 3 件</b>靠核对来源被发现</span>
-          <span><b>1</b> 个至今未在生产中验证</span>
-        </div>
+        <div class="figures"><span><b>6 件中 3 件</b>靠核对来源被发现</span><span class="kz-schlecht"><b>1</b> 个至今未在生产中验证</span></div>
       </div>
     </div>
   </div>
@@ -3854,7 +3377,7 @@
         <p class="date">2026年12月1日</p>
         <h3><a href="measurements/chromium-alt-shift-shortcuts/">Chromium 会给扩展分配哪些 Alt+Shift 快捷键</a></h3>
         <p>26 个测试扩展在同一个 Chromium 构建中建议 Alt+Shift+A 到 Alt+Shift+Z:17 个被分配,9 个没有(A B C N P T W X Z),三次运行结果相同。方法、原始数据、如何复现,以及它没有说明什么。</p>
-        <div class="figures"><span><b>26 中 17</b> 个字母被分配</span><span><b>9</b> 个未分配:A B C N P T W X Z</span><span><b>3/3</b> 次运行结果相同</span><span><b>1</b> 个被测量的浏览器构建</span></div>
+        <div class="figures"><span><b>26 中 17</b> 个字母被分配</span><span><b>9</b> 个未分配:A B C N P T W X Z</span><span class="kz-gut"><b>3/3</b> 次运行结果相同</span><span><b>1</b> 个被测量的浏览器构建</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -3874,11 +3397,7 @@
           建的页面和为被阅读而建的页面之间。学术出版社两种情况下都会给出记录;统计门户、
           商会和报纸一条也不给,而且并不是因为它们在防御。
         </p>
-        <div class="figures">
-          <span>完整记录 <b>10/20</b></span>
-          <span>反机器人防御 <b>1</b></span>
-          <span>无任何可声明内容的页面 <b>5</b></span>
-        </div>
+        <div class="figures"><span class="kz-schlecht">完整记录 <b>10/20</b></span><span class="kz-schlecht">反机器人防御 <b>1</b></span><span class="kz-schlecht">无任何可声明内容的页面 <b>5</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月3日</p>
@@ -3887,11 +3406,7 @@
           把一份混合阅读清单送入引用端点:三分之二得到带 RIS 的完整记录,其余的被足够精确地
           命名,可以手动获取,而不是靠编造。
         </p>
-        <div class="figures">
-          <span>代理完成 <b>8/12</b></span>
-          <span>每个来源 <b>1.09 秒</b></span>
-          <span><b>4</b> 个被指名而非猜测</span>
-        </div>
+        <div class="figures"><span class="kz-schlecht">代理完成 <b>8/12</b></span><span>每个来源 <b>1.09 秒</b></span><span><b>4</b> 个被指名而非猜测</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月2日</p>
@@ -3900,11 +3415,7 @@
           基于 Zotero 翻译器构建的维基媒体服务是标尺。随机抽取 18 部著作:覆盖率相同,
           且没有一次拒答被报为成功。
         </p>
-        <div class="figures">
-          <span>字段完整 <b>13/13</b></span>
-          <span>错误的拦截报告 <b>0</b></span>
-          <span>中位数 <b>0.35 秒</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut">字段完整 <b>13/13</b></span><span class="kz-gut">错误的拦截报告 <b>0</b></span><span>中位数 <b>0.35 秒</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -3913,11 +3424,7 @@
           Firefox 已经可以免费把页面存为 PDF。那么什么时候值得捕获?同一篇文章走两条路径
           ——答案比任何一方通常承认的都更窄,也更有用。
         </p>
-        <div class="figures">
-          <span>页数 <b>1 : 26</b></span>
-          <span><b>9</b> 处分页截断句子</span>
-          <span>文本方面捕获领先:<b>91.5%</b></span>
-        </div>
+        <div class="figures"><span class="kz-gut">页数 <b>1 : 26</b></span><span><b>9</b> 处分页截断句子</span><span>文本方面捕获领先:<b>91.5%</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -3925,11 +3432,7 @@
         <p>
           把整页截图 PDF 送入 Tesseract,与源文章对比。还包括识别崩溃的分辨率阈值。
         </p>
-        <div class="figures">
-          <span>词汇恢复 <b>92.6%</b></span>
-          <span>关键值 <b>8/8</b></span>
-          <span>崩溃点 <b>72 dpi</b></span>
-        </div>
+        <div class="figures"><span>词汇恢复 <b>92.6%</b></span><span class="kz-gut">关键值 <b>8/8</b></span><span class="kz-schlecht">崩溃点 <b>72 dpi</b></span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -3938,10 +3441,7 @@
           当前 PDF 扩展在清单中声明了什么、如何在 30 秒内验证——以及没人提及的后果:
           服务器端转换器够不到登录之后的页面。
         </p>
-        <div class="figures">
-          <span>调查了 <b>8</b> 款扩展</span>
-          <span>原始数据已公开</span>
-        </div>
+        <div class="figures"><span>调查了 <b>8</b> 款扩展</span><span>原始数据已公开</span></div>
       </div>
       <div class="item">
         <p class="date">2026年8月1日</p>
@@ -3950,10 +3450,7 @@
           在 Mozilla 就开发者账户被钓鱼发出警告一年后:为什么有用的问题不是你信任谁,
           而是被攻陷的扩展能够触及什么。
         </p>
-        <div class="figures">
-          <span>最坏情况权限表</span>
-          <span>评估清单</span>
-        </div>
+        <div class="figures"><span>最坏情况权限表</span><span>评估清单</span></div>
       </div>
     </div>
   </div>
@@ -4018,11 +3515,7 @@
           其实是付费墙、错误或机器人检查而非一部著作时,得到一个具名的拒绝。无需账户,
           无需密钥。对 AI 客户端说 MCP,对其他一切说普通 HTTP。
         </p>
-        <div class="figures">
-          <span>学术来源 <b>10 个里 7 个</b>完整</span>
-          <span>中位数 <b>0.45 秒</b></span>
-          <span><b>2026年8月3日</b></span>
-        </div>
+        <div class="figures"><span>学术来源 <b>10 个里 7 个</b>完整</span><span>中位数 <b>0.45 秒</b></span><span><b>2026年8月3日</b></span></div>
       </div>
       <div class="item">
         <h3><a href="recipes/">食谱:把阅读清单变成参考文献</a></h3>
@@ -4050,11 +3543,7 @@
           我们明确指出了公开数字最可能站不住脚的四个地方——首先是 20 个来源中的 10 个,
           其 4 次拒绝是针对数据中心地址的封锁。从家庭网络测,比率应该更高,而这尚未测量。
         </p>
-        <div class="figures">
-          <span>指出的薄弱环节 <b>4</b> 处</span>
-          <span>数据集 <b>9</b> 个,CC BY 4.0</span>
-          <span>开放任务见 <b>GitHub</b></span>
-        </div>
+        <div class="figures"><span>指出的薄弱环节 <b>4</b> 处</span><span>数据集 <b>9</b> 个,CC BY 4.0</span><span>开放任务见 <b>GitHub</b></span></div>
       </div>
       <div class="item">
         <h3><a href="AGENTS.md">面向 AI 代理:规则、构建方式、边界</a></h3>

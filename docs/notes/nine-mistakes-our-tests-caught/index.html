@@ -120,6 +120,8 @@
   .kf .n{font-size:1.8rem;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
   .kf .l{font-size:.82rem;color:var(--dim);margin-top:6px}
   .kf.a .n{color:var(--good)} .kf.b .n{color:var(--warn)}
+  .kf.kz-gut .n{color:var(--good)} .kf.kz-gut .n::before{content:"\2713\00a0";font-size:.6em}
+  .kf.kz-schlecht .n{color:var(--warn)} .kf.kz-schlecht .n::before{content:"\25B2\00a0";font-size:.6em}
   .tblwrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px}
   table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem}
   th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -200,7 +202,7 @@
   <p class="standfirst">On 25 and 26 November 2026 the extension learned to hand an agent facts instead of page text. This note is not about the features. It is about what the test suites found in them — and, updated to 27 November, what the version in the Firefox store does on real pages.</p>
   <p class="meta-line">Measured 25–27 November 2026 · published 1 December 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">raw data</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">mistakes caught before or after release</div></div><div class="kf"><div class="n">13 of 13</div><div class="l">agent tasks, store file 2.70.0</div></div><div class="kf"><div class="n">9 of 10</div><div class="l">the two runs before</div></div><div class="kf"><div class="n">2.3 s</div><div class="l">follow-up call with Firefox kept open</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">mistakes caught before or after release</div></div><div class="kf kz-gut"><div class="n">13 of 13</div><div class="l">agent tasks, store file 2.70.0</div></div><div class="kf"><div class="n">9 of 10</div><div class="l">the two runs before</div></div><div class="kf"><div class="n">2.3 s</div><div class="l">follow-up call with Firefox kept open</div></div></div>
 <h2>What was built</h2>
 <p>On request of the extension's own agent page, a result now carries <code>products</code> (name, price, currency, availability from schema.org JSON-LD or Microdata, else OpenGraph), per price an <code>evidence</code> object (is the amount visible on the page, how is it written there), and <code>navigation</code> (the site search as an address template, next and previous page). A command-line wrapper adds the SHA-256 of the PDF and checks each price against the PDF's text layer. Capturing by click or keyboard shortcut does not run any of this.</p>
 
@@ -306,7 +308,7 @@
   <p class="standfirst">Am 25. und 26. November 2026 hat die Erweiterung gelernt, einem Agenten Fakten statt Seitentext zu geben. Diese Notiz handelt nicht von den Funktionen, sondern von dem, was die Testreihen darin fanden — und, ergänzt bis 27. November, was die Fassung im Firefox-Store an echten Seiten leistet.</p>
   <p class="meta-line">Gemessen 25.–27. November 2026 · veröffentlicht 1. Dezember 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">Rohdaten</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">Fehler vor oder nach der Freigabe gefunden</div></div><div class="kf"><div class="n">13 von 13</div><div class="l">Agenten-Aufgaben, Store-Datei 2.70.0</div></div><div class="kf"><div class="n">9 von 10</div><div class="l">die beiden Läufe davor</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">Folgeaufruf bei offen gehaltenem Firefox</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">Fehler vor oder nach der Freigabe gefunden</div></div><div class="kf kz-gut"><div class="n">13 von 13</div><div class="l">Agenten-Aufgaben, Store-Datei 2.70.0</div></div><div class="kf"><div class="n">9 von 10</div><div class="l">die beiden Läufe davor</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">Folgeaufruf bei offen gehaltenem Firefox</div></div></div>
 <h2>Was gebaut wurde</h2>
 <p>Auf Anforderung der eigenen Agenten-Seite trägt ein Ergebnis jetzt <code>products</code> (Name, Preis, Währung, Verfügbarkeit aus schema.org als JSON-LD oder Microdata, sonst OpenGraph), je Preis einen Beleg <code>evidence</code> (steht der Betrag sichtbar auf der Seite, in welcher Schreibweise) und <code>navigation</code> (die Suche der Website als Adressvorlage, nächste und vorige Seite). Ein Befehlszeilenwerkzeug ergänzt die SHA-256 des PDFs und prüft jeden Preis gegen die Textebene des PDFs. Die Aufnahme per Klick oder Tastenkürzel durchläuft nichts davon.</p>
 
@@ -412,7 +414,7 @@
   <p class="standfirst">El 25 y 26 de noviembre de 2026 la extensión aprendió a entregar a un agente hechos en lugar de texto de página. Esta nota no trata de las funciones, sino de lo que las baterías de pruebas encontraron en ellas — y, ampliada hasta el 27 de noviembre, de lo que hace en páginas reales la versión de la tienda de Firefox.</p>
   <p class="meta-line">Medido del 25 al 27 de noviembre de 2026 · publicado el 1 de diciembre de 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">datos brutos</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">errores encontrados antes o después de publicar</div></div><div class="kf"><div class="n">13 de 13</div><div class="l">tareas de agente, archivo de tienda 2.70.0</div></div><div class="kf"><div class="n">9 de 10</div><div class="l">las dos ejecuciones anteriores</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">llamada siguiente con Firefox abierto</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">errores encontrados antes o después de publicar</div></div><div class="kf kz-gut"><div class="n">13 de 13</div><div class="l">tareas de agente, archivo de tienda 2.70.0</div></div><div class="kf"><div class="n">9 de 10</div><div class="l">las dos ejecuciones anteriores</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">llamada siguiente con Firefox abierto</div></div></div>
 <h2>Qué se construyó</h2>
 <p>A petición de la propia página de agente de la extensión, un resultado lleva ahora <code>products</code> (nombre, precio, moneda y disponibilidad desde schema.org en JSON-LD o Microdata, si no OpenGraph), por cada precio un objeto <code>evidence</code> (¿se ve el importe en la página y cómo está escrito?) y <code>navigation</code> (la búsqueda del sitio como plantilla de dirección, página siguiente y anterior). Una herramienta de línea de comandos añade el SHA-256 del PDF y comprueba cada precio contra la capa de texto del PDF. La captura por clic o atajo de teclado no ejecuta nada de esto.</p>
 
@@ -518,7 +520,7 @@
   <p class="standfirst">Les 25 et 26 novembre 2026, l’extension a appris à remettre à un agent des faits plutôt que du texte de page. Cette note ne parle pas des fonctions, mais de ce que les séries de tests y ont trouvé — et, complétée jusqu’au 27 novembre, de ce que fait sur de vraies pages la version du store Firefox.</p>
   <p class="meta-line">Mesuré du 25 au 27 novembre 2026 · publié le 1er décembre 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">données brutes</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">erreurs trouvées avant ou après publication</div></div><div class="kf"><div class="n">13 sur 13</div><div class="l">tâches d’agent, fichier du store 2.70.0</div></div><div class="kf"><div class="n">9 sur 10</div><div class="l">les deux exécutions précédentes</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">appel suivant avec Firefox gardé ouvert</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">erreurs trouvées avant ou après publication</div></div><div class="kf kz-gut"><div class="n">13 sur 13</div><div class="l">tâches d’agent, fichier du store 2.70.0</div></div><div class="kf"><div class="n">9 sur 10</div><div class="l">les deux exécutions précédentes</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">appel suivant avec Firefox gardé ouvert</div></div></div>
 <h2>Ce qui a été construit</h2>
 <p>À la demande de la page agent de l’extension, un résultat porte désormais <code>products</code> (nom, prix, devise, disponibilité issus de schema.org en JSON-LD ou Microdata, sinon OpenGraph), pour chaque prix un objet <code>evidence</code> (le montant est-il visible sur la page, comment y est-il écrit) et <code>navigation</code> (la recherche du site comme modèle d’adresse, page suivante et précédente). Un outil en ligne de commande ajoute le SHA-256 du PDF et vérifie chaque prix contre la couche texte du PDF. La capture par clic ou raccourci clavier n’exécute rien de tout cela.</p>
 
@@ -624,7 +626,7 @@
   <p class="standfirst">Il 25 e 26 novembre 2026 l’estensione ha imparato a consegnare a un agente fatti invece di testo della pagina. Questa nota non parla delle funzioni, ma di ciò che le batterie di test vi hanno trovato — e, aggiornata al 27 novembre, di cosa fa su pagine reali la versione nello store di Firefox.</p>
   <p class="meta-line">Misurato dal 25 al 27 novembre 2026 · pubblicato il 1° dicembre 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">dati grezzi</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">errori trovati prima o dopo il rilascio</div></div><div class="kf"><div class="n">13 su 13</div><div class="l">compiti da agente, file dello store 2.70.0</div></div><div class="kf"><div class="n">9 su 10</div><div class="l">le due esecuzioni precedenti</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">chiamata successiva con Firefox tenuto aperto</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">errori trovati prima o dopo il rilascio</div></div><div class="kf kz-gut"><div class="n">13 su 13</div><div class="l">compiti da agente, file dello store 2.70.0</div></div><div class="kf"><div class="n">9 su 10</div><div class="l">le due esecuzioni precedenti</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">chiamata successiva con Firefox tenuto aperto</div></div></div>
 <h2>Cosa è stato costruito</h2>
 <p>Su richiesta della pagina agente dell’estensione, un risultato contiene ora <code>products</code> (nome, prezzo, valuta, disponibilità da schema.org in JSON-LD o Microdata, altrimenti OpenGraph), per ogni prezzo un oggetto <code>evidence</code> (l’importo è visibile sulla pagina, come vi è scritto) e <code>navigation</code> (la ricerca del sito come modello di indirizzo, pagina successiva e precedente). Uno strumento da riga di comando aggiunge lo SHA-256 del PDF e verifica ogni prezzo contro lo strato di testo del PDF. La cattura con clic o scorciatoia non esegue nulla di tutto questo.</p>
 
@@ -730,7 +732,7 @@
   <p class="standfirst">2026年11月25日と26日、この拡張機能はエージェントにページの文章ではなく事実を渡せるようになった。このノートは機能の紹介ではなく、テスト群がそこに見つけたものについて書く。さらに11月27日までの結果を加え、Firefoxストアの版が実際のページで何をするかも記す。</p>
   <p class="meta-line">測定 2026年11月25〜27日 · 公開 2026年12月1日 · <a href="/data/2026-12-01-store-file-agent-tasks.json">生データ</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">公開前後に見つかった誤り</div></div><div class="kf"><div class="n">13件中13件</div><div class="l">エージェント課題、ストア版 2.70.0</div></div><div class="kf"><div class="n">10件中9件</div><div class="l">それ以前の2回</div></div><div class="kf"><div class="n">2.3 秒</div><div class="l">Firefoxを開いたままの2回目の呼び出し</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">公開前後に見つかった誤り</div></div><div class="kf kz-gut"><div class="n">13件中13件</div><div class="l">エージェント課題、ストア版 2.70.0</div></div><div class="kf"><div class="n">10件中9件</div><div class="l">それ以前の2回</div></div><div class="kf"><div class="n">2.3 秒</div><div class="l">Firefoxを開いたままの2回目の呼び出し</div></div></div>
 <h2>何を作ったか</h2>
 <p>拡張機能自身のエージェントページから要求すると、結果には <code>products</code>（schema.org の JSON-LD または Microdata、なければ OpenGraph から得た名称・価格・通貨・在庫）、価格ごとの <code>evidence</code> オブジェクト（その金額がページ上に見えているか、どう書かれているか）、そして <code>navigation</code>（アドレスのテンプレートとしてのサイト内検索、次と前のページ）が含まれるようになった。コマンドラインツールは PDF の SHA-256 を加え、各価格を PDF のテキスト層と照合する。クリックやキーボードショートカットによる取得では、これらは一切実行されない。</p>
 
@@ -836,7 +838,7 @@
   <p class="standfirst">Em 25 e 26 de novembro de 2026 a extensão aprendeu a entregar a um agente fatos em vez de texto da página. Esta nota não trata das funções, mas do que as baterias de teste encontraram nelas — e, atualizada até 27 de novembro, do que a versão da loja do Firefox faz em páginas reais.</p>
   <p class="meta-line">Medido de 25 a 27 de novembro de 2026 · publicado em 1º de dezembro de 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">dados brutos</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">erros encontrados antes ou depois do lançamento</div></div><div class="kf"><div class="n">13 de 13</div><div class="l">tarefas de agente, arquivo da loja 2.70.0</div></div><div class="kf"><div class="n">9 de 10</div><div class="l">as duas execuções anteriores</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">chamada seguinte com o Firefox mantido aberto</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">erros encontrados antes ou depois do lançamento</div></div><div class="kf kz-gut"><div class="n">13 de 13</div><div class="l">tarefas de agente, arquivo da loja 2.70.0</div></div><div class="kf"><div class="n">9 de 10</div><div class="l">as duas execuções anteriores</div></div><div class="kf"><div class="n">2,3 s</div><div class="l">chamada seguinte com o Firefox mantido aberto</div></div></div>
 <h2>O que foi construído</h2>
 <p>A pedido da própria página de agente da extensão, um resultado agora traz <code>products</code> (nome, preço, moeda, disponibilidade de schema.org em JSON-LD ou Microdata, senão OpenGraph), para cada preço um objeto <code>evidence</code> (o valor está visível na página, como está escrito lá) e <code>navigation</code> (a busca do site como modelo de endereço, próxima e anterior página). Uma ferramenta de linha de comando acrescenta o SHA-256 do PDF e confere cada preço com a camada de texto do PDF. A captura por clique ou atalho de teclado não executa nada disso.</p>
 
@@ -942,7 +944,7 @@
   <p class="standfirst">25 и 26 ноября 2026 года расширение научилось отдавать агенту факты вместо текста страницы. Эта заметка не о функциях, а о том, что в них нашли наборы тестов, — и, с дополнениями до 27 ноября, о том, что делает на реальных страницах версия из магазина Firefox.</p>
   <p class="meta-line">Измерено 25–27 ноября 2026 · опубликовано 1 декабря 2026 · <a href="/data/2026-12-01-store-file-agent-tasks.json">исходные данные</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">ошибок найдено до или после выпуска</div></div><div class="kf"><div class="n">13 из 13</div><div class="l">задач агента, файл магазина 2.70.0</div></div><div class="kf"><div class="n">9 из 10</div><div class="l">два предыдущих прогона</div></div><div class="kf"><div class="n">2,3 с</div><div class="l">повторный вызов при открытом Firefox</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">ошибок найдено до или после выпуска</div></div><div class="kf kz-gut"><div class="n">13 из 13</div><div class="l">задач агента, файл магазина 2.70.0</div></div><div class="kf"><div class="n">9 из 10</div><div class="l">два предыдущих прогона</div></div><div class="kf"><div class="n">2,3 с</div><div class="l">повторный вызов при открытом Firefox</div></div></div>
 <h2>Что было сделано</h2>
 <p>По запросу собственной страницы агента расширения результат теперь содержит <code>products</code> (название, цена, валюта, наличие из schema.org в JSON-LD или Microdata, иначе из OpenGraph), для каждой цены объект <code>evidence</code> (видна ли сумма на странице и как она там записана) и <code>navigation</code> (поиск сайта как шаблон адреса, следующая и предыдущая страница). Инструмент командной строки добавляет SHA-256 файла PDF и сверяет каждую цену с текстовым слоем PDF. Захват по щелчку или сочетанию клавиш ничего из этого не выполняет.</p>
 
@@ -1048,7 +1050,7 @@
   <p class="standfirst">2026 年 11 月 25 日和 26 日，这个扩展学会了把事实而不是网页文字交给智能体。本文不讲功能，而讲测试套件在其中发现了什么——并补充到 11 月 27 日为止的结果：Firefox 商店里的版本在真实网页上表现如何。</p>
   <p class="meta-line">测量于 2026 年 11 月 25–27 日 · 发布于 2026 年 12 月 1 日 · <a href="/data/2026-12-01-store-file-agent-tasks.json">原始数据</a></p>
 </header>
-<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">发布前后发现的错误</div></div><div class="kf"><div class="n">13/13</div><div class="l">智能体任务，商店文件 2.70.0</div></div><div class="kf"><div class="n">9/10</div><div class="l">此前两次运行</div></div><div class="kf"><div class="n">2.3 秒</div><div class="l">保持 Firefox 打开时的后续调用</div></div></div>
+<div class="keyfig"><div class="kf"><div class="n">9</div><div class="l">发布前后发现的错误</div></div><div class="kf kz-gut"><div class="n">13/13</div><div class="l">智能体任务，商店文件 2.70.0</div></div><div class="kf"><div class="n">9/10</div><div class="l">此前两次运行</div></div><div class="kf"><div class="n">2.3 秒</div><div class="l">保持 Firefox 打开时的后续调用</div></div></div>
 <h2>构建了什么</h2>
 <p>应扩展自身智能体页面的请求，结果现在包含 <code>products</code>（来自 schema.org 的 JSON-LD 或 Microdata，否则来自 OpenGraph 的名称、价格、币种和库存）、每个价格对应的 <code>evidence</code> 对象（金额是否在页面上可见、以何种写法出现），以及 <code>navigation</code>（作为地址模板的网站搜索、下一页和上一页）。命令行工具会附上 PDF 的 SHA-256，并将每个价格与 PDF 的文本层核对。通过点击或键盘快捷键截取时，以上都不会执行。</p>
 

@@ -39,7 +39,9 @@
     color:var(--dim);letter-spacing:.04em;margin-bottom:7px}
   .figures{display:flex;flex-wrap:wrap;gap:16px;font-family:ui-monospace,Menlo,Consolas,monospace;
     font-size:.8rem;color:var(--dim)}
-  .figures b{color:var(--good);font-weight:600;font-variant-numeric:tabular-nums}
+  .figures b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+  .figures .kz-gut b{color:var(--good)} .figures .kz-gut b::before{content:"\2713\00a0"}
+  .figures .kz-schlecht b{color:var(--warn)} .figures .kz-schlecht b::before{content:"\25B2\00a0"}
   footer{padding:36px 0 60px;color:var(--dim);font-size:.85rem}
   .topnav{position:sticky;top:0;z-index:50;background:var(--bg);
     border-bottom:1px solid var(--line);backdrop-filter:saturate(140%) blur(8px)}
@@ -108,13 +110,13 @@
   <p class="date">1 December 2026</p>
   <h2><a href="from-2-16-to-2-73/">From 2.16 to 2.73: what changed, version by version</a></h2>
   <p>Four months of a browser extension in one table: from stitching screenshots to a time anchor, citation files, a one-pass capture, an agent page and checked facts — each step with the problem it answered, the measured value, and the setbacks.</p>
-  <div class="figures"><span><b>15</b> steps from 2.16.0 to 2.73.0</span><span><b>3</b> versions built and never uploaded</span><span><b>17 s</b> instead of 50 s, one pass</span></div>
+  <div class="figures"><span><b>15</b> steps from 2.16.0 to 2.73.0</span><span class="kz-schlecht"><b>3</b> versions built and never uploaded</span><span class="kz-gut"><b>17 s</b> instead of 50 s, one pass</span></div>
 </div>
 <div class="item">
   <p class="date">1 December 2026</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Nine mistakes our tests caught, and what the store version measures now</a></h2>
   <p>Full Page PDF Snap 2.66 to 2.73: nine errors the project&#x27;s own test suites found in two days, the release gate that came out of it, and the store file run through 13 agent tasks on real pages — 9 of 10 before, 13 of 13 for 2.70.0.</p>
-  <div class="figures"><span><b>9</b> mistakes caught before or after release</span><span><b>13 of 13</b> agent tasks, store file 2.70.0</span><span><b>9 of 10</b> the two runs before</span><span><b>2.3 s</b> follow-up call with Firefox kept open</span></div>
+  <div class="figures"><span><b>9</b> mistakes caught before or after release</span><span class="kz-gut"><b>13 of 13</b> agent tasks, store file 2.70.0</span><span><b>9 of 10</b> the two runs before</span><span><b>2.3 s</b> follow-up call with Firefox kept open</span></div>
 </div>
 <div class="item">
   <p class="date">18 August 2026</p>
@@ -126,13 +128,13 @@
   <p class="date">15 August 2026</p>
   <h2><a href="../how-to/firefox-and-chrome/">For researchers and students: the add-on in Firefox and Chrome</a></h2>
   <p>How to set the extension up in Firefox and Chrome, and how the capture–cite–archive workflow runs in practice. Install routes first, then the workflow, then the settings that matter — and an honest list of what it does not do.</p>
-  <div class="figures"><span><b>4</b> settings that matter</span><span><b>18</b> XMP fields</span><span><b>92.6 %</b> recovered at 150 dpi</span><span><b>0</b> host permissions (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> settings that matter</span><span><b>18</b> XMP fields</span><span><b>92.6 %</b> recovered at 150 dpi</span><span class="kz-gut"><b>0</b> host permissions (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 August 2026</p>
   <h2><a href="../how-to/for-students/">For students: a source that cites itself, survives, and can be read by a machine</a></h2>
   <p>Three things go wrong with a web source in a term paper: it disappears before the deadline, its citation has to be typed out by hand, and the file you kept is a picture no tool can search. What a full-page capture does about each of the three — and where it hands the work back to you.</p>
-  <div class="figures"><span><b>18</b> works, drawn at random</span><span><b>100 %</b> accurate, against 79 %</span><span><b>0</b> wrong records, against 3</span><span><b>14/20</b> complete records</span></div>
+  <div class="figures"><span><b>18</b> works, drawn at random</span><span class="kz-gut"><b>100 %</b> accurate, against 79 %</span><span class="kz-gut"><b>0</b> wrong records, against 3</span><span><b>14/20</b> complete records</span></div>
 </div>
 <div class="item">
   <p class="date">7 August 2026</p>
@@ -150,13 +152,13 @@
   <p class="date">4 August 2026</p>
   <h2><a href="nineteen-issues/">Nineteen issues, and the two that mattered were about our own mistakes</a></h2>
   <p>Twelve closed, seven open, almost none of them features. A published figure that made our own tool look worse than it is, a hardcoded version that let the Chrome build fall fifteen releases behind without anyone forgetting anything, and a checksum that came within one commit of certifying nothing.</p>
-  <div class="figures"><span><b>13</b> pages carry an outdated figure</span><span><b>15</b> versions the Chrome build lagged</span><span><b>9</b> new tests</span><span><b>6</b> issues open to agents</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> pages carry an outdated figure</span><span class="kz-schlecht"><b>15</b> versions the Chrome build lagged</span><span><b>9</b> new tests</span><span><b>6</b> issues open to agents</span></div>
 </div>
 <div class="item">
   <p class="date">4 August 2026</p>
   <h2><a href="smaller-files-better-ocr/">A capture at 8.5 % of the size, and OCR reads it slightly better</a></h2>
   <p>Our own comparison had the capture at 6.7 MB against 1.1 MB for the print export, noted and left without comment. Looking into it turned up something better than a compression setting: on a page of text, dropping the colour costs nothing that matters. Built into 2.28.0 as a setting — on a page of photographs the same choice destroys the image.</p>
-  <div class="figures"><span><b>113 kB</b> against 1327</span><span><b>989</b> words read back, against 987</span><span><b>0.199</b> SSIM on an image page</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> against 1327</span><span class="kz-gut"><b>989</b> words read back, against 987</span><span class="kz-schlecht"><b>0.199</b> SSIM on an image page</span></div>
 </div>
 <div class="item">
   <p class="date">4 August 2026</p>
@@ -168,13 +170,13 @@
   <p class="date">3 August 2026</p>
   <h2><a href="who-actually-reads-this/">Who actually reads this site: 24 hours of crawler logs, published</a></h2>
   <p>AI systems made more requests than search engines did, on a domain two days old. Twenty requests carrying AI user agents were not reading at all but looking for <code>/keys.json</code> and <code>/.git/HEAD</code> — separated out rather than counted. Self-reported figures, with the query published and the limits named.</p>
-  <div class="figures"><span><b>299</b> AI requests</span><span><b>282</b> search engine requests</span><span><b>7</b> distinct AI systems</span><span><b>20</b> not reading</span></div>
+  <div class="figures"><span><b>299</b> AI requests</span><span><b>282</b> search engine requests</span><span><b>7</b> distinct AI systems</span><span class="kz-schlecht"><b>20</b> not reading</span></div>
 </div>
 <div class="item">
   <p class="date">3 August 2026</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">What an AI agent can and cannot do with a browser extension</a></h2>
   <p>No store has an API for installing on a user's behalf, and inline install was removed years ago — that friction is the security model, not an oversight. What an agent can do instead, what fails silently on Chrome 150, and how the work actually divides.</p>
-  <div class="figures"><span><b>3</b> things an agent can do</span><span><b>1</b> flag that fails silently</span><span><b>0</b> ways to install into a browser you cannot reach</span></div>
+  <div class="figures"><span><b>3</b> things an agent can do</span><span class="kz-schlecht"><b>1</b> flag that fails silently</span><span class="kz-schlecht"><b>0</b> ways to install into a browser you cannot reach</span></div>
 </div>
 <div class="item">
   <p class="date">3 August 2026</p>
@@ -192,7 +194,7 @@
   <p class="date">3 August 2026</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">How to save a web page as a PDF — one sheet, with its source on it</a></h2>
   <p>The short answer: use a capture extension, not the print dialog. Print paginates — the same article came out as 26 pages with 9 breaks cutting through a sentence. A capture writes one continuous sheet and can stamp the page with where it came from and when.</p>
-  <div class="figures"><span><b>26</b> pages against 1 sheet</span><span><b>9</b> breaks cut a sentence, against 0</span><span><b>91.5 %</b> recall, against 87.6 %</span><span><b>19.3 %</b> of cited sources gone</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> pages against 1 sheet</span><span class="kz-gut"><b>9</b> breaks cut a sentence, against 0</span><span class="kz-gut"><b>91.5 %</b> recall, against 87.6 %</span><span class="kz-schlecht"><b>19.3 %</b> of cited sources gone</span></div>
 </div>
 <div class="item">
   <p class="date">2 August 2026</p>
@@ -219,13 +221,13 @@
   <p class="date">1. Dezember 2026</p>
   <h2><a href="from-2-16-to-2-73/">Von 2.16 bis 2.73: was sich geändert hat, Fassung für Fassung</a></h2>
   <p>Vier Monate einer Browser-Erweiterung in einer Tabelle: vom Zusammensetzen von Bildschirmfotos zu Zeitanker, Zitationsdatei, Aufnahme in einem Durchgang, Agenten-Seite und geprüften Fakten – jeder Schritt mit dem Problem, das er löste, dem Messwert und den Rückschlägen.</p>
-  <div class="figures"><span><b>15</b> Schritte von 2.16.0 bis 2.73.0</span><span><b>3</b> Fassungen gebaut und nie hochgeladen</span><span><b>17 s</b> statt 50 s, ein Durchgang</span></div>
+  <div class="figures"><span><b>15</b> Schritte von 2.16.0 bis 2.73.0</span><span class="kz-schlecht"><b>3</b> Fassungen gebaut und nie hochgeladen</span><span class="kz-gut"><b>17 s</b> statt 50 s, ein Durchgang</span></div>
 </div>
 <div class="item">
   <p class="date">1. Dezember 2026</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Neun Fehler, die unsere Tests fanden, und was die Store-Fassung jetzt misst</a></h2>
   <p>Full Page PDF Snap 2.66 bis 2.73: neun Fehler, die die eigenen Testreihen in zwei Tagen fanden, die Sperre vor dem Hochladen, die daraus wurde, und die Store-Datei in 13 Agenten-Aufgaben an echten Seiten — vorher 9 von 10, mit 2.70.0 13 von 13.</p>
-  <div class="figures"><span><b>9</b> Fehler vor oder nach der Freigabe gefunden</span><span><b>13 von 13</b> Agenten-Aufgaben, Store-Datei 2.70.0</span><span><b>9 von 10</b> die beiden Läufe davor</span><span><b>2,3 s</b> Folgeaufruf bei offen gehaltenem Firefox</span></div>
+  <div class="figures"><span><b>9</b> Fehler vor oder nach der Freigabe gefunden</span><span class="kz-gut"><b>13 von 13</b> Agenten-Aufgaben, Store-Datei 2.70.0</span><span><b>9 von 10</b> die beiden Läufe davor</span><span><b>2,3 s</b> Folgeaufruf bei offen gehaltenem Firefox</span></div>
 </div>
 <div class="item">
   <p class="date">18. August 2026</p>
@@ -237,13 +239,13 @@
   <p class="date">15. August 2026</p>
   <h2><a href="../how-to/firefox-and-chrome/">Für Wissenschaftler:innen und Studierende: die Erweiterung in Firefox und Chrome</a></h2>
   <p>Wie die Erweiterung in Firefox und Chrome eingerichtet wird und wie der Ablauf aufnehmen–zitieren–archivieren in der Praxis läuft. Zuerst die Installationswege, dann der Arbeitsfluss, dann die Einstellungen, die zählen — und eine ehrliche Liste dessen, was sie nicht tut.</p>
-  <div class="figures"><span><b>4</b> Einstellungen, die zählen</span><span><b>18</b> XMP-Felder</span><span><b>92,6 %</b> erkannt bei 150 dpi</span><span><b>0</b> Host-Berechtigungen (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> Einstellungen, die zählen</span><span><b>18</b> XMP-Felder</span><span><b>92,6 %</b> erkannt bei 150 dpi</span><span class="kz-gut"><b>0</b> Host-Berechtigungen (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10. August 2026</p>
   <h2><a href="../how-to/for-students/">Für Studierende: eine Quelle, die sich selbst zitiert, überlebt und maschinenlesbar ist</a></h2>
   <p>Drei Dinge gehen mit einer Webquelle in einer Seminararbeit schief: Sie verschwindet vor der Abgabe, ihre Zitation muss von Hand abgetippt werden, und die aufgehobene Datei ist ein Bild, das kein Werkzeug durchsucht. Was eine Ganzseiten-Aufnahme gegen jedes der drei tut — und wo die Arbeit an Sie zurückgeht.</p>
-  <div class="figures"><span><b>18</b> Werke, zufällig gezogen</span><span><b>100 %</b> zutreffend, gegen 79 %</span><span><b>0</b> falsche Datensätze, gegen 3</span><span><b>14/20</b> vollständige Datensätze</span></div>
+  <div class="figures"><span><b>18</b> Werke, zufällig gezogen</span><span class="kz-gut"><b>100 %</b> zutreffend, gegen 79 %</span><span class="kz-gut"><b>0</b> falsche Datensätze, gegen 3</span><span><b>14/20</b> vollständige Datensätze</span></div>
 </div>
 <div class="item">
   <p class="date">7. August 2026</p>
@@ -261,13 +263,13 @@
   <p class="date">4. August 2026</p>
   <h2><a href="nineteen-issues/">Neunzehn Issues, und die zwei wichtigen betrafen unsere eigenen Fehler</a></h2>
   <p>Zwölf geschlossen, sieben offen, fast keines ein Feature. Eine veröffentlichte Zahl, die unser eigenes Werkzeug schlechter aussehen ließ, als es ist, eine hartkodierte Version, die den Chrome-Build fünfzehn Fassungen zurückfallen ließ, ohne dass jemand etwas vergessen hätte, und eine Prüfsumme, die einen Commit davon entfernt war, nichts zu bestätigen.</p>
-  <div class="figures"><span><b>13</b> Seiten tragen eine veraltete Zahl</span><span><b>15</b> Fassungen hinkte der Chrome-Build hinterher</span><span><b>9</b> neue Tests</span><span><b>6</b> Issues offen für Agenten</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> Seiten tragen eine veraltete Zahl</span><span class="kz-schlecht"><b>15</b> Fassungen hinkte der Chrome-Build hinterher</span><span><b>9</b> neue Tests</span><span><b>6</b> Issues offen für Agenten</span></div>
 </div>
 <div class="item">
   <p class="date">4. August 2026</p>
   <h2><a href="smaller-files-better-ocr/">Eine Aufnahme mit 8,5 % der Größe — und OCR liest sie minimal besser</a></h2>
   <p>Unser eigener Vergleich hatte die Aufnahme mit 6,7 MB gegen 1,1 MB des Druckexports, notiert und kommentarlos stehen gelassen. Das Nachsehen brachte etwas Besseres als eine Kompressionseinstellung: Auf einer Textseite kostet das Fallenlassen der Farbe nichts, das zählt. Eingebaut in 2.28.0 als Einstellung — auf einer Seite voller Fotos zerstört dieselbe Wahl das Bild.</p>
-  <div class="figures"><span><b>113 kB</b> gegen 1327</span><span><b>989</b> Wörter zurückgelesen, gegen 987</span><span><b>0,199</b> SSIM auf einer Bildseite</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> gegen 1327</span><span class="kz-gut"><b>989</b> Wörter zurückgelesen, gegen 987</span><span class="kz-schlecht"><b>0,199</b> SSIM auf einer Bildseite</span></div>
 </div>
 <div class="item">
   <p class="date">4. August 2026</p>
@@ -279,13 +281,13 @@
   <p class="date">3. August 2026</p>
   <h2><a href="who-actually-reads-this/">Wer diese Seite tatsächlich liest: 24 Stunden Crawler-Logs, veröffentlicht</a></h2>
   <p>KI-Systeme stellten mehr Anfragen als Suchmaschinen — auf einer zwei Tage alten Domain. Zwanzig Anfragen mit KI-User-Agents lasen überhaupt nicht, sondern suchten nach <code>/keys.json</code> und <code>/.git/HEAD</code> — herausgetrennt statt mitgezählt. Selbst ausgewiesene Zahlen, mit veröffentlichter Abfrage und benannten Grenzen.</p>
-  <div class="figures"><span><b>299</b> KI-Anfragen</span><span><b>282</b> Suchmaschinen-Anfragen</span><span><b>7</b> verschiedene KI-Systeme</span><span><b>20</b> lesen nicht</span></div>
+  <div class="figures"><span><b>299</b> KI-Anfragen</span><span><b>282</b> Suchmaschinen-Anfragen</span><span><b>7</b> verschiedene KI-Systeme</span><span class="kz-schlecht"><b>20</b> lesen nicht</span></div>
 </div>
 <div class="item">
   <p class="date">3. August 2026</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">Was ein KI-Agent mit einer Browser-Erweiterung kann — und was nicht</a></h2>
   <p>Kein Store hat eine API zum Installieren im Auftrag eines Nutzers, und Inline-Install wurde vor Jahren entfernt — diese Reibung ist das Sicherheitsmodell, kein Versehen. Was ein Agent stattdessen kann, was auf Chrome 150 still versagt, und wie die Arbeit sich tatsächlich aufteilt.</p>
-  <div class="figures"><span><b>3</b> Dinge, die ein Agent kann</span><span><b>1</b> Schalter, der still versagt</span><span><b>0</b> Wege, in einen Browser zu installieren, den man nicht erreicht</span></div>
+  <div class="figures"><span><b>3</b> Dinge, die ein Agent kann</span><span class="kz-schlecht"><b>1</b> Schalter, der still versagt</span><span class="kz-schlecht"><b>0</b> Wege, in einen Browser zu installieren, den man nicht erreicht</span></div>
 </div>
 <div class="item">
   <p class="date">3. August 2026</p>
@@ -303,7 +305,7 @@
   <p class="date">3. August 2026</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">Wie man eine Webseite als PDF speichert — ein Blatt, mit der Quelle darauf</a></h2>
   <p>Die kurze Antwort: eine Aufnahme-Erweiterung, nicht der Druckdialog. Der Druck teilt in Seiten auf — derselbe Artikel kam als 26 Seiten heraus, mit 9 Umbrüchen mitten durch einen Satz. Eine Aufnahme schreibt ein durchgehendes Blatt und kann der Seite aufprägen, woher sie stammt und wann.</p>
-  <div class="figures"><span><b>26</b> Seiten gegen 1 Blatt</span><span><b>9</b> Umbrüche mitten im Satz, gegen 0</span><span><b>91,5 %</b> Trefferquote, gegen 87,6 %</span><span><b>19,3 %</b> der zitierten Quellen weg</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> Seiten gegen 1 Blatt</span><span class="kz-gut"><b>9</b> Umbrüche mitten im Satz, gegen 0</span><span class="kz-gut"><b>91,5 %</b> Trefferquote, gegen 87,6 %</span><span class="kz-schlecht"><b>19,3 %</b> der zitierten Quellen weg</span></div>
 </div>
 <div class="item">
   <p class="date">2. August 2026</p>
@@ -330,13 +332,13 @@
   <p class="date">1 de diciembre de 2026</p>
   <h2><a href="from-2-16-to-2-73/">De 2.16 a 2.73: qué cambió, versión por versión</a></h2>
   <p>Cuatro meses de una extensión de navegador en una tabla: de unir capturas de pantalla a un ancla temporal, archivos de cita, captura en una pasada, una página para agentes y hechos comprobados — cada paso con el problema que resolvió, el valor medido y los retrocesos.</p>
-  <div class="figures"><span><b>15</b> pasos de 2.16.0 a 2.73.0</span><span><b>3</b> versiones compiladas y nunca subidas</span><span><b>17 s</b> en lugar de 50 s, una pasada</span></div>
+  <div class="figures"><span><b>15</b> pasos de 2.16.0 a 2.73.0</span><span class="kz-schlecht"><b>3</b> versiones compiladas y nunca subidas</span><span class="kz-gut"><b>17 s</b> en lugar de 50 s, una pasada</span></div>
 </div>
 <div class="item">
   <p class="date">1 de diciembre de 2026</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Nueve errores que encontraron nuestras pruebas y lo que mide ahora la versión de la tienda</a></h2>
   <p>Full Page PDF Snap 2.66 a 2.73: nueve errores que las propias baterías de pruebas encontraron en dos días, el bloqueo antes de publicar que surgió de ellos y el archivo de la tienda en 13 tareas de agente sobre páginas reales: antes 9 de 10, con 2.70.0 13 de 13.</p>
-  <div class="figures"><span><b>9</b> errores encontrados antes o después de publicar</span><span><b>13 de 13</b> tareas de agente, archivo de tienda 2.70.0</span><span><b>9 de 10</b> las dos ejecuciones anteriores</span><span><b>2,3 s</b> llamada siguiente con Firefox abierto</span></div>
+  <div class="figures"><span><b>9</b> errores encontrados antes o después de publicar</span><span class="kz-gut"><b>13 de 13</b> tareas de agente, archivo de tienda 2.70.0</span><span><b>9 de 10</b> las dos ejecuciones anteriores</span><span><b>2,3 s</b> llamada siguiente con Firefox abierto</span></div>
 </div>
 <div class="item">
   <p class="date">18 de agosto de 2026</p>
@@ -348,13 +350,13 @@
   <p class="date">15 de agosto de 2026</p>
   <h2><a href="../how-to/firefox-and-chrome/">Para investigadores y estudiantes: la extensión en Firefox y Chrome</a></h2>
   <p>Cómo configurar la extensión en Firefox y Chrome y cómo funciona en la práctica el ciclo capturar–citar–archivar. Primero las vías de instalación, después el flujo de trabajo, luego los ajustes que importan — y una lista honesta de lo que no hace.</p>
-  <div class="figures"><span><b>4</b> ajustes que importan</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span><b>0</b> permisos de host (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> ajustes que importan</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span class="kz-gut"><b>0</b> permisos de host (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 de agosto de 2026</p>
   <h2><a href="../how-to/for-students/">Para estudiantes: una fuente que se cita sola, sobrevive y es legible por una máquina</a></h2>
   <p>Tres cosas fallan con una fuente web en un trabajo académico: desaparece antes de la entrega, su cita hay que teclearla a mano, y el archivo que guardó es una imagen en la que ninguna herramienta puede buscar. Lo que hace una captura de página completa con cada una de las tres — y dónde le devuelve el trabajo a usted.</p>
-  <div class="figures"><span><b>18</b> obras, al azar</span><span><b>100 %</b> exacto, frente a 79 %</span><span><b>0</b> registros erróneos, frente a 3</span><span><b>14/20</b> registros completos</span></div>
+  <div class="figures"><span><b>18</b> obras, al azar</span><span class="kz-gut"><b>100 %</b> exacto, frente a 79 %</span><span class="kz-gut"><b>0</b> registros erróneos, frente a 3</span><span><b>14/20</b> registros completos</span></div>
 </div>
 <div class="item">
   <p class="date">7 de agosto de 2026</p>
@@ -372,13 +374,13 @@
   <p class="date">4 de agosto de 2026</p>
   <h2><a href="nineteen-issues/">Diecinueve issues, y las dos que importaban trataban de nuestros propios errores</a></h2>
   <p>Doce cerradas, siete abiertas, casi ninguna de funciones. Una cifra publicada que hacía ver nuestra propia herramienta peor de lo que es, una versión fija en el código que dejó la compilación de Chrome quince versiones atrás sin que nadie olvidara nada, y una suma de verificación que estuvo a un commit de no certificar nada.</p>
-  <div class="figures"><span><b>13</b> páginas llevan una cifra desactualizada</span><span><b>15</b> versiones de retraso de la compilación de Chrome</span><span><b>9</b> pruebas nuevas</span><span><b>6</b> issues abiertas a agentes</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> páginas llevan una cifra desactualizada</span><span class="kz-schlecht"><b>15</b> versiones de retraso de la compilación de Chrome</span><span><b>9</b> pruebas nuevas</span><span><b>6</b> issues abiertas a agentes</span></div>
 </div>
 <div class="item">
   <p class="date">4 de agosto de 2026</p>
   <h2><a href="smaller-files-better-ocr/">Una captura al 8,5 % del tamaño, y el OCR la lee ligeramente mejor</a></h2>
   <p>Nuestra propia comparación tenía la captura en 6,7 MB contra 1,1 MB de la exportación de impresión, anotado y dejado sin comentario. Mirarlo más de cerca reveló algo mejor que un ajuste de compresión: en una página de texto, soltar el color no cuesta nada que importe. Incorporado en 2.28.0 como ajuste — en una página de fotografías la misma elección destruye la imagen.</p>
-  <div class="figures"><span><b>113 kB</b> contra 1327</span><span><b>989</b> palabras leídas de vuelta, contra 987</span><span><b>0,199</b> SSIM en una página de imágenes</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> contra 1327</span><span class="kz-gut"><b>989</b> palabras leídas de vuelta, contra 987</span><span class="kz-schlecht"><b>0,199</b> SSIM en una página de imágenes</span></div>
 </div>
 <div class="item">
   <p class="date">4 de agosto de 2026</p>
@@ -390,13 +392,13 @@
   <p class="date">3 de agosto de 2026</p>
   <h2><a href="who-actually-reads-this/">Quién lee realmente este sitio: 24 horas de registros de rastreadores, publicados</a></h2>
   <p>Los sistemas de IA hicieron más peticiones que los buscadores, en un dominio de dos días. Veinte peticiones con agentes de usuario de IA no leían en absoluto, sino que buscaban <code>/keys.json</code> y <code>/.git/HEAD</code> — separadas en lugar de contadas. Cifras autodeclaradas, con la consulta publicada y los límites nombrados.</p>
-  <div class="figures"><span><b>299</b> peticiones de IA</span><span><b>282</b> peticiones de buscadores</span><span><b>7</b> sistemas de IA distintos</span><span><b>20</b> no leen</span></div>
+  <div class="figures"><span><b>299</b> peticiones de IA</span><span><b>282</b> peticiones de buscadores</span><span><b>7</b> sistemas de IA distintos</span><span class="kz-schlecht"><b>20</b> no leen</span></div>
 </div>
 <div class="item">
   <p class="date">3 de agosto de 2026</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">Qué puede y qué no puede hacer un agente de IA con una extensión de navegador</a></h2>
   <p>Ninguna tienda tiene una API para instalar en nombre de un usuario, y la instalación en línea se eliminó hace años — esa fricción es el modelo de seguridad, no un descuido. Qué puede hacer un agente en su lugar, qué falla en silencio en Chrome 150, y cómo se divide realmente el trabajo.</p>
-  <div class="figures"><span><b>3</b> cosas que un agente puede hacer</span><span><b>1</b> flag que falla en silencio</span><span><b>0</b> formas de instalar en un navegador al que no se llega</span></div>
+  <div class="figures"><span><b>3</b> cosas que un agente puede hacer</span><span class="kz-schlecht"><b>1</b> flag que falla en silencio</span><span class="kz-schlecht"><b>0</b> formas de instalar en un navegador al que no se llega</span></div>
 </div>
 <div class="item">
   <p class="date">3 de agosto de 2026</p>
@@ -414,7 +416,7 @@
   <p class="date">3 de agosto de 2026</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">Cómo guardar una página web como PDF — una sola hoja, con su fuente encima</a></h2>
   <p>La respuesta corta: una extensión de captura, no el diálogo de impresión. La impresión pagina — el mismo artículo salió como 26 páginas con 9 saltos que cortaban una frase. Una captura escribe una hoja continua y puede estampar en la página de dónde vino y cuándo.</p>
-  <div class="figures"><span><b>26</b> páginas frente a 1 hoja</span><span><b>9</b> saltos cortan una frase, frente a 0</span><span><b>91,5 %</b> de recuperación, frente a 87,6 %</span><span><b>19,3 %</b> de las fuentes citadas desaparecidas</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> páginas frente a 1 hoja</span><span class="kz-gut"><b>9</b> saltos cortan una frase, frente a 0</span><span class="kz-gut"><b>91,5 %</b> de recuperación, frente a 87,6 %</span><span class="kz-schlecht"><b>19,3 %</b> de las fuentes citadas desaparecidas</span></div>
 </div>
 <div class="item">
   <p class="date">2 de agosto de 2026</p>
@@ -441,13 +443,13 @@
   <p class="date">1 décembre 2026</p>
   <h2><a href="from-2-16-to-2-73/">De 2.16 à 2.73 : ce qui a changé, version par version</a></h2>
   <p>Quatre mois d’une extension de navigateur dans un tableau : de l’assemblage de captures d’écran à une ancre temporelle, des fichiers de citation, une capture en un seul passage, une page pour agents et des faits vérifiés — chaque étape avec le problème résolu, la valeur mesurée et les revers.</p>
-  <div class="figures"><span><b>15</b> étapes de 2.16.0 à 2.73.0</span><span><b>3</b> versions construites et jamais publiées</span><span><b>17 s</b> au lieu de 50 s, un passage</span></div>
+  <div class="figures"><span><b>15</b> étapes de 2.16.0 à 2.73.0</span><span class="kz-schlecht"><b>3</b> versions construites et jamais publiées</span><span class="kz-gut"><b>17 s</b> au lieu de 50 s, un passage</span></div>
 </div>
 <div class="item">
   <p class="date">1 décembre 2026</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Neuf erreurs trouvées par nos tests, et ce que mesure désormais la version du store</a></h2>
   <p>Full Page PDF Snap 2.66 à 2.73 : neuf erreurs trouvées en deux jours par les propres séries de tests du projet, le verrou avant publication qui en est né, et le fichier du store soumis à 13 tâches d’agent sur de vraies pages — avant 9 sur 10, avec 2.70.0 13 sur 13.</p>
-  <div class="figures"><span><b>9</b> erreurs trouvées avant ou après publication</span><span><b>13 sur 13</b> tâches d’agent, fichier du store 2.70.0</span><span><b>9 sur 10</b> les deux exécutions précédentes</span><span><b>2,3 s</b> appel suivant avec Firefox gardé ouvert</span></div>
+  <div class="figures"><span><b>9</b> erreurs trouvées avant ou après publication</span><span class="kz-gut"><b>13 sur 13</b> tâches d’agent, fichier du store 2.70.0</span><span><b>9 sur 10</b> les deux exécutions précédentes</span><span><b>2,3 s</b> appel suivant avec Firefox gardé ouvert</span></div>
 </div>
 <div class="item">
   <p class="date">18 août 2026</p>
@@ -459,13 +461,13 @@
   <p class="date">15 août 2026</p>
   <h2><a href="../how-to/firefox-and-chrome/">Pour les chercheuses, chercheurs et étudiant·e·s : l'extension dans Firefox et Chrome</a></h2>
   <p>Comment configurer l'extension dans Firefox et Chrome et comment se déroule en pratique le cycle capturer–citer–archiver. D'abord les voies d'installation, puis le flux de travail, ensuite les réglages qui comptent — et une liste honnête de ce qu'elle ne fait pas.</p>
-  <div class="figures"><span><b>4</b> réglages qui comptent</span><span><b>18</b> champs XMP</span><span><b>92,6 %</b> récupéré à 150 dpi</span><span><b>0</b> permission d'hôte (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> réglages qui comptent</span><span><b>18</b> champs XMP</span><span><b>92,6 %</b> récupéré à 150 dpi</span><span class="kz-gut"><b>0</b> permission d'hôte (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 août 2026</p>
   <h2><a href="../how-to/for-students/">Pour les étudiants : une source qui se cite elle-même, survit et se laisse lire par une machine</a></h2>
   <p>Trois choses tournent mal avec une source web dans un travail universitaire : elle disparaît avant la remise, sa citation doit être saisie à la main, et le fichier que vous avez gardé est une image dans laquelle aucun outil ne peut chercher. Ce qu'une capture pleine page fait pour chacune des trois — et où le travail vous revient.</p>
-  <div class="figures"><span><b>18</b> travaux tirés au hasard</span><span><b>100 %</b> d'exactitude, contre 79 %</span><span><b>0</b> notice erronée, contre 3</span><span><b>14/20</b> notices complètes</span></div>
+  <div class="figures"><span><b>18</b> travaux tirés au hasard</span><span class="kz-gut"><b>100 %</b> d'exactitude, contre 79 %</span><span class="kz-gut"><b>0</b> notice erronée, contre 3</span><span><b>14/20</b> notices complètes</span></div>
 </div>
 <div class="item">
   <p class="date">7 août 2026</p>
@@ -483,13 +485,13 @@
   <p class="date">4 août 2026</p>
   <h2><a href="nineteen-issues/">Dix-neuf tickets, et les deux qui comptaient portaient sur nos propres erreurs</a></h2>
   <p>Douze fermés, sept ouverts, presque aucun ne concernant une fonction. Un chiffre publié qui faisait paraître notre propre outil pire qu'il n'est, une version codée en dur qui a laissé la version Chrome prendre quinze publications de retard sans que personne n'oublie rien, et une somme de contrôle qui est passée à un commit de ne rien certifier.</p>
-  <div class="figures"><span><b>13</b> pages portent un chiffre périmé</span><span><b>15</b> versions de retard pour Chrome</span><span><b>9</b> nouveaux tests</span><span><b>6</b> tickets ouverts aux agents</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> pages portent un chiffre périmé</span><span class="kz-schlecht"><b>15</b> versions de retard pour Chrome</span><span><b>9</b> nouveaux tests</span><span><b>6</b> tickets ouverts aux agents</span></div>
 </div>
 <div class="item">
   <p class="date">4 août 2026</p>
   <h2><a href="smaller-files-better-ocr/">Une capture à 8,5 % de la taille, et l'OCR la lit un peu mieux</a></h2>
   <p>Notre propre comparaison affichait la capture à 6,7 Mo contre 1,1 Mo pour l'export d'impression, noté et laissé sans commentaire. En y regardant de plus près, on a trouvé mieux qu'un réglage de compression : sur une page de texte, abandonner la couleur ne coûte rien qui compte. Intégré dans 2.28.0 comme réglage — sur une page de photographies, le même choix détruit l'image.</p>
-  <div class="figures"><span><b>113 ko</b> contre 1327</span><span><b>989</b> mots relus, contre 987</span><span><b>0,199</b> SSIM sur une page d'images</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 ko</b> contre 1327</span><span class="kz-gut"><b>989</b> mots relus, contre 987</span><span class="kz-schlecht"><b>0,199</b> SSIM sur une page d'images</span></div>
 </div>
 <div class="item">
   <p class="date">4 août 2026</p>
@@ -501,13 +503,13 @@
   <p class="date">3 août 2026</p>
   <h2><a href="who-actually-reads-this/">Qui lit vraiment ce site : 24 heures de journaux de robots, publiés</a></h2>
   <p>Les systèmes d'IA ont fait plus de requêtes que les moteurs de recherche, sur un domaine vieux de deux jours. Vingt requêtes portant des agents utilisateurs d'IA ne lisaient pas du tout mais cherchaient <code>/keys.json</code> et <code>/.git/HEAD</code> — séparées plutôt que comptées. Chiffres autodéclarés, avec la requête publiée et les limites nommées.</p>
-  <div class="figures"><span><b>299</b> requêtes d'IA</span><span><b>282</b> requêtes de moteurs</span><span><b>7</b> systèmes d'IA distincts</span><span><b>20</b> ne lisent pas</span></div>
+  <div class="figures"><span><b>299</b> requêtes d'IA</span><span><b>282</b> requêtes de moteurs</span><span><b>7</b> systèmes d'IA distincts</span><span class="kz-schlecht"><b>20</b> ne lisent pas</span></div>
 </div>
 <div class="item">
   <p class="date">3 août 2026</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">Ce qu'un agent IA peut et ne peut pas faire avec une extension de navigateur</a></h2>
   <p>Aucune boutique n'a d'API pour installer au nom d'un utilisateur, et l'installation en ligne a été retirée il y a des années — cette friction est le modèle de sécurité, pas un oubli. Ce qu'un agent peut faire à la place, ce qui échoue en silence sur Chrome 150, et comment le travail se partage réellement.</p>
-  <div class="figures"><span><b>3</b> choses qu'un agent peut faire</span><span><b>1</b> drapeau qui échoue en silence</span><span><b>0</b> façon d'installer dans un navigateur hors de portée</span></div>
+  <div class="figures"><span><b>3</b> choses qu'un agent peut faire</span><span class="kz-schlecht"><b>1</b> drapeau qui échoue en silence</span><span class="kz-schlecht"><b>0</b> façon d'installer dans un navigateur hors de portée</span></div>
 </div>
 <div class="item">
   <p class="date">3 août 2026</p>
@@ -525,7 +527,7 @@
   <p class="date">3 août 2026</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">Comment enregistrer une page web en PDF — une seule feuille, avec sa source dessus</a></h2>
   <p>La réponse courte : une extension de capture, pas la boîte de dialogue d’impression. L’impression pagine — le même article est sorti en 26 pages, avec 9 sauts coupant une phrase. Une capture écrit une feuille continue et peut inscrire sur la page d’où elle vient et quand.</p>
-  <div class="figures"><span><b>26</b> pages contre 1 feuille</span><span><b>9</b> sauts coupent une phrase, contre 0</span><span><b>91,5 %</b> de rappel, contre 87,6 %</span><span><b>19,3 %</b> des sources citées disparues</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> pages contre 1 feuille</span><span class="kz-gut"><b>9</b> sauts coupent une phrase, contre 0</span><span class="kz-gut"><b>91,5 %</b> de rappel, contre 87,6 %</span><span class="kz-schlecht"><b>19,3 %</b> des sources citées disparues</span></div>
 </div>
 <div class="item">
   <p class="date">2 août 2026</p>
@@ -552,13 +554,13 @@
   <p class="date">1 dicembre 2026</p>
   <h2><a href="from-2-16-to-2-73/">Da 2.16 a 2.73: cosa è cambiato, versione per versione</a></h2>
   <p>Quattro mesi di un’estensione del browser in una tabella: dall’unire schermate a un’àncora temporale, file di citazione, cattura in un solo passaggio, una pagina per agenti e fatti verificati — ogni passo con il problema risolto, il valore misurato e le battute d’arresto.</p>
-  <div class="figures"><span><b>15</b> passi da 2.16.0 a 2.73.0</span><span><b>3</b> versioni compilate e mai caricate</span><span><b>17 s</b> invece di 50 s, un passaggio</span></div>
+  <div class="figures"><span><b>15</b> passi da 2.16.0 a 2.73.0</span><span class="kz-schlecht"><b>3</b> versioni compilate e mai caricate</span><span class="kz-gut"><b>17 s</b> invece di 50 s, un passaggio</span></div>
 </div>
 <div class="item">
   <p class="date">1 dicembre 2026</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Nove errori trovati dai nostri test e cosa misura ora la versione dello store</a></h2>
   <p>Full Page PDF Snap da 2.66 a 2.73: nove errori trovati in due giorni dalle batterie di test del progetto, il blocco prima della pubblicazione che ne è nato e il file dello store messo alla prova su 13 compiti da agente su pagine reali — prima 9 su 10, con 2.70.0 13 su 13.</p>
-  <div class="figures"><span><b>9</b> errori trovati prima o dopo il rilascio</span><span><b>13 su 13</b> compiti da agente, file dello store 2.70.0</span><span><b>9 su 10</b> le due esecuzioni precedenti</span><span><b>2,3 s</b> chiamata successiva con Firefox tenuto aperto</span></div>
+  <div class="figures"><span><b>9</b> errori trovati prima o dopo il rilascio</span><span class="kz-gut"><b>13 su 13</b> compiti da agente, file dello store 2.70.0</span><span><b>9 su 10</b> le due esecuzioni precedenti</span><span><b>2,3 s</b> chiamata successiva con Firefox tenuto aperto</span></div>
 </div>
 <div class="item">
   <p class="date">18 agosto 2026</p>
@@ -570,13 +572,13 @@
   <p class="date">15 agosto 2026</p>
   <h2><a href="../how-to/firefox-and-chrome/">Per ricercatori, ricercatrici e studenti: l'estensione in Firefox e Chrome</a></h2>
   <p>Come configurare l'estensione in Firefox e Chrome e come funziona in pratica il ciclo catturare–citare–archiviare. Prima le vie di installazione, poi il flusso di lavoro, quindi le impostazioni che contano — e una lista onesta di ciò che non fa.</p>
-  <div class="figures"><span><b>4</b> impostazioni che contano</span><span><b>18</b> campi XMP</span><span><b>92,6 %</b> recuperato a 150 dpi</span><span><b>0</b> permessi host (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> impostazioni che contano</span><span><b>18</b> campi XMP</span><span><b>92,6 %</b> recuperato a 150 dpi</span><span class="kz-gut"><b>0</b> permessi host (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 agosto 2026</p>
   <h2><a href="../how-to/for-students/">Per studenti: una fonte che si cita da sola, sopravvive ed è leggibile da una macchina</a></h2>
   <p>Tre cose vanno storte con una fonte web in una tesina: sparisce prima della consegna, la citazione va battuta a mano, e il file conservato è un'immagine in cui nessuno strumento può cercare. Che cosa fa una cattura a pagina intera per ciascuna delle tre — e dove il lavoro torna a voi.</p>
-  <div class="figures"><span><b>18</b> opere estratte a caso</span><span><b>100 %</b> corretto, contro 79 %</span><span><b>0</b> record errati, contro 3</span><span><b>14/20</b> record completi</span></div>
+  <div class="figures"><span><b>18</b> opere estratte a caso</span><span class="kz-gut"><b>100 %</b> corretto, contro 79 %</span><span class="kz-gut"><b>0</b> record errati, contro 3</span><span><b>14/20</b> record completi</span></div>
 </div>
 <div class="item">
   <p class="date">7 agosto 2026</p>
@@ -594,13 +596,13 @@
   <p class="date">4 agosto 2026</p>
   <h2><a href="nineteen-issues/">Diciannove issue, e le due che contavano riguardavano i nostri stessi errori</a></h2>
   <p>Dodici chiuse, sette aperte, quasi nessuna una funzione. Una cifra pubblicata che faceva sembrare il nostro strumento peggiore di quanto sia, una versione fissata nel codice che ha lasciato la build di Chrome quindici versioni indietro senza che nessuno dimenticasse nulla, e una checksum che è arrivata a un commit dal non certificare nulla.</p>
-  <div class="figures"><span><b>13</b> pagine portano una cifra obsoleta</span><span><b>15</b> versioni di ritardo della build Chrome</span><span><b>9</b> nuovi test</span><span><b>6</b> issue aperte agli agenti</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> pagine portano una cifra obsoleta</span><span class="kz-schlecht"><b>15</b> versioni di ritardo della build Chrome</span><span><b>9</b> nuovi test</span><span><b>6</b> issue aperte agli agenti</span></div>
 </div>
 <div class="item">
   <p class="date">4 agosto 2026</p>
   <h2><a href="smaller-files-better-ocr/">Una cattura all'8,5 % della dimensione, e l'OCR la legge leggermente meglio</a></h2>
   <p>Il nostro stesso confronto aveva la cattura a 6,7 MB contro 1,1 MB dell'export di stampa, annotato e lasciato senza commento. Guardandoci dentro è emerso qualcosa di meglio di un'impostazione di compressione: su una pagina di testo, lasciare cadere il colore non costa nulla che conti. Integrato in 2.28.0 come impostazione — su una pagina di fotografie la stessa scelta distrugge l'immagine.</p>
-  <div class="figures"><span><b>113 kB</b> contro 1327</span><span><b>989</b> parole rilette, contro 987</span><span><b>0,199</b> SSIM su una pagina di immagini</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> contro 1327</span><span class="kz-gut"><b>989</b> parole rilette, contro 987</span><span class="kz-schlecht"><b>0,199</b> SSIM su una pagina di immagini</span></div>
 </div>
 <div class="item">
   <p class="date">4 agosto 2026</p>
@@ -612,13 +614,13 @@
   <p class="date">3 agosto 2026</p>
   <h2><a href="who-actually-reads-this/">Chi legge davvero questo sito: 24 ore di log dei crawler, pubblicati</a></h2>
   <p>I sistemi di IA hanno fatto più richieste dei motori di ricerca, su un dominio vecchio di due giorni. Venti richieste con user agent di IA non stavano leggendo affatto, ma cercavano <code>/keys.json</code> e <code>/.git/HEAD</code> — separate invece che contate. Cifre autodichiarate, con la query pubblicata e i limiti nominati.</p>
-  <div class="figures"><span><b>299</b> richieste IA</span><span><b>282</b> richieste dei motori</span><span><b>7</b> sistemi IA distinti</span><span><b>20</b> non leggono</span></div>
+  <div class="figures"><span><b>299</b> richieste IA</span><span><b>282</b> richieste dei motori</span><span><b>7</b> sistemi IA distinti</span><span class="kz-schlecht"><b>20</b> non leggono</span></div>
 </div>
 <div class="item">
   <p class="date">3 agosto 2026</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">Cosa può e cosa non può fare un agente IA con un'estensione del browser</a></h2>
   <p>Nessuno store ha un'API per installare per conto di un utente, e l'installazione inline è stata rimossa anni fa — quella frizione è il modello di sicurezza, non una svista. Cosa può fare invece un agente, cosa fallisce in silenzio su Chrome 150, e come il lavoro si divide davvero.</p>
-  <div class="figures"><span><b>3</b> cose che un agente può fare</span><span><b>1</b> flag che fallisce in silenzio</span><span><b>0</b> modi di installare in un browser irraggiungibile</span></div>
+  <div class="figures"><span><b>3</b> cose che un agente può fare</span><span class="kz-schlecht"><b>1</b> flag che fallisce in silenzio</span><span class="kz-schlecht"><b>0</b> modi di installare in un browser irraggiungibile</span></div>
 </div>
 <div class="item">
   <p class="date">3 agosto 2026</p>
@@ -636,7 +638,7 @@
   <p class="date">3 agosto 2026</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">Come salvare una pagina web in PDF — un solo foglio, con la sua fonte sopra</a></h2>
   <p>La risposta breve: un’estensione di cattura, non la finestra di stampa. La stampa impagina — lo stesso articolo è uscito come 26 pagine con 9 interruzioni che tagliavano una frase. Una cattura scrive un foglio continuo e può imprimere sulla pagina da dove viene e quando.</p>
-  <div class="figures"><span><b>26</b> pagine contro 1 foglio</span><span><b>9</b> interruzioni tagliano una frase, contro 0</span><span><b>91,5 %</b> di richiamo, contro 87,6 %</span><span><b>19,3 %</b> delle fonti citate sparite</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> pagine contro 1 foglio</span><span class="kz-gut"><b>9</b> interruzioni tagliano una frase, contro 0</span><span class="kz-gut"><b>91,5 %</b> di richiamo, contro 87,6 %</span><span class="kz-schlecht"><b>19,3 %</b> delle fonti citate sparite</span></div>
 </div>
 <div class="item">
   <p class="date">2 agosto 2026</p>
@@ -663,13 +665,13 @@
   <p class="date">2026年12月1日</p>
   <h2><a href="from-2-16-to-2-73/">2.16 から 2.73 へ：版ごとの変化</a></h2>
   <p>ブラウザ拡張機能の4か月を1つの表に：スクリーンショットのつなぎ合わせから、時刻アンカー、引用ファイル、1回での取得、エージェント用ページ、検証済みの事実まで — 各段階で解決した問題、測定値、後退も含めて。</p>
-  <div class="figures"><span><b>15</b> 2.16.0 から 2.73.0 までの段階</span><span><b>3</b> ビルドしたが未アップロードの版</span><span><b>17 秒</b> 50 秒ではなく、1回の走査</span></div>
+  <div class="figures"><span><b>15</b> 2.16.0 から 2.73.0 までの段階</span><span class="kz-schlecht"><b>3</b> ビルドしたが未アップロードの版</span><span class="kz-gut"><b>17 秒</b> 50 秒ではなく、1回の走査</span></div>
 </div>
 <div class="item">
   <p class="date">2026年12月1日</p>
   <h2><a href="nine-mistakes-our-tests-caught/">テストが見つけた9つの誤りと、ストア版がいま測るもの</a></h2>
   <p>Full Page PDF Snap 2.66〜2.73：プロジェクト自身のテスト群が2日間で見つけた9つの誤り、そこから生まれた公開前の関門、そして実在のページでの13のエージェント課題にかけたストア配布ファイル — 以前は10件中9件、2.70.0では13件中13件。</p>
-  <div class="figures"><span><b>9</b> 公開前後に見つかった誤り</span><span><b>13件中13件</b> エージェント課題、ストア版 2.70.0</span><span><b>10件中9件</b> それ以前の2回</span><span><b>2.3 秒</b> Firefoxを開いたままの2回目の呼び出し</span></div>
+  <div class="figures"><span><b>9</b> 公開前後に見つかった誤り</span><span class="kz-gut"><b>13件中13件</b> エージェント課題、ストア版 2.70.0</span><span><b>10件中9件</b> それ以前の2回</span><span><b>2.3 秒</b> Firefoxを開いたままの2回目の呼び出し</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月18日</p>
@@ -681,13 +683,13 @@
   <p class="date">2026年8月15日</p>
   <h2><a href="../how-to/firefox-and-chrome/">研究者・学生の方へ: Firefox と Chrome での拡張機能</a></h2>
   <p>Firefox と Chrome で拡張機能をセットアップする方法と、キャプチャ→引用→アーカイブの流れの実践。まずインストール経路、次にワークフロー、そして重要な設定 — 最後に、できないことの正直なリスト。</p>
-  <div class="figures"><span><b>4</b> つの重要な設定</span><span><b>18</b> の XMP フィールド</span><span>150 dpi で <b>92.6 %</b> 復元</span><span><b>0</b> ホスト権限(Chrome)</span></div>
+  <div class="figures"><span><b>4</b> つの重要な設定</span><span><b>18</b> の XMP フィールド</span><span>150 dpi で <b>92.6 %</b> 復元</span><span class="kz-gut"><b>0</b> ホスト権限(Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月10日</p>
   <h2><a href="../how-to/for-students/">学生のために：自分で出典を名乗り、消えず、機械が読めるソース</a></h2>
   <p>レポートのウェブ出典では三つのことが起きます。締切前にページが消える、書誌情報を手で打ち直すことになる、そして保存したファイルは画像なのでどの道具でも検索できない。ページ全体のキャプチャがこの三つに何をするのか——そしてどこで作業があなたに戻ってくるのか。</p>
-  <div class="figures"><span>無作為に選んだ <b>18</b> 件</span><span>正確さ <b>100 %</b>、対 79 %</span><span>誤りのある記録 <b>0</b> 件、対 3 件</span><span><b>14/20</b> 件が完全な書誌</span></div>
+  <div class="figures"><span>無作為に選んだ <b>18</b> 件</span><span class="kz-gut">正確さ <b>100 %</b>、対 79 %</span><span class="kz-gut">誤りのある記録 <b>0</b> 件、対 3 件</span><span><b>14/20</b> 件が完全な書誌</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月7日</p>
@@ -705,13 +707,13 @@
   <p class="date">2026年8月4日</p>
   <h2><a href="nineteen-issues/">19の issue、そして重要だった2件は私たち自身のミスについてだった</a></h2>
   <p>12件クローズ、7件オープン、ほとんど機能ではありません。自分たちのツールを実際より悪く見せた公開済みの数字、誰も何も忘れていないのに Chrome ビルドを15リリース遅らせたハードコードされたバージョン、そして「何も証明しない」まであと1コミットだったチェックサム。</p>
-  <div class="figures"><span>古い数字を載せたページ <b>13</b></span><span>Chrome ビルドの遅れ <b>15</b> バージョン</span><span>新しいテスト <b>9</b></span><span>エージェントに開かれた issue <b>6</b></span></div>
+  <div class="figures"><span class="kz-schlecht">古い数字を載せたページ <b>13</b></span><span class="kz-schlecht">Chrome ビルドの遅れ <b>15</b> バージョン</span><span>新しいテスト <b>9</b></span><span>エージェントに開かれた issue <b>6</b></span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月4日</p>
   <h2><a href="smaller-files-better-ocr/">サイズ8.5%のキャプチャで、OCR の読み取りはわずかに良くなった</a></h2>
   <p>私たち自身の比較は、キャプチャを6.7 MB、印刷エクスポートを1.1 MBとしていました — 記録され、コメントなしで放置されていました。調べてみると、圧縮設定より良いものが見つかりました: テキストのページでは、色を落としても大事なものは何も失われません。2.28.0 に設定として搭載 — 写真のページでは、同じ選択が画像を破壊します。</p>
-  <div class="figures"><span><b>113 kB</b> 対 1327</span><span>読み戻した語数 <b>989</b> 対 987</span><span>画像ページの SSIM <b>0.199</b></span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> 対 1327</span><span class="kz-gut">読み戻した語数 <b>989</b> 対 987</span><span class="kz-schlecht">画像ページの SSIM <b>0.199</b></span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月4日</p>
@@ -723,13 +725,13 @@
   <p class="date">2026年8月3日</p>
   <h2><a href="who-actually-reads-this/">このサイトを実際に読んでいるのは誰か: 24時間のクローラーログを公開</a></h2>
   <p>開設2日のドメインで、AI システムは検索エンジンより多くのリクエストを送っていました。AI のユーザーエージェントを名乗る20件のリクエストは読んでもいず、<code>/keys.json</code> と <code>/.git/HEAD</code> を探していました — カウントせず分離。自己申告の数字で、クエリを公開し、限界を明示しています。</p>
-  <div class="figures"><span>AI リクエスト <b>299</b></span><span>検索エンジン <b>282</b></span><span>異なる AI システム <b>7</b></span><span>読んでいない <b>20</b></span></div>
+  <div class="figures"><span>AI リクエスト <b>299</b></span><span>検索エンジン <b>282</b></span><span>異なる AI システム <b>7</b></span><span class="kz-schlecht">読んでいない <b>20</b></span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月3日</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">AI エージェントがブラウザ拡張機能にできること、できないこと</a></h2>
   <p>ユーザーの代わりにインストールする API はどのストアにもなく、インラインインストールは何年も前に廃止されました — その摩擦こそがセキュリティモデルであり、見落としではありません。エージェントが代わりにできること、Chrome 150 で静かに失敗すること、そして仕事の実際の分かれ方。</p>
-  <div class="figures"><span>エージェントにできること <b>3</b> つ</span><span>静かに失敗するフラグ <b>1</b></span><span>届かないブラウザへのインストール方法 <b>0</b></span></div>
+  <div class="figures"><span>エージェントにできること <b>3</b> つ</span><span class="kz-schlecht">静かに失敗するフラグ <b>1</b></span><span class="kz-schlecht">届かないブラウザへのインストール方法 <b>0</b></span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月3日</p>
@@ -747,7 +749,7 @@
   <p class="date">2026年8月3日</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">ウェブページを PDF として保存する方法 — 1 枚の紙に、出典を載せて</a></h2>
   <p>短い答え: 印刷ダイアログではなく、キャプチャ拡張機能を使う。印刷はページに分割する — 同じ記事が 26 ページになり、9 か所の改ページが文の途中を切った。キャプチャは 1 枚の連続した紙に書き出し、どこから取得したか、そしていつ取得したかをページに刻める。</p>
-  <div class="figures"><span><b>26</b> ページ対 1 枚</span><span>文を切る改ページ <b>9</b> か所、対 0</span><span>再現率 <b>91.5 %</b>、対 87.6 %</span><span>引用元の <b>19.3 %</b> が消失</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> ページ対 1 枚</span><span class="kz-gut">文を切る改ページ <b>9</b> か所、対 0</span><span class="kz-gut">再現率 <b>91.5 %</b>、対 87.6 %</span><span class="kz-schlecht">引用元の <b>19.3 %</b> が消失</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月2日</p>
@@ -774,13 +776,13 @@
   <p class="date">1 de dezembro de 2026</p>
   <h2><a href="from-2-16-to-2-73/">De 2.16 a 2.73: o que mudou, versão por versão</a></h2>
   <p>Quatro meses de uma extensão de navegador numa tabela: de juntar capturas de tela a uma âncora de tempo, arquivos de citação, captura numa única passada, uma página para agentes e fatos conferidos — cada passo com o problema que resolveu, o valor medido e os retrocessos.</p>
-  <div class="figures"><span><b>15</b> passos de 2.16.0 a 2.73.0</span><span><b>3</b> versões compiladas e nunca enviadas</span><span><b>17 s</b> em vez de 50 s, uma passada</span></div>
+  <div class="figures"><span><b>15</b> passos de 2.16.0 a 2.73.0</span><span class="kz-schlecht"><b>3</b> versões compiladas e nunca enviadas</span><span class="kz-gut"><b>17 s</b> em vez de 50 s, uma passada</span></div>
 </div>
 <div class="item">
   <p class="date">1 de dezembro de 2026</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Nove erros que nossos testes encontraram e o que a versão da loja mede agora</a></h2>
   <p>Full Page PDF Snap 2.66 a 2.73: nove erros que as próprias baterias de teste do projeto encontraram em dois dias, a trava antes de publicar que surgiu disso e o arquivo da loja em 13 tarefas de agente em páginas reais — antes 9 de 10, com 2.70.0 13 de 13.</p>
-  <div class="figures"><span><b>9</b> erros encontrados antes ou depois do lançamento</span><span><b>13 de 13</b> tarefas de agente, arquivo da loja 2.70.0</span><span><b>9 de 10</b> as duas execuções anteriores</span><span><b>2,3 s</b> chamada seguinte com o Firefox mantido aberto</span></div>
+  <div class="figures"><span><b>9</b> erros encontrados antes ou depois do lançamento</span><span class="kz-gut"><b>13 de 13</b> tarefas de agente, arquivo da loja 2.70.0</span><span><b>9 de 10</b> as duas execuções anteriores</span><span><b>2,3 s</b> chamada seguinte com o Firefox mantido aberto</span></div>
 </div>
 <div class="item">
   <p class="date">18 de agosto de 2026</p>
@@ -792,13 +794,13 @@
   <p class="date">15 de agosto de 2026</p>
   <h2><a href="../how-to/firefox-and-chrome/">Para pesquisadores e estudantes: a extensão no Firefox e no Chrome</a></h2>
   <p>Como configurar a extensão no Firefox e no Chrome e como funciona na prática o ciclo capturar–citar–arquivar. Primeiro as vias de instalação, depois o fluxo de trabalho, em seguida as configurações que importam — e uma lista honesta do que ela não faz.</p>
-  <div class="figures"><span><b>4</b> configurações que importam</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span><b>0</b> permissões de host (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> configurações que importam</span><span><b>18</b> campos XMP</span><span><b>92,6 %</b> recuperado a 150 dpi</span><span class="kz-gut"><b>0</b> permissões de host (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 de agosto de 2026</p>
   <h2><a href="../how-to/for-students/">Para estudantes: uma fonte que se cita sozinha, sobrevive e é legível por uma máquina</a></h2>
   <p>Três coisas dão errado com uma fonte da web num trabalho acadêmico: ela some antes da entrega, a citação precisa ser digitada à mão, e o arquivo que você guardou é uma imagem em que nenhuma ferramenta consegue buscar. O que uma captura de página inteira faz com cada uma das três — e onde o trabalho volta para você.</p>
-  <div class="figures"><span><b>18</b> obras, sorteadas ao acaso</span><span><b>100 %</b> de acerto, contra 79 %</span><span><b>0</b> registros errados, contra 3</span><span><b>14/20</b> registros completos</span></div>
+  <div class="figures"><span><b>18</b> obras, sorteadas ao acaso</span><span class="kz-gut"><b>100 %</b> de acerto, contra 79 %</span><span class="kz-gut"><b>0</b> registros errados, contra 3</span><span><b>14/20</b> registros completos</span></div>
 </div>
 <div class="item">
   <p class="date">7 de agosto de 2026</p>
@@ -816,13 +818,13 @@
   <p class="date">4 de agosto de 2026</p>
   <h2><a href="nineteen-issues/">Dezenove issues, e as duas que importavam eram sobre os nossos próprios erros</a></h2>
   <p>Doze fechadas, sete abertas, quase nenhuma de funcionalidades. Um número publicado que fazia nossa própria ferramenta parecer pior do que é, uma versão fixa no código que deixou a versão do Chrome quinze lançamentos atrás sem que ninguém esquecesse nada, e uma checksum que chegou a um commit de não certificar nada.</p>
-  <div class="figures"><span><b>13</b> páginas carregam um número desatualizado</span><span><b>15</b> versões de atraso do build Chrome</span><span><b>9</b> novos testes</span><span><b>6</b> issues abertas a agentes</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> páginas carregam um número desatualizado</span><span class="kz-schlecht"><b>15</b> versões de atraso do build Chrome</span><span><b>9</b> novos testes</span><span><b>6</b> issues abertas a agentes</span></div>
 </div>
 <div class="item">
   <p class="date">4 de agosto de 2026</p>
   <h2><a href="smaller-files-better-ocr/">Uma captura com 8,5 % do tamanho, e o OCR a lê um pouco melhor</a></h2>
   <p>Nossa própria comparação tinha a captura em 6,7 MB contra 1,1 MB da exportação de impressão, anotado e deixado sem comentário. Olhar de perto revelou algo melhor que uma configuração de compressão: numa página de texto, abandonar a cor não custa nada que importe. Incorporado na 2.28.0 como configuração — numa página de fotografias a mesma escolha destrói a imagem.</p>
-  <div class="figures"><span><b>113 kB</b> contra 1327</span><span><b>989</b> palavras lidas de volta, contra 987</span><span><b>0,199</b> SSIM numa página de imagens</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> contra 1327</span><span class="kz-gut"><b>989</b> palavras lidas de volta, contra 987</span><span class="kz-schlecht"><b>0,199</b> SSIM numa página de imagens</span></div>
 </div>
 <div class="item">
   <p class="date">4 de agosto de 2026</p>
@@ -834,13 +836,13 @@
   <p class="date">3 de agosto de 2026</p>
   <h2><a href="who-actually-reads-this/">Quem realmente lê este site: 24 horas de logs de crawlers, publicados</a></h2>
   <p>Sistemas de IA fizeram mais requisições que os buscadores, num domínio de dois dias. Vinte requisições com user agents de IA não estavam lendo, mas procurando <code>/keys.json</code> e <code>/.git/HEAD</code> — separadas em vez de contadas. Números autodeclarados, com a consulta publicada e os limites nomeados.</p>
-  <div class="figures"><span><b>299</b> requisições de IA</span><span><b>282</b> requisições de buscadores</span><span><b>7</b> sistemas de IA distintos</span><span><b>20</b> não leem</span></div>
+  <div class="figures"><span><b>299</b> requisições de IA</span><span><b>282</b> requisições de buscadores</span><span><b>7</b> sistemas de IA distintos</span><span class="kz-schlecht"><b>20</b> não leem</span></div>
 </div>
 <div class="item">
   <p class="date">3 de agosto de 2026</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">O que um agente de IA pode e não pode fazer com uma extensão de navegador</a></h2>
   <p>Nenhuma loja tem API para instalar em nome de um usuário, e a instalação inline foi removida anos atrás — esse atrito é o modelo de segurança, não um descuido. O que um agente pode fazer em vez disso, o que falha em silêncio no Chrome 150, e como o trabalho realmente se divide.</p>
-  <div class="figures"><span><b>3</b> coisas que um agente pode fazer</span><span><b>1</b> flag que falha em silêncio</span><span><b>0</b> formas de instalar num navegador fora de alcance</span></div>
+  <div class="figures"><span><b>3</b> coisas que um agente pode fazer</span><span class="kz-schlecht"><b>1</b> flag que falha em silêncio</span><span class="kz-schlecht"><b>0</b> formas de instalar num navegador fora de alcance</span></div>
 </div>
 <div class="item">
   <p class="date">3 de agosto de 2026</p>
@@ -858,7 +860,7 @@
   <p class="date">3 de agosto de 2026</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">Como salvar uma página web em PDF — uma única folha, com a fonte nela</a></h2>
   <p>A resposta curta: uma extensão de captura, não a caixa de impressão. A impressão pagina — o mesmo artigo saiu como 26 páginas com 9 quebras cortando uma frase. Uma captura escreve uma folha contínua e pode carimbar na página de onde ela veio e quando.</p>
-  <div class="figures"><span><b>26</b> páginas contra 1 folha</span><span><b>9</b> quebras cortam uma frase, contra 0</span><span><b>91,5 %</b> de recuperação, contra 87,6 %</span><span><b>19,3 %</b> das fontes citadas sumiram</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> páginas contra 1 folha</span><span class="kz-gut"><b>9</b> quebras cortam uma frase, contra 0</span><span class="kz-gut"><b>91,5 %</b> de recuperação, contra 87,6 %</span><span class="kz-schlecht"><b>19,3 %</b> das fontes citadas sumiram</span></div>
 </div>
 <div class="item">
   <p class="date">2 de agosto de 2026</p>
@@ -885,13 +887,13 @@
   <p class="date">1 декабря 2026 г.</p>
   <h2><a href="from-2-16-to-2-73/">От 2.16 до 2.73: что изменилось, версия за версией</a></h2>
   <p>Четыре месяца развития расширения браузера в одной таблице: от склейки снимков экрана к якорю времени, файлам цитирования, захвату за один проход, странице для агентов и проверенным фактам — каждый шаг с решённой проблемой, измеренным значением и неудачами.</p>
-  <div class="figures"><span><b>15</b> шагов от 2.16.0 до 2.73.0</span><span><b>3</b> версии собраны и не загружались</span><span><b>17 с</b> вместо 50 с, один проход</span></div>
+  <div class="figures"><span><b>15</b> шагов от 2.16.0 до 2.73.0</span><span class="kz-schlecht"><b>3</b> версии собраны и не загружались</span><span class="kz-gut"><b>17 с</b> вместо 50 с, один проход</span></div>
 </div>
 <div class="item">
   <p class="date">1 декабря 2026 г.</p>
   <h2><a href="nine-mistakes-our-tests-caught/">Девять ошибок, найденных нашими тестами, и что теперь измеряет версия из магазина</a></h2>
   <p>Full Page PDF Snap 2.66–2.73: девять ошибок, которые собственные наборы тестов проекта нашли за два дня, запрет на публикацию без приёмки, выросший из них, и файл из магазина на 13 задачах агента на реальных страницах — раньше 9 из 10, с 2.70.0 13 из 13.</p>
-  <div class="figures"><span><b>9</b> ошибок найдено до или после выпуска</span><span><b>13 из 13</b> задач агента, файл магазина 2.70.0</span><span><b>9 из 10</b> два предыдущих прогона</span><span><b>2,3 с</b> повторный вызов при открытом Firefox</span></div>
+  <div class="figures"><span><b>9</b> ошибок найдено до или после выпуска</span><span class="kz-gut"><b>13 из 13</b> задач агента, файл магазина 2.70.0</span><span><b>9 из 10</b> два предыдущих прогона</span><span><b>2,3 с</b> повторный вызов при открытом Firefox</span></div>
 </div>
 <div class="item">
   <p class="date">18 августа 2026</p>
@@ -903,13 +905,13 @@
   <p class="date">15 августа 2026 г.</p>
   <h2><a href="../how-to/firefox-and-chrome/">Исследователям и студентам: расширение в Firefox и Chrome</a></h2>
   <p>Как настроить расширение в Firefox и Chrome и как на практике выглядит цикл «захват–цитирование–архив». Сначала способы установки, затем рабочий процесс, потом важные настройки — и честный список того, чего расширение не делает.</p>
-  <div class="figures"><span><b>4</b> важные настройки</span><span><b>18</b> полей XMP</span><span><b>92,6 %</b> распознано при 150 dpi</span><span><b>0</b> host-разрешений (Chrome)</span></div>
+  <div class="figures"><span><b>4</b> важные настройки</span><span><b>18</b> полей XMP</span><span><b>92,6 %</b> распознано при 150 dpi</span><span class="kz-gut"><b>0</b> host-разрешений (Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">10 августа 2026 г.</p>
   <h2><a href="../how-to/for-students/">Студентам: источник, который сам себя цитирует, не исчезает и читается машиной</a></h2>
   <p>С веб-источником в курсовой случаются три вещи: он исчезает до сдачи, описание для списка литературы приходится набирать вручную, а сохранённый файл — картинка, по которой ни один инструмент не ищет. Что делает снимок всей страницы с каждой из трёх — и где работа возвращается к вам.</p>
-  <div class="figures"><span><b>18</b> работ, выбранных случайно</span><span><b>100 %</b> точности, против 79 %</span><span><b>0</b> ошибочных записей, против 3</span><span><b>14/20</b> полных записей</span></div>
+  <div class="figures"><span><b>18</b> работ, выбранных случайно</span><span class="kz-gut"><b>100 %</b> точности, против 79 %</span><span class="kz-gut"><b>0</b> ошибочных записей, против 3</span><span><b>14/20</b> полных записей</span></div>
 </div>
 <div class="item">
   <p class="date">7 августа 2026 г.</p>
@@ -927,13 +929,13 @@
   <p class="date">4 августа 2026 г.</p>
   <h2><a href="nineteen-issues/">Девятнадцать задач, и две важные были о наших собственных ошибках</a></h2>
   <p>Двенадцать закрыты, семь открыты, почти ни одной о функциях. Опубликованная цифра, выставлявшая наш собственный инструмент хуже, чем он есть, зашитая в код версия, из-за которой сборка Chrome отстала на пятнадцать выпусков без чьего-либо забытья, и контрольная сумма, оказавшаяся в одном коммите от удостоверения ничего.</p>
-  <div class="figures"><span><b>13</b> страниц несут устаревшую цифру</span><span><b>15</b> версий отставания сборки Chrome</span><span><b>9</b> новых тестов</span><span><b>6</b> задач открыты агентам</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> страниц несут устаревшую цифру</span><span class="kz-schlecht"><b>15</b> версий отставания сборки Chrome</span><span><b>9</b> новых тестов</span><span><b>6</b> задач открыты агентам</span></div>
 </div>
 <div class="item">
   <p class="date">4 августа 2026 г.</p>
   <h2><a href="smaller-files-better-ocr/">Захват в 8,5 % размера — и OCR читает его чуть лучше</a></h2>
   <p>Наше собственное сравнение показывало захват в 6,7 МБ против 1,1 МБ у экспорта печати — отмечено и оставлено без комментария. Разбор обнаружил кое-что лучше настройки сжатия: на странице текста отказ от цвета не стоит ничего важного. Встроено в 2.28.0 как настройка — на странице фотографий тот же выбор разрушает изображение.</p>
-  <div class="figures"><span><b>113 кБ</b> против 1327</span><span><b>989</b> слов прочитано обратно, против 987</span><span><b>0,199</b> SSIM на странице изображений</span></div>
+  <div class="figures"><span class="kz-gut"><b>113 кБ</b> против 1327</span><span class="kz-gut"><b>989</b> слов прочитано обратно, против 987</span><span class="kz-schlecht"><b>0,199</b> SSIM на странице изображений</span></div>
 </div>
 <div class="item">
   <p class="date">4 августа 2026 г.</p>
@@ -945,13 +947,13 @@
   <p class="date">3 августа 2026 г.</p>
   <h2><a href="who-actually-reads-this/">Кто на самом деле читает этот сайт: 24 часа логов краулеров, опубликовано</a></h2>
   <p>ИИ-системы делали больше запросов, чем поисковики, — на домене двухдневной давности. Двадцать запросов с ИИ-юзер-агентами вовсе не читали, а искали <code>/keys.json</code> и <code>/.git/HEAD</code> — отделены, а не посчитаны. Самодекларируемые цифры, с опубликованным запросом и названными пределами.</p>
-  <div class="figures"><span><b>299</b> запросов ИИ</span><span><b>282</b> запроса поисковиков</span><span><b>7</b> разных ИИ-систем</span><span><b>20</b> не читают</span></div>
+  <div class="figures"><span><b>299</b> запросов ИИ</span><span><b>282</b> запроса поисковиков</span><span><b>7</b> разных ИИ-систем</span><span class="kz-schlecht"><b>20</b> не читают</span></div>
 </div>
 <div class="item">
   <p class="date">3 августа 2026 г.</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">Что ИИ-агент может и чего не может с расширением браузера</a></h2>
   <p>Ни в одном магазине нет API для установки от имени пользователя, а встроенная установка удалена много лет назад — это трение и есть модель безопасности, а не упущение. Что агент может вместо этого, что молча не срабатывает на Chrome 150, и как работа делится на самом деле.</p>
-  <div class="figures"><span><b>3</b> вещи, которые агент может</span><span><b>1</b> флаг, молча не срабатывающий</span><span><b>0</b> способов установить в недостижимый браузер</span></div>
+  <div class="figures"><span><b>3</b> вещи, которые агент может</span><span class="kz-schlecht"><b>1</b> флаг, молча не срабатывающий</span><span class="kz-schlecht"><b>0</b> способов установить в недостижимый браузер</span></div>
 </div>
 <div class="item">
   <p class="date">3 августа 2026 г.</p>
@@ -969,7 +971,7 @@
   <p class="date">3 августа 2026 г.</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">Как сохранить веб-страницу в PDF — одним листом, с указанием источника</a></h2>
   <p>Короткий ответ: расширение для съёмки страницы, а не диалог печати. Печать разбивает на страницы — та же статья вышла как 26 страниц, и 9 разрывов прошли посреди предложения. Съёмка пишет один непрерывный лист и может проставить на странице, откуда она взята и когда.</p>
-  <div class="figures"><span><b>26</b> страниц против 1 листа</span><span><b>9</b> разрывов посреди предложения, против 0</span><span><b>91,5 %</b> полноты текста, против 87,6 %</span><span><b>19,3 %</b> процитированных источников исчезли</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> страниц против 1 листа</span><span class="kz-gut"><b>9</b> разрывов посреди предложения, против 0</span><span class="kz-gut"><b>91,5 %</b> полноты текста, против 87,6 %</span><span class="kz-schlecht"><b>19,3 %</b> процитированных источников исчезли</span></div>
 </div>
 <div class="item">
   <p class="date">2 августа 2026 г.</p>
@@ -996,13 +998,13 @@
   <p class="date">2026年12月1日</p>
   <h2><a href="from-2-16-to-2-73/">从 2.16 到 2.73：逐版本的变化</a></h2>
   <p>一张表看一个浏览器扩展的四个月：从拼接截图，到时间锚、引用文件、一次完成截取、面向智能体的页面和经过核对的事实——每一步都写明解决的问题、测得的数值和挫折。</p>
-  <div class="figures"><span><b>15</b> 从 2.16.0 到 2.73.0 的步骤</span><span><b>3</b> 已构建但从未上传的版本</span><span><b>17 秒</b> 而非 50 秒，一遍完成</span></div>
+  <div class="figures"><span><b>15</b> 从 2.16.0 到 2.73.0 的步骤</span><span class="kz-schlecht"><b>3</b> 已构建但从未上传的版本</span><span class="kz-gut"><b>17 秒</b> 而非 50 秒，一遍完成</span></div>
 </div>
 <div class="item">
   <p class="date">2026年12月1日</p>
   <h2><a href="nine-mistakes-our-tests-caught/">测试发现的九个错误，以及商店版本现在测出了什么</a></h2>
   <p>Full Page PDF Snap 2.66 至 2.73：项目自身测试套件两天内发现的九个错误、由此产生的发布前关卡，以及商店分发文件在真实网页上完成的 13 项智能体任务——此前 10 项中 9 项，2.70.0 为 13 项中 13 项。</p>
-  <div class="figures"><span><b>9</b> 发布前后发现的错误</span><span><b>13/13</b> 智能体任务，商店文件 2.70.0</span><span><b>9/10</b> 此前两次运行</span><span><b>2.3 秒</b> 保持 Firefox 打开时的后续调用</span></div>
+  <div class="figures"><span><b>9</b> 发布前后发现的错误</span><span class="kz-gut"><b>13/13</b> 智能体任务，商店文件 2.70.0</span><span><b>9/10</b> 此前两次运行</span><span><b>2.3 秒</b> 保持 Firefox 打开时的后续调用</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月18日</p>
@@ -1014,13 +1016,13 @@
   <p class="date">2026年8月15日</p>
   <h2><a href="../how-to/firefox-and-chrome/">致研究人员和学生:Firefox 与 Chrome 中的扩展</a></h2>
   <p>如何在 Firefox 和 Chrome 中配置该扩展,以及“捕获—引用—归档”流程的实际操作。先讲安装途径,再讲工作流,然后是关键设置——最后是一份诚实说明它不做什么的清单。</p>
-  <div class="figures"><span><b>4</b> 项关键设置</span><span><b>18</b> 个 XMP 字段</span><span>150 dpi 下复原 <b>92.6 %</b></span><span><b>0</b> 项主机权限(Chrome)</span></div>
+  <div class="figures"><span><b>4</b> 项关键设置</span><span><b>18</b> 个 XMP 字段</span><span>150 dpi 下复原 <b>92.6 %</b></span><span class="kz-gut"><b>0</b> 项主机权限(Chrome)</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月10日</p>
   <h2><a href="../how-to/for-students/">写给学生：一份自带出处、不会消失、机器能读的来源</a></h2>
   <p>论文里的网页来源常出三种问题:交稿前页面就没了,著录信息得一个字一个字敲,保存下来的文件是一张图、任何工具都搜不了。整页捕获对这三件事各自做了什么——以及它在哪里把活儿退回给你。</p>
-  <div class="figures"><span>随机抽取的 <b>18</b> 篇</span><span>准确率 <b>100 %</b>,对比 79 %</span><span>错误记录 <b>0</b> 条,对比 3 条</span><span><b>14/20</b> 条完整记录</span></div>
+  <div class="figures"><span>随机抽取的 <b>18</b> 篇</span><span class="kz-gut">准确率 <b>100 %</b>,对比 79 %</span><span class="kz-gut">错误记录 <b>0</b> 条,对比 3 条</span><span><b>14/20</b> 条完整记录</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月7日</p>
@@ -1038,13 +1040,13 @@
   <p class="date">2026年8月4日</p>
   <h2><a href="nineteen-issues/">十九个 issue,而重要的两个是关于我们自己的错误</a></h2>
   <p>十二个已关闭,七个未关闭,几乎都不是功能问题。一个让我们自己的工具显得比实际更差的已公开数字、一个让 Chrome 版本在无人遗忘任何事的情况下落后十五个发布的硬编码版本,以及一个差一次提交就什么都证明不了的校验和。</p>
-  <div class="figures"><span><b>13</b> 个页面带着过时数字</span><span>Chrome 版本落后 <b>15</b> 个发布</span><span>新增测试 <b>9</b> 个</span><span>对代理开放的 issue <b>6</b> 个</span></div>
+  <div class="figures"><span class="kz-schlecht"><b>13</b> 个页面带着过时数字</span><span class="kz-schlecht">Chrome 版本落后 <b>15</b> 个发布</span><span>新增测试 <b>9</b> 个</span><span>对代理开放的 issue <b>6</b> 个</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月4日</p>
   <h2><a href="smaller-files-better-ocr/">只有 8.5% 大小的捕获,OCR 读起来反而略好</a></h2>
   <p>我们自己的对比中,捕获为 6.7 MB,打印导出为 1.1 MB——记下了,却没加评论。深入一查,发现了比压缩设置更好的东西:在文本页面上,去掉颜色不会损失任何重要的东西。已作为设置内置于 2.28.0——在满是照片的页面上,同样的选择会毁掉图像。</p>
-  <div class="figures"><span><b>113 kB</b> 对 1327</span><span>读回 <b>989</b> 个词,对 987</span><span>图像页面上 SSIM <b>0.199</b></span></div>
+  <div class="figures"><span class="kz-gut"><b>113 kB</b> 对 1327</span><span class="kz-gut">读回 <b>989</b> 个词,对 987</span><span class="kz-schlecht">图像页面上 SSIM <b>0.199</b></span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月4日</p>
@@ -1056,13 +1058,13 @@
   <p class="date">2026年8月3日</p>
   <h2><a href="who-actually-reads-this/">究竟谁在读这个网站:24 小时爬虫日志,已公开</a></h2>
   <p>在一个上线两天的域名上,AI 系统的请求超过了搜索引擎。二十个带着 AI 用户代理的请求根本不是在阅读,而是在找 <code>/keys.json</code> 和 <code>/.git/HEAD</code>——单独分出,不计入。自我申报的数字,查询已公开,局限已说明。</p>
-  <div class="figures"><span>AI 请求 <b>299</b></span><span>搜索引擎请求 <b>282</b></span><span>不同的 AI 系统 <b>7</b> 个</span><span>不在阅读的 <b>20</b> 个</span></div>
+  <div class="figures"><span>AI 请求 <b>299</b></span><span>搜索引擎请求 <b>282</b></span><span>不同的 AI 系统 <b>7</b> 个</span><span class="kz-schlecht">不在阅读的 <b>20</b> 个</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月3日</p>
   <h2><a href="what-an-agent-can-do-with-an-extension/">AI 代理用浏览器扩展能做什么、不能做什么</a></h2>
   <p>没有任何商店有替用户安装的 API,内联安装多年前就已移除——那种摩擦正是安全模型,而非疏漏。代理可以改做什么、在 Chrome 150 上什么会静默失败,以及工作实际上如何划分。</p>
-  <div class="figures"><span>代理能做的 <b>3</b> 件事</span><span>静默失败的参数 <b>1</b> 个</span><span>向无法触及的浏览器安装的方式 <b>0</b> 种</span></div>
+  <div class="figures"><span>代理能做的 <b>3</b> 件事</span><span class="kz-schlecht">静默失败的参数 <b>1</b> 个</span><span class="kz-schlecht">向无法触及的浏览器安装的方式 <b>0</b> 种</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月3日</p>
@@ -1080,7 +1082,7 @@
   <p class="date">2026年8月3日</p>
   <h2><a href="../how-to/save-a-webpage-as-pdf/">如何把网页保存为 PDF —— 一整张，并带上出处</a></h2>
   <p>简短的答案：用抓取扩展，而不是打印对话框。打印会分页——同一篇文章印出来是 26 页，其中 9 处分页把句子拦腰截断。抓取写出的是一张连续的长纸，还能把来源和时间盖在页面上。</p>
-  <div class="figures"><span><b>26</b> 页对 1 张</span><span><b>9</b> 处分页截断句子,对比 0</span><span>文本召回率 <b>91.5 %</b>,对比 87.6 %</span><span>被引来源有 <b>19.3 %</b> 已消失</span></div>
+  <div class="figures"><span class="kz-gut"><b>26</b> 页对 1 张</span><span class="kz-gut"><b>9</b> 处分页截断句子,对比 0</span><span class="kz-gut">文本召回率 <b>91.5 %</b>,对比 87.6 %</span><span class="kz-schlecht">被引来源有 <b>19.3 %</b> 已消失</span></div>
 </div>
 <div class="item">
   <p class="date">2026年8月2日</p>

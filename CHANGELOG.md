@@ -1,3 +1,16 @@
+## 2026-12-01 (7) — Website: fixed colour rule for key figures (no new build)
+
+Why: every key figure on the overview pages was green, so the colour said nothing; on /for-agents/ "10/20" was
+orange while other limits were white. Now `kennzahlen.py` states the criteria first (good / bad / neutral, the same for
+every page and language), lists the class of each figure per item, and `kennzahlen-faerben.py` applies only the
+class and the style block — values and texts stay. Neutral is the plain text colour, good is green with a check
+mark, bad is orange with a triangle, so colour is not the only carrier. Measured contrast of the three classes against
+both themes: at least 5.5:1 (dark: green 7.9, orange 7.9; light: green 5.5, orange 6.3).
+
+Applied to: notes, how-to, measurements and tools indexes, the home page, the key figure tiles of /for-agents/ and of
+today's new pages. Pages whose figure count differs from the register are skipped and reported. Older measurement
+pages keep their hand-set tile colours until they are put into the register.
+
 ## 2026-12-01 (6) — Website: store version 2.73.0, a how-to and a measurement on the new shortcuts, "Method and raw data" (no new build)
 
 Why: the Firefox store received 2.73.0 on 1 December 2026 at 19:17 local time (18:17 UTC). The store file was
