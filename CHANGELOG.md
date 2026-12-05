@@ -1,3 +1,14 @@
+## 2026-12-05 (4) — Website: P3 small items, English box on one note, sitemap (no new build)
+
+- /measurements/citation-triage/: title shortened ("Agent cites 8 of 12 sources and names the 4 it can’t").
+- /measurements/de-plattformen/: dataset name "German-language scholarly platforms: citation data measured" instead of
+  the slug "De plattformen".
+- /measurements/citation-by-platform/: English description ends "German version included." (was a German sentence).
+- /notes/sources-a-machine-cannot-cite/: raw data link in the head line of all nine languages.
+- /notes/what-an-agent-may-install/: the English text has no language block of its own, so the box was missing in
+  English; it now has one (checked: one box in en, de, fr, ja).
+- `sitemap.xml` regenerated (lastmod from git for the pages changed today).
+
 ## 2026-12-05 (3) — Website: short "Today" box on 27 older pages, PushDictate 3.5.0, JSON-LD (no new build)
 
 - Short box (`stand_heute.py`, mode per page) on the older measurements, notes and how-tos, including the German
