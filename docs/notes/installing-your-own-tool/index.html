@@ -7,6 +7,16 @@
 <meta name="description" content="The install instructions were tested — by the author, on the machine where everything was already present. A clean install on the same computer found a setup window no script can click, a documented measurement that applied to nobody, an exception on every window message, and two unstated assumptions.">
 <meta name="keywords" content="clean install test, requirements.txt missing dependency, silent fallback, ctypes argtypes, headless install, agent-friendly CLI, unattended setup, Python multiple installations, pip wrong interpreter">
 <link rel="canonical" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/notes/installing-your-own-tool/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/notes/installing-your-own-tool/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -31,7 +41,7 @@
   "description": "A clean install of a published tool, following its own README, surfaced four defects: a setup dialog that blocks scripts and agents, two dependencies missing from requirements.txt that silently disabled a documented audio filter, an unchecked ctypes signature throwing on every window message, and two unstated prerequisites.",
   "datePublished": "2026-08-07",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "mainEntityOfPage": "https://provinglab.dev/notes/installing-your-own-tool/",
   "author": { "@type": "Organization", "name": "Proving Lab" },
   "publisher": { "@type": "Organization", "name": "Proving Lab" },
@@ -139,6 +149,10 @@
            text-transform:uppercase;border-bottom-width:2px}
   .case td:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}
   .case tbody tr:last-child td{border-bottom:none}
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/site-lang.js" defer></script>
 </head>
@@ -160,6 +174,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <p class="crumb"><a href="../">Notes</a></p>
@@ -286,6 +301,901 @@
   <a href="../../tools/">All tools</a></p>
 </div>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <p class="crumb"><a href="../">Notizen</a></p>
+  <h1>Ich habe mein eigenes Tool installiert, wie es ein Fremder tun würde. Vier Dinge waren falsch.</h1>
+  <p class="standfirst">Die Installationsanleitung war getestet. Getestet von mir, auf dem Rechner,
+  auf dem jede Abhängigkeit bereits vorhanden war, der Schlüssel bereits eingetragen und das
+  Programm bereits gestartet. Das ist kein Test der Anleitung. Es ist ein Test meines
+  Gedächtnisses.</p>
+  <p class="meta-line">7. August 2026 &middot; eine saubere Installation auf demselben Computer &middot; vier Mängel, alle behoben</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Warum sich das lohnte.</strong> Das Tool war seit Stunden veröffentlicht, nicht seit Monaten.
+  Alles darin war geprüft – außer dem einen Weg, den jeder Nutzer zuerst geht.
+</div>
+
+<div class="case caught">
+  <p class="case-n">Befund 1</p>
+  <h2>Ein Einrichtungsfenster, das kein Skript anklicken kann</h2>
+  <p>Ohne API-Schlüssel öffnet der erste Start ein kleines Fenster und wartet, bis jemand einen
+  Schlüssel einfügt. Am Schreibtisch ist das genau richtig – besser, als Nutzer anzuweisen, eine
+  Datei zu kopieren und von Hand zu bearbeiten.</p>
+  <p>Aus einem Skript, einer Fernsitzung oder einem KI-Agenten, der die Installation erledigt, ist es
+  auf eine bestimmte und üble Weise nutzlos: Der Prozess startet, gibt nichts aus und endet nie.
+  Kein Fehler, kein Timeout, kein Exit-Code. Gemessen: nach zwölf Sekunden noch aktiv, keine
+  Ausgabe, kein Hinweis darauf, worauf er wartet. Wer die Installation automatisiert hat, sähe
+  einen hängenden Befehl und keinen Grund.</p>
+  <div class="verdict">Das Fenster ist nicht der Fehler. Fehlerhaft ist, dass es <em>nur</em> das
+  Fenster gibt. Jeder Schritt hat jetzt einen Weg ohne Fenster – Schlüssel schreiben, Installation
+  prüfen, sauber abbrechen statt zu warten. Exit-Codes: 0 in Ordnung, 1 Prüfung fehlgeschlagen,
+  2 falscher Aufruf, 3 Schlüssel fehlt und kein Fenster erlaubt.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Befund 2</p>
+  <h2>Eine Messung, die stimmte und auf niemanden zutraf</h2>
+  <p>Das Changelog gibt an, dass der Hochpassfilter für die Aufnahme Netzbrummen bei 50 Hz um etwa
+  14 dB dämpft, während Sprache unverändert bleibt. Diese Zahl wurde gemessen und ist korrekt.</p>
+  <p>Trotzdem traf sie auf keinen einzigen Menschen zu, der die Installationsanleitung befolgte. Der
+  Filter braucht <code>scipy</code>, und <code>scipy</code> fehlte in <code>requirements.txt</code>.
+  Der Import steht in einem <code>try</code>-Block, daher stürzte nichts ab – der Code fiel auf das
+  Entfernen des Gleichstromanteils zurück und protokollierte eine Zeile auf Debug-Stufe, die niemand
+  liest.</p>
+  <p>Gemessen auf einer frischen Installation, Sinus-Eingang mit 16 kHz, mit und ohne das Paket:</p>
+  <table>
+    <thead><tr><th>Eingang</th><th>Mit scipy</th><th>Ohne</th><th>Dokumentiert</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p>Dasselbe galt für <code>pycaw</code>, das die Wiedergabe während einer Aufnahme stummschaltet.
+  Beide sind insofern wirklich optional, als das Programm ohne sie läuft. Sie sind aber nicht optional
+  in dem Sinn, dass sich das Programm so verhält, wie es beschrieben ist.</p>
+  <div class="verdict miss">Ein defensives <code>try</code> um einen Import verwandelt einen lauten
+  Fehler in einen leisen Unterschied im Verhalten. Das ist meist genau das Gewollte – es bedeutet aber,
+  dass „es läuft“ und „es funktioniert wie dokumentiert“ nicht mehr dieselbe Aussage sind, und nur die
+  erste wird getestet. Beide Pakete stehen nun in der Liste, mit einem Kommentar, was ohne sie
+  verloren geht.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Befund 3</p>
+  <h2>Eine Ausnahme bei jeder Fensternachricht, monatelang unbemerkt</h2>
+  <p>Das Programm hält ein verborgenes Fenster offen, um Energieereignisse zu empfangen, damit es sich
+  nach dem Standby erholen kann. Seine Nachrichtenbehandlung gab alles, was sie nicht selbst behandelte,
+  an <code>DefWindowProcW</code> weiter – aufgerufen über ctypes ohne deklarierte Argumenttypen.</p>
+  <p><code>LPARAM</code> ist zeigerbreit. Unter 64-Bit-Windows versucht ctypes ohne
+  <code>argtypes</code>, den Wert in eine 32-Bit-Ganzzahl zu zwängen, und löst
+  <code>OverflowError: int too long to convert</code> aus. Bei jeder Fensternachricht. Dass es niemand
+  bemerkte, liegt daran: Die Ausnahme wird innerhalb eines ctypes-Callbacks ausgelöst, wo Python sie
+  nicht weiterreichen kann. Sie wird ausgegeben und verworfen. Nichts stürzt ab, nichts wird gemeldet –
+  die Nachricht bleibt schlicht unbeantwortet.</p>
+  <div class="verdict miss">Aufgefallen ist es nur, weil die saubere Installation mit erfasster Ausgabe
+  gestartet wurde. Bei einem normalen Start gibt es keine Konsole, der Text geht also nirgendwohin.
+  Die Signaturen sind nun deklariert, der Rückgabetyp ist zeigerbreit.</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Befund 4</p>
+  <h2>Zwei Annahmen, die die Anleitung nie nannte</h2>
+  <p>Die erste Zeile des Installationsblocks war <code>git clone</code>. Auf dem Testrechner ist
+  <code>git</code> nicht installiert – der allererste Befehl scheitert für jeden, der es nicht separat
+  installiert hat. Unter Entwicklern ist das eine unauffällige Voraussetzung, für alle anderen eine
+  unsichtbare Mauer.</p>
+  <p>Die zweite Zeile war <code>pip install -r requirements.txt</code>. Auf diesem Rechner löst
+  <code>python</code> auf 3.14 auf und <code>pip</code> auf den Skriptordner einer anderen, 32-Bit-
+  Installation von 3.11. Wer die Anleitung wörtlich befolgt, installiert jedes Paket dort, wo nie
+  jemand danach sucht, und die daraus folgende Fehlermeldung nennt ein fehlendes Modul statt der
+  eigentlichen Ursache.</p>
+  <div class="verdict">Die Anleitung nennt nun <code>git</code> und bietet den ZIP-Download als
+  Alternative an und verwendet durchgehend <code>py -m pip</code>. Das stimmt garantiert mit dem
+  Interpreter überein, den <code>py</code> startet.</div>
+</div>
+
+<div class="lesson">
+  <h2>Was das gekostet hat und was es abgefangen hätte</h2>
+  <p>Keiner der vier Befunde stammt aus komplizierem Code. Drei kamen aus demselben blinden Fleck: Auf
+  dem Rechner des Autors war bereits alles vorhanden, daher wurden die Wege, die ein Neuling geht, nie
+  abgegangen.</p>
+  <p>Die vorhandenen Prüfungen haben ihre Aufgabe bei dem erfüllt, was sie abdecken. Ein Linter für
+  Rechtliches und Links läuft bei jedem Push und fand noch am selben Nachmittag einen fehlenden
+  Haftungshinweis auf der neuen Seite. Eine fehlende Abhängigkeit kann er nicht finden, denn die ist
+  im Quelltext nicht sichtbar – nur in der Lücke zwischen dem Quelltext und dem Rechner, auf dem er
+  ankommt.</p>
+  <p>Die günstige Lösung ist nicht eine größere Testsuite. Es ist ein Befehl, der meldet, was tatsächlich
+  vorhanden ist:</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>Er nennt Pakete, Schlüssel und Schreibrechte, endet mit einem Fehlercode, wenn das Programm nicht
+  starten würde, und spricht JSON, wenn etwas anderes als ein Mensch fragt. Drei der vier Befunde oben
+  wären in seiner Ausgabe sichtbar gewesen. Der vierte – der ctypes-Überlauf – erforderte, dass das
+  Programm tatsächlich mit erfasster Ausgabe läuft. Das ist die andere Hälfte der Übung und lässt sich
+  durch keine Prüfung ersetzen.</p>
+</div>
+
+<div class="related">
+  <strong>Verwandt</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">Sechs Dinge liefen schief beim Bauen von Software
+  mit einem KI-Assistenten an einem einzigen Tag</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">Alle Tools</a></p>
+</div></div>
+<div data-lang="es" lang="es"><header>
+  <p class="crumb"><a href="../">Notas</a></p>
+  <h1>Instalé mi propia herramienta como lo haría un desconocido. Cuatro cosas estaban mal.</h1>
+  <p class="standfirst">Las instrucciones de instalación se habían probado. Por mí, en la máquina
+  donde ya estaban presentes todas las dependencias, la clave ya estaba colocada y el programa ya
+  estaba en marcha. Eso no es una prueba de las instrucciones. Es una prueba de mi memoria.</p>
+  <p class="meta-line">7 de agosto de 2026 &middot; una instalación limpia en el mismo equipo &middot; cuatro defectos, todos corregidos</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Por qué merecía la pena.</strong> La herramienta llevaba publicada horas, no meses.
+  Todo en ella se había revisado, salvo el único camino que todo usuario recorre primero.
+</div>
+
+<div class="case caught">
+  <p class="case-n">Hallazgo 1</p>
+  <h2>Una ventana de configuración que ningún script puede pulsar</h2>
+  <p>Sin una clave de API, el primer inicio abre una pequeña ventana y espera a que alguien pegue una.
+  Frente a un escritorio, eso es exactamente lo correcto: mejor que pedir a la gente que copie un
+  archivo y lo edite a mano.</p>
+  <p>Desde un script, una sesión remota o un agente de IA que hace la instalación, resulta inútil de
+  una forma concreta y molesta: el proceso arranca, no imprime nada y nunca termina. Sin error, sin
+  tiempo de espera, sin código de salida. Medido: seguía activo a los doce segundos, sin salida y sin
+  indicación de qué esperaba. Quien automatizó la instalación vería un comando colgado y ningún motivo.</p>
+  <div class="verdict">La ventana no es el error. El error es tener <em>solo</em> la ventana. Ahora
+  cada paso tiene una vía sin ella: escribir la clave, comprobar la instalación, fallar limpiamente en
+  lugar de esperar. Códigos de salida: 0 correcto, 1 comprobación fallida, 2 uso incorrecto, 3 falta la
+  clave y no se permite ventana.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Hallazgo 2</p>
+  <h2>Una medición que era cierta y no se aplicaba a nadie</h2>
+  <p>El changelog indica que el filtro paso alto de grabación atenúa el zumbido de red de 50 Hz unos
+  14 dB, dejando intacta la voz. Ese número se midió y es correcto.</p>
+  <p>Aun así, no se aplicaba a una sola persona que siguiera las instrucciones de instalación. El filtro
+  necesita <code>scipy</code>, y <code>scipy</code> faltaba en <code>requirements.txt</code>. La
+  importación está dentro de un bloque <code>try</code>, así que nada fallaba: el código recurría a
+  eliminar el desplazamiento de continua y registraba una línea a nivel debug, que nadie lee.</p>
+  <p>Medido en una instalación nueva, con entrada de onda senoidal de 16 kHz, con y sin el paquete:</p>
+  <table>
+    <thead><tr><th>Entrada</th><th>Con scipy</th><th>Sin scipy</th><th>Documentado</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p>Lo mismo ocurría con <code>pycaw</code>, que silencia la reproducción durante una grabación.
+  Ambos son opcionales en el sentido de que el programa funciona sin ellos. No lo son en el sentido de
+  que el programa se comporte como se describe.</p>
+  <div class="verdict miss">Un <code>try</code> defensivo alrededor de una importación convierte un
+  fallo ruidoso en una diferencia silenciosa de comportamiento. Normalmente es lo que se quiere, pero
+  significa que «funciona» y «funciona como se documenta» dejan de ser la misma afirmación, y solo la
+  primera se prueba. Ahora ambos paquetes figuran en la lista, con un comentario que indica qué se
+  pierde sin ellos.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Hallazgo 3</p>
+  <h2>Una excepción en cada mensaje de ventana, durante meses, sin que nadie la notara</h2>
+  <p>El programa mantiene una ventana oculta para recibir eventos de energía, de modo que pueda
+  recuperarse tras la suspensión. Su controlador de mensajes terminaba pasando a
+  <code>DefWindowProcW</code> cualquier cosa que no tratara, llamada a través de ctypes sin tipos de
+  argumento declarados.</p>
+  <p><code>LPARAM</code> tiene el ancho de un puntero. En Windows de 64 bits, ctypes sin
+  <code>argtypes</code> intenta meterlo en un entero de 32 bits y lanza
+  <code>OverflowError: int too long to convert</code>. En cada mensaje de ventana. La razón por la que
+  nadie lo notó: la excepción se produce dentro de un callback de ctypes, donde Python no puede
+  propagarla. Se imprime y se descarta. Nada se cae, nada se informa: el mensaje simplemente queda sin
+  respuesta.</p>
+  <div class="verdict miss">Salió a la luz solo porque la instalación limpia se lanzó con su salida
+  capturada. En un inicio normal no hay consola, así que el texto no va a ninguna parte. Ahora las
+  firmas están declaradas y el tipo de retorno tiene el ancho de un puntero.</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Hallazgo 4</p>
+  <h2>Dos suposiciones que las instrucciones nunca indicaban</h2>
+  <p>La primera línea del bloque de instalación era <code>git clone</code>. El Windows de la máquina de
+  prueba no tiene <code>git</code>: el primer comando falla para cualquiera que no lo haya instalado por
+  separado. Entre desarrolladores es un requisito previo sin importancia; para todos los demás, es un
+  muro invisible.</p>
+  <p>La segunda línea era <code>pip install -r requirements.txt</code>. En esa máquina, <code>python</code>
+  apunta a la 3.14 y <code>pip</code> a la carpeta de scripts de otra instalación distinta, de 3.11 de
+  32 bits. Seguir las instrucciones al pie de la letra instala cada paquete donde nadie va a buscarlo
+  nunca, y el error resultante nombra un módulo que falta en lugar de la causa real.</p>
+  <div class="verdict">Las instrucciones ahora nombran <code>git</code> y ofrecen la descarga en ZIP como
+  alternativa, y usan <code>py -m pip</code> en todos los casos, lo que garantiza que coincide con el
+  intérprete que inicia <code>py</code>.</div>
+</div>
+
+<div class="lesson">
+  <h2>Qué costó esto y qué lo habría detectado</h2>
+  <p>Ninguno de los cuatro vino de código complicado. Tres vinieron del mismo punto ciego: la máquina del
+  autor ya lo tenía todo, así que nunca se recorrieron los caminos que recorre un recién llegado.</p>
+  <p>Las comprobaciones existentes hicieron su trabajo en lo que cubren. Un linter de aspectos legales y
+  enlaces se ejecuta en cada envío y detectó, esa misma tarde, un aviso legal ausente en la página nueva.
+  No puede detectar una dependencia faltante, porque esa falta no es visible en el código fuente, solo en
+  la brecha entre el código y la máquina donde termina.</p>
+  <p>La solución barata no es un conjunto de pruebas más grande. Es un único comando que informe de lo que
+  realmente está presente:</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>Indica paquetes, clave y permisos de escritura, termina con un código distinto de cero cuando el
+  programa no podría iniciarse, y habla en JSON cuando lo consulta algo que no es una persona. Tres de los
+  cuatro hallazgos anteriores habrían aparecido en su salida. El cuarto, el desbordamiento de ctypes,
+  requería que el programa se ejecutara de verdad con la salida capturada, que es la otra mitad del
+  ejercicio y no puede sustituirse por una comprobación.</p>
+</div>
+
+<div class="related">
+  <strong>Relacionado</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">Seis cosas salieron mal al construir software con un
+  asistente de IA en un solo día</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">Todas las herramientas</a></p>
+</div></div>
+<div data-lang="fr" lang="fr"><header>
+  <p class="crumb"><a href="../">Notes</a></p>
+  <h1>J'ai installé mon propre outil comme le ferait un inconnu. Quatre choses n'allaient pas.</h1>
+  <p class="standfirst">Les instructions d'installation avaient été testées. Par moi, sur la machine
+  où toutes les dépendances étaient déjà présentes, la clé déjà en place et le programme déjà en
+  marche. Ce n'est pas un test des instructions. C'est un test de ma mémoire.</p>
+  <p class="meta-line">7 août 2026 &middot; une installation propre sur le même ordinateur &middot; quatre défauts, tous corrigés</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Pourquoi cela valait la peine.</strong> L'outil était publié depuis quelques heures, pas
+  depuis des mois. Tout ce qu'il contenait avait été vérifié, sauf le seul chemin que chaque
+  utilisateur emprunte en premier.
+</div>
+
+<div class="case caught">
+  <p class="case-n">Constat 1</p>
+  <h2>Une fenêtre de configuration sur laquelle aucun script ne peut cliquer</h2>
+  <p>Sans clé d'API, le premier démarrage ouvre une petite fenêtre et attend qu'on y colle une clé.
+  Devant un ordinateur, c'est exactement la bonne solution, bien meilleure que de demander aux gens de
+  copier un fichier et de le modifier à la main.</p>
+  <p>Depuis un script, une session à distance ou un agent d'IA qui effectue l'installation, elle est
+  inutilisable d'une façon précise et pénible : le processus démarre, n'affiche rien et ne se termine
+  jamais. Aucune erreur, aucun délai d'attente, aucun code de sortie. Mesuré : toujours actif après
+  douze secondes, sans sortie, sans indication de ce qu'il attendait. Celui qui a automatisé
+  l'installation verrait une commande bloquée et aucune raison.</p>
+  <div class="verdict">La fenêtre n'est pas l'erreur. L'erreur est de n'avoir <em>que</em> la fenêtre.
+  Chaque étape dispose désormais d'un chemin sans fenêtre : écrire la clé, vérifier l'installation,
+  échouer proprement au lieu d'attendre. Codes de sortie : 0 tout va bien, 1 vérification échouée,
+  2 mauvais appel, 3 clé absente et fenêtre non autorisée.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Constat 2</p>
+  <h2>Une mesure exacte qui ne s'appliquait à personne</h2>
+  <p>Le changelog indique que le filtre passe-haut d'enregistrement atténue le ronflement secteur à
+  50 Hz d'environ 14 dB, sans toucher à la parole. Ce chiffre a été mesuré et il est correct.</p>
+  <p>Pourtant, il ne s'appliquait à aucune personne suivant les instructions d'installation. Le filtre a
+  besoin de <code>scipy</code>, et <code>scipy</code> manquait dans <code>requirements.txt</code>. L'import
+  se trouve dans un bloc <code>try</code>, donc rien ne plantait : le code se repliait sur la suppression
+  de la composante continue et consignait une ligne au niveau debug, que personne ne lit.</p>
+  <p>Mesuré sur une installation fraîche, avec un signal sinusoïdal de 16 kHz, avec et sans le paquet :</p>
+  <table>
+    <thead><tr><th>Entrée</th><th>Avec scipy</th><th>Sans</th><th>Documenté</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p>Il en allait de même pour <code>pycaw</code>, qui coupe la lecture pendant un enregistrement. Les
+  deux sont réellement facultatifs au sens où le programme fonctionne sans eux. Ils ne le sont pas au sens
+  où le programme se comporte comme décrit.</p>
+  <div class="verdict miss">Un <code>try</code> défensif autour d'un import transforme une erreur bruyante
+  en une différence de comportement silencieuse. C'est souvent ce que l'on souhaite, mais cela signifie
+  que « ça tourne » et « ça fonctionne comme documenté » ne sont plus la même affirmation, et que seule la
+  première est testée. Les deux paquets figurent désormais dans la liste, avec un commentaire indiquant ce
+  qui est perdu sans eux.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Constat 3</p>
+  <h2>Une exception à chaque message de fenêtre, pendant des mois, sans que personne ne la remarque</h2>
+  <p>Le programme garde une fenêtre cachée pour recevoir les événements d'alimentation, afin de pouvoir
+  se rétablir après la veille. Son gestionnaire de messages transmettait finalement tout ce qu'il ne
+  traitait pas à <code>DefWindowProcW</code>, appelé via ctypes sans types d'arguments déclarés.</p>
+  <p><code>LPARAM</code> a la taille d'un pointeur. Sous Windows 64 bits, ctypes sans
+  <code>argtypes</code> tente de faire entrer la valeur dans un entier de 32 bits et lève
+  <code>OverflowError: int too long to convert</code>. À chaque message de fenêtre. Si personne ne l'a
+  remarqué : l'exception est levée à l'intérieur d'un callback ctypes, où Python ne peut pas la propager.
+  Elle est affichée puis abandonnée. Rien ne plante, rien n'est signalé : le message reste simplement sans
+  réponse.</p>
+  <div class="verdict miss">Le problème n'est apparu que parce que l'installation propre a été lancée avec
+  sa sortie capturée. Lors d'un démarrage normal, il n'y a pas de console, donc le texte ne va nulle part.
+  Les signatures sont désormais déclarées et le type de retour a la taille d'un pointeur.</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Constat 4</p>
+  <h2>Deux hypothèses que les instructions ne mentionnaient pas</h2>
+  <p>La première ligne du bloc d'installation était <code>git clone</code>. Sur la machine de test,
+  Windows n'a pas <code>git</code> : la toute première commande échoue pour quiconque ne l'a pas installé
+  séparément. Parmi les développeurs, c'est un prérequis anodin ; pour tous les autres, c'est un mur
+  invisible.</p>
+  <p>La deuxième ligne était <code>pip install -r requirements.txt</code>. Sur cette machine, <code>python</code>
+  correspond à la version 3.14 et <code>pip</code> au dossier de scripts d'une autre installation, une 3.11
+  en 32 bits. Suivre les instructions à la lettre installe chaque paquet là où personne ne le cherchera
+  jamais, et l'erreur qui en résulte cite un module manquant au lieu de la vraie cause.</p>
+  <div class="verdict">Les instructions citent désormais <code>git</code> et proposent le téléchargement ZIP
+  comme alternative, et utilisent partout <code>py -m pip</code>, ce qui garantit la correspondance avec
+  l'interpréteur lancé par <code>py</code>.</div>
+</div>
+
+<div class="lesson">
+  <h2>Ce que cela a coûté et ce qui l'aurait détecté</h2>
+  <p>Aucun des quatre ne vient d'un code compliqué. Trois proviennent du même angle mort : la machine de
+  l'auteur disposait déjà de tout, si bien que les chemins empruntés par un nouveau venu n'ont jamais été
+  parcourus.</p>
+  <p>Les contrôles existants ont fait leur travail sur ce qu'ils couvrent. Un linter juridique et de liens
+  s'exécute à chaque envoi et a repéré, le jour même, une mention légale manquante sur la nouvelle page. Il
+  ne peut pas repérer une dépendance manquante, car celle-ci n'est pas visible dans le code source, seulement
+  dans l'écart entre le code source et la machine sur laquelle il atterrit.</p>
+  <p>La solution peu coûteuse n'est pas une suite de tests plus grande. C'est une seule commande qui indique
+  ce qui est réellement présent :</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>Elle nomme les paquets, la clé et les droits d'écriture, se termine par un code non nul lorsque le
+  programme ne pourrait pas démarrer, et parle en JSON lorsque ce n'est pas un humain qui interroge. Trois
+  des quatre constats ci-dessus auraient été visibles dans sa sortie. Le quatrième, le dépassement ctypes,
+  exigeait que le programme tourne réellement avec sa sortie capturée. C'est l'autre moitié de l'exercice,
+  et aucun contrôle ne peut la remplacer.</p>
+</div>
+
+<div class="related">
+  <strong>Voir aussi</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">Six choses ont mal tourné en développant un logiciel
+  avec un assistant d'IA en une seule journée</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">Tous les outils</a></p>
+</div></div>
+<div data-lang="it" lang="it"><header>
+  <p class="crumb"><a href="../">Note</a></p>
+  <h1>Ho installato il mio strumento come farebbe un estraneo. Quattro cose non funzionavano.</h1>
+  <p class="standfirst">Le istruzioni di installazione erano state testate. Da me, sulla macchina
+  dove ogni dipendenza era già presente, la chiave già inserita e il programma già in esecuzione.
+  Non è un test delle istruzioni. È un test della mia memoria.</p>
+  <p class="meta-line">7 agosto 2026 &middot; un'installazione pulita sullo stesso computer &middot; quattro difetti, tutti corretti</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Perché valeva la pena.</strong> Lo strumento era pubblicato da ore, non da mesi.
+  Tutto ciò che conteneva era stato verificato, tranne l'unico percorso che ogni utente segue per primo.
+</div>
+
+<div class="case caught">
+  <p class="case-n">Riscontro 1</p>
+  <h2>Una finestra di configurazione su cui nessuno script può cliccare</h2>
+  <p>Senza una chiave API, il primo avvio apre una piccola finestra e attende che qualcuno ne incolli una.
+  Davanti a una scrivania è esattamente la soluzione giusta, meglio che chiedere alle persone di copiare un
+  file e modificarlo a mano.</p>
+  <p>Da uno script, da una sessione remota o da un agente IA che esegue l'installazione, è inutilizzabile in
+  un modo preciso e fastidioso: il processo parte, non stampa nulla e non termina mai. Nessun errore, nessun
+  timeout, nessun codice di uscita. Misurato: ancora attivo dopo dodici secondi, senza output e senza alcuna
+  indicazione di ciò che stava aspettando. Chi ha automatizzato l'installazione vedrebbe un comando bloccato
+  e nessun motivo.</p>
+  <div class="verdict">La finestra non è l'errore. L'errore è avere <em>solo</em> la finestra. Ogni passaggio
+  ha ora un percorso senza di essa: scrivere la chiave, verificare l'installazione, terminare in modo pulito
+  invece di attendere. Codici di uscita: 0 tutto a posto, 1 verifica fallita, 2 invocazione errata, 3 chiave
+  mancante e finestra non consentita.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Riscontro 2</p>
+  <h2>Una misura vera che non si applicava a nessuno</h2>
+  <p>Il changelog afferma che il filtro passa-alto di registrazione attenua il ronzio di rete a 50 Hz di circa
+  14 dB, lasciando intatto il parlato. Quel numero è stato misurato ed è corretto.</p>
+  <p>Eppure non si applicava a nessuna persona che seguisse le istruzioni di installazione. Il filtro richiede
+  <code>scipy</code>, e <code>scipy</code> mancava in <code>requirements.txt</code>. L'import si trova in un
+  blocco <code>try</code>, quindi nulla andava in crash: il codice ripiegava sulla rimozione dell'offset DC e
+  scriveva una riga a livello debug, che nessuno legge.</p>
+  <p>Misurato su un'installazione nuova, con segnale sinusoidale a 16 kHz, con e senza il pacchetto:</p>
+  <table>
+    <thead><tr><th>Ingresso</th><th>Con scipy</th><th>Senza</th><th>Documentato</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p>Lo stesso valeva per <code>pycaw</code>, che disattiva la riproduzione durante una registrazione. Entrambi
+  sono davvero facoltativi nel senso che il programma funziona senza di essi. Non lo sono nel senso che il
+  programma si comporti come descritto.</p>
+  <div class="verdict miss">Un <code>try</code> difensivo attorno a un import trasforma un errore rumoroso in
+  una differenza silenziosa di comportamento. Di solito è ciò che si vuole, ma significa che «funziona» e
+  «funziona come documentato» smettono di essere la stessa affermazione, e che soltanto la prima viene
+  testata. Entrambi i pacchetti sono ora elencati, con un commento su ciò che si perde senza di essi.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Riscontro 3</p>
+  <h2>Un'eccezione su ogni messaggio di finestra, per mesi, senza che nessuno se ne accorgesse</h2>
+  <p>Il programma mantiene una finestra nascosta per ricevere gli eventi di alimentazione, così da potersi
+  riprendere dopo la sospensione. Il suo gestore dei messaggi terminava passando tutto ciò che non gestiva a
+  <code>DefWindowProcW</code>, chiamata tramite ctypes senza tipi di argomento dichiarati.</p>
+  <p><code>LPARAM</code> ha la dimensione di un puntatore. Su Windows a 64 bit, ctypes senza
+  <code>argtypes</code> prova a comprimerlo in un intero a 32 bit e solleva
+  <code>OverflowError: int too long to convert</code>. Su ogni messaggio di finestra. Il motivo per cui nessuno
+  se ne accorgeva: l'eccezione viene sollevata all'interno di un callback ctypes, dove Python non può
+  propagarla. Viene stampata e scartata. Nulla va in crash, nulla viene segnalato: il messaggio semplicemente
+  resta senza risposta.</p>
+  <div class="verdict miss">È emersa solo perché l'installazione pulita è stata avviata con l'output catturato.
+  In un avvio normale non c'è console, quindi il testo non va da nessuna parte. Le firme sono ora dichiarate e
+  il tipo di ritorno ha la dimensione di un puntatore.</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Riscontro 4</p>
+  <h2>Due presupposti che le istruzioni non dichiaravano</h2>
+  <p>La prima riga del blocco di installazione era <code>git clone</code>. Sulla macchina di test Windows non ha
+  <code>git</code>: il primo comando fallisce per chiunque non l'abbia installato a parte. Tra gli sviluppatori
+  è un prerequisito scontato; per tutti gli altri è un muro invisibile.</p>
+  <p>La seconda riga era <code>pip install -r requirements.txt</code>. Su quella macchina <code>python</code>
+  risolve verso la 3.14 e <code>pip</code> verso la cartella degli script di un'altra installazione, una 3.11 a
+  32 bit. Seguire le istruzioni alla lettera installa ogni pacchetto dove nessuno lo cercherà mai, e l'errore
+  che ne risulta indica un modulo mancante invece della causa reale.</p>
+  <div class="verdict">Le istruzioni ora citano <code>git</code> e offrono il download ZIP come alternativa, e
+  usano <code>py -m pip</code> in tutto il testo, il che garantisce la corrispondenza con l'interprete avviato
+  da <code>py</code>.</div>
+</div>
+
+<div class="lesson">
+  <h2>Cosa è costato e cosa l'avrebbe individuato</h2>
+  <p>Nessuno dei quattro deriva da codice complicato. Tre provengono dallo stesso punto cieco: la macchina
+  dell'autore aveva già tutto, quindi i percorsi che percorre un nuovo utente non sono mai stati percorsi.</p>
+  <p>I controlli esistenti hanno fatto il loro lavoro su ciò che coprono. Un linter per aspetti legali e link
+  viene eseguito a ogni push e ha individuato, nello stesso pomeriggio, un avviso legale mancante sulla nuova
+  pagina. Non può individuare una dipendenza mancante, perché la mancanza non è visibile nel sorgente, ma solo
+  nel divario tra il sorgente e la macchina su cui atterra.</p>
+  <p>La soluzione economica non è una suite di test più grande. È un solo comando che riporta ciò che è
+  effettivamente presente:</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>Indica pacchetti, chiave e permessi di scrittura, termina con un codice diverso da zero quando il programma
+  non potrebbe avviarsi, e parla JSON quando a chiedere non è una persona. Tre dei quattro riscontri sopra
+  sarebbero comparsi nel suo output. Il quarto, l'overflow di ctypes, richiedeva che il programma girasse
+  davvero con l'output catturato: è l'altra metà dell'esercizio e non può essere sostituito da un controllo.</p>
+</div>
+
+<div class="related">
+  <strong>Correlati</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">Sei cose sono andate storte nello sviluppo di software con
+  un assistente IA in un solo giorno</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">Tutti gli strumenti</a></p>
+</div></div>
+<div data-lang="ja" lang="ja"><header>
+  <p class="crumb"><a href="../">ノート</a></p>
+  <h1>自作のツールを、初めて使う人と同じ手順で入れてみた。間違いは四つあった。</h1>
+  <p class="standfirst">インストール手順は検証済みのつもりだった。ただしそれは私自身が、すべての依存関係が既に揃い、
+  キーも設定済みで、プログラムも起動済みのマシンで行った確認にすぎない。それは手順の検証ではなく、
+  私の記憶の検証だった。</p>
+  <p class="meta-line">2026年8月7日 &middot; 同じコンピュータでのクリーンインストール &middot; 不具合四件、すべて修正済み</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>やる価値があった理由。</strong> このツールが公開されてから、まだ数か月ではなく数時間しか経っていなかった。
+  中身はすべて確認済みだったが、利用者が最初に必ず通る一本の道だけは確認していなかった。
+</div>
+
+<div class="case caught">
+  <p class="case-n">発見 1</p>
+  <h2>どのスクリプトもクリックできない設定ウィンドウ</h2>
+  <p>APIキーがない状態で最初に起動すると、小さなウィンドウが開き、キーが貼り付けられるのを待つ。
+  机の前で使うなら、これは正しい設計だ。ファイルをコピーして手で編集するよう利用者に頼むより、はるかによい。</p>
+  <p>ただし、スクリプトやリモートセッション、インストールを行うAIエージェントから起動すると、特定の厄介な形で使えなくなる。
+  プロセスは起動するが、何も出力せず、終了もしない。エラーも、タイムアウトも、終了コードもない。計測したところ、
+  十二秒後もまだ動いており、出力はなく、何を待っているのかも分からなかった。インストールを自動化した人には、
+  コマンドが固まっているように見えるだけで、理由は何も見えない。</p>
+  <div class="verdict">問題はウィンドウそのものではない。ウィンドウ<em>しか</em>ないことが問題だった。
+  今では各ステップにウィンドウを使わない経路がある。キーを書き込む、インストールを検査する、待つ代わりに明確に失敗する。
+  終了コードは、0 は正常、1 は検査失敗、2 は呼び出し方の誤り、3 はキーがなくウィンドウも使えない場合。</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">発見 2</p>
+  <h2>正しい測定値なのに、誰にも当てはまらなかった数値</h2>
+  <p>変更履歴には、録音用のハイパスフィルターが50 Hzの電源ハムを約14 dB減衰させ、音声には影響を与えないと書かれている。
+  この数値は実測されたもので、正しい。</p>
+  <p>しかし、インストール手順どおりに入れた人には、一人も当てはまらなかった。フィルターには <code>scipy</code> が必要だが、
+  <code>scipy</code> は <code>requirements.txt</code> に入っていなかった。インポートは <code>try</code> ブロックの中にあるため、
+  何もクラッシュしなかった。コードは直流成分の除去にフォールバックし、誰も読まないデバッグレベルの行を一つ出力していただけだった。</p>
+  <p>新しくインストールした環境で、16 kHz の正弦波入力を使い、パッケージの有無で計測した結果は次のとおり。</p>
+  <table>
+    <thead><tr><th>入力</th><th>scipyあり</th><th>なし</th><th>文書化された値</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p><code>pycaw</code> も同じ状況だった。録音中に再生をミュートするためのものだ。どちらも、パッケージなしでもプログラムが動くという意味では本当に任意だ。
+  しかし、プログラムが説明どおりに動くという意味では任意ではない。</p>
+  <div class="verdict miss">インポートを <code>try</code> で守ると、大きなエラーが静かな動作の違いに変わる。多くの場合それが望ましいが、
+  「動く」と「文書どおりに動く」が同じ主張ではなくなり、テストされるのは前者だけになる。両方のパッケージは今では一覧に載っており、
+  なければ何が失われるかをコメントで記している。</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">発見 3</p>
+  <h2>何か月も、ウィンドウのメッセージのたびに例外が出ていたのに誰も気づかなかった</h2>
+  <p>このプログラムはスタンバイ後に復帰できるよう、電源イベントを受け取るための非表示ウィンドウを保持している。
+  そのメッセージハンドラは、処理しなかったものをすべて <code>DefWindowProcW</code> に渡して終えていた。
+  呼び出しは引数の型を宣言せず、ctypes 経由で行われていた。</p>
+  <p><code>LPARAM</code> はポインタ幅である。64ビットWindowsでは、<code>argtypes</code> なしの ctypes は
+  その値を32ビット整数に詰め込もうとして、<code>OverflowError: int too long to convert</code> を発生させる。
+  これがウィンドウのメッセージごとに起きていた。誰も気づかなかった理由は、この例外が ctypes のコールバックの中で発生し、
+  Python がそれを伝播できないからだ。例外は表示されて捨てられる。クラッシュもせず、報告もされず、
+  メッセージがただ応答されないままになる。</p>
+  <div class="verdict miss">表面化したのは、クリーンインストールを出力を取得した状態で実行したからにすぎない。
+  通常の起動ではコンソールがないので、テキストはどこにも出ない。今では署名が宣言され、戻り値の型はポインタ幅になっている。</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">発見 4</p>
+  <h2>手順に書かれていなかった二つの前提</h2>
+  <p>インストールブロックの最初の行は <code>git clone</code> だった。テスト用マシンのWindowsには <code>git</code> がない。
+  別途インストールしていない人にとっては、最初のコマンドで失敗する。開発者の間では当たり前の前提だが、
+  それ以外の人にとっては目に見えない壁になる。</p>
+  <p>二行目は <code>pip install -r requirements.txt</code> だった。そのマシンでは <code>python</code> は 3.14 を指し、
+  <code>pip</code> は別の 32 ビット版 3.11 のスクリプトフォルダを指していた。手順どおりに実行すると、
+  どのパッケージも誰も探さない場所に入ってしまい、結果として出るエラーは本当の原因ではなく、欠けているモジュールを指す。</p>
+  <div class="verdict">手順には今、<code>git</code> が明記され、代わりに ZIP ダウンロードを案内している。
+  また全体で <code>py -m pip</code> を使うようにした。これで <code>py</code> が起動するインタープリターと確実に一致する。</div>
+</div>
+
+<div class="lesson">
+  <h2>何が損をさせ、何がそれを捕まえられたか</h2>
+  <p>四つのどれも、複雑なコードから生じたものではない。そのうち三つは同じ死角から来ている。作者のマシンには既にすべてが揃っていたため、
+  新しく入る人が通る道は一度も歩かれていなかった。</p>
+  <p>既存のチェックは、対象範囲については役目を果たしていた。法的表示とリンクを検査する linter は push のたびに実行され、
+  同じ日の午後に、新しいページの法的表示の欠落を見つけた。ただし依存関係の欠落は見つけられない。それはソースには現れず、
+  ソースと、それが届く先のマシンとの間のすき間にだけ存在するからだ。</p>
+  <p>安上がりな解決策は、より大きなテストスイートではない。実際に存在するものを報告する、一つのコマンドだ。</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>パッケージ、キー、書き込み権限を報告し、プログラムが起動できない場合は非ゼロで終了し、人間以外が問い合わせているときは JSON で応答する。
+  上の四つの発見のうち三つは、この出力に現れていたはずだ。四つ目の ctypes のオーバーフローは、出力を取得した状態で
+  プログラムを実際に動かす必要があった。これは演習のもう半分であり、チェックでは代替できない。</p>
+</div>
+
+<div class="related">
+  <strong>関連</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">AIアシスタントでソフトウェアを作った一日で起きた六つの失敗</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">すべてのツール</a></p>
+</div></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <p class="crumb"><a href="../">Notas</a></p>
+  <h1>Instalei minha própria ferramenta como um estranho faria. Quatro coisas estavam erradas.</h1>
+  <p class="standfirst">As instruções de instalação tinham sido testadas. Por mim, na máquina onde
+  todas as dependências já estavam presentes, a chave já estava configurada e o programa já estava
+  em execução. Isso não é um teste das instruções. É um teste da minha memória.</p>
+  <p class="meta-line">7 de agosto de 2026 &middot; uma instalação limpa no mesmo computador &middot; quatro defeitos, todos corrigidos</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Por que valeu a pena.</strong> A ferramenta estava publicada havia horas, não meses.
+  Tudo nela tinha sido verificado, exceto o único caminho que todo usuário percorre primeiro.
+</div>
+
+<div class="case caught">
+  <p class="case-n">Achado 1</p>
+  <h2>Uma janela de configuração em que nenhum script consegue clicar</h2>
+  <p>Sem uma chave de API, a primeira execução abre uma pequena janela e aguarda que alguém cole uma chave.
+  Em uma mesa de trabalho, isso é exatamente o certo — melhor do que pedir às pessoas que copiem um arquivo
+  e o editem à mão.</p>
+  <p>A partir de um script, de uma sessão remota ou de um agente de IA fazendo a instalação, ela é inútil de
+  um modo específico e desagradável: o processo inicia, não imprime nada e nunca termina. Sem erro, sem tempo
+  limite, sem código de saída. Medido: ainda ativo após doze segundos, sem saída e sem indicação do que estava
+  esperando. Quem automatizou a instalação veria um comando travado e nenhum motivo.</p>
+  <div class="verdict">A janela não é o erro. O erro é ter <em>apenas</em> a janela. Cada etapa agora tem um
+  caminho sem ela: gravar a chave, verificar a instalação, falhar de forma limpa em vez de esperar. Códigos de
+  saída: 0 tudo certo, 1 verificação falhou, 2 chamada inválida, 3 chave ausente e janela não permitida.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Achado 2</p>
+  <h2>Uma medição verdadeira que não se aplicava a ninguém</h2>
+  <p>O changelog afirma que o filtro passa-alta de gravação atenua o zumbido da rede elétrica em 50 Hz em cerca
+  de 14 dB, sem alterar a fala. Esse número foi medido e está correto.</p>
+  <p>Mesmo assim, ele não se aplicava a nenhuma pessoa que seguisse as instruções de instalação. O filtro precisa
+  de <code>scipy</code>, e o <code>scipy</code> não estava em <code>requirements.txt</code>. O import fica dentro
+  de um bloco <code>try</code>, então nada travava: o código recorria a remover o offset DC e registrava uma linha
+  em nível debug, que ninguém lê.</p>
+  <p>Medido em uma instalação nova, com entrada de seno de 16 kHz, com e sem o pacote:</p>
+  <table>
+    <thead><tr><th>Entrada</th><th>Com scipy</th><th>Sem</th><th>Documentado</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p>O mesmo valia para <code>pycaw</code>, que silencia a reprodução durante uma gravação. Ambos são
+  realmente opcionais no sentido de que o programa roda sem eles. Não são opcionais no sentido de que o programa
+  se comporte como descrito.</p>
+  <div class="verdict miss">Um <code>try</code> defensivo em torno de um import transforma uma falha barulhenta
+  em uma diferença silenciosa de comportamento. Normalmente é o que se quer, mas significa que «funciona» e
+  «funciona conforme documentado» deixam de ser a mesma afirmação, e só a primeira é testada. Os dois pacotes
+  agora estão listados, com um comentário sobre o que se perde sem eles.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Achado 3</p>
+  <h2>Uma exceção em toda mensagem de janela, por meses, sem que ninguém percebesse</h2>
+  <p>O programa mantém uma janela oculta para receber eventos de energia, de modo a poder se recuperar após a
+  suspensão. Seu manipulador de mensagens terminava repassando tudo o que não tratava para
+  <code>DefWindowProcW</code>, chamada via ctypes sem tipos de argumento declarados.</p>
+  <p><code>LPARAM</code> tem o tamanho de um ponteiro. No Windows de 64 bits, ctypes sem <code>argtypes</code>
+  tenta espremer o valor em um inteiro de 32 bits e levanta <code>OverflowError: int too long to convert</code>.
+  Em toda mensagem de janela. A razão para ninguém ter notado: a exceção é levantada dentro de um callback do
+  ctypes, onde o Python não consegue propagá-la. Ela é impressa e descartada. Nada trava, nada é relatado — a
+  mensagem simplesmente fica sem resposta.</p>
+  <div class="verdict miss">Veio à tona apenas porque a instalação limpa foi iniciada com a saída capturada. Em
+  uma inicialização normal não há console, então o texto não vai para lugar nenhum. As assinaturas agora estão
+  declaradas e o tipo de retorno tem o tamanho de um ponteiro.</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Achado 4</p>
+  <h2>Duas premissas que as instruções nunca declaravam</h2>
+  <p>A primeira linha do bloco de instalação era <code>git clone</code>. O Windows da máquina de teste não tem
+  <code>git</code>: o primeiro comando falha para quem não o instalou separadamente. Entre desenvolvedores é um
+  pré-requisito corriqueiro; para todos os outros, é um muro invisível.</p>
+  <p>A segunda linha era <code>pip install -r requirements.txt</code>. Nessa máquina, <code>python</code> resolve
+  para a 3.14 e <code>pip</code> para a pasta de scripts de outra instalação, uma 3.11 de 32 bits. Seguir as
+  instruções ao pé da letra instala cada pacote onde ninguém jamais vai procurar, e o erro resultante aponta um
+  módulo ausente em vez da causa real.</p>
+  <div class="verdict">As instruções agora citam <code>git</code> e oferecem o download em ZIP como alternativa, e
+  usam <code>py -m pip</code> em todo o texto, o que garante a correspondência com o interpretador que o
+  <code>py</code> inicia.</div>
+</div>
+
+<div class="lesson">
+  <h2>O que isso custou e o que teria detectado</h2>
+  <p>Nenhum dos quatro veio de código complicado. Três vieram do mesmo ponto cego: a máquina do autor já tinha
+  tudo, então os caminhos que um recém-chegado percorre nunca foram percorridos.</p>
+  <p>As verificações existentes fizeram o seu trabalho naquilo que cobrem. Um linter de questões jurídicas e de
+  links roda em cada push e encontrou, no mesmo dia à tarde, um aviso legal ausente na página nova. Ele não consegue
+  encontrar uma dependência ausente, porque ela não é visível no código-fonte, apenas na lacuna entre o código-fonte
+  e a máquina onde ele vai parar.</p>
+  <p>A solução barata não é uma suíte de testes maior. É um único comando que informa o que está realmente presente:</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>Ele informa pacotes, chave e permissão de escrita, encerra com código diferente de zero quando o programa não
+  conseguiria iniciar, e responde em JSON quando quem pergunta não é uma pessoa. Três dos quatro achados acima
+  apareceriam na sua saída. O quarto, o estouro do ctypes, exigia que o programa de fato rodasse com a saída
+  capturada — é a outra metade do exercício e não pode ser substituído por uma verificação.</p>
+</div>
+
+<div class="related">
+  <strong>Relacionado</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">Seis coisas deram errado ao construir software com um
+  assistente de IA em um único dia</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">Todas as ferramentas</a></p>
+</div></div>
+<div data-lang="ru" lang="ru"><header>
+  <p class="crumb"><a href="../">Заметки</a></p>
+  <h1>Я установил собственный инструмент так, как сделал бы посторонний. Оказалось четыре ошибки.</h1>
+  <p class="standfirst">Инструкции по установке были проверены. Проверял я сам, на машине, где уже были
+  все зависимости, ключ уже вставлен и программа уже запущена. Это не проверка инструкций. Это проверка
+  моей памяти.</p>
+  <p class="meta-line">7 августа 2026 г. &middot; чистая установка на том же компьютере &middot; четыре дефекта, все исправлены</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Почему это стоило сделать.</strong> Инструмент был опубликован несколько часов назад, а не несколько
+  месяцев. Всё в нём было проверено, кроме одного пути, который первым проходит каждый пользователь.
+</div>
+
+<div class="case caught">
+  <p class="case-n">Находка 1</p>
+  <h2>Окно настройки, по которому не может щёлкнуть ни один скрипт</h2>
+  <p>Без ключа API при первом запуске открывается небольшое окно и ждёт, пока кто-нибудь вставит ключ.
+  За рабочим столом это именно правильно — лучше, чем просить людей копировать файл и править его вручную.</p>
+  <p>Но из скрипта, удалённой сессии или ИИ-агента, который выполняет установку, это бесполезно и неприятно
+  определённым образом: процесс запускается, ничего не выводит и никогда не завершается. Ни ошибки, ни
+  тайм-аута, ни кода выхода. По замеру: через двенадцать секунд он всё ещё работал, вывода не было и ничего
+  не указывало на то, чего он ждёт. Тот, кто автоматизировал установку, увидел бы зависшую команду и никакой
+  причины.</p>
+  <div class="verdict">Ошибка не в окне. Ошибка в том, что окно было <em>единственным</em> способом. Теперь у
+  каждого шага есть путь без окна: записать ключ, проверить установку, аварийно завершиться вместо ожидания.
+  Коды выхода: 0 — всё в порядке, 1 — проверка не пройдена, 2 — неверный вызов, 3 — ключа нет, а окно не
+  разрешено.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Находка 2</p>
+  <h2>Верное измерение, которое не относилось ни к кому</h2>
+  <p>В журнале изменений написано, что фильтр высоких частот для записи подавляет сетевой фон 50 Гц примерно на
+  14 дБ, не затрагивая речь. Это число измерено, и оно верно.</p>
+  <p>Тем не менее оно не относилось ни к одному человеку, который следовал инструкциям по установке. Фильтру
+  нужен <code>scipy</code>, а <code>scipy</code> в <code>requirements.txt</code> не было. Импорт стоит внутри
+  блока <code>try</code>, поэтому ничего не падало: код переходил к удалению постоянной составляющей и записывал
+  одну строку на уровне debug, которую никто не читает.</p>
+  <p>Измерено на свежей установке, входной синусоидальный сигнал 16 кГц, с пакетом и без него:</p>
+  <table>
+    <thead><tr><th>Вход</th><th>С scipy</th><th>Без него</th><th>Задокументировано</th></tr></thead>
+    <tbody>
+      <tr><td>30 Гц</td><td>&minus;31.0 дБ</td><td>0.0 дБ</td><td>&minus;32 дБ</td></tr>
+      <tr><td>50 Гц</td><td>&minus;14.2 дБ</td><td>0.0 дБ</td><td>&minus;14.3 дБ</td></tr>
+      <tr><td>110 Гц</td><td>&minus;0.2 дБ</td><td>0.0 дБ</td><td>&minus;0.2 дБ</td></tr>
+    </tbody>
+  </table>
+  <p>То же относилось к <code>pycaw</code>, который отключает воспроизведение во время записи. Оба пакета
+  действительно необязательны в том смысле, что программа работает без них. Но они не необязательны в том смысле,
+  что программа ведёт себя так, как описано.</p>
+  <div class="verdict miss">Защитный <code>try</code> вокруг импорта превращает громкую ошибку в тихое отличие в
+  поведении. Обычно это то, что нужно, но тогда «запускается» и «работает так, как задокументировано» перестают
+  быть одним утверждением, и проверяется только первое. Оба пакета теперь указаны в списке, с комментарием о том,
+  что теряется без них.</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Находка 3</p>
+  <h2>Исключение на каждом оконном сообщении, месяцами, незамеченное</h2>
+  <p>Программа держит скрытое окно, чтобы получать события питания и восстанавливаться после сна. Её обработчик
+  сообщений в конце передавал всё необработанное в <code>DefWindowProcW</code> — вызов через ctypes без объявленных
+  типов аргументов.</p>
+  <p><code>LPARAM</code> имеет размер указателя. В 64-битной Windows ctypes без <code>argtypes</code> пытается
+  втиснуть его в 32-битное целое и выбрасывает <code>OverflowError: int too long to convert</code>. На каждое
+  оконное сообщение. Никто не заметил, потому что исключение возникает внутри обратного вызова ctypes, откуда Python
+  не может его передать дальше. Его печатают и отбрасывают. Ничего не падает, ничего не сообщается — сообщение
+  просто остаётся без ответа.</p>
+  <div class="verdict miss">Вскрылось это только потому, что чистая установка запускалась с перехваченным выводом.
+  При обычном запуске консоли нет, и текст никуда не попадает. Теперь сигнатуры объявлены, а тип возвращаемого
+  значения имеет размер указателя.</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Находка 4</p>
+  <h2>Два допущения, которые инструкции никогда не называли</h2>
+  <p>Первой строкой блока установки был <code>git clone</code>. На тестовой машине в Windows нет <code>git</code>:
+  первая же команда падает у всех, кто не установил его отдельно. Среди разработчиков это незаметное требование;
+  для всех остальных это невидимая стена.</p>
+  <p>Второй строкой был <code>pip install -r requirements.txt</code>. На этой машине <code>python</code> указывает на
+  3.14, а <code>pip</code> — на папку скриптов другой установки, 32-битной 3.11. Если выполнить инструкции буквально,
+  каждый пакет установится туда, где его никто не будет искать, а возникающая ошибка назовёт отсутствующий модуль
+  вместо настоящей причины.</p>
+  <div class="verdict">Теперь в инструкциях указан <code>git</code> и предложена загрузка ZIP как альтернатива, а
+  везде используется <code>py -m pip</code>, что гарантирует совпадение с интерпретатором, который запускает
+  <code>py</code>.</div>
+</div>
+
+<div class="lesson">
+  <h2>Чего это стоило и что бы это поймало</h2>
+  <p>Ни одна из четырёх проблем не возникла из-за сложного кода. Три возникли из одного слепого пятна: на машине
+  автора уже было всё, поэтому пути, по которым проходит новичок, никогда не проверялись.</p>
+  <p>Существующие проверки работали там, где они действуют. Линтер юридических пометок и ссылок запускается при каждом
+  push и в тот же день нашёл отсутствующее уведомление об ответственности на новой странице. Он не может найти
+  отсутствующую зависимость, потому что её не видно в исходном коде — она видна только в разрыве между исходным
+  кодом и машиной, на которой он окажется.</p>
+  <p>Дешёвое решение — не более широкий набор тестов, а одна команда, которая сообщает, что действительно есть:</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>Она перечисляет пакеты, ключ и права на запись, завершается ненулевым кодом, если программа не смогла бы
+  запуститься, и отвечает в JSON, когда спрашивает не человек. Три из четырёх находок выше появились бы в её выводе.
+  Четвёртой — переполнению в ctypes — нужно было, чтобы программа действительно работала с перехваченным выводом.
+  Это другая половина упражнения, и её не заменит проверка.</p>
+</div>
+
+<div class="related">
+  <strong>Связанное</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">Шесть вещей пошли не так при создании ПО с ИИ-ассистентом за
+  один день</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">Все инструменты</a></p>
+</div></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <p class="crumb"><a href="../">笔记</a></p>
+  <h1>我像陌生人那样安装了自己的工具。发现四个问题。</h1>
+  <p class="standfirst">安装说明是测试过的。但测试是由我本人在同一台机器上完成的：所有依赖都已存在，密钥已经配置，
+  程序也已经在运行。这不是对说明的测试，而是对我记忆的测试。</p>
+  <p class="meta-line">2026年8月7日 &middot; 在同一台电脑上进行的全新安装 &middot; 四个缺陷，均已修复</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>为什么值得做。</strong> 这个工具发布才几个小时，而不是几个月。其中的所有内容都经过了检查，
+  唯独缺少每个用户都会最先走的那条路径。
+</div>
+
+<div class="case caught">
+  <p class="case-n">发现 1</p>
+  <h2>没有任何脚本能点击的设置窗口</h2>
+  <p>没有 API 密钥时，首次启动会打开一个小窗口，等待有人粘贴密钥。坐在电脑前使用时，这恰恰是正确的做法，
+  比让用户复制文件再手动编辑要好得多。</p>
+  <p>但如果从脚本、远程会话或执行安装的 AI 代理来运行，它会以一种特别糟糕的方式失效：进程启动了，
+  什么也不输出，而且永远不会退出。没有错误，没有超时，没有退出码。实测：十二秒后仍在运行，没有输出，
+  也没有任何迹象表明它在等待什么。自动化安装的人只会看到一条卡住的命令，却找不到原因。</p>
+  <div class="verdict">窗口本身不是错误。错误在于<em>只有</em>窗口这一种方式。现在每一步都有不依赖窗口的路径：
+  写入密钥、检查安装、直接干净地失败，而不是等待。退出码：0 正常，1 检查失败，2 调用方式错误，
+  3 缺少密钥且不允许弹出窗口。</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">发现 2</p>
+  <h2>一个测量无误却对任何人都不适用的数字</h2>
+  <p>更新日志中写道，录音的高通滤波器能将 50 Hz 的电源嗡声衰减约 14 dB，同时不影响语音。这个数字是实测的，是正确的。</p>
+  <p>然而，按照安装说明操作的人，没有一个能享受到它。该滤波器需要 <code>scipy</code>，而 <code>scipy</code>
+  并不在 <code>requirements.txt</code> 中。导入语句位于 <code>try</code> 代码块里，所以什么都不会崩溃：代码会退回到
+  去除直流偏置的做法，并在调试级别记录一行日志，而没有人会去看。</p>
+  <p>在全新安装环境中测得，输入为 16 kHz 正弦波，分别在有包和无包的情况下：</p>
+  <table>
+    <thead><tr><th>输入</th><th>有 scipy</th><th>无</th><th>文档值</th></tr></thead>
+    <tbody>
+      <tr><td>30 Hz</td><td>&minus;31.0 dB</td><td>0.0 dB</td><td>&minus;32 dB</td></tr>
+      <tr><td>50 Hz</td><td>&minus;14.2 dB</td><td>0.0 dB</td><td>&minus;14.3 dB</td></tr>
+      <tr><td>110 Hz</td><td>&minus;0.2 dB</td><td>0.0 dB</td><td>&minus;0.2 dB</td></tr>
+    </tbody>
+  </table>
+  <p><code>pycaw</code> 的情况相同，它在录音期间会静音播放。两者在程序无需它们也能运行这个意义上确实是可选的。
+  但在程序是否如描述那样工作这个意义上，它们并非可选。</p>
+  <div class="verdict miss">在导入外面套一层防御性的 <code>try</code>，会把响亮的失败变成悄无声息的行为差异。
+  这通常正是所需要的，但这也意味着“能运行”和“按文档工作”不再是同一个论断，而只有前者会被测试。
+  现在两个包都已列入清单，并附有注释说明缺少它们会丢失什么。</div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">发现 3</p>
+  <h2>每条窗口消息都会抛出异常，持续数月，无人察觉</h2>
+  <p>程序保留一个隐藏窗口以接收电源事件，以便在待机后恢复。它的消息处理函数最后会把未处理的消息全部交给
+  <code>DefWindowProcW</code>，而调用是通过 ctypes 进行的，且没有声明参数类型。</p>
+  <p><code>LPARAM</code> 的宽度与指针相同。在 64 位 Windows 上，没有 <code>argtypes</code> 的 ctypes 会尝试把它
+  塞进 32 位整数，并抛出 <code>OverflowError: int too long to convert</code>。每一条窗口消息都是如此。之所以没人注意到：
+  异常是在 ctypes 回调内部抛出的，Python 无法将其向外传播。它会被打印出来然后丢弃。没有崩溃，也没有任何报告，
+  消息只是得不到响应。</p>
+  <div class="verdict miss">它之所以暴露出来，只是因为全新安装是在捕获输出的情况下启动的。正常启动时没有控制台，
+  文本无处可去。现在参数签名已经声明，返回类型也与指针宽度一致。</div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">发现 4</p>
+  <h2>说明中从未写明的两个前提</h2>
+  <p>安装代码块的第一行是 <code>git clone</code>。测试机器上的 Windows 没有 <code>git</code>，所以任何没有单独安装它的人，
+  第一条命令就会失败。对开发者来说这是一个不起眼的前提条件，对其他人来说则是一道看不见的墙。</p>
+  <p>第二行是 <code>pip install -r requirements.txt</code>。在那台机器上，<code>python</code> 指向 3.14，
+  而 <code>pip</code> 指向另一个 32 位 3.11 安装的脚本文件夹。严格按照说明操作，每个包都会装到没人会去找的地方，
+  而随之出现的错误信息指向的是某个缺失的模块，而不是真正的原因。</p>
+  <div class="verdict">说明中现在写明了 <code>git</code>，并提供 ZIP 下载作为替代方案，全文统一使用 <code>py -m pip</code>，
+  这样可以确保与 <code>py</code> 启动的解释器一致。</div>
+</div>
+
+<div class="lesson">
+  <h2>这次付出了什么代价，以及什么能提前发现</h2>
+  <p>这四个问题都不是复杂代码造成的。其中三个来自同一个盲点：作者的机器上本来就什么都有，
+  所以新用户会走的路径从来没有真正走过。</p>
+  <p>现有的检查在它们覆盖的范围内发挥了作用。法律声明与链接检查工具每次推送都会运行，并在当天下午发现了新页面缺少的责任声明。
+  但它无法发现缺失的依赖，因为这类问题在源代码里是看不见的，只存在于源代码与最终运行它的机器之间的差距里。</p>
+  <p>低成本的解决方案不是更大的测试套件，而是一条报告实际存在内容的命令：</p>
+  <pre><code>py pushdictate.py --check</code></pre>
+  <p>它会列出包、密钥和写入权限，当程序无法启动时以非零状态退出，并在由非人类调用时输出 JSON。
+  上面四个发现中，有三个本会出现在它的输出里。第四个，即 ctypes 溢出，则需要程序在捕获输出的情况下真正运行起来，
+  这是练习的另一半，无法用检查来替代。</p>
+</div>
+
+<div class="related">
+  <strong>相关</strong>
+  <p><a href="../building-with-ai-what-went-wrong/">一天之内用 AI 助手开发软件时出错的六件事</a> &middot;
+  <a href="../../tools/pushdictate/">PushDictate</a> &middot;
+  <a href="../../tools/">所有工具</a></p>
+</div></div>
 </div><!-- /wrap -->
 
 <footer>

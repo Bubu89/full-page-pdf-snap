@@ -7,6 +7,16 @@
 <meta name="description" content="Browser extensions declare what they may access. Here is how to read that yourself in 30 seconds, what the current PDF extensions request as of 1 August 2026 — and why a permission is not proof of behaviour.">
 <meta name="keywords" content="browser extensions, permissions, WebExtensions, Firefox, privacy">
 <link rel="canonical" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/pdf-extension-permissions/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -32,7 +42,7 @@
   "description": "How to read WebExtension permissions, what current PDF extensions declare as of 1 August 2026, and why a declared permission is not evidence of behaviour.",
   "datePublished": "2026-08-01",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "mainEntityOfPage": "https://provinglab.dev/measurements/pdf-extension-permissions/",
   "author": {
     "@type": "Organization",
@@ -134,6 +144,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 
 <script type="application/ld+json">
@@ -200,6 +214,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>Does your PDF extension upload the page? Here is how to check</h1>
@@ -450,6 +465,1806 @@
   <a href="../../">← Back to Full Page PDF Snap</a>
  · <a href="../../disclaimer/">Disclaimer</a></footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Lädt deine PDF-Erweiterung die Seite hoch? So prüfst du es</h1>
+  <p class="standfirst">
+    Eine Webseite in ein PDF umzuwandeln klingt nach etwas, das auf dem eigenen Rechner passiert.
+    Bei manchen Erweiterungen ist das nicht so – eine der beliebtesten erklärt ausdrücklich, sie laufe
+    „powered by the PDFCrowd HTML to PDF online service“. Das ist ein legitimes Konzept mit einer
+    realen Folge, und es lohnt sich zu wissen, welche Art man installiert hat. Jede Erweiterung legt
+    offen, worauf sie zugreifen darf, und das Nachlesen dauert eine halbe Minute.
+  </p>
+  <p class="meta-line">1. August 2026 · Zahlen aus der Mozilla-Add-ons-API an diesem Datum</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 seit 1. Dezember 2026 · Chrome Web Store: 2.73.0 (Stand 5. Dezember 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Ein persönlicher Bericht.</strong> Dies ist ein privater Bericht einer einzelnen Person, keine
+  Prüfung durch eine Institution und kein zertifizierter Test. Messungen sind Einzelläufe mit bestimmten
+  Eingaben an einem angegebenen Datum; Einschätzungen sind die persönliche Meinung des Autors. Aussagen
+  über Produkte Dritter stammen ausschließlich aus öffentlich erklärten Daten mit angegebenem Abrufdatum –
+  nichts wurde dekompiliert, und es wird keine Aussage über Absichten eines Anbieters getroffen. Der Autor
+  entwickelt <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, das in einigen dieser Messungen
+  vorkommt. Korrekturen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+  Details unter <a href="../../about/">Über &amp; Offenlegung</a>.
+</div>
+
+
+<h2>Die Prüfung in 30 Sekunden</h2>
+
+<p>
+  Du brauchst keine Werkzeuge. Jede Angabe auf addons.mozilla.org hat unten einen Abschnitt
+  <strong>„Berechtigungen und Daten“</strong>. Entscheidend ist eine Unterscheidung:
+</p>
+
+<ul>
+  <li>
+    <strong>„Auf deine Daten auf allen Websites zugreifen“</strong> – die Erweiterung darf jede Seite lesen,
+    die du besuchst, jederzeit, ob du sie um etwas gebeten hast oder nicht.
+  </li>
+  <li>
+    <strong>„Auf deine Daten für <em>die aktuelle Website</em> zugreifen“ oder gar keine Angabe</strong>
+    – die Erweiterung sieht eine Seite nur, wenn du sie dort aktiv startest.
+  </li>
+</ul>
+
+<p>
+  Ein genannter Domainname in dieser Liste ist noch aussagekräftiger. Wenn eine Erweiterung Zugriff auf
+  <code>https://example-converter.com/</code> erklärt, spricht sie mit diesem Server. Das ist kein Verdacht,
+  sondern genau der Zweck dieser Erklärung.
+</p>
+
+<h3>Wenn du sicher statt wahrscheinlich wissen willst</h3>
+
+<p>
+  Berechtigungen beschreiben, was <em>möglich</em> ist. Um zu sehen, was tatsächlich geschieht, beobachte
+  den Datenverkehr:
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  Eine Erweiterung, die lokal arbeitet, zeigt dort keinen Seiten-Upload (Full Page PDF Snap sendet pro Aufnahme
+  eine kleine Anfrage an das drand-Zeitanker-Netz, das die IP-Adresse und die Uhrzeit sieht). Eine, die serverseitig
+  konvertiert, zeigt den Upload. Das ist die einzige Methode, die Gewissheit gibt, und sie dauert etwa zwei Minuten.
+</p>
+
+<h2>Was die aktuellen Erweiterungen erklären</h2>
+
+<p>
+  Abgerufen über die Mozilla-Add-ons-API am 1. August 2026. Die Spalte „Deklarierte Hosts“ zeigt genau,
+  was jede Erweiterung in ihrem eigenen Manifest angibt – ohne Interpretation:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Erweiterung</th><th class="num">Nutzer</th><th scope="col">Deklarierte Hosts</th><th class="num">Letztes Update</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19.610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">17.06.2025</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16.313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">16.11.2021</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">03.06.2019</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169.961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">21.06.2023</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84.954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">06.03.2026</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40.873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">30.04.2025</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2.178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">24.07.2026</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">(Firefox, seit 2.52.0)</span></td><td class="num">29.09.2026</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>Update, 29. September 2026:</strong> Am 1. August 2026, dem Messdatum dieser Tabelle, deklarierte
+  der Firefox-Build von Full Page PDF Snap keinerlei Host-Berechtigungen – in der Zeile stand „keine – nur
+  activeTab“, als einzige Angabe der Tabelle ohne Zugriff auf alle Websites. Seit Version 2.52.0 deklariert er
+  <code>&lt;all_urls&gt;</code> und fordert sie bei der Installation an, wie die anderen sieben Erweiterungen hier.
+  Der Grund ist eine Einschränkung der Firefox-API, keine Änderung der Funktion: Firefox stellt
+  <code>tabs.captureTab</code> – das Erfassen einer Seite in einem Durchgang über den sichtbaren Ausschnitt
+  hinaus – nur Erweiterungen mit <code>&lt;all_urls&gt;</code> zur Verfügung; ohne diese Berechtigung müsste die
+  Erweiterung beim Scrollen Abschnitt für Abschnitt erfassen. Der Zugriff wird nur beim Start einer Aufnahme
+  genutzt, nur für den aktuellen Tab, und lässt sich in den Erweiterungseinstellungen von Firefox wieder
+  abschalten. Der Chrome-Build ist eine eigene Einreichung und nicht betroffen: Er fragt weiterhin nur den
+  aktuellen Tab an. Den aktuellen Stand der Berechtigungen zeigt die <a href="../../privacy.html">Datenschutzerklärung</a>.
+</p>
+
+<div class="box caution">
+  <h3>Was diese Tabelle nicht sagt</h3>
+  <p>
+    Eine deklarierte Berechtigung zeigt, was eine Erweiterung <em>darf</em>, nicht, was sie tut. Eine Erweiterung
+    mit <code>&lt;all_urls&gt;</code> kann alles lokal verarbeiten und kein einziges Byte irgendwohin senden – diese
+    Berechtigung ist auch der einfachste Weg, ein Werkzeug auf jeder Seite funktionieren zu lassen, und viele
+    angesehene Erweiterungen nutzen sie genau dafür. SingleFile etwa ist Open Source und vielfach geprüft.
+  </p>
+  <p>
+    Die Tabelle ist deshalb keine Rangliste der Vertrauenswürdigkeit. Sie listet, welche Rechte sich jede Erweiterung
+    aus ihrem eigenen Manifest an einem bestimmten Tag vorbehält. Versionen ändern sich; prüfe die aktuelle Angabe,
+    bevor du Schlüsse ziehst. Ist eine Erweiterung Open Source, ist das Lesen des Codes allen Rückschlüssen aus
+    Berechtigungen überlegen.
+  </p>
+</div>
+
+<h2>Die Folge, die niemand erwähnt: Seiten nach dem Login</h2>
+
+<p>
+  Hier hören die beiden Bauweisen auf, reine Geschmackssache zu sein. Ein serverseitiger Konverter erhält eine URL
+  und ruft die Seite selbst ab – als anonymer Besucher. Auf deine Sitzung hat er keinen Zugriff. Der Anbieter von
+  „Save as PDF“ sagt das in seiner eigenen Beschreibung offen:
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF, eigene Beschreibung im Add-on-Eintrag, abgerufen am 1. August 2026</span>
+</blockquote>
+
+<p>
+  Das ist eine faire und transparente Aussage, die Anerkennung verdient statt Kritik. Sie zieht aber die Grenze
+  genau: Gerade die Dokumente, die Menschen am häufigsten behalten wollen – eine Bestellbestätigung, eine Rechnung
+  im Kundenportal, Versicherungsschreiben, eine Buchungsbestätigung, ein Support-Verlauf – liegen hinter einem Login.
+</p>
+
+<p>
+  Eine Erweiterung, die lokal rendert, kennt diese Grenze nicht, weil sie erfasst, was dein Browser ohnehin anzeigt.
+  Das ist ein funktionaler Unterschied, kein moralischer. Welche Seite man braucht, hängt davon ab, was man archiviert.
+</p>
+
+<h2>Das Manifest selbst lesen</h2>
+
+<p>
+  Für technisch Interessierte gibt es einen schnelleren Weg als jede Auflistungsseite. Dieselbe API, die dieser Artikel
+  nutzt, ist öffentlich:
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  Ersetze <code>SLUG</code> durch den Teil der Eintrags-URL nach <code>/addon/</code>. Alles, was <code>://</code>
+  oder <code>&lt;all_urls&gt;</code> enthält, ist eine Host-Berechtigung. So wurde auch die Tabelle oben erstellt –
+  du kannst sie also nachvollziehen und korrigieren, falls sich etwas geändert hat.
+</p>
+
+<div class="box">
+  <h3>Eine Anmerkung zum eigenen Eintrag</h3>
+  <p>
+    Wir entwickeln eine der Erweiterungen in dieser Tabelle, also lies die Darstellung entsprechend. Seit 2.52.0 lautet
+    die Berechtigungsliste des Firefox-Builds <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code> plus die Host-Berechtigung <code>&lt;all_urls&gt;</code>, angefordert bei der
+    Installation – den Grund nennt die Anmerkung zum Update oben. Der Chrome-Build deklariert weiterhin
+    <code>activeTab</code> ohne Host-Berechtigungen. Statt eines Versprechens bieten wir Folgendes: Der Quellcode ist
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">öffentlich unter der MIT-Lizenz</a>, und die eingereichten
+    Dateien sind die Quelldateien – kein Bundler, keine Minifizierung. Die oben beschriebene Netzwerkprüfung ist der
+    ehrliche Weg, um zu prüfen, was jeder Build mit der Berechtigung tatsächlich tut, und sie funktioniert bei unserer
+    Erweiterung genauso wie bei jeder anderen.
+  </p>
+</div>
+
+<div class="related">
+  <h3>Verwandte Beiträge</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">Eine Erweiterung ist nur so gefährlich, wie ihre Berechtigungen es zulassen</a>
+      – warum Berechtigungen wichtiger sind als Vertrauen, ein Jahr nach Mozillas Phishing-Warnung
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Webseite als PDF für OCR: Wie viel Text bleibt tatsächlich erhalten?</a>
+      – ein gemessener Test: 92,6&nbsp;% des Wortschatzes aus einem Screenshot-PDF zurückgewonnen, und die Auflösungsgrenze,
+      ab der die Erkennung zusammenbricht.
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a> – die Erweiterung, zu der diese Seite gehört. Läuft auf Firefox
+      für den Desktop und auf Android.
+    </li>
+    <li><a href="../../privacy.html">Unsere Datenschutzerklärung</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Quellen und Einschränkungen.</strong> Alle Angaben stammen aus der öffentlichen Mozilla-Add-ons-API
+  (<code>/api/v5/addons/</code>), abgerufen am 1. August 2026, und spiegeln den damaligen Stand der jeweils aktuellen
+  Version wider. Berechtigungsdeklarationen sind wörtlich aus den jeweiligen Manifesten übernommen. Keine Erweiterung
+  wurde dekompiliert, und es wird keine Aussage über Absichten eines Anbieters oder über tatsächlich übertragene Daten
+  getroffen – nur über das, was jede Erweiterung deklariert. Nutzerzahlen und Versionen ändern sich laufend; prüfe vor
+  einer Entscheidung den Live-Eintrag. Korrekturen sind willkommen über
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a> und werden übernommen.
+  <br><br>
+  <a href="../../">← Zurück zu Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Haftungsausschluss</a></footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>¿Tu extensión de PDF sube la página? Así puedes comprobarlo</h1>
+  <p class="standfirst">
+    Convertir una página web en PDF suena a algo que ocurre en tu propio equipo.
+    En algunas extensiones no es así: una de las más populares indica claramente que funciona
+    “powered by the PDFCrowd HTML to PDF online service”. Es un diseño legítimo con una consecuencia real,
+    y conviene saber qué tipo tienes instalado. Cada extensión declara a qué puede acceder, y leerlo
+    lleva medio minuto.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · cifras obtenidas de la API de complementos de Mozilla en esa fecha</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 desde el 1 de diciembre de 2026 · Chrome Web Store: 2.73.0 (a 5 de diciembre de 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un informe personal.</strong> Es un relato privado de una persona, no una revisión de una institución
+  ni una prueba certificada. Las mediciones son ejecuciones únicas con entradas concretas en una fecha indicada;
+  las valoraciones son opinión del autor. Las afirmaciones sobre productos de terceros proceden exclusivamente de
+  datos declarados públicamente, con la fecha de consulta indicada: no se ha descompilado nada, y no se afirma nada
+  sobre las intenciones de ningún proveedor. El autor desarrolla
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece en algunas de estas mediciones.
+  Correcciones: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias de GitHub</a>.
+  Detalles en <a href="../../about/">Acerca de &amp; declaración</a>.
+</div>
+
+
+<h2>La comprobación de 30 segundos</h2>
+
+<p>
+  No necesitas ninguna herramienta. Cada ficha de addons.mozilla.org tiene una sección
+  <strong>“Permisos y datos”</strong> cerca del final. Lo que importa es una distinción:
+</p>
+
+<ul>
+  <li>
+    <strong>“Acceder a tus datos en todos los sitios web”</strong>: la extensión puede leer cada página que visitas,
+    en cualquier momento, tanto si le has pedido algo como si no.
+  </li>
+  <li>
+    <strong>“Acceder a tus datos en <em>el sitio web actual</em>” o ningún acceso</strong>: la extensión solo ve
+    una página cuando la inicias activamente en ella.
+  </li>
+</ul>
+
+<p>
+  Un dominio concreto en esa lista es aún más revelador. Si una extensión declara acceso a
+  <code>https://example-converter.com/</code>, se comunica con ese servidor. No es una sospecha; es precisamente
+  para lo que sirve la declaración.
+</p>
+
+<h3>Si quieres estar seguro y no solo suponerlo</h3>
+
+<p>
+  Los permisos describen lo que es <em>posible</em>. Para ver lo que ocurre de verdad, observa el tráfico:
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  Una extensión que funciona en local no muestra ahí ninguna subida de la página (Full Page PDF Snap muestra una
+  pequeña petición por captura, a la red de anclaje temporal de drand, que ve la dirección IP y la hora). Una que
+  convierte en el servidor sí muestra la subida. Es el único método que da certeza, y lleva unos dos minutos.
+</p>
+
+<h2>Lo que declaran las extensiones actuales</h2>
+
+<p>
+  Obtenido de la API de complementos de Mozilla el 1 de agosto de 2026. La columna “hosts declarados” recoge exactamente
+  lo que cada extensión indica en su propio manifiesto, sin interpretación:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Extensión</th><th class="num">Usuarios</th><th scope="col">Hosts declarados</th><th class="num">Última actualización</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19.610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">17/06/2025</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16.313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">16/11/2021</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">03/06/2019</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169.961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">21/06/2023</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84.954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">06/03/2026</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40.873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">30/04/2025</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2.178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">24/07/2026</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">(Firefox, desde la 2.52.0)</span></td><td class="num">29/09/2026</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>Actualización, 29 de septiembre de 2026:</strong> el 1 de agosto de 2026, cuando se midió esta tabla, la
+  versión de Firefox de Full Page PDF Snap no declaraba ningún permiso de host: la fila decía “ninguno, solo activeTab”,
+  la única de la tabla sin acceso a todos los sitios. Desde la versión 2.52.0 declara <code>&lt;all_urls&gt;</code> y lo
+  solicita al instalarse, como las otras siete extensiones de esta lista. La razón es una restricción de la API de Firefox,
+  no un cambio en lo que hace la extensión: Firefox expone <code>tabs.captureTab</code> (captura de una página de una sola
+  pasada más allá del área visible) solo a extensiones que tengan <code>&lt;all_urls&gt;</code>; sin él, la extensión tendría
+  que capturar sección a sección mientras se desplaza. El acceso se usa solo cuando se inicia una captura, solo para la
+  pestaña actual, y puede desactivarse de nuevo en la configuración de extensiones de Firefox. La versión para Chrome es una
+  entrega aparte y no se ve afectada: sigue pidiendo solo la pestaña actual. Consulta la
+  <a href="../../privacy.html">política de privacidad</a> para ver la tabla de permisos vigente.
+</p>
+
+<div class="box caution">
+  <h3>Lo que esta tabla no dice</h3>
+  <p>
+    Un permiso declarado muestra lo que una extensión <em>puede</em> hacer, no lo que hace. Una extensión con
+    <code>&lt;all_urls&gt;</code> puede procesarlo todo en local y no enviar nunca ni un byte a ningún sitio; ese permiso
+    es también la forma más sencilla de que una herramienta funcione en cualquier página, y muchas extensiones muy valoradas
+    lo usan precisamente para eso. SingleFile, por ejemplo, es de código abierto y ha sido muy revisada.
+  </p>
+  <p>
+    Por eso esto no es una clasificación de fiabilidad. Es una lista de lo que cada extensión se reserva el derecho a hacer,
+    tomada de su propio manifiesto en un día concreto. Las versiones cambian; revisa la ficha actual antes de sacar
+    conclusiones. Cuando una extensión es de código abierto, leer el código supera cualquier inferencia a partir de los permisos.
+  </p>
+</div>
+
+<h2>La consecuencia que nadie menciona: páginas con sesión iniciada</h2>
+
+<p>
+  Aquí es donde los dos diseños dejan de ser una cuestión de gustos. Un conversor en el servidor recibe una URL y descarga
+  la página por sí mismo, como visitante anónimo. No tiene acceso a tu sesión. El proveedor de “Save as PDF” lo afirma
+  abiertamente en su propia ficha:
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF, descripción propia de la ficha, consultada el 1 de agosto de 2026</span>
+</blockquote>
+
+<p>
+  Es una declaración justa y transparente, y merece reconocimiento y no crítica. Pero define el límite con precisión:
+  los documentos que la gente más suele querer conservar (una confirmación de pedido, una factura en un portal de clientes,
+  correspondencia con una aseguradora, una reserva, una conversación de soporte) son justamente los que están detrás de un inicio de sesión.
+</p>
+
+<p>
+  Una extensión que renderiza en local no tiene ese límite, porque captura lo que tu navegador ya muestra. Es una diferencia
+  funcional, no moral. Cuál de los dos lados necesitas depende de lo que archives.
+</p>
+
+<h2>Leer un manifiesto por ti mismo</h2>
+
+<p>
+  Para un lector con inclinación técnica hay una vía más rápida que cualquier página de listado. La misma API que usa este
+  artículo es pública:
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  Sustituye <code>SLUG</code> por la parte de la URL de la ficha que sigue a <code>/addon/</code>. Todo lo que contenga
+  <code>://</code> o <code>&lt;all_urls&gt;</code> es un permiso de host. Así se produjo también la tabla anterior, de modo
+  que puedes reproducirla y corregirla si algo ha cambiado.
+</p>
+
+<div class="box">
+  <h3>Una nota sobre nuestra propia ficha</h3>
+  <p>
+    Desarrollamos una de las extensiones de esa tabla, así que lee el planteamiento con esa salvedad. Desde la 2.52.0, la lista
+    de permisos de la versión de Firefox es <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code> más el permiso de host <code>&lt;all_urls&gt;</code>, solicitado al instalarse; la nota
+    de actualización de arriba explica por qué. La versión de Chrome sigue declarando <code>activeTab</code> sin permisos de
+    host. Lo que podemos ofrecer en lugar de una promesa: el código fuente es
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">público bajo la licencia MIT</a>, y los archivos enviados son los
+    archivos fuente: sin empaquetador y sin minificación. La comprobación de red descrita arriba es la forma honesta de verificar
+    lo que hace realmente cada versión con el permiso que tiene, y funciona con nuestra extensión exactamente igual que con cualquier otra.
+  </p>
+</div>
+
+<div class="related">
+  <h3>Relacionado</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">Una extensión solo es tan peligrosa como lo permitan sus permisos</a>
+      – por qué importan más los permisos que la confianza, un año después de la advertencia de phishing de Mozilla
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Página web a PDF para OCR: ¿cuánto texto se conserva de verdad?</a>
+      – una prueba medida: el 92,6&nbsp;% del vocabulario recuperado de un PDF de captura de pantalla, y el umbral de resolución
+      en el que el reconocimiento se derrumba.
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a>: la extensión a la que pertenece este sitio. Funciona en Firefox de escritorio y en Android.
+    </li>
+    <li><a href="../../privacy.html">Nuestra política de privacidad</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Fuentes y limitaciones.</strong> Todas las cifras se obtuvieron de la API pública de complementos de Mozilla
+  (<code>/api/v5/addons/</code>) el 1 de agosto de 2026 y reflejan el estado de la versión vigente de cada extensión en ese momento.
+  Las declaraciones de permisos se citan literalmente de los respectivos manifiestos. No se ha descompilado ninguna extensión, y no
+  se afirma nada sobre las intenciones de ningún proveedor ni sobre datos realmente transmitidos; solo sobre lo que declara cada
+  extensión. Las cifras de usuarios y las versiones cambian continuamente; verifícalo en la ficha en vivo antes de confiar en
+  cualquier dato. Las correcciones son bienvenidas a través de
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias de GitHub</a> y se aplicarán.
+  <br><br>
+  <a href="../../">← Volver a Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Votre extension PDF envoie-t-elle la page ? Voici comment le vérifier</h1>
+  <p class="standfirst">
+    Transformer une page web en PDF semble se passer sur votre propre machine.
+    Ce n’est pas le cas pour certaines extensions : l’une des plus populaires indique clairement qu’elle fonctionne
+    « powered by the PDFCrowd HTML to PDF online service ». C’est une conception légitime, avec une conséquence réelle,
+    et il est utile de savoir quel type vous avez installé. Chaque extension déclare ce à quoi elle peut accéder, et
+    lire cette déclaration prend une demi-minute.
+  </p>
+  <p class="meta-line">1er août 2026 · chiffres extraits de l’API des modules complémentaires de Mozilla à cette date</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons : 2.73.0 depuis le 1er décembre 2026 · Chrome Web Store : 2.73.0 (au 5 décembre 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapport personnel.</strong> Il s’agit du récit privé d’un particulier, et non d’un examen par une institution
+  ni d’un test certifié. Les mesures sont des exécutions uniques sur des entrées précises à une date donnée ; les appréciations
+  sont l’opinion de l’auteur. Les affirmations sur des produits tiers proviennent exclusivement de données publiquement déclarées,
+  avec la date de consultation indiquée : rien n’a été décompilé, et aucune affirmation n’est faite sur les intentions d’un
+  fournisseur. L’auteur développe <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, qui apparaît dans certaines
+  de ces mesures. Corrections : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+  Détails dans <a href="../../about/">À propos &amp; mentions</a>.
+</div>
+
+
+<h2>La vérification en 30 secondes</h2>
+
+<p>
+  Vous n’avez besoin d’aucun outil. Chaque fiche sur addons.mozilla.org comporte une section
+  <strong>« Autorisations et données »</strong> vers le bas. Une distinction compte :
+</p>
+
+<ul>
+  <li>
+    <strong>« Accéder à vos données sur tous les sites web »</strong> : l’extension peut lire chaque page que vous visitez,
+    à tout moment, que vous lui ayez demandé quoi que ce soit ou non.
+  </li>
+  <li>
+    <strong>« Accéder à vos données sur <em>le site web actuel</em> » ou aucun accès</strong> : l’extension ne voit une page
+    que lorsque vous la lancez activement sur celle-ci.
+  </li>
+</ul>
+
+<p>
+  Un domaine nommé dans cette liste est encore plus révélateur. Si une extension déclare un accès à
+  <code>https://example-converter.com/</code>, elle communique avec ce serveur. Ce n’est pas un soupçon ; c’est précisément
+  l’objet de la déclaration.
+</p>
+
+<h3>Pour en avoir la certitude plutôt que la probabilité</h3>
+
+<p>
+  Les autorisations décrivent ce qui est <em>possible</em>. Pour voir ce qui se passe réellement, observez le trafic :
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  Une extension qui fonctionne en local n’affiche aucun envoi de page à cet endroit (Full Page PDF Snap émet une petite requête
+  par capture, vers le réseau d’ancrage temporel drand, qui voit l’adresse IP et l’heure). Une extension qui convertit côté
+  serveur affiche l’envoi. C’est la seule méthode qui donne une certitude, et elle prend environ deux minutes.
+</p>
+
+<h2>Ce que déclarent les extensions actuelles</h2>
+
+<p>
+  Extrait de l’API des modules complémentaires de Mozilla le 1er août 2026. La colonne « hôtes déclarés » reprend exactement
+  ce que chaque extension indique dans son propre manifeste, sans interprétation :
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Extension</th><th class="num">Utilisateurs</th><th scope="col">Hôtes déclarés</th><th class="num">Dernière mise à jour</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19 610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">17/06/2025</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16 313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">16/11/2021</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">03/06/2019</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169 961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">21/06/2023</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84 954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">06/03/2026</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40 873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">30/04/2025</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2 178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">24/07/2026</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">(Firefox, depuis la 2.52.0)</span></td><td class="num">29/09/2026</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>Mise à jour, 29 septembre 2026 :</strong> le 1er août 2026, date de la mesure de ce tableau, la version Firefox de
+  Full Page PDF Snap ne déclarait aucune autorisation d’hôte : la ligne indiquait « aucune, activeTab uniquement », seule de
+  ce tableau sans accès à tous les sites. Depuis la version 2.52.0, elle déclare <code>&lt;all_urls&gt;</code> et la demande
+  à l’installation, comme les sept autres extensions de ce tableau. La raison tient à une restriction de l’API de Firefox, et
+  non à un changement de fonctionnement : Firefox ne donne <code>tabs.captureTab</code>, qui permet de capturer une page en une
+  seule passe au-delà de la zone visible, qu’aux extensions disposant de <code>&lt;all_urls&gt;</code> ; sans lui, l’extension
+  devrait capturer section par section en faisant défiler la page. L’accès n’est utilisé qu’au lancement d’une capture, seulement
+  pour l’onglet courant, et peut être désactivé à nouveau dans les paramètres des extensions de Firefox. La version Chrome fait
+  l’objet d’un dépôt distinct et n’est pas concernée : elle ne demande toujours que l’onglet courant. Pour le tableau des
+  autorisations actuel, voir la <a href="../../privacy.html">politique de confidentialité</a>.
+</p>
+
+<div class="box caution">
+  <h3>Ce que ce tableau ne dit pas</h3>
+  <p>
+    Une autorisation déclarée montre ce qu’une extension <em>peut</em> faire, et non ce qu’elle fait. Une extension disposant de
+    <code>&lt;all_urls&gt;</code> peut tout traiter en local sans jamais envoyer le moindre octet ailleurs ; cette autorisation
+    est aussi le moyen le plus simple de faire fonctionner un outil sur chaque page, et de nombreuses extensions très appréciées
+    l’utilisent précisément pour cela. SingleFile, par exemple, est open source et largement examinée.
+  </p>
+  <p>
+    Ce tableau n’est donc pas un classement de fiabilité. C’est la liste de ce que chaque extension se réserve le droit de faire,
+    tirée de son propre manifeste à une date donnée. Les versions changent ; vérifiez la fiche actuelle avant de tirer des
+    conclusions. Lorsqu’une extension est open source, la lecture du code vaut mieux que toute déduction à partir des autorisations.
+  </p>
+</div>
+
+<h2>La conséquence dont personne ne parle : les pages derrière une connexion</h2>
+
+<p>
+  C’est ici que les deux conceptions cessent d’être une affaire de goût. Un convertisseur côté serveur reçoit une URL et récupère
+  lui-même la page, en simple visiteur anonyme. Il n’a pas accès à votre session. L’éditeur de « Save as PDF » l’indique
+  ouvertement dans sa propre fiche :
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF, description propre à la fiche, consultée le 1er août 2026</span>
+</blockquote>
+
+<p>
+  C’est une déclaration juste et transparente, qui mérite d’être saluée plutôt que critiquée. Mais elle fixe précisément la limite :
+  les documents que l’on souhaite le plus souvent conserver (une confirmation de commande, une facture dans un espace client, un
+  courrier d’assurance, une confirmation de réservation, un échange avec le support) sont justement ceux qui se trouvent derrière une connexion.
+</p>
+
+<p>
+  Une extension qui rend la page en local n’a pas cette limite, car elle capture ce que votre navigateur affiche déjà. C’est une
+  différence fonctionnelle, non morale. Le côté à choisir dépend de ce que l’on archive.
+</p>
+
+<h2>Lire soi-même un manifeste</h2>
+
+<p>
+  Pour un lecteur à l’aise techniquement, il existe une voie plus rapide que n’importe quelle page de liste. La même API que
+  celle utilisée dans cet article est publique :
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  Remplacez <code>SLUG</code> par la partie de l’URL de la fiche qui suit <code>/addon/</code>. Tout ce qui contient <code>://</code>
+  ou <code>&lt;all_urls&gt;</code> est une autorisation d’hôte. C’est ainsi qu’a été produit le tableau ci-dessus : vous pouvez
+  donc le reproduire, et le corriger si quelque chose a changé.
+</p>
+
+<div class="box">
+  <h3>Une remarque sur notre propre fiche</h3>
+  <p>
+    Nous développons l’une des extensions de ce tableau : lisez donc la présentation en conséquence. Depuis la 2.52.0, la liste
+    des autorisations de la version Firefox est <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code>, plus l’autorisation d’hôte <code>&lt;all_urls&gt;</code>, demandée à l’installation ; la
+    remarque de mise à jour ci-dessus explique pourquoi. La version Chrome déclare toujours <code>activeTab</code> sans autorisation
+    d’hôte. Ce que nous proposons à la place d’une promesse : le code source est
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">public sous licence MIT</a>, et les fichiers soumis sont les fichiers
+    source : pas de bundler, pas de minification. La vérification réseau décrite plus haut est la manière honnête de contrôler ce que
+    chaque version fait réellement de l’autorisation qu’elle détient, et elle fonctionne pour notre extension exactement comme pour
+    n’importe quelle autre.
+  </p>
+</div>
+
+<div class="related">
+  <h3>À lire aussi</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">Une extension n’est aussi dangereuse que ses autorisations le permettent</a>
+      – pourquoi les autorisations comptent plus que la confiance, un an après l’avertissement de Mozilla sur le hameçonnage
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Page web en PDF pour l’OCR : quelle part du texte survit réellement ?</a>
+      – un test mesuré : 92,6&nbsp;% du vocabulaire retrouvé à partir d’un PDF de capture d’écran, et le seuil de résolution
+      au-delà duquel la reconnaissance s’effondre.
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a> : l’extension à laquelle appartient ce site. Fonctionne sur Firefox pour ordinateur et sur Android.
+    </li>
+    <li><a href="../../privacy.html">Notre politique de confidentialité</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Sources et limites.</strong> Toutes les données ont été extraites de l’API publique des modules complémentaires de Mozilla
+  (<code>/api/v5/addons/</code>) le 1er août 2026 et reflètent l’état de la version alors en vigueur de chaque extension.
+  Les déclarations d’autorisations sont citées textuellement depuis les manifestes respectifs. Aucune extension n’a été décompilée,
+  et aucune affirmation n’est faite sur les intentions d’un fournisseur ni sur les données effectivement transmises ; seulement sur
+  ce que chaque extension déclare. Le nombre d’utilisateurs et les versions évoluent en permanence ; vérifiez sur la fiche en ligne
+  avant de vous appuyer sur ces données. Les corrections sont bienvenues via les
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a> et seront appliquées.
+  <br><br>
+  <a href="../../">← Retour à Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Avertissement</a></footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>La tua estensione PDF carica la pagina? Ecco come verificarlo</h1>
+  <p class="standfirst">
+    Trasformare una pagina web in PDF sembra qualcosa che avviene sul proprio computer.
+    Per alcune estensioni non è così: una delle più diffuse dichiara apertamente di essere «powered by the PDFCrowd
+    HTML to PDF online service». È una scelta progettuale legittima, con una conseguenza concreta, e vale la pena sapere
+    quale tipo si ha installato. Ogni estensione dichiara a che cosa può accedere, e leggerlo richiede mezzo minuto.
+  </p>
+  <p class="meta-line">1 agosto 2026 · dati tratti dall’API dei componenti aggiuntivi di Mozilla a quella data</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 dal 1° dicembre 2026 · Chrome Web Store: 2.73.0 (al 5 dicembre 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapporto personale.</strong> Si tratta del resoconto privato di una persona, non di una revisione di un’istituzione
+  né di un test certificato. Le misurazioni sono singole esecuzioni su input specifici a una data indicata; le valutazioni sono
+  l’opinione dell’autore. Le affermazioni su prodotti di terzi provengono esclusivamente da dati dichiarati pubblicamente, con la
+  data di consultazione indicata: non è stato decompilato nulla e non si formula alcuna affermazione sulle intenzioni di un fornitore.
+  L’autore sviluppa <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, che compare in alcune di queste misurazioni.
+  Correzioni: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">segnalazioni su GitHub</a>.
+  Dettagli in <a href="../../about/">Chi siamo &amp; dichiarazioni</a>.
+</div>
+
+
+<h2>La verifica in 30 secondi</h2>
+
+<p>
+  Non servono strumenti. Ogni scheda su addons.mozilla.org ha una sezione
+  <strong>«Autorizzazioni e dati»</strong> verso il fondo. Conta una sola distinzione:
+</p>
+
+<ul>
+  <li>
+    <strong>«Accedere ai dati su tutti i siti web»</strong>: l’estensione può leggere ogni pagina che visiti, in qualsiasi
+    momento, che tu le abbia chiesto qualcosa oppure no.
+  </li>
+  <li>
+    <strong>«Accedere ai dati per <em>il sito web corrente</em>» oppure nessun accesso</strong>: l’estensione vede una pagina
+    solo quando la avvii attivamente su quella pagina.
+  </li>
+</ul>
+
+<p>
+  Un dominio specifico in quell’elenco è ancora più eloquente. Se un’estensione dichiara l’accesso a
+  <code>https://example-converter.com/</code>, comunica con quel server. Non è un sospetto; è esattamente lo scopo della dichiarazione.
+</p>
+
+<h3>Se vuoi essere sicuro e non solo probabilmente sicuro</h3>
+
+<p>
+  Le autorizzazioni descrivono ciò che è <em>possibile</em>. Per vedere che cosa succede davvero, osserva il traffico:
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  Un’estensione che lavora in locale non mostra lì alcun caricamento della pagina (Full Page PDF Snap mostra una piccola richiesta
+  per ogni acquisizione, alla rete di ancoraggio temporale drand, che vede l’indirizzo IP e l’ora). Una che converte sul server
+  mostra il caricamento. È l’unico metodo che dà certezza, e richiede circa due minuti.
+</p>
+
+<h2>Che cosa dichiarano le estensioni attuali</h2>
+
+<p>
+  Estratto dall’API dei componenti aggiuntivi di Mozilla il 1 agosto 2026. La colonna «host dichiarati» riporta esattamente ciò
+  che ogni estensione indica nel proprio manifest, senza interpretazioni:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Estensione</th><th class="num">Utenti</th><th scope="col">Host dichiarati</th><th class="num">Ultimo aggiornamento</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19.610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">17.06.2025</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16.313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">16.11.2021</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">03.06.2019</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169.961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">21.06.2023</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84.954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">06.03.2026</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40.873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">30.04.2025</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2.178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">24.07.2026</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">(Firefox, dalla 2.52.0)</span></td><td class="num">29.09.2026</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>Aggiornamento, 29 settembre 2026:</strong> il 1 agosto 2026, quando è stata misurata questa tabella, la versione per Firefox
+  di Full Page PDF Snap non dichiarava alcun permesso sull’host: la riga riportava «nessuno — solo activeTab», unica voce della tabella
+  senza accesso a tutti i siti. Dalla versione 2.52.0 dichiara <code>&lt;all_urls&gt;</code> e lo richiede all’installazione, come le
+  altre sette estensioni qui elencate. Il motivo è una limitazione dell’API di Firefox, non un cambiamento di funzionamento:
+  Firefox espone <code>tabs.captureTab</code> (acquisizione di una pagina in un unico passaggio oltre la parte visibile) solo alle
+  estensioni che hanno <code>&lt;all_urls&gt;</code>; senza di esso, l’estensione dovrebbe acquisire sezione per sezione scorrendo la pagina.
+  L’accesso viene usato solo quando si avvia un’acquisizione, solo per la scheda corrente, e può essere disattivato di nuovo nelle
+  impostazioni delle estensioni di Firefox. La versione per Chrome è una pubblicazione separata e non è interessata: continua a
+  chiedere solo la scheda corrente. Per l’elenco dei permessi in vigore, vedi l’<a href="../../privacy.html">informativa sulla privacy</a>.
+</p>
+
+<div class="box caution">
+  <h3>Che cosa questa tabella non dice</h3>
+  <p>
+    Un permesso dichiarato mostra ciò che un’estensione <em>può</em> fare, non ciò che fa. Un’estensione con
+    <code>&lt;all_urls&gt;</code> può elaborare tutto in locale senza inviare mai un solo byte da nessuna parte; quel permesso è
+    anche il modo più semplice per far funzionare uno strumento su ogni pagina, e molte estensioni apprezzate lo usano proprio per questo.
+    SingleFile, per esempio, è open source e ampiamente esaminata.
+  </p>
+  <p>
+    Non si tratta quindi di una classifica di affidabilità. È l’elenco di ciò che ogni estensione si riserva il diritto di fare,
+    tratto dal proprio manifest in un giorno preciso. Le versioni cambiano; controlla la scheda attuale prima di trarre conclusioni.
+    Quando un’estensione è open source, leggere il codice vale più di qualsiasi inferenza dalle autorizzazioni.
+  </p>
+</div>
+
+<h2>La conseguenza di cui nessuno parla: le pagine dopo il login</h2>
+
+<p>
+  Qui i due modelli smettono di essere una questione di gusti. Un convertitore lato server riceve un URL e scarica da solo la pagina,
+  come visitatore anonimo. Non ha accesso alla tua sessione. Il fornitore di «Save as PDF» lo dichiara apertamente nella propria scheda:
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF, descrizione propria della scheda, consultata il 1 agosto 2026</span>
+</blockquote>
+
+<p>
+  È una dichiarazione corretta e trasparente, che merita riconoscimento più che critica. Ma definisce con precisione il confine:
+  i documenti che le persone vogliono conservare più spesso (una conferma d’ordine, una fattura in un portale clienti, la corrispondenza
+  con un’assicurazione, una conferma di prenotazione, una conversazione con l’assistenza) sono proprio quelli dietro un login.
+</p>
+
+<p>
+  Un’estensione che esegue il rendering in locale non ha questo limite, perché acquisisce ciò che il browser già mostra. È una differenza
+  funzionale, non morale. Quale delle due serve dipende da che cosa si archivia.
+</p>
+
+<h2>Leggere da sé un manifest</h2>
+
+<p>
+  Per un lettore tecnicamente preparato esiste una via più rapida di qualsiasi pagina di elenco. La stessa API usata da questo articolo è pubblica:
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  Sostituisci <code>SLUG</code> con la parte dell’URL della scheda che segue <code>/addon/</code>. Tutto ciò che contiene <code>://</code>
+  o <code>&lt;all_urls&gt;</code> è un permesso sull’host. Anche la tabella sopra è stata prodotta così: quindi puoi riprodurla e correggerla
+  se qualcosa è cambiato.
+</p>
+
+<div class="box">
+  <h3>Una nota sulla nostra scheda</h3>
+  <p>
+    Sviluppiamo una delle estensioni di quella tabella, quindi leggi l’impostazione di conseguenza. Dalla 2.52.0 l’elenco dei permessi della
+    versione per Firefox è <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code>, più il permesso sull’host <code>&lt;all_urls&gt;</code>, richiesto all’installazione; per il motivo
+    vedi la nota di aggiornamento sopra. La versione per Chrome dichiara ancora <code>activeTab</code> senza permessi sull’host. Invece di una
+    promessa offriamo questo: il codice sorgente è
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">pubblico sotto licenza MIT</a>, e i file inviati sono i file sorgente: nessun bundler,
+    nessuna minificazione. La verifica di rete descritta sopra è il modo onesto per controllare che cosa fa davvero ogni versione con il permesso
+    che detiene, e funziona con la nostra estensione esattamente come con qualsiasi altra.
+  </p>
+</div>
+
+<div class="related">
+  <h3>Correlati</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">Un’estensione è pericolosa quanto lo consentono i suoi permessi</a>
+      – perché i permessi contano più della fiducia, a un anno dall’avviso di phishing di Mozilla
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Da pagina web a PDF per l’OCR: quanto testo sopravvive davvero?</a>
+      – un test misurato: il 92,6&nbsp;% del vocabolario recuperato da un PDF di screenshot, e la soglia di risoluzione
+      oltre la quale il riconoscimento crolla.
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a>: l’estensione a cui appartiene questo sito. Funziona su Firefox desktop e su Android.
+    </li>
+    <li><a href="../../privacy.html">La nostra informativa sulla privacy</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Fonti e limiti.</strong> Tutti i dati sono stati ottenuti dall’API pubblica dei componenti aggiuntivi di Mozilla
+  (<code>/api/v5/addons/</code>) il 1 agosto 2026 e riflettono lo stato della versione allora corrente di ciascuna estensione.
+  Le dichiarazioni dei permessi sono citate testualmente dai rispettivi manifest. Nessuna estensione è stata decompilata e non si formula
+  alcuna affermazione sulle intenzioni di alcun fornitore né sui dati effettivamente trasmessi, ma solo su ciò che ogni estensione dichiara.
+  Il numero di utenti e le versioni cambiano continuamente; verifica la scheda in tempo reale prima di fare affidamento su questi dati.
+  Le correzioni sono benvenute tramite le <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">segnalazioni su GitHub</a> e verranno applicate.
+  <br><br>
+  <a href="../../">← Torna a Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Avvertenze</a></footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>PDF拡張機能はページをアップロードしますか？ 確認方法</h1>
+  <p class="standfirst">
+    ウェブページをPDFに変換する処理は、自分のパソコンの中で行われるように思えます。
+    しかし一部の拡張機能では違います。最も人気のあるものの一つは、「powered by the PDFCrowd HTML to PDF online service」で動作すると明記しています。
+    これは正当な設計ですが、実際的な影響があるため、インストールしたのがどの種類かを知っておく価値があります。
+    どの拡張機能も、どのデータにアクセスできるかを宣言しており、それを読むのに30秒ほどしかかかりません。
+  </p>
+  <p class="meta-line">2026年8月1日 · その日にMozilla add-ons APIから取得した数値</p>
+  <p class="meta-line"><!--vs-->Firefox アドオン:2.73.0(2026年12月1日から) · Chrome ウェブストア:2.73.0(2026年12月5日 時点)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>個人の報告です。</strong> これは個人による私的な記録であり、機関による審査や認証された試験ではありません。
+  測定は特定の日付に特定の入力で行った単発の実行結果で、評価は著者の個人的な意見です。
+  第三者の製品に関する記述は、公開されている宣言データのみに基づき、取得日を明記しています。逆コンパイルは行っておらず、
+  いかなる提供者の意図についても主張はしていません。著者は
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>を開発しており、これはこれらの測定の一部に登場します。
+  訂正は<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a>へお寄せください。
+  詳細は<a href="../../about/">概要と開示事項</a>をご覧ください。
+</div>
+
+
+<h2>30秒でできる確認</h2>
+
+<p>
+  ツールは必要ありません。addons.mozilla.orgの各掲載ページには、下のほうに
+  <strong>「権限とデータ」</strong>のセクションがあります。重要なのは次の区別です。
+</p>
+
+<ul>
+  <li>
+    <strong>「すべてのウェブサイトのデータへのアクセス」</strong>：拡張機能は、何かを依頼したかどうかに関係なく、
+    訪問するすべてのページをいつでも読み取れる可能性があります。
+  </li>
+  <li>
+    <strong>「<em>現在のウェブサイト</em>のデータへのアクセス」、または何も記載がない場合</strong>：拡張機能は、
+    そのページでユーザーが能動的に起動したときにのみページを認識します。
+  </li>
+</ul>
+
+<p>
+  この一覧に名前の挙がったドメインは、さらに多くを物語ります。拡張機能が
+  <code>https://example-converter.com/</code>へのアクセスを宣言している場合、そのサーバーと通信します。
+  これは疑念ではなく、まさに宣言の目的です。
+</p>
+
+<h3>推測ではなく確実に知りたい場合</h3>
+
+<p>
+  権限は<em>可能な</em>ことを示すものです。実際に何が起きているかを確認するには、通信を観察してください。
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  ローカルで動作する拡張機能では、ここにページのアップロードは表示されません（Full Page PDF Snapは、キャプチャごとに
+  drandの時刻アンカーネットワークへの小さなリクエストを1件表示します。このネットワークはIPアドレスと時刻を知ることができます）。
+  サーバー側で変換する拡張機能では、アップロードが表示されます。これだけが確実な方法であり、所要時間は約2分です。
+</p>
+
+<h2>現在の拡張機能が宣言している内容</h2>
+
+<p>
+  2026年8月1日にMozilla add-ons APIから取得しました。「宣言されたホスト」の列には、各拡張機能が自身のマニフェストで
+  宣言している内容をそのまま掲載しており、解釈は加えていません。
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">拡張機能</th><th class="num">ユーザー数</th><th scope="col">宣言されたホスト</th><th class="num">最終更新</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19,610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">2025-06-17</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16,313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2021-11-16</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">2019-06-03</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169,961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">2023-06-21</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84,954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2026-03-06</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40,873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2025-04-30</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2,178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2026-07-24</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">（Firefox、2.52.0以降）</span></td><td class="num">2026-09-29</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>更新、2026年9月29日：</strong>この表を測定した2026年8月1日の時点では、Full Page PDF Snap のFirefox版はホスト権限を一切宣言していませんでした。
+  上の行には「なし — activeTabのみ」と記載されており、この表でサイト全体へのアクセスを持たない唯一の拡張機能でした。
+  バージョン2.52.0以降は<code>&lt;all_urls&gt;</code>を宣言し、ほかの7つの拡張機能と同様にインストール時に要求します。
+  理由はFirefoxのAPIの制限によるもので、拡張機能の動作が変わったわけではありません。Firefoxでは、表示領域を超えてページを一度に
+  キャプチャする<code>tabs.captureTab</code>が、<code>&lt;all_urls&gt;</code>を持つ拡張機能にしか提供されません。
+  この権限がなければ、拡張機能はスクロールしながらセクションごとにキャプチャすることになります。
+  このアクセスは、キャプチャを開始したときにのみ、現在のタブに対して使われ、Firefoxの拡張機能設定からいつでも無効にできます。
+  Chrome版は別途提出されたもので影響を受けず、引き続き現在のタブのみを要求します。現在の権限一覧は
+  <a href="../../privacy.html">プライバシーポリシー</a>をご覧ください。
+</p>
+
+<div class="box caution">
+  <h3>この表が示さないこと</h3>
+  <p>
+    宣言された権限は、拡張機能が<em>できる</em>ことを示すものであり、実際に行っていることではありません。
+    <code>&lt;all_urls&gt;</code>を持つ拡張機能は、すべてを端末内で処理し、一バイトたりとも外部へ送信しないこともあり得ます。
+    その権限は、どのページでもツールを機能させる最も簡単な方法でもあり、評価の高い多くの拡張機能が、まさにそのために使っています。
+    たとえばSingleFileはオープンソースで、広く検証されています。
+  </p>
+  <p>
+    したがって、この表は信頼性のランキングではありません。ある特定の日に各拡張機能が自身のマニフェストから宣言している、
+    行使する権利の一覧です。バージョンは変わるため、結論を出す前に現在の掲載ページを確認してください。
+    拡張機能がオープンソースの場合は、権限からの推測よりもコードを読むことのほうが確かです。
+  </p>
+</div>
+
+<h2>誰も触れない帰結：ログインが必要なページ</h2>
+
+<p>
+  ここで、二つの設計は好みの問題ではなくなります。サーバー側の変換ツールは、URLを受け取り、匿名の訪問者として
+  ページを自ら取得します。あなたのセッションにはアクセスできません。「Save as PDF」の提供者は、掲載ページでこれを率直に述べています。
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF、掲載ページ上の独自の説明、2026年8月1日取得</span>
+</blockquote>
+
+<p>
+  これは公正で透明性のある表明であり、批判ではなく評価されるべきものです。しかし、その境界を正確に示しています。
+  人々が最も残しておきたいと思う文書、たとえば注文確認、顧客ポータルの請求書、保険の書類、予約の確認、サポートとのやり取りは、
+  まさにログインの向こう側にあるものです。
+</p>
+
+<p>
+  ローカルで描画する拡張機能には、この制限はありません。ブラウザがすでに表示している内容をキャプチャするからです。
+  これは機能上の違いであり、道徳的な違いではありません。どちらが必要かは、何をアーカイブするかによります。
+</p>
+
+<h2>マニフェストを自分で読む</h2>
+
+<p>
+  技術に詳しい読者向けには、どの掲載ページよりも速い方法があります。この記事が使っているのと同じAPIが公開されています。
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  <code>SLUG</code>を、掲載ページのURLのうち<code>/addon/</code>の後ろにある部分に置き換えてください。
+  <code>://</code>または<code>&lt;all_urls&gt;</code>を含むものはホスト権限です。上の表もこの方法で作成したため、
+  同じ結果を再現でき、何かが変わっていれば修正することもできます。
+</p>
+
+<div class="box">
+  <h3>自社の掲載ページについての注記</h3>
+  <p>
+    私たちは、その表にある拡張機能の一つを開発しています。ですから、その前提で読んでください。2.52.0以降、Firefox版の権限一覧は
+    <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code>に、インストール時に要求するホスト権限<code>&lt;all_urls&gt;</code>を加えたものです。
+    理由は上の更新に関する注記をご覧ください。Chrome版は引き続き、ホスト権限なしの<code>activeTab</code>を宣言しています。
+    約束の代わりに提供できるのは次のものです。ソースコードは<a href="https://github.com/Bubu89/full-page-pdf-snap">MITライセンスのもとで公開</a>されており、
+    提出されるファイルはソースファイルそのものです。バンドラーも圧縮（ミニファイ）もありません。
+    前述のネットワーク確認は、各ビルドが与えられた権限で実際に何を行うかを検証する誠実な方法であり、
+    私たちの拡張機能に対してもほかのどの拡張機能と同じように機能します。
+  </p>
+</div>
+
+<div class="related">
+  <h3>関連ページ</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">拡張機能の危険度は、その権限の範囲で決まる</a>
+      ― Mozillaのフィッシング警告から1年、信頼よりも権限が重要な理由
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">OCR向けのウェブページからPDFへ：実際にどれだけのテキストが残るか？</a>
+      ― 測定した試験結果：スクリーンショットPDFから語彙の92.6&nbsp;%を回復し、認識が崩れる解像度の閾値を示しています。
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a>：このサイトが属する拡張機能です。Firefox（デスクトップ版）とAndroidで動作します。
+    </li>
+    <li><a href="../../privacy.html">プライバシーポリシー</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>出典と制約。</strong> すべての数値は、2026年8月1日に公開されているMozilla add-ons API（<code>/api/v5/addons/</code>）から取得し、
+  その時点での各拡張機能の最新バージョンの状態を反映しています。権限の宣言は、それぞれのマニフェストから原文のまま引用しています。
+  逆コンパイルは行っておらず、提供者の意図や実際に送信されたデータについては主張していません。宣言された内容についてのみ述べています。
+  ユーザー数やバージョンは絶えず変化するため、利用前に現在の掲載ページで確認してください。訂正は
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a>からお寄せいただけます。反映いたします。
+  <br><br>
+  <a href="../../">← Full Page PDF Snapに戻る</a>
+ · <a href="../../disclaimer/">免責事項</a></footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Sua extensão de PDF envia a página? Veja como verificar</h1>
+  <p class="standfirst">
+    Transformar uma página da web em PDF parece algo que acontece na sua própria máquina.
+    Para algumas extensões não é assim: uma das mais populares afirma claramente que funciona
+    “powered by the PDFCrowd HTML to PDF online service”. Trata-se de um modelo legítimo, com uma consequência real,
+    e vale saber qual tipo você instalou. Toda extensão declara o que pode acessar, e ler essa declaração leva meio minuto.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · números obtidos da API de complementos do Mozilla nessa data</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 desde 1º de dezembro de 2026 · Chrome Web Store: 2.73.0 (em 5 de dezembro de 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Um relato pessoal.</strong> Este é o relato privado de uma pessoa, não uma análise de uma instituição
+  nem um teste certificado. As medições são execuções únicas com entradas específicas em uma data informada; as avaliações são
+  a opinião do autor. As afirmações sobre produtos de terceiros vêm exclusivamente de dados declarados publicamente, com a data de
+  consulta indicada: nada foi descompilado e não se faz nenhuma afirmação sobre as intenções de qualquer fornecedor. O autor desenvolve
+  o <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece em algumas destas medições.
+  Correções: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a>.
+  Detalhes em <a href="../../about/">Sobre &amp; divulgação</a>.
+</div>
+
+
+<h2>A verificação de 30 segundos</h2>
+
+<p>
+  Você não precisa de nenhuma ferramenta. Cada ficha no addons.mozilla.org tem uma seção
+  <strong>“Permissões e dados”</strong> perto do final. O que importa é uma distinção:
+</p>
+
+<ul>
+  <li>
+    <strong>“Acessar seus dados em todos os sites”</strong>: a extensão pode ler cada página que você visita,
+    a qualquer momento, tenha você pedido algo ou não.
+  </li>
+  <li>
+    <strong>“Acessar seus dados no <em>site atual</em>” ou nenhum acesso</strong>: a extensão só vê uma página
+    quando você a inicia ativamente naquela página.
+  </li>
+</ul>
+
+<p>
+  Um domínio nomeado nessa lista é ainda mais revelador. Se uma extensão declara acesso a
+  <code>https://example-converter.com/</code>, ela se comunica com esse servidor. Isso não é suspeita; é exatamente
+  para isso que a declaração existe.
+</p>
+
+<h3>Se você quer ter certeza, e não apenas probabilidade</h3>
+
+<p>
+  As permissões descrevem o que é <em>possível</em>. Para ver o que realmente acontece, observe o tráfego:
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  Uma extensão que funciona localmente não mostra ali nenhum envio da página (o Full Page PDF Snap mostra uma pequena
+  requisição por captura, para a rede de âncora de tempo drand, que vê o endereço IP e a hora). Uma que converte no servidor
+  mostra o envio. É o único método que dá certeza, e leva cerca de dois minutos.
+</p>
+
+<h2>O que as extensões atuais declaram</h2>
+
+<p>
+  Obtido da API de complementos do Mozilla em 1 de agosto de 2026. A coluna “hosts declarados” mostra exatamente o que cada
+  extensão afirma no próprio manifesto, sem interpretação:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Extensão</th><th class="num">Usuários</th><th scope="col">Hosts declarados</th><th class="num">Última atualização</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19.610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">17/06/2025</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16.313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">16/11/2021</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">03/06/2019</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169.961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">21/06/2023</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84.954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">06/03/2026</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40.873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">30/04/2025</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2.178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">24/07/2026</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">(Firefox, desde a 2.52.0)</span></td><td class="num">29/09/2026</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>Atualização, 29 de setembro de 2026:</strong> em 1 de agosto de 2026, quando esta tabela foi medida, a versão para Firefox
+  do Full Page PDF Snap não declarava nenhuma permissão de host: a linha dizia “nenhuma — somente activeTab”, a única da tabela
+  sem acesso a todos os sites. A partir da versão 2.52.0 ela declara <code>&lt;all_urls&gt;</code> e a solicita na instalação, como as
+  outras sete extensões aqui. O motivo é uma restrição da API do Firefox, não uma mudança no que a extensão faz: o Firefox expõe
+  <code>tabs.captureTab</code> (captura de uma página em uma única passada além da área visível) apenas para extensões que têm
+  <code>&lt;all_urls&gt;</code>; sem ela, a extensão teria de capturar seção por seção rolando a página. O acesso é usado somente
+  quando uma captura é iniciada, só para a aba atual, e pode ser desativado novamente nas configurações de extensões do Firefox.
+  A versão para Chrome é um envio separado e não é afetada: continua pedindo apenas a aba atual. Para a tabela de permissões
+  vigente, veja a <a href="../../privacy.html">política de privacidade</a>.
+</p>
+
+<div class="box caution">
+  <h3>O que esta tabela não diz</h3>
+  <p>
+    Uma permissão declarada mostra o que uma extensão <em>pode</em> fazer, não o que ela faz. Uma extensão com
+    <code>&lt;all_urls&gt;</code> pode processar tudo localmente e nunca enviar um byte sequer para lugar nenhum; essa permissão
+    também é a forma mais simples de fazer uma ferramenta funcionar em qualquer página, e muitas extensões bem avaliadas a usam
+    exatamente para isso. O SingleFile, por exemplo, é código aberto e amplamente revisado.
+  </p>
+  <p>
+    Portanto, isto não é um ranking de confiabilidade. É uma lista do que cada extensão reserva o direito de fazer, extraída
+    do próprio manifesto em um dia específico. As versões mudam; verifique a ficha atual antes de tirar conclusões. Quando uma
+    extensão é de código aberto, ler o código supera qualquer inferência a partir das permissões.
+  </p>
+</div>
+
+<h2>A consequência que ninguém menciona: páginas com login</h2>
+
+<p>
+  É aqui que os dois modelos deixam de ser uma questão de gosto. Um conversor no servidor recebe uma URL e busca a página por conta própria,
+  como um visitante anônimo. Ele não tem acesso à sua sessão. O fornecedor do “Save as PDF” declara isso abertamente na própria ficha:
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF, descrição própria da ficha, consultada em 1 de agosto de 2026</span>
+</blockquote>
+
+<p>
+  É uma declaração justa e transparente, que merece reconhecimento e não crítica. Mas ela define o limite com precisão: os documentos
+  que as pessoas mais querem guardar (uma confirmação de pedido, uma fatura em um portal do cliente, correspondência de seguradora,
+  um comprovante de reserva, uma conversa de suporte) são justamente os que ficam atrás de um login.
+</p>
+
+<p>
+  Uma extensão que renderiza localmente não tem esse limite, porque captura o que o navegador já mostra. É uma diferença funcional,
+  não moral. Qual dos lados você precisa depende do que arquiva.
+</p>
+
+<h2>Ler um manifesto por conta própria</h2>
+
+<p>
+  Para um leitor com familiaridade técnica existe um caminho mais rápido do que qualquer página de listagem. A mesma API usada por este
+  artigo é pública:
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  Substitua <code>SLUG</code> pela parte da URL da ficha que vem depois de <code>/addon/</code>. Tudo o que contém <code>://</code>
+  ou <code>&lt;all_urls&gt;</code> é uma permissão de host. A tabela acima também foi produzida assim, então você pode reproduzi-la
+  e corrigi-la se algo tiver mudado.
+</p>
+
+<div class="box">
+  <h3>Uma nota sobre a nossa própria ficha</h3>
+  <p>
+    Nós desenvolvemos uma das extensões dessa tabela, então leia a apresentação com essa ressalva. A partir da 2.52.0, a lista de permissões
+    da versão para Firefox é <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code>, mais a permissão de host <code>&lt;all_urls&gt;</code>, solicitada na instalação; o motivo está na nota
+    de atualização acima. A versão para Chrome ainda declara <code>activeTab</code> sem permissões de host. O que oferecemos no lugar de uma
+    promessa: o código-fonte é <a href="https://github.com/Bubu89/full-page-pdf-snap">público sob a licença MIT</a>, e os arquivos enviados
+    são os arquivos-fonte: sem empacotador e sem minificação. A verificação de rede descrita acima é a forma honesta de conferir o que cada
+    versão realmente faz com a permissão que possui, e ela funciona na nossa extensão exatamente como em qualquer outra.
+  </p>
+</div>
+
+<div class="related">
+  <h3>Leia também</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">Uma extensão só é tão perigosa quanto as suas permissões permitem</a>
+      – por que as permissões importam mais do que a confiança, um ano após o alerta de phishing da Mozilla
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Página da web para PDF para OCR: quanto texto realmente sobrevive?</a>
+      – um teste medido: 92,6&nbsp;% do vocabulário recuperado de um PDF de captura de tela, e o limiar de resolução
+      em que o reconhecimento entra em colapso.
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a>: a extensão à qual este site pertence. Funciona no Firefox para computador e no Android.
+    </li>
+    <li><a href="../../privacy.html">Nossa política de privacidade</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Fontes e limitações.</strong> Todos os números foram obtidos da API pública de complementos do Mozilla
+  (<code>/api/v5/addons/</code>) em 1 de agosto de 2026 e refletem o estado da versão então vigente de cada extensão.
+  As declarações de permissões são citadas literalmente dos respectivos manifestos. Nenhuma extensão foi descompilada, e não se faz
+  nenhuma afirmação sobre as intenções de qualquer fornecedor nem sobre dados efetivamente transmitidos; apenas sobre o que cada extensão
+  declara. Números de usuários e versões mudam continuamente; verifique a ficha ao vivo antes de confiar em qualquer dado. Correções são
+  bem-vindas pelas <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a> e serão aplicadas.
+  <br><br>
+  <a href="../../">← Voltar para o Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Отправляет ли ваше PDF-расширение страницу на сервер? Как это проверить</h1>
+  <p class="standfirst">
+    Преобразование веб-страницы в PDF кажется операцией, которая выполняется на вашем собственном компьютере.
+    У некоторых расширений это не так: одно из самых популярных прямо заявляет, что работает «powered by the PDFCrowd HTML to PDF online service».
+    Это законная архитектура с реальным последствием, и полезно знать, какой тип расширения вы установили. Каждое расширение
+    объявляет, к чему оно имеет доступ, и чтение этого объявления занимает полминуты.
+  </p>
+  <p class="meta-line">1 августа 2026 · данные получены из API дополнений Mozilla на эту дату</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 с 1 декабря 2026 · Chrome Web Store: 2.73.0 (по состоянию на 5 декабря 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Личный отчёт.</strong> Это частное мнение отдельного человека, а не проверка организации и не сертифицированное тестирование.
+  Измерения — единичные запуски на конкретных входных данных на указанную дату; оценки — личное мнение автора. Сведения о сторонних продуктах
+  взяты исключительно из публично заявленных данных с указанием даты получения: ничего не декомпилировалось, и никаких утверждений о намерениях
+  какого-либо поставщика не делается. Автор разрабатывает <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, которое фигурирует
+  в некоторых из этих измерений. Исправления: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+  Подробности — в разделе <a href="../../about/">О проекте и раскрытии информации</a>.
+</div>
+
+
+<h2>Проверка за 30 секунд</h2>
+
+<p>
+  Никаких инструментов не нужно. В каждой карточке на addons.mozilla.org внизу есть раздел
+  <strong>«Разрешения и данные»</strong>. Важно одно различие:
+</p>
+
+<ul>
+  <li>
+    <strong>«Доступ к вашим данным на всех веб-сайтах»</strong>: расширение может читать каждую страницу, которую вы открываете,
+    в любой момент — независимо от того, просили ли вы его о чём-либо.
+  </li>
+  <li>
+    <strong>«Доступ к вашим данным на <em>текущем веб-сайте</em>» или отсутствие доступа</strong>: расширение видит страницу
+    только тогда, когда вы сами запускаете его на ней.
+  </li>
+</ul>
+
+<p>
+  Конкретный домен в этом списке говорит ещё больше. Если расширение объявляет доступ к
+  <code>https://example-converter.com/</code>, оно обменивается данными с этим сервером. Это не подозрение, а именно то,
+  для чего существует такое объявление.
+</p>
+
+<h3>Если нужна уверенность, а не предположение</h3>
+
+<p>
+  Разрешения описывают то, что <em>возможно</em>. Чтобы увидеть, что происходит на самом деле, наблюдайте за трафиком:
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  Расширение, которое работает локально, не показывает здесь никакой отправки страницы (Full Page PDF Snap выполняет по одному
+  небольшому запросу на снимок к сети временных меток drand, которая видит IP-адрес и время). Расширение, которое конвертирует на сервере,
+  покажет отправку. Это единственный способ получить уверенность, и он занимает около двух минут.
+</p>
+
+<h2>Что объявляют текущие расширения</h2>
+
+<p>
+  Получено из API дополнений Mozilla 1 августа 2026 года. Столбец «объявленные хосты» содержит в точности то, что каждое расширение
+  заявляет в собственном манифесте, без какой-либо интерпретации:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Расширение</th><th class="num">Пользователи</th><th scope="col">Объявленные хосты</th><th class="num">Последнее обновление</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19 610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">17.06.2025</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16 313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">16.11.2021</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">03.06.2019</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169 961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">21.06.2023</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84 954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">06.03.2026</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40 873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">30.04.2025</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2 178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">24.07.2026</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">(Firefox, начиная с 2.52.0)</span></td><td class="num">29.09.2026</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>Обновление, 29 сентября 2026 года:</strong> 1 августа 2026 года, когда эта таблица была измерена, сборка Full Page PDF Snap для Firefox
+  не объявляла никаких разрешений на хосты: в строке значилось «нет — только activeTab», и это была единственная запись в таблице без доступа
+  ко всем сайтам. Начиная с версии 2.52.0 она объявляет <code>&lt;all_urls&gt;</code> и запрашивает его при установке, как остальные семь
+  расширений здесь. Причина — ограничение API Firefox, а не изменение функций расширения: Firefox предоставляет <code>tabs.captureTab</code>
+  (захват страницы за один проход за пределами видимой области) только расширениям с <code>&lt;all_urls&gt;</code>; без него расширению
+  пришлось бы захватывать страницу по частям, прокручивая её. Доступ используется только при запуске снимка, только для текущей вкладки,
+  и его можно снова отключить в настройках расширений Firefox. Сборка для Chrome подаётся отдельно и не затронута: она по-прежнему запрашивает
+  только текущую вкладку. Актуальную таблицу разрешений см. в <a href="../../privacy.html">политике конфиденциальности</a>.
+</p>
+
+<div class="box caution">
+  <h3>Чего эта таблица не говорит</h3>
+  <p>
+    Объявленное разрешение показывает, что расширение <em>может</em> делать, а не что оно делает. Расширение с <code>&lt;all_urls&gt;</code>
+    может обрабатывать всё локально и ни разу ничего никуда не отправить; это разрешение также самый простой способ заставить инструмент
+    работать на любой странице, и многие уважаемые расширения используют его именно для этого. Например, SingleFile имеет открытый исходный код
+    и широко проверялась.
+  </p>
+  <p>
+    Поэтому это не рейтинг надёжности. Это список того, что каждое расширение оставляет за собой право делать, взятый из его собственного манифеста
+    на конкретный день. Версии меняются; прежде чем делать выводы, проверьте актуальную карточку. Если расширение имеет открытый исходный код,
+    чтение кода надёжнее любых выводов из разрешений.
+  </p>
+</div>
+
+<h2>Последствие, о котором никто не упоминает: страницы за входом в систему</h2>
+
+<p>
+  Именно здесь два подхода перестают быть вопросом вкуса. Серверный конвертер получает URL и сам загружает страницу
+  как анонимный посетитель. К вашей сессии он доступа не имеет. Производитель «Save as PDF» прямо указывает это в собственной карточке:
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF, собственное описание в карточке, получено 1 августа 2026 года</span>
+</blockquote>
+
+<p>
+  Это честное и прозрачное заявление, его стоит оценить, а не критиковать. Но оно точно обозначает границу: документы, которые люди
+  чаще всего хотят сохранить — подтверждение заказа, счёт в клиентском портале, переписка со страховой компанией, подтверждение бронирования,
+  обращение в поддержку, — как раз находятся за входом в систему.
+</p>
+
+<p>
+  У расширения, которое отрисовывает страницу локально, такого ограничения нет, потому что оно захватывает то, что браузер уже показывает.
+  Это функциональное различие, а не моральное. Какой вариант нужен, зависит от того, что вы архивируете.
+</p>
+
+<h2>Как самостоятельно прочитать манифест</h2>
+
+<p>
+  Для технически подкованного читателя есть путь быстрее любой страницы со списком. Тот же API, который использует эта статья, открыт:
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  Замените <code>SLUG</code> частью URL карточки после <code>/addon/</code>. Всё, что содержит <code>://</code>
+  или <code>&lt;all_urls&gt;</code>, — это разрешение на хост. Таблица выше тоже получена этим способом, так что вы можете
+  воспроизвести её и поправить, если что-то изменилось.
+</p>
+
+<div class="box">
+  <h3>Примечание о нашей собственной карточке</h3>
+  <p>
+    Мы разрабатываем одно из расширений этой таблицы, поэтому читайте изложение с учётом этого. С версии 2.52.0 список разрешений
+    сборки для Firefox — <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code> плюс разрешение на хост <code>&lt;all_urls&gt;</code>, запрашиваемое при установке; причины
+    см. в примечании об обновлении выше. Сборка для Chrome по-прежнему объявляет <code>activeTab</code> без разрешений на хосты. Вместо
+    обещания мы предлагаем следующее: исходный код
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">открыт под лицензией MIT</a>, а подаваемые файлы — это исходные файлы: без сборщика
+    и без минификации. Описанная выше сетевая проверка — честный способ убедиться, что каждая сборка делает с имеющимся у неё разрешением
+    на самом деле; для нашего расширения она работает так же, как для любого другого.
+  </p>
+</div>
+
+<div class="related">
+  <h3>Связанные материалы</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">Расширение опасно ровно настолько, насколько позволяют его разрешения</a>
+      — почему разрешения важнее доверия, через год после предупреждения Mozilla о фишинге
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Веб-страница в PDF для OCR: сколько текста сохраняется на самом деле?</a>
+      — измеренный тест: из PDF-скриншота восстановлено 92,6&nbsp;% словарного запаса, а также порог разрешения,
+      при котором распознавание перестаёт работать.
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a> — расширение, к которому относится этот сайт. Работает в Firefox для настольных ПК и на Android.
+    </li>
+    <li><a href="../../privacy.html">Наша политика конфиденциальности</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Источники и ограничения.</strong> Все данные получены из публичного API дополнений Mozilla
+  (<code>/api/v5/addons/</code>) 1 августа 2026 года и отражают состояние актуальной на тот момент версии каждого расширения.
+  Объявления о разрешениях приведены дословно из соответствующих манифестов. Ни одно расширение не декомпилировалось, и никаких утверждений
+  о намерениях поставщиков или о фактически переданных данных не делается — только о том, что каждое расширение объявляет.
+  Количество пользователей и версии меняются постоянно; проверьте актуальную карточку, прежде чем опираться на эти данные. Исправления
+  приветствуются через <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a> и будут внесены.
+  <br><br>
+  <a href="../../">← Назад к Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Отказ от ответственности</a></footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>你的 PDF 扩展会上传网页吗？检查方法如下</h1>
+  <p class="standfirst">
+    把网页转换为 PDF 听起来像是在你自己的电脑上完成的。
+    但有些扩展并非如此：其中一个最受欢迎的扩展明确说明它是“powered by the PDFCrowd HTML to PDF online service”。
+    这是一种合法的设计，但会带来实际影响，因此值得了解你安装的是哪一类。每个扩展都会声明它可以访问哪些内容，
+    阅读这些声明只需半分钟。
+  </p>
+  <p class="meta-line">2026 年 8 月 1 日 · 数据于当日从 Mozilla 附加组件 API 获取</p>
+  <p class="meta-line"><!--vs-->Firefox 附加组件:2.73.0(自 2026 年 12 月 1 日 起) · Chrome 应用商店:2.73.0(截至 2026 年 12 月 5 日)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>个人报告。</strong> 这是一位个人作者的私人记录，并非机构审查，也不是认证测试。
+  测量结果是在指定日期、针对特定输入进行的单次运行；评估属于作者本人的观点。
+  关于第三方产品的陈述仅来自公开声明的数据，并注明了获取日期：未进行任何反编译，也不对任何提供商的意图作出判断。
+  作者开发了 <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>，该扩展出现在部分测量中。
+  更正请提交至 <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>。
+  详情请见 <a href="../../about/">关于与声明</a>。
+</div>
+
+
+<h2>30 秒检查法</h2>
+
+<p>
+  您无需任何工具。addons.mozilla.org 上的每个扩展页面底部都有一个
+  <strong>“权限和数据”</strong>部分。关键在于区分以下两种情况：
+</p>
+
+<ul>
+  <li>
+    <strong>“访问您在所有网站上的数据”</strong>：该扩展可以随时读取您访问的每一个页面，无论您是否要求它做任何事情。
+  </li>
+  <li>
+    <strong>“访问您在<em>当前网站</em>上的数据”或完全没有相关权限</strong>：该扩展只有在您主动在某个页面上启动它时才能看到该页面。
+  </li>
+</ul>
+
+<p>
+  列表中具名的域名更能说明问题。如果某个扩展声明可以访问
+  <code>https://example-converter.com/</code>，那么它就会与该服务器通信。这不是猜测，而正是该声明的用途。
+</p>
+
+<h3>如果您想要确定，而不只是可能</h3>
+
+<p>
+  权限描述的是<em>可能</em>发生的事情。要查看实际发生了什么，请监控网络流量：
+</p>
+
+<pre><code>1. Open about:debugging → This Firefox
+2. Find the extension, click "Inspect"
+3. Switch to the Network tab
+4. Run a capture and watch what appears</code></pre>
+
+<p>
+  在本地工作的扩展不会在此处显示页面上传（Full Page PDF Snap 每次捕获会向 drand 时间锚点网络发送一个小请求，该网络可以看到 IP 地址和时间）。
+  在服务器端转换的扩展则会显示上传。这是唯一能给出确定结论的方法，大约需要两分钟。
+</p>
+
+<h2>当前扩展的声明内容</h2>
+
+<p>
+  数据于 2026 年 8 月 1 日从 Mozilla 附加组件 API 获取。“声明的主机”一列准确列出了每个扩展在其自身清单中的声明，不作任何解读：
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">扩展</th><th class="num">用户数</th><th scope="col">声明的主机</th><th class="num">最近更新</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Save as PDF</td><td class="num">19,610</td>
+      <td class="host r-wide">https://pdfcrowd.com/</td><td class="num">2025-06-17</td>
+    </tr>
+    <tr>
+      <td>PDF Mage</td><td class="num">16,313</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2021-11-16</td>
+    </tr>
+    <tr>
+      <td>PDFmyURL</td><td class="num">390</td>
+      <td class="host r-wide">https://pdfmyurl.com/*, &lt;all_urls&gt;</td><td class="num">2019-06-03</td>
+    </tr>
+    <tr>
+      <td>FireShot</td><td class="num">169,961</td>
+      <td class="host r-wide">&lt;all_urls&gt;, *://getfireshot.com/activate.php?*</td><td class="num">2023-06-21</td>
+    </tr>
+    <tr>
+      <td>SingleFile</td><td class="num">84,954</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2026-03-06</td>
+    </tr>
+    <tr>
+      <td>Print Edit WE</td><td class="num">40,873</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2025-04-30</td>
+    </tr>
+    <tr>
+      <td>PageSaver</td><td class="num">2,178</td>
+      <td class="host r-wide">&lt;all_urls&gt;</td><td class="num">2026-07-24</td>
+    </tr>
+    <tr class="own">
+      <td>Full Page PDF Snap</td><td class="num">3</td>
+      <td class="host r-wide">&lt;all_urls&gt; <span style="font-weight:400">（Firefox，自 2.52.0 起）</span></td><td class="num">2026-09-29</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p class="meta-line">
+  <strong>更新，2026 年 9 月 29 日：</strong>在 2026 年 8 月 1 日测量此表时，Full Page PDF Snap 的 Firefox 版本没有声明任何主机权限：
+  该行写的是“无 — 仅 activeTab”，是表中唯一不具备所有网站访问权限的扩展。从 2.52.0 版本开始，它声明 <code>&lt;all_urls&gt;</code>，
+  并在安装时请求该权限，与此处列出的其他七个扩展一样。原因是 Firefox API 的限制，而非扩展功能的改变：Firefox 仅向持有
+  <code>&lt;all_urls&gt;</code> 的扩展提供 <code>tabs.captureTab</code>（一次性捕获超出可视区域的整个页面）；如果没有该权限，扩展就只能在滚动时逐段捕获。
+  该访问权限仅在开始捕获时使用，仅针对当前标签页，并且可以在 Firefox 的扩展设置中再次关闭。Chrome 版本是单独提交的，不受影响：它仍然只请求当前标签页。
+  当前的权限表请参阅<a href="../../privacy.html">隐私政策</a>。
+</p>
+
+<div class="box caution">
+  <h3>此表没有说明的内容</h3>
+  <p>
+    声明的权限表明扩展<em>可以</em>做什么，而不是它实际做了什么。持有 <code>&lt;all_urls&gt;</code> 的扩展可能完全在本地处理，从未向任何地方发送一个字节；
+    该权限也是让工具在每个页面上都能工作的最简单方式，许多口碑良好的扩展正是出于这一目的而使用它。例如，SingleFile 是开源的，并且经过了广泛审查。
+  </p>
+  <p>
+    因此，这并不是一份可信度排名。它只是列出每个扩展在某一特定日期从其自身清单中保留的权利。版本会不断变化；在得出结论之前，请查看当前的页面。
+    当扩展是开源的时候，阅读代码胜过任何基于权限的推断。
+  </p>
+</div>
+
+<h2>无人提及的后果：需要登录的页面</h2>
+
+<p>
+  正是在这里，两种设计不再只是口味之争。服务器端转换器接收一个 URL，并以匿名访问者的身份自行获取页面。它无法访问您的会话。
+  “Save as PDF”的提供商在其自身的页面中公开说明了这一点：
+</p>
+
+<blockquote style="border-left:3px solid var(--line);padding:4px 0 4px 18px;margin:18px 0;color:var(--dim)">
+  “Please note that for security reasons, it is not possible to create PDFs from pages
+  that require a login, such as your webmail inbox, online banking, shopping cart contents,
+  payment […]”
+  <br><span style="font-size:.85rem">— Save as PDF，其页面中的自述说明，2026 年 8 月 1 日获取</span>
+</blockquote>
+
+<p>
+  这是一项公平而透明的声明，值得肯定而非批评。但它精确地界定了边界：人们最想保存的文件——订单确认、客户门户中的账单、保险往来函件、
+  预订凭证、支持服务的对话——恰恰都位于登录之后。
+</p>
+
+<p>
+  在本地渲染的扩展不存在这一限制，因为它捕获的是您的浏览器已经显示的内容。这是功能上的差异，而非道德上的差异。
+  您需要哪一方，取决于您要归档的内容。
+</p>
+
+<h2>自己阅读清单</h2>
+
+<p>
+  对于有技术背景的读者，有一条比任何列表页面都更快的途径。本文使用的同一 API 是公开的：
+</p>
+
+<pre><code>curl -s "https://addons.mozilla.org/api/v5/addons/addon/SLUG/?lang=en-US" \
+  | python3 -c "import sys,json; d=json.load(sys.stdin); \
+    print(d['current_version']['file']['permissions'])"</code></pre>
+
+<p>
+  将 <code>SLUG</code> 替换为扩展页面 URL 中 <code>/addon/</code> 之后的部分。凡包含 <code>://</code> 或
+  <code>&lt;all_urls&gt;</code> 的内容，都是主机权限。上面的表格也是以这种方式生成的，因此您可以复现它，并在有变化时予以更正。
+</p>
+
+<div class="box">
+  <h3>关于我们自己条目的说明</h3>
+  <p>
+    我们开发了该表中的一个扩展，因此请据此理解本文的表述。自 2.52.0 起，Firefox 版本的权限列表为
+    <code>activeTab, downloads, downloads.open, storage, menus, notifications,
+    scripting, clipboardWrite</code>，另加安装时请求的主机权限 <code>&lt;all_urls&gt;</code>；原因见上方的更新说明。
+    Chrome 版本仍然只声明不带主机权限的 <code>activeTab</code>。我们能提供的不是承诺，而是以下内容：源代码
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">以 MIT 许可证公开</a>，提交的文件就是源文件——没有打包工具，也没有压缩处理。
+    上文所述的网络检查，是核实每个版本实际如何使用其所持权限的诚实方法，它对我们的扩展与对其他任何扩展一样适用。
+  </p>
+</div>
+
+<div class="related">
+  <h3>相关内容</h3>
+  <ul>
+    <li>
+      <a href="../extension-permissions-risk/">扩展的危险程度取决于其权限允许的范围</a>
+      ——在 Mozilla 发出钓鱼警告一年之后，为什么权限比信任更重要
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">用于 OCR 的网页转 PDF：究竟有多少文字能保留下来？</a>
+      ——一项实测：从截图 PDF 中恢复了 92.6&nbsp;% 的词汇，以及识别率急剧下降的分辨率阈值。
+    </li>
+    <li>
+      <a href="../../">Full Page PDF Snap</a>——本站所属的扩展。可在 Firefox 桌面版和 Android 上运行。
+    </li>
+    <li><a href="../../privacy.html">我们的隐私政策</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>来源与局限。</strong> 所有数据均于 2026 年 8 月 1 日从 Mozilla 公开的附加组件 API（<code>/api/v5/addons/</code>）获取，
+  反映了各扩展当时最新版本的状态。权限声明直接引用自各自的清单。未对任何扩展进行反编译，也不对任何提供商的意图或实际传输的数据作出判断，
+  仅涉及每个扩展的声明内容。用户数和版本号持续变化；在依赖这些数据之前，请对照当前的在线页面进行核实。欢迎通过
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a> 提出更正，我们将予以采纳。
+  <br><br>
+  <a href="../../">← 返回 Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">免责声明</a></footer></div>
 </div>
 </body>
 </html>

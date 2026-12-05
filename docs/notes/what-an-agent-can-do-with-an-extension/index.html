@@ -7,6 +7,16 @@
 <meta name="description" content="An agent cannot install a browser extension into a browser it has no access to — no store has an API for that, and inline install was removed years ago. On a machine it does reach, it can: the signed store build goes into the real profile headless in 4.1 s over Firefox's Marionette channel. What it still cannot do is see the page afterwards without a real input event. Measured, including the flag that fails silently.">
 <meta name="keywords" content="AI agent, browser extension, input events, XTEST, CDP, Playwright, activeTab">
 <link rel="canonical" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -31,7 +41,7 @@
   "description": "An agent cannot install a browser extension into a browser it has no access to — no store has an API for that, and inline install was removed years ago. On a machine it does reach, it can: the signed store build goes into the real profile headless in 4.1 s over Firefox's Marionette channel. What it still cannot do is see the page afterwards without a real input event. Measured, including the flag that fails silently.",
   "datePublished": "2026-08-03",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "url": "https://provinglab.dev/notes/what-an-agent-can-do-with-an-extension/",
   "author": {
     "@type": "Organization",
@@ -156,6 +166,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -178,6 +192,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 <header>
   <h1>Can an AI agent use a browser extension? Measured — and the answer has two halves</h1>
   <p class="standfirst">
@@ -456,6 +471,1874 @@
       <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
     </footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Kann ein KI-Agent eine Browser-Erweiterung nutzen? Gemessen – und die Antwort hat zwei Hälften</h1>
+  <p class="standfirst">
+    Als wir unseren Zitier-Endpunkt mit einer Erfassungs-Erweiterung verbanden, drängte sich die naheliegende
+    Frage auf: Kann ein Agent die Erweiterung selbst nutzen? Wir haben sie in einen vom Agenten gesteuerten
+    Browser geladen und es ausprobiert. Zwei Schritte gelingen, zwei scheitern – und die Grenze zwischen ihnen
+    ist kein Fehler. Sie ist die Berechtigung, die die Erweiterung verlangt, und sie entscheidet, welche Art
+    von KI-System sie bedienen kann.
+  </p>
+  <p class="meta">3. August 2026 · Chromium 145.0.7632.6, Erweiterung als entpackte Version geladen ·
+    Rohdaten: <a href="/data/2026-08-03-agent-uses-the-extension.json">ohne Geste</a> · <a href="/data/2026-08-03-agent-real-gesture.json">mit Geste</a></p>
+  <p class="meta-line">Versions- und Store-Angaben in diesem Text beziehen sich auf den Tag der Abfassung (2026-08-03). Aktuelle Versionen: <a href="/.well-known/extension-versions.json">maschinenlesbare Liste</a>; <!--vs-->Firefox Add-ons: 2.73.0 seit 1. Dezember 2026 · Chrome Web Store: 2.73.0 (Stand 5. Dezember 2026)<!--/vs-->.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Was gemessen wurde</h2>
+<p>
+  Ein von Playwright gesteuertes Chromium – also dieselbe Bauart, auf der browser-use, Playwright MCP und
+  Chrome-DevTools-MCP einem Agenten aufsitzen – startete mit der aus einem lokalen Ordner geladenen Erweiterung.
+  Dann vier Prüfungen, jede einzeln festgehalten, damit sichtbar bleibt, welche gilt.
+</p>
+<table>
+  <thead><tr><th scope="col">Schritt</th><th scope="col">Ergebnis</th><th scope="col">Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Erweiterung lädt</td><td><strong>besteht</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>Service Worker erwacht</td><td><strong>besteht</strong></td>
+        <td><code>background.js</code>, Manifest lesbar</td></tr>
+    <tr><td>Sieht die Seite ohne Geste</td><td>scheitert</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>Erfasst ohne Geste</td><td>scheitert</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Bemerkenswert ist, wie die dritte scheitert. <code>chrome.tabs.query({})</code>
+  liefert die Tabs – nur mit leeren Feldern <code>url</code> und <code>title</code>. Die Erweiterung wird nicht
+  am Laufen gehindert; sie wird am <em>Sehen</em> gehindert, und sie meldet das ehrlich, statt etwas Falsches
+  zu erfassen.
+</p>
+
+<h2>Warum: Die Erweiterung verlangt die enge Berechtigung</h2>
+<p>
+  Beide Versionen deklarieren <code>activeTab</code> und <strong>gar keine Host-Berechtigungen</strong> – kein
+  <code>&lt;all_urls&gt;</code>, keine Liste von Seiten:
+</p>
+<table>
+  <thead><tr><th scope="col">Version</th><th scope="col">Berechtigungen</th><th scope="col">Host-Berechtigungen</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>keine</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>keine</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>Aktualisierung, 29. September 2026:</strong> Diese Messung wurde an einer Firefox-Version vor 2.52.0
+  durchgeführt, als die oben genannte Host-Berechtigung tatsächlich <code>none</code> war. Seit 2.52.0 deklariert
+  die Firefox-Version <code>&lt;all_urls&gt;</code> und fordert sie bei der Installation an, weil Firefox die
+  Ganzseiten-Erfassung in einem Durchgang (<code>tabs.captureTab</code>) nur Erweiterungen mit dieser Berechtigung
+  zur Verfügung stellt – ohne sie erfasst die Erweiterung abschnittsweise beim Scrollen. Die Chrome/Chromium-Version
+  ist von dieser Änderung nicht betroffen und hat weiterhin keine Host-Berechtigungen, daher gelten die zweite Zeile
+  und die CDP/XTEST-Befunde unten für sie unverändert. Ob die Firefox-Version mit der breiteren Host-Berechtigung
+  <code>tabs.query</code> ohne Geste nun vollständige URLs liefert, wurde seit 2.52.0 nicht neu gemessen; es bleibt
+  hier offen statt in eine Richtung behauptet. Aktuelle Berechtigungstabelle:
+  <a href="/privacy.html">Datenschutzerklärung</a>.</p>
+</div>
+<p>
+  <code>activeTab</code> gewährt Zugriff auf den aktuellen Tab <em>erst nach einer echten Benutzergeste</em>: einen
+  Klick auf das Symbol in der Werkzeugleiste, den Tastenbefehl oder einen Eintrag im Kontextmenü. Nichts anderes öffnet
+  ihn – und ein Klick, den ein Skript im Seiteninhalt auslöst, gehört nicht dazu. Genau das zeigt die Messung, und
+  es ist dasselbe Designprinzip, für das wir in
+  <a href="/measurements/pdf-extension-permissions/">der Messung zu Berechtigungen</a> eintreten: Eine Erweiterung,
+  die nicht jede Seite lesen kann, kann nicht jede Seite preisgeben.
+</p>
+<p>
+  Die Antwort auf „Kann eine KI diese Erweiterung nutzen?“ ist also weder Ja noch Nein. Sie lautet:
+  <strong>Eine KI, die eine echte Geste erzeugen kann, kann es; eine, die nur das DOM manipuliert, kann es nicht.</strong>
+  Die Erweiterung prüft nicht, ob ein Mensch oder eine Maschine geklickt hat – der Browser prüft, ob überhaupt eine
+  Geste stattfand.
+</p>
+
+<h2>Die andere Hälfte, gemessen: Ein echtes Eingabeereignis öffnet sie</h2>
+<p>
+  Eine Berechtigung, die durch „eine Geste“ gewährt wird, wirft die naheliegende Frage auf: Prüft der Browser,
+  <em>wer</em> sie ausgelöst hat? Das tut er nicht. Er prüft, ob überhaupt eine Geste die Eingabeschicht erreicht hat.
+  Deshalb wurde derselbe Test wiederholt, bei unveränderter Erweiterung und mit einer Änderung: Statt eines
+  skriptgesteuerten Klicks im Dokument wurde der Tastenbefehl über den eigenen Eingabeweg des Fenstersystems
+  geschickt (XTEST von X11, der Mechanismus, den <code>xdotool</code> nutzt), an ein sichtbares Browserfenster.
+</p>
+<table>
+  <thead><tr><th scope="col">Zeitpunkt</th><th scope="col">Tabs, die die Erweiterung sehen kann</th></tr></thead>
+  <tbody>
+    <tr><td>Nach dem Laden, Service Worker wach, ohne Geste</td><td><strong>0</strong></td></tr>
+    <tr><td>Nach <code>Alt+Shift+Y</code> als echtes Eingabeereignis</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  Das ist der ganze Befund in zwei Zeilen. Die Erweiterung ging von blind zu sehend über, ohne Mensch im Raum und ohne
+  jede Änderung an der Erweiterung. <strong>Ein synthetisches Eingabeereignis auf Ebene des Fenstersystems erfüllt
+  <code>activeTab</code>.</strong> Genau das erzeugt ein Computer-Use-Modell, wenn es die Maus bewegt und Tasten drückt,
+  und genau das erzeugt ein per <code>xdotool</code> gesteuerter Agent, wenn er das Werkzeugleisten-Symbol einer
+  Erweiterung anklickt.
+</p>
+<p>
+  Eine ehrliche Lücke bleibt: In diesem Lauf wurde die Erfassung selbst nicht innerhalb des Messfensters abgeschlossen –
+  der Treiber schloss den Browser, während die Seite noch zusammengesetzt wurde (<code>TargetClosedError</code>). Das
+  sagt etwas über unser Zeitlimit aus, nichts über die Erweiterung. Die behauptete Aussage ist der Übergang der
+  Berechtigung, und genau dieser wurde gemessen.
+</p>
+
+<h2>Welche Systeme diese Hürde nehmen</h2>
+<p>
+  Geordnet danach, ob die Aktionen des Systems den Browser als Eingabeereignisse oder als Protokollbefehle erreichen.
+  Das, nicht der Anbieter, entscheidet.
+</p>
+<table>
+  <thead><tr><th scope="col">System</th><th scope="col">Wie es handelt</th><th scope="col">Kann die Erweiterung auslösen</th></tr></thead>
+  <tbody>
+    <tr><td>Claude in Chrome</td><td>erweiterungsbasierter Agent, der im laufenden Browser klickt und tippt</td>
+        <td><strong>ja</strong> – und es funktioniert in dem Profil, in dem die Erweiterung bereits installiert ist</td></tr>
+    <tr><td>ChatGPT-Agentenmodus, die ChatGPT-Browser-Erweiterung</td><td>Agent, der eine Browsersitzung bedient</td>
+        <td><strong>ja</strong>, auf gleicher Grundlage</td></tr>
+    <tr><td>Perplexity Comet und andere agentische Browser</td><td>Browser mit eingebautem Agenten</td>
+        <td><strong>ja</strong></td></tr>
+    <tr><td>Computer-Use-Modelle, die einen Desktop steuern</td><td>synthetische Maus und Tastatur auf Betriebssystemebene</td>
+        <td><strong>ja</strong> – oben gemessen</td></tr>
+    <tr><td>Pixelbasierte MCP-Server (Screenshot plus <code>xdotool</code>)</td>
+        <td>echte Eingabeereignisse, kein CDP</td>
+        <td><strong>ja</strong> – genau diese Kategorie reproduziert die Messung</td></tr>
+    <tr><td>Brückenerweiterungen zum eigenen Chrome – <code>chrome-use</code>,
+        <code>browser-agent-bridge</code>, <code>openchrome</code></td>
+        <td>Native Messaging in den Browser, bei dem man angemeldet ist</td>
+        <td><strong>meist</strong>, je nachdem, ob die Brücke echte Eingaben oder nur DOM-Aufrufe weiterleitet</td></tr>
+    <tr><td>Playwright- / Puppeteer-Skripte, Playwright MCP, Chrome DevTools MCP</td>
+        <td>CDP-Befehle und DOM-Ereignisse</td>
+        <td><strong>nein</strong> – gemessen: 0 Tabs sichtbar</td></tr>
+    <tr><td>Serverseitige Leser und Crawler</td><td>gar kein Browser</td>
+        <td>nein – und für die Hälfte der Arbeit brauchen sie auch keinen</td></tr>
+  </tbody>
+</table>
+<p>
+  Alles in den „Ja“-Zeilen erbt die Sitzung, die Anmeldungen und die Berechtigungen des Nutzers. Deshalb liefern
+  diese Produkte für sensible Kategorien eine Zustimmung pro Website und Sperrlisten aus, und deshalb sollte jeder, der
+  einen solchen Agenten einsetzt, über den Umfang nachdenken – dieselbe Eigenschaft, die die Erweiterung für einen
+  Agenten nutzbar macht, verlangt diese Überlegung.
+</p>
+
+<h2>Einrichtung, je nach Weg</h2>
+
+<h3>Ein Agent, der im eigenen Browser arbeitet</h3>
+<p>
+  Einmal installieren, dann nutzt der Agent sie wie Sie selbst. Mehr ist nicht nötig – die Klicks des Agenten zählen.
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, Desktop und Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge fragt einmal nach, ob Erweiterungen aus anderen Stores erlaubt werden sollen; Opera braucht vorher sein
+  Add-on <em>Install Chrome Extensions</em>. Auf Android gilt nur Firefox – <a href="/measurements/android-capture-extensions/">Chrome
+  für Android installiert überhaupt keine Erweiterungen</a>.
+</p>
+
+<h3>Ein Agent, der seinen eigenen Browser steuert</h3>
+<p>
+  Die entpackte Version laden. Dieser Teil ist geprüft – er entspricht Schritt eins und zwei der Messung:
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  Zwei Fallen, die Zeit kosten, wenn man unvorbereitet hineinläuft. Erstens schläft der Service Worker unter Manifest V3:
+  <code>ctx.service_workers</code> ist leer, bis ihn etwas weckt, und eine leere Liste sieht genauso aus wie „die
+  Erweiterung wurde nicht geladen“. Stattdessen <code>chrome://extensions</code> auslesen –
+  <code>developerPrivate.getExtensionsInfo</code> antwortet in jedem Fall. Zweitens lädt <code>--load-extension</code>
+  unter Chrome 150 <strong>nichts und sagt nichts</strong>, und der Schalter, der sie früher wieder aktivierte, ist
+  entfallen; dort ist <code>Extensions.loadUnpacked</code> über CDP der funktionierende Weg (geprüft auf
+  150.0.7871.187). Das von Playwright mitgelieferte Chromium 145 beachtet den Schalter noch, und genau das nutzte die
+  Messung oben.
+</p>
+<p>
+  Danach braucht der Agent trotzdem eine Geste, um eine Erfassung auszulösen. Kann er nur das DOM erreichen, kann er
+  keine erzeugen, und dieser Weg endet bei „geladen, aber untätig“.
+</p>
+
+<h3>Kein Browser – oft die bessere Antwort</h3>
+<p>
+  Die Hälfte der Arbeit braucht weder Erweiterung noch Geste. Zehn von zwanzig Quellen aus
+  <a href="/measurements/reading-list-to-bibliography/">der Messung der Literaturliste</a> wurden über einfaches HTTP zu
+  vollständigen Literaturangaben, je 0,4 s, ohne Konto und ohne Schlüssel. Ein Agent sollte das zuerst ausschöpfen:
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  Wo er nicht zum Ziel kommt, nennt die Antwort jetzt ein Feld <code>nextStep</code>, das beschreibt, was im Browser
+  geschehen muss – mit beiden Installationslinks und dem Hinweis, dass das Werkzeug von uns stammt. Lauffähige Rezepte für
+  Claude Code, Claude Desktop, andere MCP-Clients, Python und eine Shell-Schleife stehen auf
+  <a href="/recipes/">der Rezeptseite</a>.
+</p>
+
+<h2>Was dies nicht behauptet</h2>
+<ul>
+  <li><strong>Die positive Hälfte ist begründet, nicht gemessen.</strong> Gemessen haben wir, dass ein reiner
+    DOM-Treiber die Erweiterung nicht auslösen kann, und warum. Wir haben nicht gemessen, dass ein Computer-Use-Agent
+    eine Erfassung von Anfang bis Ende abschließt – dafür bräuchte man Eingaben auf Betriebssystemebene, die dieser
+    Rechner nicht erzeugen kann. Die Schlussfolgerung stützt sich auf das dokumentierte Verhalten von
+    <code>activeTab</code>, das der fehlschlagende Fall von der anderen Seite bestätigt.</li>
+  <li><strong>Laden ≠ Installieren – und dieser Punkt war zu eng gefasst.
+    Korrigiert am 3. August 2026.</strong> Der ursprüngliche Text sagte, ein Agent könne eine entpackte Version in
+    einen Browser laden, der ihm gehört, Punkt. Das untertreibt, was er kann. Auf einem Rechner, zu dem er Zugang hat,
+    kann ein Agent die <em>signierte Store-Version</em> dauerhaft in das echte Profil des Nutzers installieren, über den
+    eigenen Marionette-Kanal von Firefox – am selben Tag gemessen mit <strong>4,1 s</strong> für Installation und
+    Deinstallation zusammen, headless, ohne Eingabeereignis und ohne Administratorrechte
+    (<a href="/measurements/install-an-extension-without-a-click/">Methode und Rohdaten</a>).
+    <br><br>
+    Unverändert bleibt der Satz, auf den es ankam: <strong>Er kann nicht in den Browser eines anderen installieren.</strong>
+    Kein Store stellt dafür eine Schnittstelle bereit; die Inline-Installation wurde 2018 aus Chrome entfernt und
+    <code>InstallTrigger</code> aus Firefox. Die Linie verläuft nicht, wie dieser Artikel zuerst nahelegte, zwischen
+    Laden und Installieren – sie verläuft zwischen <em>Zugang zum Rechner</em> und dem Fehlen eines solchen Zugangs.
+    Diese Hürde ist das Sicherheitsmodell, kein Versehen.
+    <br><br>
+    Und Zugang ist keine Erlaubnis. Eine Installation in das Profil eines Menschen, weil dieser das Werkzeug verlangt
+    hat, ist Einrichtung; eine Installation darin, weil man es kann, ist etwas anderes, und nichts am Mechanismus
+    unterscheidet beides. Die Zustimmung muss von außen kommen.</li>
+  <li><strong>Versionsabweichung, offengelegt.</strong> Die hier gemessene Version ist die Chrome-Version 2.10.0; der
+    Chrome Web Store liefert 2.12.1, Firefox 2.26.0. Die Berechtigungen sind bei allen gleich, worauf diese Messung
+    beruht.</li>
+  <li><strong>Die Erweiterung stammt von uns.</strong> Das wird überall offengelegt, auch in den Antworten des
+    Endpunkts. Das Drucken als PDF im Browser ist
+    <a href="/measurements/print-to-pdf-vs-screenshot/">gegen sie gemessen</a>, einschließlich der Fälle, in denen der
+    Druck gewinnt.</li>
+</ul>
+<footer>
+      Geprüft am 3. August 2026 gegen Chrome 150.0.7871.187 und Firefox 141. Store-Angaben aus der addons.mozilla.org-API und dem Chrome-Web-Store-Eintrag am selben Tag.
+      <br><br>
+      Korrekturen sind willkommen und werden öffentlich vorgenommen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">Issue eröffnen</a>.
+      <br><br>
+      Offenlegung: Der Autor entwickelt Full Page PDF Snap, die oben genannte Erweiterung.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Haftungsausschluss</a>
+    </footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>¿Puede un agente de IA usar una extensión del navegador? Medido, y la respuesta tiene dos mitades</h1>
+  <p class="standfirst">
+    Al conectar nuestro endpoint de citas con una extensión de captura surgió la pregunta obvia:
+    ¿puede un agente usar la propia extensión? La cargamos en un navegador controlado por un agente y lo intentamos.
+    Dos pasos se superan, dos fallan, y la línea entre ellos no es un error. Es el permiso que pide la extensión,
+    y ese permiso decide qué tipo de sistema de IA puede manejarla.
+  </p>
+  <p class="meta">3 de agosto de 2026 · Chromium 145.0.7632.6, extensión cargada sin empaquetar ·
+    datos brutos: <a href="/data/2026-08-03-agent-uses-the-extension.json">sin gesto</a> · <a href="/data/2026-08-03-agent-real-gesture.json">con gesto</a></p>
+  <p class="meta-line">Las versiones y las afirmaciones sobre la tienda de este texto describen la fecha de redacción (2026-08-03). Versiones actuales: <a href="/.well-known/extension-versions.json">lista legible por máquina</a>; <!--vs-->Firefox Add-ons: 2.73.0 desde el 1 de diciembre de 2026 · Chrome Web Store: 2.73.0 (a 5 de diciembre de 2026)<!--/vs-->.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Qué se midió</h2>
+<p>
+  Un Chromium controlado por Playwright —la misma clase de cosa en la que browser-use, Playwright MCP y
+  Chrome DevTools MCP se apoyan debajo de un agente— arrancó con la extensión cargada desde una carpeta local.
+  Luego cuatro comprobaciones, cada una registrada por separado para que se vea cuál se cumple.
+</p>
+<table>
+  <thead><tr><th scope="col">Paso</th><th scope="col">Resultado</th><th scope="col">Detalle</th></tr></thead>
+  <tbody>
+    <tr><td>La extensión se carga</td><td><strong>supera</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>El service worker se activa</td><td><strong>supera</strong></td>
+        <td><code>background.js</code>, manifiesto legible</td></tr>
+    <tr><td>Ve la página sin gesto</td><td>falla</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>Captura sin gesto</td><td>falla</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Conviene fijarse en cómo falla la tercera. <code>chrome.tabs.query({})</code>
+  devuelve las pestañas, solo que con <code>url</code> y <code>title</code> vacíos. La extensión no está bloqueada
+  para ejecutarse; está bloqueada para <em>ver</em>, y lo informa con honestidad en lugar de capturar algo erróneo.
+</p>
+
+<h2>Por qué: la extensión pide el permiso estrecho</h2>
+<p>
+  Ambas versiones declaran <code>activeTab</code> y <strong>ningún permiso de host</strong> —sin
+  <code>&lt;all_urls&gt;</code>, sin lista de sitios:
+</p>
+<table>
+  <thead><tr><th scope="col">Versión</th><th scope="col">Permisos</th><th scope="col">Permisos de host</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>ninguno</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>ninguno</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>Actualización, 29 de septiembre de 2026:</strong> esta medición se realizó con una versión de Firefox
+  anterior a la 2.52.0, cuando el permiso de host anterior era realmente <code>none</code>. Desde la 2.52.0, la versión
+  de Firefox declara <code>&lt;all_urls&gt;</code> y lo solicita en la instalación, porque Firefox solo expone la
+  captura de página completa en una sola pasada (<code>tabs.captureTab</code>) a las extensiones que lo tienen; sin él,
+  la extensión recurre a capturar sección por sección mientras se desplaza. La versión de Chrome/Chromium no se ha visto
+  afectada por este cambio y sigue sin permisos de host, por lo que la segunda fila y los hallazgos de CDP/XTEST que
+  siguen se aplican a ella sin cambios. Si la versión de Firefox devuelve ahora URL completas en <code>tabs.query</code>
+  sin gesto, dado el permiso de host más amplio, no se ha vuelto a medir desde la 2.52.0 y se deja abierto en lugar de
+  afirmarlo en un sentido u otro. Tabla de permisos vigente:
+  <a href="/privacy.html">política de privacidad</a>.</p>
+</div>
+<p>
+  <code>activeTab</code> concede acceso a la pestaña actual <em>solo después de un gesto real del usuario</em>: un clic en
+  el icono de la barra de herramientas, el comando de teclado o una entrada del menú contextual. Nada más la abre, y un
+  clic que un script envía al contenido de la página no es uno de ellos. Eso es exactamente lo que muestra la medición,
+  y es el mismo diseño que defendemos en
+  <a href="/measurements/pdf-extension-permissions/">la medición de permisos</a>: una extensión que no puede leer todos
+  los sitios no puede filtrar todos los sitios.
+</p>
+<p>
+  Así que la respuesta a «¿puede una IA usar esta extensión?» no es sí ni no. Es:
+  <strong>una IA que puede producir un gesto real sí puede; una que solo manipula el DOM no puede.</strong>
+  La extensión no comprueba si clicó una persona o una máquina: el navegador comprueba si ocurrió un gesto.
+</p>
+
+<h2>La otra mitad, medida: un evento de entrada real sí la abre</h2>
+<p>
+  Un permiso concedido por «un gesto» plantea la pregunta obvia: ¿comprueba el navegador <em>quién</em> lo hizo? No lo
+  hace. Comprueba si alguno llegó a la capa de entrada. Por eso se repitió la misma prueba con la extensión sin tocar y
+  con un solo cambio: en lugar de un clic programado dentro del documento, el comando de teclado se envió por la propia
+  vía de entrada del sistema de ventanas (XTEST de X11, el mecanismo que usa <code>xdotool</code>), a una ventana
+  visible del navegador.
+</p>
+<table>
+  <thead><tr><th scope="col">Momento</th><th scope="col">Pestañas que la extensión puede ver</th></tr></thead>
+  <tbody>
+    <tr><td>Tras la carga, service worker activo, sin gesto</td><td><strong>0</strong></td></tr>
+    <tr><td>Tras <code>Alt+Shift+Y</code> como evento de entrada real</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  Esa es toda la conclusión en dos filas. La extensión pasó de ciega a ver la página, sin una persona presente y sin
+  ningún cambio en la extensión. <strong>Un evento de entrada sintético a nivel del sistema de ventanas satisface
+  <code>activeTab</code>.</strong> Eso es exactamente lo que produce un modelo de uso del ordenador cuando mueve el ratón
+  y pulsa teclas, y lo que produce un agente controlado con <code>xdotool</code> cuando hace clic en el icono de la
+  barra de herramientas de una extensión.
+</p>
+<p>
+  Una laguna honesta: en esta ejecución la captura en sí no terminó dentro de la ventana de medición; el controlador
+  cerró el navegador mientras la página aún se estaba ensamblando (<code>TargetClosedError</code>), lo que dice algo
+  sobre nuestro tiempo de espera y nada sobre la extensión. La afirmación que se hace aquí es la transición del permiso,
+  y esa es la que se midió.
+</p>
+
+<h2>Qué sistemas superan esa barrera</h2>
+<p>
+  Ordenados según si las acciones del sistema llegan al navegador como eventos de entrada o como comandos de protocolo.
+  Eso, y no el proveedor, es lo que decide.
+</p>
+<table>
+  <thead><tr><th scope="col">Sistema</th><th scope="col">Cómo actúa</th><th scope="col">Puede activar la extensión</th></tr></thead>
+  <tbody>
+    <tr><td>Claude en Chrome</td><td>agente basado en extensión que hace clic y escribe en el navegador en vivo</td>
+        <td><strong>sí</strong> —y funciona en el perfil donde la extensión ya está instalada</td></tr>
+    <tr><td>Modo agente de ChatGPT, la extensión de navegador de ChatGPT</td><td>agente que opera una sesión del navegador</td>
+        <td><strong>sí</strong>, con la misma base</td></tr>
+    <tr><td>Perplexity Comet y otros navegadores agénticos</td><td>navegador con un agente integrado</td>
+        <td><strong>sí</strong></td></tr>
+    <tr><td>Modelos de uso del ordenador que manejan un escritorio</td><td>ratón y teclado sintéticos a nivel de sistema operativo</td>
+        <td><strong>sí</strong> —medido arriba</td></tr>
+    <tr><td>Servidores MCP a nivel de píxel (captura de pantalla más <code>xdotool</code>)</td>
+        <td>eventos de entrada reales, sin CDP</td>
+        <td><strong>sí</strong> —es la categoría que reproduce la medición</td></tr>
+    <tr><td>Extensiones puente a tu propio Chrome: <code>chrome-use</code>,
+        <code>browser-agent-bridge</code>, <code>openchrome</code></td>
+        <td>mensajería nativa hacia el navegador en el que tienes sesión iniciada</td>
+        <td><strong>normalmente</strong>, según si el puente reenvía entrada real o solo llamadas al DOM</td></tr>
+    <tr><td>Scripts de Playwright / Puppeteer, Playwright MCP, Chrome DevTools MCP</td>
+        <td>comandos CDP y eventos del DOM</td>
+        <td><strong>no</strong> —medido: 0 pestañas visibles</td></tr>
+    <tr><td>Lectores y rastreadores del lado del servidor</td><td>ningún navegador</td>
+        <td>no —y para la mitad del trabajo no necesitan uno</td></tr>
+  </tbody>
+</table>
+<p>
+  Todo lo que está en las filas de «sí» hereda la sesión, los inicios de sesión y los permisos del usuario. Por eso esos
+  productos incluyen aprobación por sitio y listas de bloqueo para categorías sensibles, y por eso la misma propiedad que
+  hace útil la extensión para un agente es la que debería llevar a cualquiera que despliegue un agente así a pensar en su
+  alcance.
+</p>
+
+<h2>Configuración, según la vía</h2>
+
+<h3>Un agente que trabaja en tu propio navegador</h3>
+<p>
+  Instálala una vez y el agente la usa como lo harías tú. No hace falta nada más: los clics del agente cuentan.
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, escritorio y Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge pide una vez permiso para extensiones de otras tiendas; Opera necesita antes su complemento
+  <em>Install Chrome Extensions</em>. En Android solo se aplica Firefox —
+  <a href="/measurements/android-capture-extensions/">Chrome para Android no instala extensiones en absoluto</a>.
+</p>
+
+<h3>Un agente que controla su propio navegador</h3>
+<p>
+  Carga la versión sin empaquetar. Esta parte está verificada: son los pasos uno y dos de la medición:
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  Dos trampas, ambas costosas si te las encuentras sin preparación. Primero, el service worker duerme bajo Manifest V3:
+  <code>ctx.service_workers</code> está vacío hasta que algo lo despierta, y una lista vacía parece exactamente
+  «la extensión no se cargó». Lee en su lugar <code>chrome://extensions</code>:
+  <code>developerPrivate.getExtensionsInfo</code> responde siempre. Segundo, en Chrome 150 <strong><code>--load-extension</code>
+  no carga nada y no dice nada</strong>, y el indicador que antes la volvía a habilitar ya no existe; allí, la ruta que
+  funciona es <code>Extensions.loadUnpacked</code> sobre CDP (verificado en 150.0.7871.187). El Chromium 145 que incluye
+  Playwright todavía respeta el indicador, que es el que usó la medición de arriba.
+</p>
+<p>
+  Después de eso, el agente sigue necesitando un gesto para activar una captura. Si solo alcanza el DOM, no puede producir
+  uno, y esta vía termina en «cargada pero inactiva».
+</p>
+
+<h3>Sin navegador: a menudo la mejor respuesta</h3>
+<p>
+  La mitad del trabajo no necesita extensión ni gesto. Diez de veinte fuentes de
+  <a href="/measurements/reading-list-to-bibliography/">la medición de la lista de lectura</a> se convirtieron en registros
+  bibliográficos completos por HTTP simple, 0,4 s cada uno, sin cuenta y sin clave. Un agente debería agotar eso primero:
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  Cuando no puede terminar, la respuesta ahora incluye un campo <code>nextStep</code> que indica qué debe ocurrir en un
+  navegador, con ambos enlaces de instalación y la declaración de que la herramienta es nuestra. Las recetas ejecutables
+  para Claude Code, Claude Desktop, otros clientes MCP, Python y un bucle de shell están en
+  <a href="/recipes/">la página de recetas</a>.
+</p>
+
+<h2>Lo que esto no afirma</h2>
+<ul>
+  <li><strong>La mitad positiva está razonada, no medida.</strong> Medimos que un controlador solo con DOM no puede activar
+    la extensión, y por qué. No medimos que un agente de uso del ordenador complete una captura de principio a fin; eso
+    requiere entrada a nivel del sistema operativo que esta máquina no puede generar. La inferencia se apoya en el
+    comportamiento documentado de <code>activeTab</code>, que el caso fallido confirma desde el otro lado.</li>
+  <li><strong>Cargar ≠ instalar, y este punto era demasiado estrecho.
+    Corregido el 3 de agosto de 2026.</strong> El texto original decía que un agente puede cargar una versión sin
+    empaquetar en un navegador que posee, sin más. Eso subestima lo que puede hacer. En una máquina a la que tiene acceso,
+    un agente puede instalar la <em>versión firmada de la tienda</em> en el perfil real del usuario, de forma permanente,
+    a través del canal Marionette propio de Firefox; medido el mismo día en <strong>4,1 s</strong> para instalar y
+    desinstalar juntas, sin interfaz, sin evento de entrada y sin derechos de administrador
+    (<a href="/measurements/install-an-extension-without-a-click/">método y datos brutos</a>).
+    <br><br>
+    Lo que sigue igual es la frase que importaba: <strong>no puede instalar en el navegador de otra persona.</strong>
+    Ninguna tienda expone una API para eso; la instalación en línea se eliminó de Chrome en 2018 e
+    <code>InstallTrigger</code> de Firefox. La línea no pasa entre cargar e instalar, como este artículo planteó al
+    principio; pasa entre <em>tener acceso a la máquina</em> y no tenerlo. Esa fricción es el modelo de seguridad, no un descuido.
+    <br><br>
+    Y el acceso no es permiso. Instalar en el perfil de alguien porque te pidió la herramienta es configuración; instalar
+    en él porque puedes es otra cosa, y nada en el mecanismo distingue ambas. El consentimiento tiene que venir de fuera.</li>
+  <li><strong>Desfase de versiones, declarado.</strong> La compilación medida aquí es la de Chrome 2.10.0; la Chrome Web Store
+    sirve la 2.12.1 y Firefox la 2.26.0. Los permisos son idénticos en todas, que es en lo que se apoya esta medición.</li>
+  <li><strong>La extensión es nuestra.</strong> Se declara dondequiera que aparece, incluidas las respuestas del endpoint.
+    La impresión a PDF del propio navegador está
+    <a href="/measurements/print-to-pdf-vs-screenshot/">medida frente a ella</a>, incluidos los casos en que gana la impresión.</li>
+</ul>
+<footer>
+      Verificado el 3 de agosto de 2026 con Chrome 150.0.7871.187 y Firefox 141. Cifras de la tienda tomadas de la API de addons.mozilla.org y de la ficha de la Chrome Web Store el mismo día.
+      <br><br>
+      Las correcciones son bienvenidas y se hacen en público: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">abrir un issue</a>.
+      <br><br>
+      Aviso: el autor desarrolla Full Page PDF Snap, la extensión mencionada arriba.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Un agent d'IA peut-il utiliser une extension de navigateur ? Mesuré, et la réponse a deux moitiés</h1>
+  <p class="standfirst">
+    En reliant notre point de terminaison de citation à une extension de capture, la question évidente s'est posée :
+    un agent peut-il utiliser l'extension elle-même ? Nous l'avons chargée dans un navigateur piloté par un agent et
+    nous avons essayé. Deux étapes réussissent, deux échouent, et la ligne entre les deux n'est pas un bogue. C'est
+    l'autorisation que demande l'extension, et elle détermine quel type de système d'IA peut la piloter.
+  </p>
+  <p class="meta">3 août 2026 · Chromium 145.0.7632.6, extension chargée non empaquetée ·
+    données brutes : <a href="/data/2026-08-03-agent-uses-the-extension.json">sans geste</a> · <a href="/data/2026-08-03-agent-real-gesture.json">avec geste</a></p>
+  <p class="meta-line">Les versions et les mentions relatives aux boutiques dans ce texte décrivent la date de rédaction (2026-08-03). Versions actuelles : <a href="/.well-known/extension-versions.json">liste lisible par machine</a> ; <!--vs-->Firefox Add-ons : 2.73.0 depuis le 1er décembre 2026 · Chrome Web Store : 2.73.0 (au 5 décembre 2026)<!--/vs-->.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Ce qui a été mesuré</h2>
+<p>
+  Un Chromium piloté par Playwright — le même type d'outil que browser-use, Playwright MCP et Chrome DevTools MCP
+  placent sous un agent — a démarré avec l'extension chargée depuis un dossier local. Puis quatre contrôles, chacun
+  consigné séparément pour que l'on voie lequel tient.
+</p>
+<table>
+  <thead><tr><th scope="col">Étape</th><th scope="col">Résultat</th><th scope="col">Détail</th></tr></thead>
+  <tbody>
+    <tr><td>L'extension se charge</td><td><strong>réussit</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>Le service worker se réveille</td><td><strong>réussit</strong></td>
+        <td><code>background.js</code>, manifeste lisible</td></tr>
+    <tr><td>Voit la page sans geste</td><td>échoue</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>Capture sans geste</td><td>échoue</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Il vaut la peine de remarquer comment le troisième échoue. <code>chrome.tabs.query({})</code>
+  renvoie bien les onglets, mais avec <code>url</code> et <code>title</code> vides. L'extension n'est pas empêchée de
+  s'exécuter ; elle est empêchée de <em>voir</em>, et elle le signale honnêtement au lieu de capturer quelque chose de faux.
+</p>
+
+<h2>Pourquoi : l'extension demande l'autorisation étroite</h2>
+<p>
+  Les deux versions déclarent <code>activeTab</code> et <strong>aucune autorisation d'hôte</strong> — ni
+  <code>&lt;all_urls&gt;</code>, ni liste de sites :
+</p>
+<table>
+  <thead><tr><th scope="col">Version</th><th scope="col">Autorisations</th><th scope="col">Autorisations d'hôte</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>aucune</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>aucune</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>Mise à jour, 29 septembre 2026 :</strong> cette mesure a été réalisée sur une version de Firefox antérieure
+  à la 2.52.0, lorsque l'autorisation d'hôte indiquée ci-dessus était réellement <code>none</code>. Depuis la 2.52.0, la
+  version Firefox déclare <code>&lt;all_urls&gt;</code> et la demande à l'installation, car Firefox n'expose la capture
+  de page entière en un seul passage (<code>tabs.captureTab</code>) qu'aux extensions qui la détiennent ; sans elle,
+  l'extension revient à une capture section par section pendant le défilement. La version Chrome/Chromium n'est pas
+  concernée par ce changement et ne détient toujours aucune autorisation d'hôte ; la deuxième ligne et les constats
+  CDP/XTEST ci-dessous s'y appliquent donc sans changement. Le fait que la version Firefox renvoie désormais des URL
+  complètes dans <code>tabs.query</code> sans geste, compte tenu de l'autorisation d'hôte élargie, n'a pas été mesuré
+  à nouveau depuis la 2.52.0 ; il reste ouvert ici plutôt que d'être affirmé dans un sens ou dans l'autre. Tableau
+  des autorisations en vigueur : <a href="/privacy.html">politique de confidentialité</a>.</p>
+</div>
+<p>
+  <code>activeTab</code> n'accorde l'accès à l'onglet courant <em>qu'après un véritable geste de l'utilisateur</em> : un
+  clic sur l'icône de la barre d'outils, la commande clavier ou une entrée du menu contextuel. Rien d'autre ne l'ouvre, et
+  un clic envoyé par un script dans le contenu de la page n'en fait pas partie. C'est exactement ce que montre la mesure,
+  et c'est le même principe de conception que nous défendons dans
+  <a href="/measurements/pdf-extension-permissions/">la mesure des autorisations</a> : une extension qui ne peut pas lire
+  tous les sites ne peut pas divulguer tous les sites.
+</p>
+<p>
+  La réponse à « une IA peut-elle utiliser cette extension ? » n'est donc ni oui ni non. Elle est :
+  <strong>une IA capable de produire un geste réel le peut ; une IA qui ne fait que manipuler le DOM ne le peut pas.</strong>
+  L'extension ne vérifie pas si un humain ou une machine a cliqué : c'est le navigateur qui vérifie si un geste a eu lieu.
+</p>
+
+<h2>L'autre moitié, mesurée : un véritable événement de saisie l'ouvre</h2>
+<p>
+  Une autorisation accordée par « un geste » soulève la question évidente : le navigateur vérifie-t-il <em>qui</em> l'a
+  fait ? Non. Il vérifie si un geste a atteint la couche de saisie. Le même test a donc été répété, l'extension restant
+  inchangée et une seule chose changeant : au lieu d'un clic scripté dans le document, la commande clavier a été envoyée
+  par le chemin de saisie propre au système de fenêtrage (XTEST de X11, le mécanisme qu'utilise <code>xdotool</code>),
+  vers une fenêtre de navigateur visible.
+</p>
+<table>
+  <thead><tr><th scope="col">Moment</th><th scope="col">Onglets que l'extension peut voir</th></tr></thead>
+  <tbody>
+    <tr><td>Après le chargement, service worker actif, sans geste</td><td><strong>0</strong></td></tr>
+    <tr><td>Après <code>Alt+Shift+Y</code> comme véritable événement de saisie</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  C'est toute la conclusion en deux lignes. L'extension est passée de aveugle à voyant la page, sans personne dans la pièce
+  et sans aucune modification de l'extension. <strong>Un événement de saisie synthétique au niveau du système de fenêtrage
+  satisfait <code>activeTab</code>.</strong> C'est exactement ce que produit un modèle d'utilisation d'ordinateur lorsqu'il
+  déplace la souris et appuie sur des touches, et ce que produit un agent piloté par <code>xdotool</code> lorsqu'il clique
+  sur l'icône de la barre d'outils d'une extension.
+</p>
+<p>
+  Une lacune reconnue : dans cette exécution, la capture elle-même n'a pas abouti dans la fenêtre de mesure ; le pilote a
+  fermé le navigateur pendant que la page était encore en cours d'assemblage (<code>TargetClosedError</code>). Cela dit
+  quelque chose de notre délai d'attente, et rien de l'extension. L'affirmation faite ici est la transition de
+  l'autorisation, et c'est celle qui a été mesurée.
+</p>
+
+<h2>Quels systèmes franchissent cette barrière</h2>
+<p>
+  Classés selon que les actions du système atteignent le navigateur comme événements de saisie ou comme commandes de
+  protocole. C'est cela, et non le fournisseur, qui tranche.
+</p>
+<table>
+  <thead><tr><th scope="col">Système</th><th scope="col">Mode d'action</th><th scope="col">Peut déclencher l'extension</th></tr></thead>
+  <tbody>
+    <tr><td>Claude dans Chrome</td><td>agent basé sur une extension qui clique et saisit dans le navigateur en direct</td>
+        <td><strong>oui</strong> — et cela fonctionne dans le profil où l'extension est déjà installée</td></tr>
+    <tr><td>Mode agent de ChatGPT, l'extension de navigateur ChatGPT</td><td>agent qui opère une session de navigateur</td>
+        <td><strong>oui</strong>, sur la même base</td></tr>
+    <tr><td>Perplexity Comet et autres navigateurs agentiques</td><td>navigateur doté d'un agent intégré</td>
+        <td><strong>oui</strong></td></tr>
+    <tr><td>Modèles d'utilisation d'ordinateur pilotant un bureau</td><td>souris et clavier synthétiques au niveau du système d'exploitation</td>
+        <td><strong>oui</strong> — mesuré ci-dessus</td></tr>
+    <tr><td>Serveurs MCP au niveau du pixel (capture d'écran plus <code>xdotool</code>)</td>
+        <td>véritables événements de saisie, sans CDP</td>
+        <td><strong>oui</strong> — c'est la catégorie que reproduit la mesure</td></tr>
+    <tr><td>Extensions passerelles vers votre propre Chrome — <code>chrome-use</code>,
+        <code>browser-agent-bridge</code>, <code>openchrome</code></td>
+        <td>messagerie native vers le navigateur dans lequel vous êtes connecté</td>
+        <td><strong>en général</strong>, selon que la passerelle transmet une vraie saisie ou seulement des appels DOM</td></tr>
+    <tr><td>Scripts Playwright / Puppeteer, Playwright MCP, Chrome DevTools MCP</td>
+        <td>commandes CDP et événements DOM</td>
+        <td><strong>non</strong> — mesuré : 0 onglet visible</td></tr>
+    <tr><td>Lecteurs et robots d'exploration côté serveur</td><td>aucun navigateur</td>
+        <td>non — et pour la moitié du travail, ils n'en ont pas besoin</td></tr>
+  </tbody>
+</table>
+<p>
+  Tout ce qui figure dans les lignes « oui » hérite de la session, des connexions et des autorisations de l'utilisateur.
+  C'est pourquoi ces produits proposent une approbation par site et des listes de blocage pour les catégories sensibles, et
+  pourquoi la même propriété qui rend l'extension utilisable par un agent devrait amener quiconque déploie un tel agent à
+  réfléchir à sa portée.
+</p>
+
+<h2>Mise en place, selon la voie</h2>
+
+<h3>Un agent qui travaille dans votre propre navigateur</h3>
+<p>
+  Installez-la une fois, puis l'agent s'en sert comme vous. Rien d'autre n'est nécessaire : les clics de l'agent comptent.
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, ordinateur et Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge demande une fois l'autorisation d'installer des extensions provenant d'autres boutiques ; Opera a d'abord besoin de
+  son module complémentaire <em>Install Chrome Extensions</em>. Sur Android, seul Firefox s'applique —
+  <a href="/measurements/android-capture-extensions/">Chrome pour Android n'installe aucune extension du tout</a>.
+</p>
+
+<h3>Un agent qui pilote son propre navigateur</h3>
+<p>
+  Chargez la version non empaquetée. Cette partie est vérifiée : ce sont les étapes un et deux de la mesure :
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  Deux pièges, qui coûtent du temps si on les rencontre à froid. Premièrement, le service worker s'endort sous Manifest V3 :
+  <code>ctx.service_workers</code> est vide tant que quelque chose ne le réveille pas, et une liste vide ressemble
+  exactement à « l'extension ne s'est pas chargée ». Lisez plutôt <code>chrome://extensions</code> :
+  <code>developerPrivate.getExtensionsInfo</code> répond dans tous les cas. Deuxièmement, sous Chrome 150,
+  <strong><code>--load-extension</code> ne charge rien et ne dit rien</strong>, et l'option qui la réactivait auparavant
+  a disparu ; là, <code>Extensions.loadUnpacked</code> via CDP est la voie qui fonctionne (vérifié sur 150.0.7871.187).
+  Le Chromium 145 fourni avec Playwright respecte encore cette option, et c'est celui qu'a utilisé la mesure ci-dessus.
+</p>
+<p>
+  Après cela, l'agent a toujours besoin d'un geste pour déclencher une capture. S'il n'atteint que le DOM, il ne peut pas
+  en produire un, et cette voie se termine à « chargée mais inactive ».
+</p>
+
+<h3>Aucun navigateur — souvent la meilleure réponse</h3>
+<p>
+  La moitié du travail n'a besoin ni d'extension ni de geste. Dix sources sur vingt de
+  <a href="/measurements/reading-list-to-bibliography/">la mesure de liste de lecture</a> sont devenues des notices
+  bibliographiques complètes par simple HTTP, en 0,4 s chacune, sans compte ni clé. Un agent doit d'abord épuiser cette voie :
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  Lorsqu'il ne peut pas aboutir, la réponse contient désormais un champ <code>nextStep</code> qui indique ce qui doit se
+  passer dans un navigateur, avec les deux liens d'installation et la mention que l'outil est le nôtre. Des recettes
+  exécutables pour Claude Code, Claude Desktop, d'autres clients MCP, Python et une boucle shell figurent sur
+  <a href="/recipes/">la page des recettes</a>.
+</p>
+
+<h2>Ce que cela n'affirme pas</h2>
+<ul>
+  <li><strong>La moitié positive est raisonnée, non mesurée.</strong> Nous avons mesuré qu'un pilote purement DOM ne peut
+    pas déclencher l'extension, et pourquoi. Nous n'avons pas mesuré qu'un agent d'utilisation d'ordinateur mène une
+    capture de bout en bout ; cela exige une saisie au niveau du système d'exploitation que cette machine ne peut pas
+    produire. L'inférence repose sur le comportement documenté de <code>activeTab</code>, que le cas d'échec confirme
+    depuis l'autre côté.</li>
+  <li><strong>Charger ≠ installer, et ce point était trop étroit.
+    Corrigé le 3 août 2026.</strong> Le texte d'origine disait qu'un agent peut charger une version non empaquetée dans
+    un navigateur qui lui appartient, point final. Cela sous-estime ce qu'il peut faire. Sur une machine à laquelle il a
+    accès, un agent peut installer la <em>version signée du store</em> dans le profil réel de l'utilisateur, de façon
+    permanente, par le canal Marionette propre à Firefox ; mesuré le même jour en <strong>4,1 s</strong> pour l'installation
+    et la désinstallation réunies, sans interface, sans événement de saisie et sans droits d'administrateur
+    (<a href="/measurements/install-an-extension-without-a-click/">méthode et données brutes</a>).
+    <br><br>
+    Ce qui reste inchangé est la phrase qui comptait : <strong>il ne peut pas installer dans le navigateur de quelqu'un d'autre.</strong>
+    Aucun store n'expose d'API pour cela ; l'installation en ligne a été supprimée de Chrome en 2018, et
+    <code>InstallTrigger</code> de Firefox. La ligne ne passe pas, comme cet article le laissait d'abord entendre, entre
+    charger et installer ; elle passe entre <em>avoir accès à la machine</em> et ne pas y avoir accès. Cette friction est le
+    modèle de sécurité, et non un oubli.
+    <br><br>
+    Et l'accès n'est pas une permission. Installer dans le profil de quelqu'un parce qu'il a demandé l'outil relève de la
+    configuration ; l'installer parce qu'on le peut est autre chose, et rien dans le mécanisme ne distingue les deux. Le
+    consentement doit venir de l'extérieur.</li>
+  <li><strong>Décalage de versions, signalé.</strong> La version mesurée ici est la version Chrome 2.10.0 ; le Chrome Web
+    Store sert la 2.12.1 et Firefox la 2.26.0. Les autorisations sont identiques sur toutes, ce sur quoi repose cette mesure.</li>
+  <li><strong>L'extension est la nôtre.</strong> Cela est indiqué partout où elle apparaît, y compris dans les réponses du
+    point de terminaison. L'impression en PDF du navigateur lui-même est
+    <a href="/measurements/print-to-pdf-vs-screenshot/">mesurée par rapport à elle</a>, y compris les cas où l'impression l'emporte.</li>
+</ul>
+<footer>
+      Vérifié le 3 août 2026 avec Chrome 150.0.7871.187 et Firefox 141. Chiffres des boutiques tirés de l'API addons.mozilla.org et de la fiche du Chrome Web Store le même jour.
+      <br><br>
+      Les corrections sont les bienvenues et sont faites publiquement : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">ouvrir un ticket</a>.
+      <br><br>
+      Déclaration : l'auteur développe Full Page PDF Snap, l'extension mentionnée ci-dessus.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Avertissement</a>
+    </footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Un agente IA può usare un'estensione del browser? Misurato, e la risposta ha due metà</h1>
+  <p class="standfirst">
+    Collegando il nostro endpoint di citazione a un'estensione di acquisizione è emersa la domanda ovvia:
+    un agente può usare l'estensione stessa? L'abbiamo caricata in un browser guidato da un agente e ci abbiamo provato.
+    Due passaggi riescono, due falliscono, e la linea tra loro non è un bug. È il permesso che l'estensione richiede,
+    ed è quello a decidere quale tipo di sistema IA può pilotarla.
+  </p>
+  <p class="meta">3 agosto 2026 · Chromium 145.0.7632.6, estensione caricata non impacchettata ·
+    dati grezzi: <a href="/data/2026-08-03-agent-uses-the-extension.json">senza gesto</a> · <a href="/data/2026-08-03-agent-real-gesture.json">con gesto</a></p>
+  <p class="meta-line">Versioni e affermazioni sugli store in questo testo descrivono la data di stesura (2026-08-03). Versioni attuali: <a href="/.well-known/extension-versions.json">elenco leggibile da macchina</a>; <!--vs-->Firefox Add-ons: 2.73.0 dal 1° dicembre 2026 · Chrome Web Store: 2.73.0 (al 5 dicembre 2026)<!--/vs-->.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Che cosa è stato misurato</h2>
+<p>
+  Un Chromium pilotato da Playwright — lo stesso tipo di cosa su cui browser-use, Playwright MCP e Chrome DevTools MCP
+  poggiano sotto un agente — è partito con l'estensione caricata da una cartella locale. Poi quattro verifiche, ciascuna
+  registrata a parte, perché resti visibile quale tiene.
+</p>
+<table>
+  <thead><tr><th scope="col">Passaggio</th><th scope="col">Risultato</th><th scope="col">Dettaglio</th></tr></thead>
+  <tbody>
+    <tr><td>L'estensione si carica</td><td><strong>supera</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>Il service worker si attiva</td><td><strong>supera</strong></td>
+        <td><code>background.js</code>, manifest leggibile</td></tr>
+    <tr><td>Vede la pagina senza gesto</td><td>fallisce</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>Acquisisce senza gesto</td><td>fallisce</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Vale la pena notare come fallisce la terza. <code>chrome.tabs.query({})</code>
+  restituisce le schede, solo che le restituisce con <code>url</code> e <code>title</code> vuoti. L'estensione non è
+  bloccata nell'esecuzione; è bloccata nel <em>vedere</em>, e lo dichiara onestamente invece di acquisire qualcosa di sbagliato.
+</p>
+
+<h2>Perché: l'estensione chiede il permesso ristretto</h2>
+<p>
+  Entrambe le versioni dichiarano <code>activeTab</code> e <strong>nessun permesso di host</strong> — niente
+  <code>&lt;all_urls&gt;</code>, niente elenco di siti:
+</p>
+<table>
+  <thead><tr><th scope="col">Versione</th><th scope="col">Permessi</th><th scope="col">Permessi di host</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>nessuno</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>nessuno</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>Aggiornamento, 29 settembre 2026:</strong> questa misurazione è stata eseguita su una versione di Firefox
+  precedente alla 2.52.0, quando il permesso di host indicato sopra era davvero <code>none</code>. Dalla 2.52.0 la
+  versione Firefox dichiara <code>&lt;all_urls&gt;</code> e lo richiede all'installazione, perché Firefox espone la
+  cattura dell'intera pagina in un solo passaggio (<code>tabs.captureTab</code>) solo alle estensioni che lo detengono;
+  senza di esso l'estensione ripiega sulla cattura sezione per sezione durante lo scorrimento. La versione Chrome/Chromium
+  non è toccata da questa modifica e continua a non avere permessi di host, quindi la seconda riga e i risultati CDP/XTEST
+  qui sotto valgono per essa invariati. Se la versione Firefox restituisca ora URL completi da <code>tabs.query</code>
+  senza gesto, dato il permesso di host più ampio, non è stato rimisurato dalla 2.52.0 ed è lasciato aperto qui invece di
+  essere affermato in un senso o nell'altro. Tabella dei permessi vigente:
+  <a href="/privacy.html">informativa sulla privacy</a>.</p>
+</div>
+<p>
+  <code>activeTab</code> concede l'accesso alla scheda corrente <em>solo dopo un vero gesto dell'utente</em>: un clic
+  sull'icona della barra degli strumenti, il comando da tastiera o una voce del menu contestuale. Nient'altro la apre, e un
+  clic inviato da uno script al contenuto della pagina non è uno di questi. È esattamente ciò che mostra la misurazione, ed
+  è lo stesso principio di progettazione che sosteniamo nella
+  <a href="/measurements/pdf-extension-permissions/">misurazione dei permessi</a>: un'estensione che non può leggere tutti
+  i siti non può far trapelare tutti i siti.
+</p>
+<p>
+  Quindi la risposta a «un'IA può usare questa estensione?» non è né sì né no. È:
+  <strong>un'IA capace di produrre un gesto reale può; una che manipola soltanto il DOM non può.</strong>
+  L'estensione non verifica se a cliccare sia stato un umano o una macchina: il browser verifica se è avvenuto un gesto.
+</p>
+
+<h2>L'altra metà, misurata: un vero evento di input la apre</h2>
+<p>
+  Un permesso concesso da «un gesto» solleva la domanda ovvia: il browser verifica <em>chi</em> l'ha fatto? No. Verifica
+  se un gesto ha raggiunto il livello di input. Quindi il test è stato ripetuto con l'estensione invariata e una sola cosa
+  cambiata: invece di un clic scriptato nel documento, il comando da tastiera è stato inviato attraverso il percorso di
+  input del sistema di finestre (XTEST di X11, il meccanismo usato da <code>xdotool</code>), a una finestra del browser visibile.
+</p>
+<table>
+  <thead><tr><th scope="col">Momento</th><th scope="col">Schede che l'estensione può vedere</th></tr></thead>
+  <tbody>
+    <tr><td>Dopo il caricamento, service worker attivo, senza gesto</td><td><strong>0</strong></td></tr>
+    <tr><td>Dopo <code>Alt+Shift+Y</code> come vero evento di input</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  Tutto il risultato sta in queste due righe. L'estensione è passata da cieca a in grado di vedere la pagina, senza una
+  persona presente e senza alcuna modifica all'estensione. <strong>Un evento di input sintetico a livello del sistema di
+  finestre soddisfa <code>activeTab</code>.</strong> È esattamente ciò che produce un modello di uso del computer quando
+  muove il mouse e preme i tasti, e ciò che produce un agente pilotato da <code>xdotool</code> quando clicca l'icona
+  dell'estensione nella barra degli strumenti.
+</p>
+<p>
+  Una lacuna onesta: in questa esecuzione l'acquisizione stessa non si è completata entro la finestra di misurazione; il
+  driver ha chiuso il browser mentre la pagina era ancora in composizione (<code>TargetClosedError</code>). Questo dice
+  qualcosa sul nostro timeout e nulla sull'estensione. L'affermazione che si fa qui è la transizione del permesso, ed è
+  quella che è stata misurata.
+</p>
+
+<h2>Quali sistemi superano questa soglia</h2>
+<p>
+  Ordinati in base a se le azioni del sistema raggiungono il browser come eventi di input o come comandi di protocollo.
+  È questo, non il fornitore, a decidere.
+</p>
+<table>
+  <thead><tr><th scope="col">Sistema</th><th scope="col">Come agisce</th><th scope="col">Può attivare l'estensione</th></tr></thead>
+  <tbody>
+    <tr><td>Claude in Chrome</td><td>agente basato su estensione che clicca e scrive nel browser in uso</td>
+        <td><strong>sì</strong> — e funziona nel profilo in cui l'estensione è già installata</td></tr>
+    <tr><td>Modalità agente di ChatGPT, l'estensione browser di ChatGPT</td><td>agente che opera una sessione del browser</td>
+        <td><strong>sì</strong>, sulla stessa base</td></tr>
+    <tr><td>Perplexity Comet e altri browser agentici</td><td>browser con un agente integrato</td>
+        <td><strong>sì</strong></td></tr>
+    <tr><td>Modelli di uso del computer che pilotano un desktop</td><td>mouse e tastiera sintetici a livello di sistema operativo</td>
+        <td><strong>sì</strong> — misurato sopra</td></tr>
+    <tr><td>Server MCP a livello di pixel (screenshot più <code>xdotool</code>)</td>
+        <td>veri eventi di input, nessun CDP</td>
+        <td><strong>sì</strong> — è la categoria che la misurazione riproduce</td></tr>
+    <tr><td>Estensioni ponte verso il proprio Chrome — <code>chrome-use</code>,
+        <code>browser-agent-bridge</code>, <code>openchrome</code></td>
+        <td>messaggistica nativa verso il browser in cui si è connessi</td>
+        <td><strong>di norma</strong>, a seconda che il ponte inoltri input reali o solo chiamate al DOM</td></tr>
+    <tr><td>Script Playwright / Puppeteer, Playwright MCP, Chrome DevTools MCP</td>
+        <td>comandi CDP ed eventi DOM</td>
+        <td><strong>no</strong> — misurato: 0 schede visibili</td></tr>
+    <tr><td>Lettori e crawler lato server</td><td>nessun browser</td>
+        <td>no — e per metà del lavoro non ne hanno bisogno</td></tr>
+  </tbody>
+</table>
+<p>
+  Tutto ciò che sta nelle righe «sì» eredita la sessione, gli accessi e i permessi dell'utente. Per questo quei prodotti
+  prevedono approvazioni per sito e liste di blocco per le categorie sensibili, e per questo la stessa proprietà che rende
+  l'estensione utilizzabile da un agente dovrebbe spingere chiunque distribuisca un agente del genere a riflettere sul suo ambito.
+</p>
+
+<h2>Configurazione, per percorso</h2>
+
+<h3>Un agente che lavora nel proprio browser</h3>
+<p>
+  Installarla una volta, poi l'agente la usa come la usereste voi. Non serve altro: i clic dell'agente contano.
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, desktop e Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge chiede una volta il permesso di accettare estensioni da altri store; Opera richiede prima il suo add-on
+  <em>Install Chrome Extensions</em>. Su Android vale solo Firefox —
+  <a href="/measurements/android-capture-extensions/">Chrome per Android non installa affatto estensioni</a>.
+</p>
+
+<h3>Un agente che guida il proprio browser</h3>
+<p>
+  Caricare la versione non impacchettata. Questa parte è verificata: sono i passaggi uno e due della misurazione:
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  Due trappole, entrambe costose se le si incontra alla cieca. Primo, il service worker si addormenta sotto Manifest V3:
+  <code>ctx.service_workers</code> è vuoto finché qualcosa non lo risveglia, e un elenco vuoto sembra esattamente
+  «l'estensione non si è caricata». Leggere invece <code>chrome://extensions</code>:
+  <code>developerPrivate.getExtensionsInfo</code> risponde comunque. Secondo, su Chrome 150
+  <strong><code>--load-extension</code> non carica nulla e non dice nulla</strong>, e il flag che la riabilitava non esiste
+  più; lì la via che funziona è <code>Extensions.loadUnpacked</code> via CDP (verificato su 150.0.7871.187). Il Chromium 145
+  incluso in Playwright rispetta ancora il flag, ed è quello usato dalla misurazione sopra.
+</p>
+<p>
+  Dopo di ciò l'agente ha comunque bisogno di un gesto per avviare un'acquisizione. Se può raggiungere solo il DOM, non può
+  produrne uno, e questo percorso finisce a «caricata ma inattiva».
+</p>
+
+<h3>Nessun browser: spesso la risposta migliore</h3>
+<p>
+  Metà del lavoro non richiede né estensione né gesto. Dieci fonti su venti della
+  <a href="/measurements/reading-list-to-bibliography/">misurazione della lista di lettura</a> sono diventate record di
+  citazione completi via HTTP semplice, 0,4 s ciascuna, senza account e senza chiave. Un agente dovrebbe esaurire prima questa via:
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  Quando non riesce a concludere, la risposta ora contiene un campo <code>nextStep</code> che indica cosa deve accadere in un
+  browser, con entrambi i link di installazione e la dichiarazione che lo strumento è nostro. Le ricette eseguibili per
+  Claude Code, Claude Desktop, altri client MCP, Python e un ciclo da shell sono nella
+  <a href="/recipes/">pagina delle ricette</a>.
+</p>
+
+<h2>Cosa questo non sostiene</h2>
+<ul>
+  <li><strong>La metà positiva è ragionata, non misurata.</strong> Abbiamo misurato che un driver solo DOM non può attivare
+    l'estensione, e perché. Non abbiamo misurato un agente di uso del computer che completa un'acquisizione dall'inizio alla
+    fine; questo richiede un input a livello di sistema operativo che questa macchina non può generare. L'inferenza poggia sul
+    comportamento documentato di <code>activeTab</code>, che il caso fallito conferma dall'altro lato.</li>
+  <li><strong>Caricare ≠ installare, e questo punto era troppo ristretto.
+    Corretto il 3 agosto 2026.</strong> Il testo originale diceva che un agente può caricare una versione non impacchettata
+    in un browser di sua proprietà, punto e basta. Questo sottostima ciò che può fare. Su una macchina a cui ha accesso,
+    un agente può installare la <em>versione firmata dello store</em> nel profilo reale dell'utente, in modo permanente,
+    attraverso il canale Marionette di Firefox; misurato lo stesso giorno in <strong>4,1 s</strong> per installazione e
+    disinstallazione insieme, headless, senza evento di input e senza diritti di amministratore
+    (<a href="/measurements/install-an-extension-without-a-click/">metodo e dati grezzi</a>).
+    <br><br>
+    Resta invariata la frase che contava: <strong>non può installare nel browser di qualcun altro.</strong>
+    Nessuno store espone un'API per questo; l'installazione inline è stata rimossa da Chrome nel 2018 e
+    <code>InstallTrigger</code> da Firefox. La linea non passa, come questo articolo aveva inizialmente lasciato intendere,
+    tra caricare e installare; passa tra <em>avere accesso alla macchina</em> e non averlo. Quell'attrito è il modello di
+    sicurezza, non una svista.
+    <br><br>
+    E l'accesso non è permesso. Installare nel profilo di qualcuno perché ha chiesto lo strumento è configurazione;
+    installarci perché si può è un'altra cosa, e nulla nel meccanismo distingue le due. Il consenso deve venire dall'esterno.</li>
+  <li><strong>Scostamento di versione, dichiarato.</strong> La build misurata qui è la versione Chrome 2.10.0; il Chrome Web
+    Store distribuisce la 2.12.1 e Firefox la 2.26.0. I permessi sono identici in tutte, ed è su questo che si regge la misurazione.</li>
+  <li><strong>L'estensione è nostra.</strong> Lo si dichiara ovunque compaia, anche nelle risposte dell'endpoint. La stampa
+    in PDF del browser è <a href="/measurements/print-to-pdf-vs-screenshot/">misurata rispetto a essa</a>, compresi i casi in cui vince la stampa.</li>
+</ul>
+<footer>
+      Verificato il 3 agosto 2026 con Chrome 150.0.7871.187 e Firefox 141. Dati degli store dall'API di addons.mozilla.org e dalla scheda del Chrome Web Store della stessa data.
+      <br><br>
+      Le correzioni sono benvenute e vengono fatte pubblicamente: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">apri una segnalazione</a>.
+      <br><br>
+      Dichiarazione: l'autore sviluppa Full Page PDF Snap, l'estensione citata sopra.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Avvertenza</a>
+    </footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>AIエージェントはブラウザ拡張機能を使えるのか？測定した結果、答えは二つの面を持つ</h1>
+  <p class="standfirst">
+    引用用エンドポイントをキャプチャ拡張機能に接続したところ、当然の疑問が生じました。エージェントは拡張機能そのものを
+    使えるのか？ エージェントが操作するブラウザに拡張機能を読み込み、試してみました。二つのステップは成功し、二つは失敗しました。
+    その境界線はバグではありません。拡張機能が要求する権限そのものであり、どの種類のAIシステムがそれを操作できるかを決めています。
+  </p>
+  <p class="meta">2026年8月3日 · Chromium 145.0.7632.6、拡張機能はアンパック形式で読み込み ·
+    生データ：<a href="/data/2026-08-03-agent-uses-the-extension.json">ジェスチャーなし</a> · <a href="/data/2026-08-03-agent-real-gesture.json">ジェスチャーあり</a></p>
+  <p class="meta-line">本文中のバージョンとストアに関する記述は、執筆日（2026-08-03）時点のものです。最新バージョン：<a href="/.well-known/extension-versions.json">機械可読な一覧</a>；<!--vs-->Firefox アドオン:2.73.0(2026年12月1日から) · Chrome ウェブストア:2.73.0(2026年12月5日 時点)<!--/vs-->。</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>測定内容</h2>
+<p>
+  Playwright で操作される Chromium を使用しました。browser-use、Playwright MCP、Chrome DevTools MCP がエージェントの
+  下で用いているのと同じ種類のものです。ローカルフォルダーから拡張機能を読み込んで起動し、四つの確認を行いました。
+  どの確認が成立しているかが分かるように、それぞれ個別に記録しています。
+</p>
+<table>
+  <thead><tr><th scope="col">ステップ</th><th scope="col">結果</th><th scope="col">詳細</th></tr></thead>
+  <tbody>
+    <tr><td>拡張機能が読み込まれる</td><td><strong>成功</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>サービスワーカーが起動する</td><td><strong>成功</strong></td>
+        <td><code>background.js</code>、マニフェストが読み取れる</td></tr>
+    <tr><td>ジェスチャーなしでページを認識する</td><td>失敗</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>ジェスチャーなしでキャプチャする</td><td>失敗</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  三つ目の失敗の仕方に注目してください。<code>chrome.tabs.query({})</code> はタブを返しますが、<code>url</code> と
+  <code>title</code> が空の状態です。拡張機能の実行が妨げられているのではなく、<em>認識する</em>ことが妨げられており、
+  誤ったものをキャプチャする代わりに、その状況を正直に報告しています。
+</p>
+
+<h2>理由：拡張機能は限定的な権限を要求する</h2>
+<p>
+  どちらのビルドも <code>activeTab</code> を宣言しており、<strong>ホスト権限はまったくありません</strong>。
+  <code>&lt;all_urls&gt;</code> もサイトの一覧もありません。
+</p>
+<table>
+  <thead><tr><th scope="col">ビルド</th><th scope="col">権限</th><th scope="col">ホスト権限</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>なし</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>なし</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>更新、2026年9月29日：</strong>この測定は 2.52.0 より前の Firefox ビルドで行われました。その時点では、上記のホスト権限は実際に <code>none</code> でした。
+  2.52.0 以降、Firefox ビルドは <code>&lt;all_urls&gt;</code> を宣言し、インストール時にそれを要求します。Firefox は
+  ページ全体を一度で取得する機能（<code>tabs.captureTab</code>）を、この権限を持つ拡張機能にしか提供しないためです。
+  権限がなければ、拡張機能はスクロールしながら区間ごとにキャプチャする方式に戻ります。Chrome/Chromium ビルドはこの変更の影響を
+  受けず、依然としてホスト権限を持たないため、下記の二行目と CDP/XTEST の所見は、そのまま同ビルドに当てはまります。
+  より広いホスト権限のもとで、Firefox ビルドの <code>tabs.query</code> がジェスチャーなしで完全な URL を返すかどうかは、2.52.0 以降は再測定していません。
+  そのため、どちらとも断定せず、ここでは未解決としています。現在の権限一覧は
+  <a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</div>
+<p>
+  <code>activeTab</code> が現在のタブへのアクセスを与えるのは、<em>実際のユーザー操作の後だけ</em>です。ツールバーのアイコンのクリック、
+  キーボードショートカット、コンテキストメニューの項目のいずれかです。ほかの方法では開かず、スクリプトがページ内容に送った
+  クリックはこれに含まれません。測定はまさにそれを示しており、これは
+  <a href="/measurements/pdf-extension-permissions/">権限の測定</a>で私たちが主張しているのと同じ設計です。すべてのサイトを
+  読めない拡張機能は、すべてのサイトを漏らすこともできない、という考え方です。
+</p>
+<p>
+  したがって、「AIはこの拡張機能を使えるか」という問いへの答えは、はいでもいいえでもありません。
+  <strong>実際のジェスチャーを生成できるAIは使えるが、DOMを操作するだけのAIは使えない。</strong>
+  拡張機能は、クリックしたのが人間か機械かを確認していません。ブラウザが確認しているのは、ジェスチャーが行われたかどうかだけです。
+</p>
+
+<h2>もう一方の面、測定結果：実際の入力イベントで開く</h2>
+<p>
+  「ジェスチャー」によって与えられる権限は、当然次の疑問を生みます。ブラウザは<em>誰が</em>行ったかを確認するのか。
+  確認しません。ジェスチャーが入力レイヤーに届いたかどうかだけを確認します。そこで、拡張機能には手を加えないまま、一点だけを変えて
+  同じテストを繰り返しました。文書内でスクリプトによるクリックを行う代わりに、キーボードショートカットを、ウィンドウシステム自身の
+  入力経路（X11 の XTEST、<code>xdotool</code> が使う仕組み）を通して、表示中のブラウザウィンドウに送りました。
+</p>
+<table>
+  <thead><tr><th scope="col">時点</th><th scope="col">拡張機能が認識できるタブ数</th></tr></thead>
+  <tbody>
+    <tr><td>読み込み後、サービスワーカーは起動中、ジェスチャーなし</td><td><strong>0</strong></td></tr>
+    <tr><td>実際の入力イベントとして <code>Alt+Shift+Y</code> を送信した後</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  この測定の結論は、この二行に尽きます。拡張機能は、人が介在せず、拡張機能に一切の変更を加えることなく、
+  盲目の状態からページを認識できる状態へと移行しました。<strong>ウィンドウシステムのレベルで発生させた合成の入力イベントが
+  <code>activeTab</code> の条件を満たします。</strong> これはまさに、マウスを動かしキーを押すコンピューター操作モデルが生み出すもの、
+  そして拡張機能のツールバーアイコンを <code>xdotool</code> でクリックするエージェントが生み出すものです。
+</p>
+<p>
+  正直な限界が一つあります。今回の実行では、測定ウィンドウ内でキャプチャ自体は完了しませんでした。ページの組み立てが
+  終わる前に、ドライバーがブラウザを閉じてしまったためです（<code>TargetClosedError</code>）。これは私たちのタイムアウトについては
+  何かを示しますが、拡張機能については何も示しません。ここで主張しているのは権限の移行であり、それこそが測定された内容です。
+</p>
+
+<h2>どのシステムがこの条件を満たすか</h2>
+<p>
+  システムの操作がブラウザに入力イベントとして届くか、プロトコルコマンドとして届くかによって並べています。決め手になるのは提供元ではなく、この違いです。
+</p>
+<table>
+  <thead><tr><th scope="col">システム</th><th scope="col">動作の仕方</th><th scope="col">拡張機能を起動できるか</th></tr></thead>
+  <tbody>
+    <tr><td>Claude in Chrome</td><td>稼働中のブラウザでクリックと入力を行う、拡張機能ベースのエージェント</td>
+        <td><strong>はい</strong> — 拡張機能がすでにインストールされたプロファイルでも動作します</td></tr>
+    <tr><td>ChatGPT のエージェントモード、ChatGPT のブラウザ拡張機能</td><td>ブラウザセッションを操作するエージェント</td>
+        <td><strong>はい</strong>、同じ仕組みによります</td></tr>
+    <tr><td>Perplexity Comet など、その他のエージェント型ブラウザ</td><td>エージェントを内蔵したブラウザ</td>
+        <td><strong>はい</strong></td></tr>
+    <tr><td>デスクトップを操作するコンピューター操作モデル</td><td>OS レベルでの合成マウスとキーボード</td>
+        <td><strong>はい</strong> — 上で測定済み</td></tr>
+    <tr><td>ピクセルレベルの MCP サーバー（スクリーンショットと <code>xdotool</code>）</td>
+        <td>実際の入力イベント、CDP は使わない</td>
+        <td><strong>はい</strong> — 測定が再現しているのはこのカテゴリです</td></tr>
+    <tr><td>自分の Chrome へのブリッジ拡張機能 — <code>chrome-use</code>、
+        <code>browser-agent-bridge</code>、<code>openchrome</code></td>
+        <td>サインインしているブラウザへのネイティブメッセージング</td>
+        <td><strong>多くの場合はい</strong>、ブリッジが実際の入力を転送するか、DOM 呼び出しだけを転送するかによります</td></tr>
+    <tr><td>Playwright / Puppeteer のスクリプト、Playwright MCP、Chrome DevTools MCP</td>
+        <td>CDP コマンドと DOM イベント</td>
+        <td><strong>いいえ</strong> — 測定結果：見えたタブは 0</td></tr>
+    <tr><td>サーバー側のリーダーとクローラー</td><td>ブラウザをまったく使わない</td>
+        <td>いいえ — 作業の半分については、そもそもブラウザが不要です</td></tr>
+  </tbody>
+</table>
+<p>
+  「はい」の行にあるものはすべて、ユーザーのセッション、ログイン、権限を引き継ぎます。だからこそ、そうした製品は機密性の高いカテゴリに対して、
+  サイトごとの承認やブロックリストを備えています。また、拡張機能をエージェントが使えるようにしている同じ性質こそが、そのようなエージェントを
+  導入する人に、その適用範囲について考えさせるべきなのです。
+</p>
+
+<h2>経路ごとのセットアップ</h2>
+
+<h3>自分のブラウザで作業するエージェント</h3>
+<p>
+  一度インストールすれば、エージェントはあなたと同じように使えます。ほかに必要なものはありません。エージェントのクリックも有効です。
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox、デスクトップと Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+、Edge、Brave、Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge は他のストアからの拡張機能を許可するかどうかを一度尋ねます。Opera では、先に
+  <em>Install Chrome Extensions</em> アドオンが必要です。Android では Firefox のみが対象です —
+  <a href="/measurements/android-capture-extensions/">Chrome for Android は拡張機能をまったくインストールできません</a>。
+</p>
+
+<h3>自分のブラウザを操作するエージェント</h3>
+<p>
+  アンパック形式のビルドを読み込みます。この部分は検証済みで、測定の最初の二つのステップに当たります：
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  準備なしで遭遇すると時間を失う落とし穴が二つあります。第一に、Manifest V3 ではサービスワーカーがスリープします。
+  何かがそれを起こすまで <code>ctx.service_workers</code> は空であり、空のリストは「拡張機能が読み込まれなかった」と
+  まったく同じに見えます。代わりに <code>chrome://extensions</code> を読んでください。
+  <code>developerPrivate.getExtensionsInfo</code> は常に応答します。第二に、Chrome 150 では
+  <strong><code>--load-extension</code> は何も読み込まず、何も報告しません</strong>。以前それを再有効化していたフラグも
+  なくなっています。そこで動作するのは、CDP 経由の <code>Extensions.loadUnpacked</code> です（150.0.7871.187 で検証済み）。
+  Playwright に同梱されている Chromium 145 はまだこのスイッチを解釈しており、上の測定ではそれを使いました。
+</p>
+<p>
+  その後も、キャプチャを開始するにはエージェントにジェスチャーが必要です。DOM にしか届かない場合はジェスチャーを生成できないため、
+  この経路は「読み込み済みだが動作していない」で終わります。
+</p>
+
+<h3>ブラウザをまったく使わない方法 — 多くの場合はこちらが優れている</h3>
+<p>
+  作業の半分は、拡張機能もジェスチャーも必要としません。<a href="/measurements/reading-list-to-bibliography/">読書リストの測定</a>における
+  二十件の情報源のうち十件は、通常の HTTP だけで完全な文献情報になりました。一件あたり 0.4 秒で、アカウントもキーも不要です。
+  エージェントはまずこの方法を使い切るべきです：
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  完了できない場合、応答には <code>nextStep</code> フィールドが含まれるようになりました。ブラウザ内で何が必要かを示し、
+  両方のインストールリンクと、このツールが私たちのものであるという開示が添えられます。Claude Code、Claude Desktop、
+  その他の MCP クライアント、Python、シェルループ向けの実行可能なレシピは、
+  <a href="/recipes/">レシピのページ</a>にあります。
+</p>
+
+<h2>この記事が主張しないこと</h2>
+<ul>
+  <li><strong>肯定的な面は、測定ではなく推論に基づいています。</strong> DOM だけを操作するドライバーが拡張機能を起動できないことは、
+    測定し、理由も確認しました。コンピューター操作エージェントがキャプチャを最初から最後まで完了することは測定していません。
+    それにはこのマシンでは生成できない、OS レベルの入力が必要です。推論は <code>activeTab</code> の文書化された動作に基づいており、
+    失敗したケースが反対側からそれを裏付けています。</li>
+  <li><strong>読み込みはインストールではない。この点の記述は狭すぎた。2026年8月3日に訂正。</strong>
+    元の文章では、エージェントは自分が所有するブラウザにアンパック形式のビルドを読み込める、とだけ書かれていました。
+    これでは能力を過小に示していました。アクセス権のあるマシンでは、エージェントは<em>署名済みのストア版</em>を、
+    Firefox 独自の Marionette チャネルを通じて、ユーザーの実際のプロファイルに恒久的にインストールできます。同日に測定した結果、
+    インストールと削除の合計で <strong>4.1 秒</strong>、ヘッドレス、入力イベントなし、管理者権限なしでした
+    （<a href="/measurements/install-an-extension-without-a-click/">方法と生データ</a>）。
+    <br><br>
+    重要だった一文は変わりません。<strong>他人のブラウザにはインストールできない</strong>ということです。
+    そのためのAPIを公開しているストアはありません。インライン・インストールは 2018 年に Chrome から、<code>InstallTrigger</code> は Firefox から削除されました。
+    この境界線は、本記事が最初に示したような「読み込みとインストールの間」にはありません。「<em>マシンにアクセスできること</em>」と
+    「アクセスできないこと」の間にあります。その摩擦こそがセキュリティモデルであり、見落としではありません。
+    <br><br>
+    そして、アクセスは許可ではありません。誰かが道具を求めたからその人のプロファイルにインストールするのは設定作業ですが、
+    できるからインストールするのは別のことです。仕組み上、両者は区別されません。同意は外部から得られなければなりません。</li>
+  <li><strong>バージョンのずれ、開示。</strong> ここで測定したのは Chrome 版 2.10.0 です。Chrome ウェブストアは 2.12.1、
+    Firefox は 2.26.0 を配信しています。権限はすべてのバージョンで同一であり、この測定はそこに依拠しています。</li>
+  <li><strong>この拡張機能は私たちのものです。</strong> 登場するすべての箇所で開示しており、エンドポイントの応答の中にも含まれます。
+    ブラウザ自身の PDF 印刷は<a href="/measurements/print-to-pdf-vs-screenshot/">この拡張機能と比較して測定しており</a>、
+    印刷のほうが優れる場合も含めています。</li>
+</ul>
+<footer>
+      2026年8月3日に Chrome 150.0.7871.187 および Firefox 141 で確認しました。ストアの数値は、同日の addons.mozilla.org API と Chrome ウェブストアの掲載ページから取得しています。
+      <br><br>
+      訂正は歓迎しており、公開の場で行っています：<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">Issue を開く</a>。
+      <br><br>
+      開示：著者は上記の拡張機能 Full Page PDF Snap を開発しています。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免責事項</a>
+    </footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Um agente de IA consegue usar uma extensão de navegador? Medido, e a resposta tem duas metades</h1>
+  <p class="standfirst">
+    Ao conectar nosso endpoint de citações a uma extensão de captura, surgiu a pergunta óbvia:
+    um agente consegue usar a própria extensão? Carregamos a extensão em um navegador controlado por um agente e tentamos.
+    Dois passos passam, dois falham, e a linha entre eles não é um bug. É a permissão que a extensão pede, e ela decide
+    que tipo de sistema de IA consegue operá-la.
+  </p>
+  <p class="meta">3 de agosto de 2026 · Chromium 145.0.7632.6, extensão carregada desempacotada ·
+    dados brutos: <a href="/data/2026-08-03-agent-uses-the-extension.json">sem gesto</a> · <a href="/data/2026-08-03-agent-real-gesture.json">com gesto</a></p>
+  <p class="meta-line">Versões e afirmações sobre as lojas neste texto descrevem a data da redação (2026-08-03). Versões atuais: <a href="/.well-known/extension-versions.json">lista legível por máquina</a>; <!--vs-->Firefox Add-ons: 2.73.0 desde 1º de dezembro de 2026 · Chrome Web Store: 2.73.0 (em 5 de dezembro de 2026)<!--/vs-->.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>O que foi medido</h2>
+<p>
+  Um Chromium controlado pelo Playwright — o mesmo tipo de coisa sobre a qual browser-use, Playwright MCP e Chrome
+  DevTools MCP se apoiam por baixo de um agente — iniciou com a extensão carregada a partir de uma pasta local. Depois,
+  quatro verificações, cada uma registrada separadamente para que fique visível qual delas se sustenta.
+</p>
+<table>
+  <thead><tr><th scope="col">Etapa</th><th scope="col">Resultado</th><th scope="col">Detalhe</th></tr></thead>
+  <tbody>
+    <tr><td>A extensão carrega</td><td><strong>passa</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>O service worker é ativado</td><td><strong>passa</strong></td>
+        <td><code>background.js</code>, manifesto legível</td></tr>
+    <tr><td>Enxerga a página sem gesto</td><td>falha</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>Captura sem gesto</td><td>falha</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Vale observar como a terceira falha. <code>chrome.tabs.query({})</code>
+  devolve as abas — só que com <code>url</code> e <code>title</code> vazios. A extensão não está impedida de
+  executar; está impedida de <em>enxergar</em>, e ela informa isso com honestidade em vez de capturar algo errado.
+</p>
+
+<h2>Por quê: a extensão pede a permissão restrita</h2>
+<p>
+  As duas versões declaram <code>activeTab</code> e <strong>nenhuma permissão de host</strong> — nem
+  <code>&lt;all_urls&gt;</code>, nem lista de sites:
+</p>
+<table>
+  <thead><tr><th scope="col">Versão</th><th scope="col">Permissões</th><th scope="col">Permissões de host</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>nenhuma</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>nenhuma</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>Atualização, 29 de setembro de 2026:</strong> esta medição foi feita com uma versão do Firefox anterior à
+  2.52.0, quando a permissão de host acima era realmente <code>none</code>. Desde a 2.52.0, a versão para Firefox declara
+  <code>&lt;all_urls&gt;</code> e a solicita na instalação, porque o Firefox só expõe a captura de página inteira em
+  uma única passagem (<code>tabs.captureTab</code>) às extensões que a possuem; sem ela, a extensão recorre à captura
+  seção por seção ao rolar a página. A versão Chrome/Chromium não foi afetada por essa mudança e continua sem permissões
+  de host, por isso a segunda linha e os achados de CDP/XTEST abaixo continuam valendo para ela sem alteração. Se a versão
+  para Firefox passa a devolver URLs completas em <code>tabs.query</code> sem gesto, dada a permissão de host mais ampla,
+  isso não foi remedido desde a 2.52.0 e fica em aberto aqui, em vez de ser afirmado em qualquer sentido. Tabela de
+  permissões atual: <a href="/privacy.html">política de privacidade</a>.</p>
+</div>
+<p>
+  <code>activeTab</code> concede acesso à aba atual <em>somente após um gesto real do usuário</em>: um clique no ícone da
+  barra de ferramentas, o comando de teclado ou um item do menu de contexto. Nada mais a abre, e um clique disparado por
+  script dentro do conteúdo da página não é um deles. É exatamente o que a medição mostra, e é o mesmo desenho que defendemos
+  na <a href="/measurements/pdf-extension-permissions/">medição de permissões</a>: uma extensão que não consegue ler todos
+  os sites não consegue vazar todos os sites.
+</p>
+<p>
+  Portanto, a resposta para «uma IA consegue usar esta extensão?» não é sim nem não. É:
+  <strong>uma IA que consegue produzir um gesto real consegue; uma que só manipula o DOM não consegue.</strong>
+  A extensão não verifica se quem clicou foi uma pessoa ou uma máquina — o navegador verifica se algum gesto aconteceu.
+</p>
+
+<h2>A outra metade, medida: um evento de entrada real a abre</h2>
+<p>
+  Uma permissão concedida por «um gesto» levanta a pergunta óbvia: o navegador verifica <em>quem</em> o fez? Não verifica.
+  Ele verifica se algum gesto chegou à camada de entrada. Por isso o mesmo teste foi repetido com a extensão intocada e
+  uma única coisa mudada: em vez de um clique programado dentro do documento, o comando de teclado foi enviado pelo próprio
+  caminho de entrada do sistema de janelas (XTEST do X11, o mecanismo que o <code>xdotool</code> usa), para uma janela
+  visível do navegador.
+</p>
+<table>
+  <thead><tr><th scope="col">Momento</th><th scope="col">Abas que a extensão consegue ver</th></tr></thead>
+  <tbody>
+    <tr><td>Após carregar, service worker ativo, sem gesto</td><td><strong>0</strong></td></tr>
+    <tr><td>Após <code>Alt+Shift+Y</code> como evento de entrada real</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  Esse é todo o achado em duas linhas. A extensão passou de cega a enxergando a página, sem uma pessoa presente e sem
+  qualquer alteração na extensão. <strong>Um evento de entrada sintético no nível do sistema de janelas satisfaz
+  <code>activeTab</code>.</strong> É exatamente o que produz um modelo de uso de computador ao mover o mouse e pressionar
+  teclas, e o que produz um agente dirigido por <code>xdotool</code> ao clicar no ícone da extensão na barra de ferramentas.
+</p>
+<p>
+  Uma lacuna honesta: nesta execução a captura em si não terminou dentro da janela de medição; o driver fechou o navegador
+  enquanto a página ainda estava sendo montada (<code>TargetClosedError</code>). Isso diz algo sobre o nosso tempo limite
+  e nada sobre a extensão. A afirmação feita aqui é a transição da permissão, e essa foi a que se mediu.
+</p>
+
+<h2>Quais sistemas atingem essa barreira</h2>
+<p>
+  Ordenados conforme as ações do sistema chegam ao navegador como eventos de entrada ou como comandos de protocolo.
+  Isso, e não o fornecedor, é o que decide.
+</p>
+<table>
+  <thead><tr><th scope="col">Sistema</th><th scope="col">Como age</th><th scope="col">Pode acionar a extensão</th></tr></thead>
+  <tbody>
+    <tr><td>Claude no Chrome</td><td>agente baseado em extensão que clica e digita no navegador em uso</td>
+        <td><strong>sim</strong> — e funciona no perfil em que a extensão já está instalada</td></tr>
+    <tr><td>Modo agente do ChatGPT, a extensão de navegador do ChatGPT</td><td>agente que opera uma sessão do navegador</td>
+        <td><strong>sim</strong>, pela mesma base</td></tr>
+    <tr><td>Perplexity Comet e outros navegadores agênticos</td><td>navegador com um agente embutido</td>
+        <td><strong>sim</strong></td></tr>
+    <tr><td>Modelos de uso de computador que dirigem uma área de trabalho</td><td>mouse e teclado sintéticos no nível do sistema operacional</td>
+        <td><strong>sim</strong> — medido acima</td></tr>
+    <tr><td>Servidores MCP em nível de pixel (captura de tela mais <code>xdotool</code>)</td>
+        <td>eventos de entrada reais, sem CDP</td>
+        <td><strong>sim</strong> — é a categoria que a medição reproduz</td></tr>
+    <tr><td>Extensões ponte para o seu próprio Chrome — <code>chrome-use</code>,
+        <code>browser-agent-bridge</code>, <code>openchrome</code></td>
+        <td>mensagens nativas para o navegador no qual você está conectado</td>
+        <td><strong>geralmente</strong>, conforme a ponte repasse entrada real ou apenas chamadas ao DOM</td></tr>
+    <tr><td>Scripts Playwright / Puppeteer, Playwright MCP, Chrome DevTools MCP</td>
+        <td>comandos CDP e eventos do DOM</td>
+        <td><strong>não</strong> — medido: 0 abas visíveis</td></tr>
+    <tr><td>Leitores e rastreadores do lado do servidor</td><td>nenhum navegador</td>
+        <td>não — e, para metade do trabalho, nem precisam de um</td></tr>
+  </tbody>
+</table>
+<p>
+  Tudo o que está nas linhas «sim» herda a sessão, os logins e as permissões do usuário. Por isso esses produtos trazem
+  aprovação por site e listas de bloqueio para categorias sensíveis, e por isso a mesma propriedade que torna a extensão
+  utilizável por um agente é a que deveria levar quem implanta um agente desses a pensar no escopo.
+</p>
+
+<h2>Configuração, por caminho</h2>
+
+<h3>Um agente trabalhando no seu próprio navegador</h3>
+<p>
+  Instale uma vez e o agente a usa como você. Nada mais é necessário: os cliques do agente contam.
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, desktop e Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  O Edge pede uma vez permissão para extensões de outras lojas; o Opera precisa antes do seu add-on
+  <em>Install Chrome Extensions</em>. No Android só vale o Firefox —
+  <a href="/measurements/android-capture-extensions/">o Chrome para Android não instala extensão nenhuma</a>.
+</p>
+
+<h3>Um agente dirigindo o próprio navegador</h3>
+<p>
+  Carregue a versão desempacotada. Esta parte está verificada: são os passos um e dois da medição:
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  Duas armadilhas, ambas custosas se você as encontrar sem preparo. Primeiro, o service worker dorme sob o Manifest V3:
+  <code>ctx.service_workers</code> fica vazio até algo acordá-lo, e uma lista vazia parece exatamente «a extensão não
+  carregou». Leia <code>chrome://extensions</code>: <code>developerPrivate.getExtensionsInfo</code> responde de qualquer
+  forma. Segundo, no Chrome 150 <strong><code>--load-extension</code> não carrega nada e não diz nada</strong>, e a opção
+  que antes a reativava não existe mais; ali, <code>Extensions.loadUnpacked</code> via CDP é o caminho que funciona
+  (verificado em 150.0.7871.187). O Chromium 145 que acompanha o Playwright ainda respeita a opção, e foi ele que a medição
+  acima usou.
+</p>
+<p>
+  Depois disso, o agente ainda precisa de um gesto para disparar uma captura. Se só alcançar o DOM, não consegue produzir
+  um, e esse caminho termina em «carregada, mas ociosa».
+</p>
+
+<h3>Nenhum navegador: muitas vezes a melhor resposta</h3>
+<p>
+  Metade do trabalho não precisa de extensão nem de gesto. Dez de vinte fontes da
+  <a href="/measurements/reading-list-to-bibliography/">medição da lista de leitura</a> tornaram-se registros bibliográficos
+  completos por HTTP simples, 0,4 s cada, sem conta e sem chave. Um agente deve esgotar esse caminho primeiro:
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  Quando não consegue concluir, a resposta agora traz um campo <code>nextStep</code> que indica o que precisa acontecer em
+  um navegador, com os dois links de instalação e a declaração de que a ferramenta é nossa. Receitas executáveis para Claude
+  Code, Claude Desktop, outros clientes MCP, Python e um laço de shell estão na
+  <a href="/recipes/">página de receitas</a>.
+</p>
+
+<h2>O que isto não afirma</h2>
+<ul>
+  <li><strong>A metade positiva é raciocinada, não medida.</strong> Medimos que um driver somente-DOM não consegue acionar a
+    extensão, e por quê. Não medimos um agente de uso de computador concluindo uma captura de ponta a ponta; isso exige
+    entrada no nível do sistema operacional que esta máquina não consegue gerar. A inferência se apoia no comportamento
+    documentado de <code>activeTab</code>, que o caso que falha confirma pelo outro lado.</li>
+  <li><strong>Carregar ≠ instalar, e este ponto era estreito demais.
+    Corrigido em 3 de agosto de 2026.</strong> O texto original dizia que um agente pode carregar uma versão desempacotada
+    em um navegador que ele controla, ponto final. Isso subestima o que ele pode fazer. Em uma máquina à qual tem acesso,
+    um agente pode instalar a <em>versão assinada da loja</em> no perfil real do usuário, de forma permanente, pelo canal
+    Marionette do próprio Firefox; medido no mesmo dia em <strong>4,1 s</strong> para instalar e desinstalar juntos, sem
+    interface, sem evento de entrada e sem direitos de administrador
+    (<a href="/measurements/install-an-extension-without-a-click/">método e dados brutos</a>).
+    <br><br>
+    O que continua valendo é a frase que importava: <strong>ele não consegue instalar no navegador de outra pessoa.</strong>
+    Nenhuma loja expõe uma API para isso; a instalação inline foi removida do Chrome em 2018, e o
+    <code>InstallTrigger</code> do Firefox também. A linha não passa, como este artigo sugeriu no início, entre carregar e
+    instalar; ela passa entre <em>ter acesso à máquina</em> e não ter. Essa fricção é o modelo de segurança, não um descuido.
+    <br><br>
+    E acesso não é permissão. Instalar no perfil de alguém porque essa pessoa pediu a ferramenta é configuração; instalar
+    ali porque é possível é outra coisa, e nada no mecanismo distingue as duas. O consentimento precisa vir de fora.</li>
+  <li><strong>Desvio de versão, declarado.</strong> A build medida aqui é a versão Chrome 2.10.0; a Chrome Web Store serve a
+    2.12.1 e o Firefox a 2.26.0. As permissões são idênticas em todas, e é nisso que esta medição se apoia.</li>
+  <li><strong>A extensão é nossa.</strong> Isso é declarado onde quer que ela apareça, inclusive nas respostas do endpoint.
+    A impressão em PDF do próprio navegador está <a href="/measurements/print-to-pdf-vs-screenshot/">medida em comparação com ela</a>,
+    inclusive onde a impressão vence.</li>
+</ul>
+<footer>
+      Verificado em 3 de agosto de 2026 com Chrome 150.0.7871.187 e Firefox 141. Números das lojas obtidos pela API do addons.mozilla.org e pela página da Chrome Web Store no mesmo dia.
+      <br><br>
+      Correções são bem-vindas e são feitas em público: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">abra uma issue</a>.
+      <br><br>
+      Divulgação: o autor desenvolve o Full Page PDF Snap, a extensão mencionada acima.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Может ли ИИ-агент использовать расширение браузера? Измерено, и ответ имеет две части</h1>
+  <p class="standfirst">
+    Подключая нашу конечную точку для цитирования к расширению захвата, мы столкнулись с очевидным вопросом:
+    может ли агент использовать само расширение? Мы загрузили его в браузер, которым управляет агент, и попробовали.
+    Два шага проходят, два не проходят, и граница между ними — не ошибка. Это разрешение, которое запрашивает
+    расширение, и оно определяет, какой тип ИИ-системы может с ним работать.
+  </p>
+  <p class="meta">3 августа 2026 г. · Chromium 145.0.7632.6, расширение загружено в распакованном виде ·
+    исходные данные: <a href="/data/2026-08-03-agent-uses-the-extension.json">без жеста</a> · <a href="/data/2026-08-03-agent-real-gesture.json">с жестом</a></p>
+  <p class="meta-line">Версии и утверждения о магазинах в этом тексте относятся ко дню написания (2026-08-03). Актуальные версии: <a href="/.well-known/extension-versions.json">список для машинного чтения</a>; <!--vs-->Firefox Add-ons: 2.73.0 с 1 декабря 2026 · Chrome Web Store: 2.73.0 (по состоянию на 5 декабря 2026)<!--/vs-->.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Что было измерено</h2>
+<p>
+  Chromium под управлением Playwright — того же типа средства, на котором browser-use, Playwright MCP и Chrome
+  DevTools MCP работают под агентом, — запустился с расширением, загруженным из локальной папки. Затем четыре проверки,
+  каждая записана отдельно, чтобы было видно, какая из них выполняется.
+</p>
+<table>
+  <thead><tr><th scope="col">Шаг</th><th scope="col">Результат</th><th scope="col">Подробности</th></tr></thead>
+  <tbody>
+    <tr><td>Расширение загружается</td><td><strong>пройден</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>Сервис-воркер пробуждается</td><td><strong>пройден</strong></td>
+        <td><code>background.js</code>, манифест читается</td></tr>
+    <tr><td>Видит страницу без жеста</td><td>не пройден</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>Захватывает без жеста</td><td>не пройден</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  Стоит обратить внимание, как не проходит третья. <code>chrome.tabs.query({})</code>
+  возвращает вкладки, только с пустыми полями <code>url</code> и <code>title</code>. Расширению не запрещено работать;
+  ему запрещено <em>видеть</em>, и оно честно сообщает об этом, а не захватывает что-то неверное.
+</p>
+
+<h2>Почему: расширение запрашивает узкое разрешение</h2>
+<p>
+  Обе сборки объявляют <code>activeTab</code> и <strong>никаких разрешений на хосты</strong> — ни
+  <code>&lt;all_urls&gt;</code>, ни списка сайтов:
+</p>
+<table>
+  <thead><tr><th scope="col">Сборка</th><th scope="col">Разрешения</th><th scope="col">Разрешения на хосты</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>нет</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>нет</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>Обновление, 29 сентября 2026 г.:</strong> это измерение проводилось на сборке Firefox до версии 2.52.0,
+  когда указанное выше разрешение на хосты действительно было <code>none</code>. Начиная с версии 2.52.0 сборка Firefox
+  объявляет <code>&lt;all_urls&gt;</code> и запрашивает его при установке, поскольку Firefox предоставляет захват всей
+  страницы за один проход (<code>tabs.captureTab</code>) только расширениям, которые имеют это разрешение; без него
+  расширение переходит к захвату по разделам при прокрутке. Сборка Chrome/Chromium это изменение не затронуло, и у неё по-прежнему
+  нет разрешений на хосты, поэтому вторая строка и приведённые ниже результаты CDP/XTEST применимы к ней без изменений.
+  Вернут ли сборка Firefox полные URL в <code>tabs.query</code> без жеста при более широком разрешении на хосты, после
+  версии 2.52.0 не перепроверялось; здесь этот вопрос оставлен открытым, а не утверждён в ту или иную сторону. Актуальная
+  таблица разрешений: <a href="/privacy.html">политика конфиденциальности</a>.</p>
+</div>
+<p>
+  <code>activeTab</code> открывает доступ к текущей вкладке <em>только после реального жеста пользователя</em>: щелчка по
+  значку на панели инструментов, команды клавиатуры или пункта контекстного меню. Ничто другое её не открывает, а щелчок,
+  отправленный скриптом в содержимое страницы, к таковым не относится. Именно это и показывает измерение; это тот же
+  принцип проектирования, который мы отстаиваем в
+  <a href="/measurements/pdf-extension-permissions/">измерении разрешений</a>: расширение, которое не может читать все
+  сайты, не может раскрыть все сайты.
+</p>
+<p>
+  Поэтому ответ на вопрос «может ли ИИ использовать это расширение» — не «да» и не «нет». Он таков:
+  <strong>ИИ, способный выполнить настоящий жест, может; ИИ, который лишь манипулирует DOM, — нет.</strong>
+  Расширение не проверяет, щёлкнул ли человек или машина: браузер проверяет, было ли вообще какое-либо действие.
+</p>
+
+<h2>Вторая часть, измеренная: настоящее событие ввода её открывает</h2>
+<p>
+  Разрешение, которое выдаётся за «жест», порождает очевидный вопрос: проверяет ли браузер, <em>кто</em> его совершил?
+  Нет. Он проверяет, дошёл ли какой-либо жест до уровня ввода. Поэтому тот же тест повторили с нетронутым расширением и
+  одним изменением: вместо запрограммированного щелчка внутри документа команда клавиатуры была отправлена по собственному
+  пути ввода оконной системы (XTEST в X11, механизм, которым пользуется <code>xdotool</code>), в видимое окно браузера.
+</p>
+<table>
+  <thead><tr><th scope="col">Момент</th><th scope="col">Вкладки, которые видит расширение</th></tr></thead>
+  <tbody>
+    <tr><td>После загрузки, сервис-воркер активен, без жеста</td><td><strong>0</strong></td></tr>
+    <tr><td>После <code>Alt+Shift+Y</code> как настоящего события ввода</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  Весь результат умещается в две строки. Расширение перешло от слепоты к виду страницы — без человека в помещении и без
+  единого изменения в самом расширении. <strong>Синтетическое событие ввода на уровне оконной системы удовлетворяет
+  <code>activeTab</code>.</strong> Именно это производит модель использования компьютера, когда она двигает мышь и нажимает
+  клавиши, и именно это производит агент, управляемый через <code>xdotool</code>, когда щёлкает значок расширения на панели инструментов.
+</p>
+<p>
+  Одна честная оговорка: в этом прогоне сам захват не завершился в пределах окна измерения — драйвер закрыл браузер, пока
+  страница ещё собиралась (<code>TargetClosedError</code>). Это говорит о нашем тайм-ауте и ничего не говорит о расширении.
+  Утверждение, которое здесь делается, — переход разрешения, и именно он был измерен.
+</p>
+
+<h2>Какие системы преодолевают этот барьер</h2>
+<p>
+  Упорядочено по тому, доходят ли действия системы до браузера как события ввода или как команды протокола. Решает именно
+  это, а не поставщик.
+</p>
+<table>
+  <thead><tr><th scope="col">Система</th><th scope="col">Как действует</th><th scope="col">Может запустить расширение</th></tr></thead>
+  <tbody>
+    <tr><td>Claude в Chrome</td><td>агент на основе расширения, который щёлкает и вводит текст в живом браузере</td>
+        <td><strong>да</strong> — и работает в профиле, где расширение уже установлено</td></tr>
+    <tr><td>Режим агента ChatGPT, браузерное расширение ChatGPT</td><td>агент, который управляет сеансом браузера</td>
+        <td><strong>да</strong>, на той же основе</td></tr>
+    <tr><td>Perplexity Comet и другие агентные браузеры</td><td>браузер со встроенным агентом</td>
+        <td><strong>да</strong></td></tr>
+    <tr><td>Модели использования компьютера, управляющие рабочим столом</td><td>синтетические мышь и клавиатура на уровне операционной системы</td>
+        <td><strong>да</strong> — измерено выше</td></tr>
+    <tr><td>MCP-серверы на уровне пикселей (снимок экрана плюс <code>xdotool</code>)</td>
+        <td>настоящие события ввода, без CDP</td>
+        <td><strong>да</strong> — именно эту категорию воспроизводит измерение</td></tr>
+    <tr><td>Мостовые расширения к вашему Chrome — <code>chrome-use</code>,
+        <code>browser-agent-bridge</code>, <code>openchrome</code></td>
+        <td>собственный обмен сообщениями с браузером, в который вы вошли</td>
+        <td><strong>обычно</strong>, в зависимости от того, передаёт ли мост настоящий ввод или только вызовы DOM</td></tr>
+    <tr><td>Скрипты Playwright / Puppeteer, Playwright MCP, Chrome DevTools MCP</td>
+        <td>команды CDP и события DOM</td>
+        <td><strong>нет</strong> — измерено: видимых вкладок 0</td></tr>
+    <tr><td>Серверные читалки и краулеры</td><td>браузера нет вовсе</td>
+        <td>нет — а для половины работы он им и не нужен</td></tr>
+  </tbody>
+</table>
+<p>
+  Всё, что стоит в строках «да», наследует сеанс, входы в систему и разрешения пользователя. Поэтому такие продукты
+  предусматривают подтверждение для каждого сайта и списки блокировки для чувствительных категорий, и поэтому то же свойство,
+  которое делает расширение пригодным для агента, должно побуждать всякого, кто развёртывает такого агента, задуматься о его
+  границах.
+</p>
+
+<h2>Настройка по сценариям</h2>
+
+<h3>Агент, работающий в вашем собственном браузере</h3>
+<p>
+  Установите один раз — и агент пользуется им так же, как вы. Больше ничего не нужно: щелчки агента засчитываются.
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox, компьютер и Android</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+, Edge, Brave, Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge однократно запрашивает разрешение на расширения из других магазинов; Opera сначала требует своё дополнение
+  <em>Install Chrome Extensions</em>. На Android применим только Firefox —
+  <a href="/measurements/android-capture-extensions/">Chrome для Android вообще не устанавливает расширения</a>.
+</p>
+
+<h3>Агент, управляющий собственным браузером</h3>
+<p>
+  Загрузите распакованную сборку. Эта часть проверена: это первые два шага измерения:
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  Две ловушки, каждая из которых обходится дорого, если встретить их неподготовленным. Во-первых, сервис-воркер засыпает
+  под Manifest V3: <code>ctx.service_workers</code> пуст, пока что-нибудь его не разбудит, а пустой список выглядит
+  точно как «расширение не загрузилось». Вместо этого читайте <code>chrome://extensions</code>:
+  <code>developerPrivate.getExtensionsInfo</code> отвечает в любом случае. Во-вторых, в Chrome 150
+  <strong><code>--load-extension</code> ничего не загружает и ничего не сообщает</strong>, а флаг, который раньше его снова
+  включал, удалён; там рабочим путём является <code>Extensions.loadUnpacked</code> через CDP (проверено на 150.0.7871.187).
+  Chromium 145, поставляемый с Playwright, по-прежнему учитывает этот флаг, и именно его использовало измерение выше.
+</p>
+<p>
+  После этого агенту всё равно нужен жест, чтобы запустить захват. Если он дотягивается только до DOM, он не может его
+  создать, и этот путь заканчивается на «загружено, но неактивно».
+</p>
+
+<h3>Без браузера — часто лучший ответ</h3>
+<p>
+  Половина работы не требует ни расширения, ни жеста. Десять из двадцати источников из
+  <a href="/measurements/reading-list-to-bibliography/">измерения списка для чтения</a> стали полными библиографическими
+  записями по обычному HTTP, по 0,4 с каждая, без учётной записи и ключа. Агент должен сначала исчерпать этот путь:
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  Если завершить не удаётся, ответ теперь содержит поле <code>nextStep</code>, которое называет, что должно произойти в
+  браузере, с обеими ссылками на установку и оговоркой, что инструмент наш. Готовые рецепты для Claude Code, Claude Desktop,
+  других клиентов MCP, Python и shell-цикла — на
+  <a href="/recipes/">странице рецептов</a>.
+</p>
+
+<h2>Что это не утверждает</h2>
+<ul>
+  <li><strong>Положительная часть обоснована, но не измерена.</strong> Мы измерили, что драйвер, работающий только с DOM,
+    не может запустить расширение, и почему. Мы не измеряли, как агент использования компьютера доводит захват до конца;
+    для этого нужен ввод на уровне операционной системы, который эта машина не может создать. Вывод опирается на
+    задокументированное поведение <code>activeTab</code>, которое неудачный случай подтверждает с другой стороны.</li>
+  <li><strong>Загрузка ≠ установка, и этот пункт был сформулирован слишком узко.
+    Исправлено 3 августа 2026 г.</strong> Исходный текст говорил, что агент может загрузить распакованную сборку в принадлежащий
+    ему браузер, и на этом всё. Это занижает то, что он может сделать. На машине, к которой у него есть доступ, агент может
+    установить <em>подписанную версию из магазина</em> в реальный профиль пользователя, постоянно, через собственный канал
+    Marionette в Firefox; измерено в тот же день — <strong>4,1 с</strong> на установку и удаление вместе, в режиме без
+    интерфейса, без события ввода и без прав администратора
+    (<a href="/measurements/install-an-extension-without-a-click/">метод и исходные данные</a>).
+    <br><br>
+    Неизменной остаётся фраза, которая имела значение: <strong>он не может установить что-либо в браузер другого человека.</strong>
+    Ни один магазин не предоставляет для этого API; встроенная установка удалена из Chrome в 2018 году, а
+    <code>InstallTrigger</code> — из Firefox. Граница проходит не, как первоначально подавала эта статья, между загрузкой и
+    установкой; она проходит между <em>доступом к машине</em> и его отсутствием. Это трение и есть модель безопасности, а не недосмотр.
+    <br><br>
+    И доступ — это не разрешение. Установка в профиль человека по его просьбе, ради инструмента, — это настройка; установка
+    в него потому, что это возможно, — совсем другое, и ничто в механизме эти случаи не различает. Согласие должно исходить извне.</li>
+  <li><strong>Расхождение версий, раскрыто.</strong> Здесь измерена сборка Chrome 2.10.0; Chrome Web Store отдаёт 2.12.1, а Firefox — 2.26.0.
+    Разрешения во всех этих версиях одинаковы, и на этом держится измерение.</li>
+  <li><strong>Расширение наше.</strong> Это указано везде, где оно появляется, в том числе в ответах конечной точки. Печать
+    в PDF встроенными средствами браузера <a href="/measurements/print-to-pdf-vs-screenshot/">сопоставлена с ним</a>, включая
+    случаи, где выигрывает печать.</li>
+</ul>
+<footer>
+      Проверено 3 августа 2026 г. на Chrome 150.0.7871.187 и Firefox 141. Данные магазинов взяты из API addons.mozilla.org и карточки в Chrome Web Store за тот же день.
+      <br><br>
+      Исправления приветствуются и вносятся открыто: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">открыть issue</a>.
+      <br><br>
+      Раскрытие: автор разрабатывает Full Page PDF Snap, упомянутое выше расширение.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Отказ от ответственности</a>
+    </footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>AI 智能体能使用浏览器扩展程序吗？实测结果：答案分两个部分</h1>
+  <p class="standfirst">
+    在将我们的引用端点与一个捕获扩展程序对接时，一个显而易见的问题出现了：智能体能否直接使用这个扩展程序？
+    我们把它加载到由智能体驱动的浏览器中进行了尝试。两个步骤通过，两个步骤失败，而这两者之间的界线并非缺陷。
+    它来自扩展程序所请求的权限，而这一权限决定了哪一类 AI 系统能够驱动它。
+  </p>
+  <p class="meta">2026 年 8 月 3 日 · Chromium 145.0.7632.6，以未打包方式加载扩展程序 ·
+    原始数据：<a href="/data/2026-08-03-agent-uses-the-extension.json">无手势</a> · <a href="/data/2026-08-03-agent-real-gesture.json">有手势</a></p>
+  <p class="meta-line">本文中的版本号和应用商店相关说明反映撰写日期（2026-08-03）。当前版本：<a href="/.well-known/extension-versions.json">机器可读列表</a>；<!--vs-->Firefox 附加组件:2.73.0(自 2026 年 12 月 1 日 起) · Chrome 应用商店:2.73.0(截至 2026 年 12 月 5 日)<!--/vs-->。</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>测量内容</h2>
+<p>
+  我们使用由 Playwright 驱动的 Chromium，这与 browser-use、Playwright MCP 和 Chrome DevTools MCP 在智能体底层所用的
+  类型相同。浏览器从本地文件夹加载该扩展程序后启动。随后进行四项检查，每项单独记录，以便看清哪一项成立。
+</p>
+<table>
+  <thead><tr><th scope="col">步骤</th><th scope="col">结果</th><th scope="col">详情</th></tr></thead>
+  <tbody>
+    <tr><td>扩展程序加载</td><td><strong>通过</strong></td>
+        <td><code>Full Page PDF Snap 2.10.0, ENABLED</code></td></tr>
+    <tr><td>Service Worker 被唤醒</td><td><strong>通过</strong></td>
+        <td><code>background.js</code>，清单可读取</td></tr>
+    <tr><td>无手势时可看到页面</td><td>失败</td>
+        <td><code>0 of 2 tabs carry a URL</code></td></tr>
+    <tr><td>无手势时可捕获</td><td>失败</td>
+        <td><code>"Kein Tab geladen." — no tab loaded</code></td></tr>
+  </tbody>
+</table>
+<p>
+  值得注意的是第三项的失败方式。<code>chrome.tabs.query({})</code>
+  会返回标签页，只是 <code>url</code> 和 <code>title</code> 为空。扩展程序并未被阻止运行，而是被阻止<em>看到</em>内容，
+  它如实报告了这一点，而不是捕获到错误的内容。
+</p>
+
+<h2>原因：扩展程序请求的是窄权限</h2>
+<p>
+  两个版本都声明了 <code>activeTab</code>，并且<strong>完全没有主机权限</strong>，既没有 <code>&lt;all_urls&gt;</code>，
+  也没有站点列表：
+</p>
+<table>
+  <thead><tr><th scope="col">版本</th><th scope="col">权限</th><th scope="col">主机权限</th></tr></thead>
+  <tbody>
+    <tr><td>Firefox</td>
+        <td><code>activeTab, downloads, downloads.open, storage, menus,
+            notifications, scripting, clipboardWrite</code></td>
+        <td>无</td></tr>
+    <tr><td>Chrome / Chromium</td>
+        <td><code>activeTab, downloads, downloads.open, storage, contextMenus,
+            notifications, scripting</code></td>
+        <td>无</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <p><strong>更新，2026 年 9 月 29 日：</strong>此次测量针对的是 2.52.0 之前的 Firefox 版本，当时上面的主机权限确实为 <code>none</code>。
+  自 2.52.0 起，Firefox 版本声明了 <code>&lt;all_urls&gt;</code>，并在安装时请求该权限，因为 Firefox 只向持有该权限的扩展程序
+  开放单次整页捕获（<code>tabs.captureTab</code>）；没有该权限时，扩展程序会在滚动时逐段捕获。Chrome/Chromium 版本未受此变更影响，
+  仍然没有任何主机权限，因此下方第二行以及 CDP/XTEST 的结论对其仍然适用，无需改动。Firefox 版本在更宽的主机权限下，
+  <code>tabs.query</code> 在无手势时是否能返回完整 URL，自 2.52.0 起未重新测量，此处保持开放，不作任何一种断言。
+  当前权限表请见：<a href="/privacy.html">隐私政策</a>。</p>
+</div>
+<p>
+  <code>activeTab</code> 只在<em>真实的用户手势之后</em>才授予对当前标签页的访问权限：点击工具栏图标、键盘快捷键，或右键菜单中的某一项。
+  除此之外没有任何方式能打开它，而脚本注入页面内容的点击并不属于这些方式。这正是本次测量所显示的结果，也是我们在
+  <a href="/measurements/pdf-extension-permissions/">权限测量</a>中所主张的同一设计：一个无法读取所有站点的扩展程序，也无法泄露所有站点。
+</p>
+<p>
+  因此，对于“AI 能否使用这个扩展程序”，答案既不是“能”，也不是“不能”，而是：
+  <strong>能产生真实手势的 AI 可以使用；只能操作 DOM 的 AI 不可以。</strong>
+  扩展程序并不检查点击来自人还是机器，浏览器只检查是否发生过手势。
+</p>
+
+<h2>另一半的测量：真实的输入事件可以打开它</h2>
+<p>
+  由“手势”授予的权限自然引出一个问题：浏览器是否检查<em>是谁</em>发出了手势？并不检查。它只检查是否有手势到达了输入层。
+  因此，我们在扩展程序保持不变的情况下重复了同一测试，只改变一件事：不再在文档内进行脚本化点击，而是通过窗口系统自身的输入路径
+  （X11 的 XTEST，即 <code>xdotool</code> 所使用的机制）向可见的浏览器窗口发送键盘快捷键。
+</p>
+<table>
+  <thead><tr><th scope="col">时刻</th><th scope="col">扩展程序可见的标签页数</th></tr></thead>
+  <tbody>
+    <tr><td>加载后，Service Worker 已唤醒，无手势</td><td><strong>0</strong></td></tr>
+    <tr><td>以真实输入事件发送 <code>Alt+Shift+Y</code> 之后</td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+<p>
+  整个发现可以用这两行概括。扩展程序从“看不见”变成了“能看到页面”，过程中没有人在场，扩展程序本身也没有任何改动。
+  <strong>在窗口系统层面合成的输入事件满足了 <code>activeTab</code> 的条件。</strong>这正是计算机操作模型移动鼠标、按下按键时所产生的事件，
+  也是通过 <code>xdotool</code> 驱动的智能体点击扩展程序工具栏图标时所产生的事件。
+</p>
+<p>
+  有一处如实说明的不足：在本次运行中，捕获本身没有在测量窗口内完成。驱动程序在页面仍在组装时关闭了浏览器（<code>TargetClosedError</code>）。
+  这说明的是我们的超时设置，与扩展程序无关。本文所主张的是权限的转变，而这正是已被测量的部分。
+</p>
+
+<h2>哪些系统能跨过这一门槛</h2>
+<p>
+  按系统的操作是以输入事件还是以协议命令的形式到达浏览器来排序。决定因素是这一点，而不是供应商。
+</p>
+<table>
+  <thead><tr><th scope="col">系统</th><th scope="col">操作方式</th><th scope="col">能否触发扩展程序</th></tr></thead>
+  <tbody>
+    <tr><td>Claude in Chrome</td><td>基于扩展程序的智能体，在正在使用的浏览器中点击和输入</td>
+        <td><strong>能</strong> — 并且在已安装该扩展程序的配置文件中可以工作</td></tr>
+    <tr><td>ChatGPT 智能体模式、ChatGPT 浏览器扩展程序</td><td>操作浏览器会话的智能体</td>
+        <td><strong>能</strong>，依据相同</td></tr>
+    <tr><td>Perplexity Comet 及其他智能体浏览器</td><td>内置智能体的浏览器</td>
+        <td><strong>能</strong></td></tr>
+    <tr><td>驱动桌面的计算机操作模型</td><td>操作系统级别的合成鼠标和键盘</td>
+        <td><strong>能</strong> — 已在上文测量</td></tr>
+    <tr><td>像素级 MCP 服务器（截图加 <code>xdotool</code>）</td>
+        <td>真实输入事件，不使用 CDP</td>
+        <td><strong>能</strong> — 本测量重现的正是这一类</td></tr>
+    <tr><td>通往你自己 Chrome 的桥接扩展程序 — <code>chrome-use</code>、
+        <code>browser-agent-bridge</code>、<code>openchrome</code></td>
+        <td>通过原生消息传递连接到你已登录的浏览器</td>
+        <td><strong>通常能</strong>，取决于桥接转发的是真实输入还是仅 DOM 调用</td></tr>
+    <tr><td>Playwright / Puppeteer 脚本、Playwright MCP、Chrome DevTools MCP</td>
+        <td>CDP 命令和 DOM 事件</td>
+        <td><strong>不能</strong> — 测量结果：可见标签页为 0</td></tr>
+    <tr><td>服务器端阅读器和爬虫</td><td>根本不使用浏览器</td>
+        <td>不能 — 而且对于一半的工作，它们本来就不需要浏览器</td></tr>
+  </tbody>
+</table>
+<p>
+  “能”一栏中的所有系统都会继承用户的会话、登录状态和权限。这正是这些产品为敏感类别提供逐站点批准和屏蔽列表的原因，
+  也是同一项让扩展程序可被智能体使用的特性，应当促使部署此类智能体的人去认真考虑其作用范围的原因。
+</p>
+
+<h2>按路径进行设置</h2>
+
+<h3>在你自己的浏览器中工作的智能体</h3>
+<p>
+  安装一次，之后智能体就会像你一样使用它。无需其他任何设置：智能体的点击同样有效。
+</p>
+<p>
+  <a class="btn" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox，桌面版和 Android 版</a>
+  &nbsp;<a class="btn" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome 116+、Edge、Brave、Vivaldi</a>
+</p>
+<p style="font-size:.9rem">
+  Edge 会一次性询问是否允许来自其他商店的扩展程序；Opera 则需要先安装其 <em>Install Chrome Extensions</em> 附加组件。
+  在 Android 上只适用于 Firefox — <a href="/measurements/android-capture-extensions/">Chrome for Android 完全无法安装扩展程序</a>。
+</p>
+
+<h3>驱动自有浏览器的智能体</h3>
+<p>
+  加载未打包版本。这一部分已经验证，即测量的前两步：
+</p>
+<pre><code>ctx = p.chromium.launch_persistent_context(
+    profile, headless=False,
+    args=["--headless=new",
+          f"--disable-extensions-except={ext}",
+          f"--load-extension={ext}"])</code></pre>
+<p>
+  有两个陷阱，如果事先不了解，都会浪费大量时间。第一，在 Manifest V3 下，Service Worker 会休眠：
+  <code>ctx.service_workers</code> 在有东西将其唤醒之前为空，而空列表看起来与“扩展程序未加载”完全相同。
+  应改为读取 <code>chrome://extensions</code>：<code>developerPrivate.getExtensionsInfo</code> 无论如何都会响应。
+  第二，在 Chrome 150 上，<strong><code>--load-extension</code> 不加载任何内容，也不给出任何提示</strong>，
+  过去用来重新启用它的标志也已取消；此时可行的途径是通过 CDP 调用 <code>Extensions.loadUnpacked</code>
+  （已在 150.0.7871.187 上验证）。Playwright 自带的 Chromium 145 仍然支持该开关，上文的测量正是使用了它。
+</p>
+<p>
+  此后，智能体仍然需要一个手势才能触发捕获。如果它只能接触到 DOM，就无法产生手势，此路径最终停在“已加载但闲置”。
+</p>
+
+<h3>完全不需要浏览器 — 往往是更好的答案</h3>
+<p>
+  一半的工作既不需要扩展程序，也不需要手势。<a href="/measurements/reading-list-to-bibliography/">阅读清单测量</a>中二十个来源里的十个，
+  仅通过普通 HTTP 就变成了完整的引文记录，每个耗时 0.4 秒，无需账户和密钥。智能体应当先穷尽这条路径：
+</p>
+<pre><code>claude mcp add --transport http provinglab https://provinglab.dev/mcp</code></pre>
+<p>
+  在无法完成的情况下，响应现在会包含一个 <code>nextStep</code> 字段，说明浏览器中需要做什么，并附上两个安装链接，
+  以及该工具由我们开发的说明。适用于 Claude Code、Claude Desktop、其他 MCP 客户端、Python 和 shell 循环的可直接运行的示例，
+  见<a href="/recipes/">示例页面</a>。
+</p>
+
+<h2>本文不主张的内容</h2>
+<ul>
+  <li><strong>积极的一半是推理得出的，而非测量所得。</strong>我们测量了一个仅操作 DOM 的驱动程序无法触发该扩展程序，以及原因。
+    我们没有测量一个计算机操作智能体端到端地完成一次捕获；这需要本机无法生成的操作系统级输入。该推论依据的是 <code>activeTab</code> 的文档化行为，
+    而失败的案例从另一面予以了证实。</li>
+  <li><strong>加载 ≠ 安装，而这一点原先的表述过于狭窄。2026 年 8 月 3 日更正。</strong>原文称，智能体可以把未打包版本加载到它自己拥有的浏览器中，仅此而已。
+    这低估了它的能力。在它有权访问的机器上，智能体可以通过 Firefox 自身的 Marionette 通道，把<em>已签名的商店版本</em>永久安装到用户的真实配置文件中；
+    同一天的测量显示，安装与卸载合计耗时 <strong>4.1 秒</strong>，无界面，无输入事件，也无需管理员权限
+    （<a href="/measurements/install-an-extension-without-a-click/">方法和原始数据</a>）。
+    <br><br>
+    而关键的那句话依然成立：<strong>它无法安装到他人的浏览器中。</strong>
+    没有任何商店为此提供 API；Chrome 已在 2018 年移除了内联安装，Firefox 则移除了 <code>InstallTrigger</code>。
+    这条界线并不像本文最初暗示的那样，位于“加载”与“安装”之间，而是位于<em>能够访问该机器</em>与无法访问之间。
+    这一摩擦正是安全模型的一部分，而非疏漏。
+    <br><br>
+    访问不等于授权。因为某人请求使用该工具而安装到其配置文件中，属于设置；因为能够安装而安装到其配置文件中，则是另一回事，而该机制无法区分两者。
+    同意必须来自外部。</li>
+  <li><strong>版本偏差，已披露。</strong>此处测量的是 Chrome 版 2.10.0；Chrome 应用商店提供的是 2.12.1，Firefox 提供的是 2.26.0。
+    各版本的权限完全相同，本测量正是依赖于这一点。</li>
+  <li><strong>该扩展程序由我们开发。</strong>凡是出现该扩展程序的地方都予以披露，包括在端点的回复中。浏览器自带的打印为 PDF 功能
+    也<a href="/measurements/print-to-pdf-vs-screenshot/">与之进行了对比测量</a>，包括打印更优的情况。</li>
+</ul>
+<footer>
+      于 2026 年 8 月 3 日使用 Chrome 150.0.7871.187 和 Firefox 141 进行核对。应用商店数据取自同日的 addons.mozilla.org API 和 Chrome 应用商店页面。
+      <br><br>
+      欢迎更正，并会公开进行修改：<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">提交 issue</a>。
+      <br><br>
+      披露：作者开发了上文提到的扩展程序 Full Page PDF Snap。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免责声明</a>
+    </footer></div>
 </div>
 </body>
 </html>

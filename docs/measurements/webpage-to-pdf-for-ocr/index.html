@@ -7,6 +7,16 @@
 <meta name="description" content="A full-page screenshot PDF run through Tesseract and compared against the original article text. 92.6% of the vocabulary survives, and the resolution threshold sits between 72 and 110 dpi. Numbers, method and commands to reproduce it.">
 <meta name="keywords" content="OCR, Tesseract, PDF, screenshot, resolution, dpi, text recognition">
 <link rel="canonical" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -33,7 +43,7 @@
   "description": "A full-page screenshot PDF run through Tesseract and compared against the original article text, including the resolution threshold for reliable OCR.",
   "datePublished": "2026-08-01",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "mainEntityOfPage": "https://provinglab.dev/measurements/webpage-to-pdf-for-ocr/",
   "author": {
     "@type": "Organization",
@@ -165,6 +175,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 
 <script type="application/ld+json">
@@ -232,6 +246,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>Webpage to PDF for OCR: how much text actually survives?</h1>
@@ -530,6 +545,1911 @@ python3 compare.py ground_truth.txt out.txt</code></pre>
   <a href="../../">← Back to Full Page PDF Snap</a>
  · <a href="../../disclaimer/">Disclaimer</a></footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Webseite zu PDF für OCR: Wie viel Text bleibt tatsächlich erhalten?</h1>
+  <p class="standfirst">
+    Wer eine Webseite in OCR oder ein Sprachmodell einspeisen will, wandelt sie meist zuerst
+    in ein PDF um. Ein Screenshot-PDF hat aber keine Textebene – jedes Wort muss aus Pixeln
+    zurückgelesen werden. Wie viel des Originals übersteht diesen Umweg? Ich habe es am
+    Quelltext gemessen statt es zu schätzen.
+  </p>
+  <p class="meta-line">1. August 2026 · Tesseract 5, poppler-utils · Methode und Befehle enthalten</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Ein persönlicher Bericht.</strong> Dies ist die private Darstellung einer einzelnen
+  Person, kein Gutachten einer Institution und kein zertifizierter Test. Messungen sind
+  Einzelläufe mit bestimmten Eingaben an einem angegebenen Datum; Bewertungen sind die
+  eigene Meinung des Autors. Aussagen über Produkte Dritter stammen ausschließlich aus
+  öffentlich erklärten Daten, mit angegebenem Abrufdatum – nichts wurde dekompiliert, und
+  es wird keine Aussage über die Absichten eines Anbieters getroffen. Der Autor entwickelt
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, das in einigen dieser Messungen vorkommt.
+  Korrekturen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+  Details unter <a href="../../about/">Über &amp; Offenlegung</a>.
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">des Wortschatzes des Artikels aus Pixeln zurückgewonnen</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">kritische Werte korrekt gelesen</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">darunter bricht die Erkennung zusammen</div></div>
+</div>
+
+<h2>Der Aufbau</h2>
+
+<p>
+  Der Testgegenstand ist der englischsprachige Wikipedia-Artikel zu PDF, aufgenommen als ein
+  durchgehendes PDF mit einer Erweiterung für Vollseitenaufnahmen. Die entstandene Datei hat
+  eine Eigenschaft, die hier entscheidend ist:
+</p>
+
+<ul>
+  <li><strong>Eine Seite, 700 × 11008 Punkte</strong> – keine Seitenumbrüche, die Absätze zerschneiden</li>
+  <li><strong>Gar keine Textebene</strong> – <code>pdftotext</code> liefert genau ein Zeichen</li>
+  <li>6,7 MB für den gesamten Artikel</li>
+</ul>
+
+<p>
+  Der zweite Punkt ist das eigentliche Problem. Ein in PDF gedruckte Seite behält ihren Text
+  und ist direkt durchsuchbar. Ein Screenshot-PDF ist ein Bild: Jedes Wort muss durch OCR
+  wiedergewonnen werden. Die Frage ist, wie viel dabei verloren geht.
+</p>
+
+<p>
+  Als Referenz habe ich den Klartext desselben Artikels über die Wikipedia-API abgerufen –
+  10.285 Wörter. Mit diesem Text wird das OCR-Ergebnis verglichen.
+</p>
+
+<h2>Ergebnis: 92,6 % des Wortschatzes kommen zurück</h2>
+
+<p>
+  Bei 150 dpi gerendert und mit Tesseract erkannt, ergibt der Screenshot 10.343 Wörter
+  gegenüber 10.285 im Original. Nach Normalisierung beider Seiten (Kleinschreibung,
+  Satzzeichen entfernt, Wörter unter drei Zeichen gestrichen):
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Messgröße</th><th class="num">Wert</th></tr></thead>
+  <tbody>
+    <tr><td>Verschiedene Wörter im Quelltext</td><td class="num">2.184</td></tr>
+    <tr><td>Verschiedene Wörter in der OCR-Ausgabe</td><td class="num">2.364</td></tr>
+    <tr><td><strong>Trefferquote – Quellwörter in der OCR gefunden</strong></td><td class="num r-good">92,6 %</td></tr>
+    <tr><td>Fünfwortphrasen wortwörtlich zurückgewonnen</td><td class="num r-warn">73,9 %</td></tr>
+    <tr><td>Kontrolle: fremde Wörter in der OCR gefunden</td><td class="num">0,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Die letzte Zeile ist kein Beiwerk. Bevor den Zahlen oben zu trauen ist, muss die Methode
+  dort versagen, wo sie versagen soll: Eine Wortliste, die im Artikel nie vorkommt, erreicht
+  0,0 %. Hätte sie 30 % erreicht, wäre die gesamte Messung Rauschen und die 92,6 % hätten
+  keine Bedeutung.
+</p>
+
+<h3>Die Werte, die gewöhnlich brechen</h3>
+
+<p>
+  Gesamtwerte verdecken die interessanten Fehler. Normzahlen, Jahreszahlen und Produktnamen
+  sind genau das, was Menschen aus Dokumenten herausziehen wollen; deshalb habe ich sie
+  einzeln geprüft: <code>ISO</code>, <code>32000</code>, <code>1993</code>, <code>Adobe</code>,
+  <code>PostScript</code>, <code>JavaScript</code>, <code>encryption</code>,
+  <code>Acrobat</code> – <strong>alle acht korrekt erkannt</strong>.
+</p>
+
+<p>
+  Die Lücke zwischen 92,6 % Trefferquote und 73,9 % Phrasengenauigkeit zeigt, wo die Fehler
+  sitzen: nicht im Fließtext, sondern an den Rändern. Navigationsbeschriftungen,
+  Seitenleistenfragmente und Oberflächentext werden verstümmelt oder erfunden; deshalb
+  enthält die OCR-Ausgabe auch <em>mehr</em> verschiedene Wörter als der Quelltext.
+</p>
+
+<h2>Die Auflösungsschwelle ist schärfer als erwartet</h2>
+
+<p>
+  Hier liegt der praktisch wichtige Teil. Derselbe Ausschnitt, vier Renderauflösungen,
+  gemessen wird, wie viele erkannte Wörter echte Wörter aus dem Artikel sind:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Auflösung</th><th class="num">Wörter</th><th class="num">Echte Wörter</th><th class="num">Müll</th><th class="num">OCR-Zeit</th><th class="num">Bild</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21,3 %</td>
+      <td class="num r-bad">78,7 %</td><td class="num">2,7 s</td><td class="num">0,8 MB</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1.096</td><td class="num r-warn">92,7 %</td>
+      <td class="num">7,3 %</td><td class="num">3,1 s</td><td class="num">1,6 MB</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1.099</td><td class="num r-good">98,4 %</td>
+      <td class="num">1,6 %</td><td class="num">4,6 s</td><td class="num">2,9 MB</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1.099</td><td class="num r-good">98,7 %</td>
+      <td class="num">1,3 %</td><td class="num">5,9 s</td><td class="num">5,2 MB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>Zwei Schwellen, und nur eine davon ist offensichtlich</h3>
+  <p>
+    <strong>Unter 110 dpi bricht alles zusammen.</strong> Der Schritt von 110 auf 72 dpi
+    verschlechtert das Ergebnis nicht allmählich – er zerstört es. Vier von fünf erkannten
+    Wörtern werden zu Müll. Wer Vorschaubilder rendert und sich wundert, warum die OCR
+    Unsinn liefert, findet hier die Ursache.
+  </p>
+  <p>
+    <strong>Über 150 dpi zahlt man für nichts.</strong> Der Sprung von 150 auf 220 dpi bringt
+    0,3 Prozentpunkte für 29 % mehr Zeit und ein fast doppelt so großes Bild. Bei 150 dpi
+    hört die Qualität auf zu steigen, während die Kosten weiter steigen.
+  </p>
+</div>
+
+<h2>Selbst nachmessen</h2>
+
+<p>
+  Alles oben läuft mit zwei Standardwerkzeugen. Keine Dienste, keine Konten, es wird keine
+  Seite hochgeladen. (Die Erweiterung selbst stellt pro Aufnahme eine Anfrage an das öffentliche
+  drand-Zeitanker-Netzwerk, das die IP-Adresse und die Uhrzeit sieht.) Die beiden Werkzeuge:
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> ist keine Kosmetik. Tesseract arbeitet intern mit mehreren
+  Threads, und bei Stapelverarbeitung konkurriert diese interne Parallelität mit jeder
+  Parallelisierung, die man darüber legt. Einzelthreadiger Betrieb und Parallelisierung über
+  Dateien hinweg ist messbar schneller.
+</p>
+
+<p>
+  Zur Einordnung: Das Rendern des gesamten 11.008-Punkte-Bogens bei 150 dpi dauerte 30 Sekunden
+  und ergab ein Bild mit 1459 × 22934 Pixeln und 22 MB. Die OCR darüber dauerte 90 Sekunden.
+  Lange Einzelseiten-Aufnahmen sind billig zu erstellen und teuer zu lesen – das sollte man
+  wissen, bevor man ein paar Hundert in die Warteschlange stellt.
+</p>
+
+<h2>Was das in der Praxis bedeutet</h2>
+
+<h3>Wer Seiten für die spätere Suche archiviert</h3>
+<p>
+  Ein Screenshot-PDF ist ein getreuer visueller Nachweis, aber allein ein schlechtes Suchziel.
+  Man führt die OCR einmal bei 150 dpi aus und speichert den Text neben dem PDF. So hat man
+  beides: das Bild als Beleg, den Text zum Wiederfinden.
+</p>
+
+<h3>Wer Seiten in ein Sprachmodell einspeist</h3>
+<p>
+  Der durchgehende Bogen ist wichtiger, als es klingt. Eine Seite, die in A4-Blätter zerteilt
+  wird, zerschneidet Tabellen und Absätze an beliebigen Stellen, und jeder Schnitt kostet
+  Kontext. Ein ununterbrochenes Bild erhält die Lesereihenfolge.
+</p>
+
+<h3>Wer wortgenau zitieren muss</h3>
+<p>
+  73,9 % Phrasengenauigkeit heißt: Ungefähr jede vierte Fünfwortfolge kommt unvollständig
+  zurück. Die OCR-Ausgabe dient dazu, eine Textstelle zu <em>finden</em>; den Wortlaut liest
+  man dann vom Bild selbst ab. OCR-Ausgabe ungeprüft in ein Zitat zu übernehmen ist nicht
+  zulässig – das gilt für jede OCR-Engine, nicht nur für diese.
+</p>
+
+<div class="box">
+  <h3>Wo der Screenshot-Weg tatsächlich verliert</h3>
+  <p>
+    6,7 MB für einen Artikel, gegenüber vielleicht 80 KB für denselben Text als gedrucktes PDF.
+    Keine Textebene, daher braucht jede Suche zuerst OCR. Und 90 Sekunden Verarbeitung, wo ein
+    Text-PDF Millisekunden braucht. Wer nur die Wörter und nicht das Aussehen der Seite braucht,
+    ist mit dem Drucken als PDF besser bedient – diese Messung betrifft den Fall, dass das
+    Layout Teil des Belegs ist.
+  </p>
+</div>
+
+<div class="faq">
+<h2>Fragen</h2>
+  <details><summary>Welche Auflösung brauche ich, um ein Screenshot-PDF per OCR zu lesen?</summary><p>150 dpi. Bei diesem Dokument ergaben 150 dpi 98,4 % echte Wörter, gegenüber 92,7 % bei 110 dpi und 21,3 % bei 72 dpi. Über 150 dpi gewann man 0,3 Prozentpunkte für 29 % mehr Verarbeitungszeit und nahezu die doppelte Bildgröße.</p></details>
+  <details><summary>Warum liefert meine OCR aus einem Screenshot Unsinn?</summary><p>Fast immer, weil das Bild zu klein gerendert wurde. Unter etwa 110 dpi verschlechtert sich die Erkennung nicht allmählich – sie bricht zusammen. Bei 72 dpi waren in diesem Test vier von fünf erkannten Wörtern Müll.</p></details>
+  <details><summary>Wie viel Text geht auf dem Weg von der Seite über den Screenshot zur OCR verloren?</summary><p>In dieser Messung wurden 92,6 % des Quellwortschatzes zurückgewonnen, und alle acht geprüften kritischen Werte (Normzahlen, Jahreszahlen, Produktnamen) kamen korrekt zurück. Exakte Fünfwortphrasen schnitten mit 73,9 % schlechter ab; die meisten Fehler lagen in Navigations- und Oberflächenfragmenten statt im Fließtext.</p></details>
+  <details><summary>Kann ich ein Screenshot-PDF ohne OCR durchsuchen?</summary><p>Nein. Ein Screenshot-PDF hat überhaupt keine Textebene – pdftotext lieferte für die Testdatei genau ein Zeichen. Alles muss zuerst aus Pixeln zurückgewonnen werden.</p></details>
+  <details><summary>Soll ich ein Screenshot-PDF erstellen oder als PDF drucken?</summary><p>Als PDF drucken, wenn man nur die Wörter braucht: Das behält die Textebene, braucht keine OCR und erzeugt eine Datei von etwa einem Hundertstel der Größe. Screenshot-Aufnahme, wenn das Layout selbst zählt, weil Drucken die Seite neu aufbaut und Dinge verschiebt.</p></details>
+</div>
+
+<div class="related">
+  <h3>Über die Aufnahme</h3>
+  <p>
+    Die hier gemessene PDF-Datei wurde mit
+    <a href="../../">Full Page PDF Snap</a> erzeugt, einer Firefox-Erweiterung, die eine Seite
+    scrollt und die Abschnitte zu einem durchgehenden PDF zusammenfügt. Das PDF wird auf dem
+    Gerät erstellt; die Seite wird nicht hochgeladen – relevant für diese Art der Arbeit, weil
+    Seiten, die sich zu archivieren lohnen, oft Seiten sind, die man nicht bei einem
+    Konvertierungsdienst hochladen würde. (Seit Version 2.34.0 holt jede Aufnahme außerdem einen
+    öffentlichen Zeitanker aus dem drand-Netzwerk; siehe Datenschutzerklärung.)
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">Eine Erweiterung ist nur so gefährlich, wie ihre Berechtigungen es erlauben</a> – Berechtigungen als Schadensradius, nicht als Vertrauenssignal</li>
+    <li><a href="../pdf-extension-permissions/">Lädt deine PDF-Erweiterung die Seite hoch?</a> – wie man das in 30 Sekunden prüft und was die aktuellen Erweiterungen angeben</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Installation über addons.mozilla.org</a> – läuft auch auf Firefox für Android</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">Quellcode auf GitHub</a> (MIT)</li>
+    <li><a href="../../privacy.html">Datenschutzerklärung</a></li>
+  </ul>
+</div>
+
+<footer>
+  Gemessen am 1. August 2026 unter Ubuntu mit Tesseract 5 und poppler-utils. Der Quelltext wurde
+  am selben Tag über die Wikipedia-REST-API abgerufen. Die Zahlen sind Einzelläufe auf einem
+  unbelasteten Rechner, keine Durchschnitte – die Zeiten als Größenordnungen betrachten, die
+  Genauigkeitswerte als belastbar.
+  <br><br>
+  <a href="../../">← Zurück zu Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Haftungsausschluss</a></footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>De página web a PDF para OCR: ¿cuánto texto sobrevive realmente?</h1>
+  <p class="standfirst">
+    Introducir una página web en OCR o en un modelo de lenguaje suele significar convertirla
+    antes en PDF. Pero un PDF de captura de pantalla no tiene capa de texto: cada palabra
+    debe recuperarse a partir de píxeles. ¿Cuánto del original sobrevive a ese recorrido?
+    Lo medí contra el texto fuente en lugar de adivinarlo.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · Tesseract 5, poppler-utils · método y comandos incluidos</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un informe personal.</strong> Se trata de un relato privado de una persona, no de una
+  revisión por parte de una institución ni de una prueba certificada. Las mediciones son
+  ejecuciones únicas con entradas concretas en una fecha indicada; las valoraciones son la
+  opinión propia del autor. Las afirmaciones sobre productos de terceros proceden exclusivamente
+  de datos publicados por sus fabricantes, con la fecha de consulta indicada: no se descompiló
+  nada y no se hace ninguna afirmación sobre las intenciones de ningún proveedor. El autor
+  desarrolla <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece en
+  algunas de estas mediciones.
+  Correcciones: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias en GitHub</a>.
+  Detalles en <a href="../../about/">Acerca de y divulgación</a>.
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">del vocabulario del artículo recuperado a partir de píxeles</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">valores críticos leídos correctamente</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">por debajo de esto, el reconocimiento se colapsa</div></div>
+</div>
+
+<h2>La configuración</h2>
+
+<p>
+  El sujeto de la prueba es el artículo de la Wikipedia en inglés sobre PDF, capturado como un
+  único PDF continuo con una extensión de captura de página completa. El archivo resultante tiene
+  una característica que aquí importa:
+</p>
+
+<ul>
+  <li><strong>Una página, 700 × 11008 puntos</strong>: sin saltos de página que corten párrafos</li>
+  <li><strong>Ninguna capa de texto</strong>: <code>pdftotext</code> devuelve exactamente un carácter</li>
+  <li>6,7 MB para el artículo completo</li>
+</ul>
+
+<p>
+  Ese segundo punto es el problema completo. Una página impresa a PDF conserva su texto y se
+  puede buscar directamente. Un PDF de captura de pantalla es una imagen: cada palabra tiene que
+  recuperarse mediante OCR. La cuestión es cuánto se pierde por el camino.
+</p>
+
+<p>
+  Como referencia, obtuve el texto plano del mismo artículo a través de la API de Wikipedia:
+  10.285 palabras. Es con lo que se compara el resultado del OCR.
+</p>
+
+<h2>Resultado: el 92,6 % del vocabulario se recupera</h2>
+
+<p>
+  Renderizada a 150 dpi y procesada con Tesseract, la captura produce 10.343 palabras frente a
+  10.285 en el original. Tras normalizar ambos lados (minúsculas, sin signos de puntuación,
+  palabras de menos de tres caracteres eliminadas):
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Medida</th><th class="num">Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Palabras distintas en el original</td><td class="num">2.184</td></tr>
+    <tr><td>Palabras distintas en la salida del OCR</td><td class="num">2.364</td></tr>
+    <tr><td><strong>Exhaustividad: palabras del original encontradas en el OCR</strong></td><td class="num r-good">92,6 %</td></tr>
+    <tr><td>Frases de cinco palabras recuperadas literalmente</td><td class="num r-warn">73,9 %</td></tr>
+    <tr><td>Control: palabras ajenas encontradas en el OCR</td><td class="num">0,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Esa última fila no es decorativa. Antes de fiarse de cualquiera de las cifras anteriores, el
+  método tiene que fallar donde debe: un conjunto de palabras que nunca aparecen en el artículo
+  obtiene un 0,0 %. Si hubiera obtenido un 30 %, toda la medición sería ruido y el 92,6 % no
+  significaría nada.
+</p>
+
+<h3>Los valores que suelen fallar</h3>
+
+<p>
+  Las puntuaciones globales ocultan los fallos interesantes. Las normas, los años y los nombres
+  de productos son lo que la gente extrae realmente de los documentos, así que los comprobé uno a
+  uno: <code>ISO</code>, <code>32000</code>, <code>1993</code>, <code>Adobe</code>,
+  <code>PostScript</code>, <code>JavaScript</code>, <code>encryption</code>,
+  <code>Acrobat</code>: <strong>los ocho se recuperaron correctamente</strong>.
+</p>
+
+<p>
+  La diferencia entre el 92,6 % de exhaustividad y el 73,9 % de precisión en frases indica dónde
+  están los errores: no en el cuerpo del texto, sino en los bordes. Las etiquetas de navegación,
+  los fragmentos de la barra lateral y el texto de la interfaz se deforman o se inventan, y por eso
+  la salida del OCR contiene <em>más</em> palabras distintas que el original.
+</p>
+
+<h2>El umbral de resolución es más preciso de lo esperado</h2>
+
+<p>
+  Esta es la parte con consecuencias prácticas. El mismo fragmento, cuatro resoluciones de
+  renderizado; se mide cuántas de las palabras reconocidas son palabras reales del artículo:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Resolución</th><th class="num">Palabras</th><th class="num">Palabras reales</th><th class="num">Basura</th><th class="num">Tiempo de OCR</th><th class="num">Imagen</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21,3 %</td>
+      <td class="num r-bad">78,7 %</td><td class="num">2,7 s</td><td class="num">0,8 MB</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1.096</td><td class="num r-warn">92,7 %</td>
+      <td class="num">7,3 %</td><td class="num">3,1 s</td><td class="num">1,6 MB</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1.099</td><td class="num r-good">98,4 %</td>
+      <td class="num">1,6 %</td><td class="num">4,6 s</td><td class="num">2,9 MB</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1.099</td><td class="num r-good">98,7 %</td>
+      <td class="num">1,3 %</td><td class="num">5,9 s</td><td class="num">5,2 MB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>Dos umbrales, y solo uno es obvio</h3>
+  <p>
+    <strong>Por debajo de 110 dpi todo se desmorona.</strong> Pasar de 110 a 72 dpi no degrada el
+    resultado de forma gradual: lo destruye. Cuatro de cada cinco palabras reconocidas se convierten
+    en basura. Si generas miniaturas y te preguntas por qué el OCR devuelve absurdos, aquí está el motivo.
+  </p>
+  <p>
+    <strong>Por encima de 150 dpi pagas por nada.</strong> El salto de 150 a 220 dpi aporta 0,3 puntos
+    porcentuales a cambio de un 29 % más de tiempo y una imagen casi el doble de grande.
+    150 dpi es el punto en el que la calidad deja de mejorar mientras el coste sigue subiendo.
+  </p>
+</div>
+
+<h2>Reproducirlo</h2>
+
+<p>
+  Todo lo anterior se ejecuta con dos herramientas estándar. Sin servicios, sin cuentas, no se sube
+  ninguna página. (La propia extensión hace una solicitud por captura a la red pública de
+  anclajes de tiempo drand, que ve la dirección IP y la hora.) Las dos herramientas:
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> no es cosmético. Tesseract usa multihilo internamente, y en los
+  trabajos por lotes ese paralelismo interno compite con cualquier paralelismo que se añada encima.
+  Ejecutarlo con un solo hilo y paralelizar entre archivos es medible y más rápido.
+</p>
+
+<p>
+  Como referencia: renderizar la hoja completa de 11.008 puntos a 150 dpi tardó 30 segundos y produjo
+  una imagen de 1459 × 22934 píxeles de 22 MB. El OCR sobre ella tardó 90 segundos. Las capturas largas
+  de una sola página son baratas de crear y caras de leer; conviene saberlo antes de encolar unos
+  cientos.
+</p>
+
+<h2>Qué significa esto en la práctica</h2>
+
+<h3>Si archivas páginas para buscarlas después</h3>
+<p>
+  Un PDF de captura de pantalla es un registro visual fiel, pero por sí solo es un mal objetivo de
+  búsqueda. Ejecuta el OCR una vez a 150 dpi y guarda el texto junto al PDF. Así tendrás ambas cosas:
+  la imagen como prueba, el texto para volver a encontrarla.
+</p>
+
+<h3>Si introduces páginas en un modelo de lenguaje</h3>
+<p>
+  La hoja continua importa más de lo que parece. Una página dividida en hojas A4 corta tablas y
+  párrafos en puntos arbitrarios, y cada corte cuesta contexto. Una imagen sin interrupciones
+  conserva el orden de lectura.
+</p>
+
+<h3>Si necesitas citar literalmente</h3>
+<p>
+  73,9 % de precisión en frases significa que aproximadamente una de cada cuatro secuencias de cinco
+  palabras sale incorrecta. Usa el texto del OCR para <em>localizar</em> un pasaje y lee después la
+  redacción en la propia imagen. Nunca pegues la salida del OCR en una cita sin comprobarla; esto vale
+  para cualquier motor de OCR, no solo para este.
+</p>
+
+<div class="box">
+  <h3>Dónde la ruta de la captura pierde de verdad</h3>
+  <p>
+    6,7 MB por un artículo, frente a quizá 80 KB del mismo texto impreso a PDF. Sin capa de texto, así
+    que cada búsqueda necesita antes OCR. Y 90 segundos de procesamiento donde un PDF de texto necesita
+    milisegundos. Si solo te importan las palabras y no el aspecto de la página, imprimir a PDF es la
+    mejor herramienta; esta medición se refiere al caso en que el diseño forma parte de la prueba.
+  </p>
+</div>
+
+<div class="faq">
+<h2>Preguntas</h2>
+  <details><summary>¿Qué resolución necesito para hacer OCR de un PDF de captura de pantalla?</summary><p>150 dpi. Medido en este documento, 150 dpi dieron un 98,4 % de palabras reales frente a un 92,7 % a 110 dpi y un 21,3 % a 72 dpi. Por encima de 150 dpi se ganaron 0,3 puntos porcentuales a cambio de un 29 % más de tiempo de procesamiento y casi el doble del tamaño de la imagen.</p></details>
+  <details><summary>¿Por qué el OCR me devuelve galimatías a partir de una captura de pantalla?</summary><p>Casi siempre porque la imagen se renderizó demasiado pequeña. Por debajo de unos 110 dpi el reconocimiento no se degrada gradualmente: se colapsa. A 72 dpi, cuatro de cada cinco palabras reconocidas en esta prueba eran basura.</p></details>
+  <details><summary>¿Cuánto texto sobrevive al recorrido de la página a la captura y al OCR?</summary><p>En esta medición se recuperó el 92,6 % del vocabulario del original, y los ocho valores críticos comprobados (números normalizados, años, nombres de productos) se recuperaron correctamente. Las frases exactas de cinco palabras obtuvieron peores resultados, con un 73,9 %, y la mayoría de los errores estaban en fragmentos de navegación e interfaz y no en el cuerpo del texto.</p></details>
+  <details><summary>¿Puedo buscar en un PDF de captura de pantalla sin OCR?</summary><p>No. Un PDF de captura de pantalla no tiene ninguna capa de texto: pdftotext devolvió exactamente un carácter para el archivo de prueba. Todo debe recuperarse antes a partir de píxeles.</p></details>
+  <details><summary>¿Debo usar un PDF de captura de pantalla o imprimir a PDF?</summary><p>Imprime a PDF si solo necesitas las palabras: conserva la capa de texto, no necesita OCR y produce un archivo de aproximadamente una centésima parte del tamaño. Usa la captura de pantalla si el diseño en sí importa, porque imprimir reconstruye la página y desplaza elementos.</p></details>
+</div>
+
+<div class="related">
+  <h3>Sobre la captura</h3>
+  <p>
+    El PDF medido aquí se produjo con
+    <a href="../../">Full Page PDF Snap</a>, una extensión de Firefox que desplaza una página y
+    une los segmentos en un único PDF continuo. Construye el PDF en el propio dispositivo y no sube
+    la página, algo relevante para este tipo de trabajo, porque las páginas que merece la pena
+    archivar son a menudo páginas que no subirías a un servicio de conversión. (Desde la versión
+    2.34.0, cada captura también obtiene un anclaje de tiempo público de la red drand; véase la
+    política de privacidad.)
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">Una extensión solo es tan peligrosa como lo permitan sus permisos</a>: los permisos como radio de impacto, no como señal de confianza</li>
+    <li><a href="../pdf-extension-permissions/">¿Tu extensión de PDF sube la página?</a>: cómo comprobarlo en 30 segundos y qué declaran las actuales</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Instalar desde addons.mozilla.org</a>: también funciona en Firefox para Android</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">Código fuente en GitHub</a> (MIT)</li>
+    <li><a href="../../privacy.html">Política de privacidad</a></li>
+  </ul>
+</div>
+
+<footer>
+  Medido el 1 de agosto de 2026 en Ubuntu con Tesseract 5 y poppler-utils. El texto fuente se obtuvo
+  de la API REST de Wikipedia el mismo día. Las cifras son ejecuciones únicas en una máquina inactiva,
+  no promedios: considera los tiempos como órdenes de magnitud y las cifras de precisión como sólidas.
+  <br><br>
+  <a href="../../">← Volver a Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Page web vers PDF pour l'OCR : quelle part du texte survit vraiment ?</h1>
+  <p class="standfirst">
+    Faire passer une page web dans un OCR ou un modèle de langage implique généralement de la
+    convertir d'abord en PDF. Mais un PDF de capture d'écran n'a pas de couche de texte : chaque
+    mot doit être relu à partir des pixels. Quelle part de l'original survit à ce trajet ?
+    Je l'ai mesuré par rapport au texte source au lieu de le deviner.
+  </p>
+  <p class="meta-line">1er août 2026 · Tesseract 5, poppler-utils · méthode et commandes incluses</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapport personnel.</strong> Il s'agit du compte rendu privé d'une personne, et non
+  d'un examen par une institution ni d'un test certifié. Les mesures sont des exécutions uniques
+  sur des entrées précises à une date donnée ; les appréciations sont l'opinion personnelle de
+  l'auteur. Les affirmations sur des produits tiers proviennent exclusivement de données publiées
+  par leurs éditeurs, avec la date de consultation indiquée : rien n'a été décompilé, et aucune
+  affirmation n'est faite sur les intentions d'un fournisseur. L'auteur développe
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, qui apparaît dans certaines de
+  ces mesures.
+  Corrections : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+  Détails dans <a href="../../about/">À propos &amp; déclaration</a>.
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">du vocabulaire de l'article récupéré à partir des pixels</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">valeurs critiques lues correctement</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">en dessous de ce seuil, la reconnaissance s'effondre</div></div>
+</div>
+
+<h2>La configuration</h2>
+
+<p>
+  Le sujet du test est l'article de l'encyclopédie Wikipédia en anglais consacré au PDF, capturé
+  sous la forme d'un seul PDF continu à l'aide d'une extension de capture de page entière. Le
+  fichier obtenu présente une caractéristique qui compte ici :
+</p>
+
+<ul>
+  <li><strong>Une seule page, 700 × 11008 points</strong> : aucun saut de page ne coupe les paragraphes</li>
+  <li><strong>Aucune couche de texte</strong> : <code>pdftotext</code> ne renvoie qu'un seul caractère</li>
+  <li>6,7 Mo pour l'article entier</li>
+</ul>
+
+<p>
+  Ce second point est tout le problème. Une page imprimée en PDF conserve son texte et peut être
+  recherchée directement. Un PDF de capture d'écran est une image : chaque mot doit être récupéré
+  par OCR. La question est de savoir combien se perd en chemin.
+</p>
+
+<p>
+  Comme référence, j'ai récupéré le texte brut du même article via l'API de Wikipédia :
+  10 285 mots. C'est à lui que le résultat de l'OCR est comparé.
+</p>
+
+<h2>Résultat : 92,6 % du vocabulaire est restitué</h2>
+
+<p>
+  Rendue à 150 dpi et passée dans Tesseract, la capture donne 10 343 mots, contre 10 285 dans
+  l'original. Après normalisation des deux côtés (minuscules, ponctuation supprimée, mots de moins
+  de trois caractères écartés) :
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Mesure</th><th class="num">Valeur</th></tr></thead>
+  <tbody>
+    <tr><td>Mots distincts dans la source</td><td class="num">2 184</td></tr>
+    <tr><td>Mots distincts dans la sortie OCR</td><td class="num">2 364</td></tr>
+    <tr><td><strong>Rappel : mots de la source retrouvés dans l'OCR</strong></td><td class="num r-good">92,6 %</td></tr>
+    <tr><td>Groupes de cinq mots restitués mot pour mot</td><td class="num r-warn">73,9 %</td></tr>
+    <tr><td>Témoin : mots étrangers retrouvés dans l'OCR</td><td class="num">0,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Cette dernière ligne n'est pas décorative. Avant de faire confiance aux chiffres ci-dessus, la
+  méthode doit échouer là où elle le doit : un ensemble de mots qui n'apparaissent jamais dans
+  l'article obtient 0,0 %. Si elle avait obtenu 30 %, toute la mesure serait du bruit et les 92,6 %
+  n'auraient aucun sens.
+</p>
+
+<h3>Les valeurs qui cassent d'habitude</h3>
+
+<p>
+  Les scores globaux masquent les échecs intéressants. Les normes, les années et les noms de produits
+  sont précisément ce que l'on extrait des documents ; je les ai donc vérifiés un par un :
+  <code>ISO</code>, <code>32000</code>, <code>1993</code>, <code>Adobe</code>,
+  <code>PostScript</code>, <code>JavaScript</code>, <code>encryption</code>,
+  <code>Acrobat</code> : <strong>les huit ont été restitués correctement</strong>.
+</p>
+
+<p>
+  L'écart entre le rappel de 92,6 % et la justesse de 73,9 % sur les groupes de mots indique où se
+  situent les erreurs : pas dans le corps du texte, mais aux marges. Les libellés de navigation, les
+  fragments de barre latérale et le texte de l'interface sont déformés ou inventés, ce qui explique
+  aussi pourquoi la sortie OCR contient <em>davantage</em> de mots distincts que la source.
+</p>
+
+<h2>Le seuil de résolution est plus net qu'attendu</h2>
+
+<p>
+  C'est la partie qui a des conséquences pratiques. Même extrait, quatre résolutions de rendu ; on
+  mesure combien de mots reconnus sont de vrais mots de l'article :
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Résolution</th><th class="num">Mots</th><th class="num">Vrais mots</th><th class="num">Déchets</th><th class="num">Durée OCR</th><th class="num">Image</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21,3 %</td>
+      <td class="num r-bad">78,7 %</td><td class="num">2,7 s</td><td class="num">0,8 Mo</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1 096</td><td class="num r-warn">92,7 %</td>
+      <td class="num">7,3 %</td><td class="num">3,1 s</td><td class="num">1,6 Mo</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1 099</td><td class="num r-good">98,4 %</td>
+      <td class="num">1,6 %</td><td class="num">4,6 s</td><td class="num">2,9 Mo</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1 099</td><td class="num r-good">98,7 %</td>
+      <td class="num">1,3 %</td><td class="num">5,9 s</td><td class="num">5,2 Mo</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>Deux seuils, dont un seul est évident</h3>
+  <p>
+    <strong>En dessous de 110 dpi, tout s'effondre.</strong> Passer de 110 à 72 dpi ne dégrade pas
+    le résultat progressivement : il le détruit. Quatre mots reconnus sur cinq deviennent des
+    déchets. Si vous générez des vignettes et que l'OCR renvoie des absurdités, voilà pourquoi.
+  </p>
+  <p>
+    <strong>Au-delà de 150 dpi, vous payez pour rien.</strong> Le passage de 150 à 220 dpi rapporte
+    0,3 point de pourcentage pour 29 % de temps en plus et une image presque deux fois plus lourde.
+    150 dpi est le point où la qualité cesse de progresser alors que le coût continue d'augmenter.
+  </p>
+</div>
+
+<h2>Reproduire la mesure</h2>
+
+<p>
+  Tout ce qui précède fonctionne avec deux outils standard. Aucun service, aucun compte, aucune page
+  n'est envoyée. (L'extension elle-même envoie une requête à chaque capture au réseau public d'ancrage
+  temporel drand, qui voit l'adresse IP et l'heure.) Les deux outils :
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> n'est pas un détail esthétique. Tesseract utilise plusieurs threads en
+  interne, et lors de traitements par lots ce parallélisme interne entre en conflit avec tout autre
+  parallélisme ajouté par-dessus ; l'exécuter mono-thread et paralléliser entre les fichiers est
+  nettement plus rapide.
+</p>
+
+<p>
+  Pour fixer les ordres de grandeur : le rendu de la feuille complète de 11 008 points à 150 dpi a pris
+  30 secondes et produit une image de 1459 × 22934 pixels, soit 22 Mo. L'OCR sur cette image a pris
+  90 secondes. Les captures longues d'une seule page sont peu coûteuses à créer et coûteuses à lire ;
+  il faut le savoir avant d'en mettre quelques centaines en file d'attente.
+</p>
+
+<h2>Ce que cela signifie en pratique</h2>
+
+<h3>Si vous archivez des pages pour les retrouver plus tard</h3>
+<p>
+  Un PDF de capture d'écran est un enregistrement visuel fidèle, mais une mauvaise cible de recherche à
+  lui seul. Lancez l'OCR une fois à 150 dpi et conservez le texte à côté du PDF. Vous disposez alors des
+  deux : l'image comme preuve, le texte pour la retrouver.
+</p>
+
+<h3>Si vous alimentez un modèle de langage avec des pages</h3>
+<p>
+  La feuille continue compte plus qu'il n'y paraît. Une page découpée en feuilles A4 coupe les tableaux
+  et les paragraphes à des endroits arbitraires, et chaque coupure coûte du contexte. Une image ininterrompue
+  préserve l'ordre de lecture.
+</p>
+
+<h3>Si vous devez citer exactement</h3>
+<p>
+  Une justesse de 73,9 % sur les groupes de mots signifie qu'environ une séquence de cinq mots sur quatre
+  revient imparfaite. Utilisez le texte OCR pour <em>localiser</em> un passage, puis relisez la formulation
+  sur l'image elle-même. Ne collez jamais une sortie OCR dans une citation sans vérification ; cela vaut pour
+  tout moteur d'OCR, pas seulement pour celui-ci.
+</p>
+
+<div class="box">
+  <h3>Là où la voie de la capture perd réellement</h3>
+  <p>
+    6,7 Mo pour un article, contre peut-être 80 Ko pour le même texte imprimé en PDF. Aucune couche de texte,
+    donc chaque recherche exige d'abord un OCR. Et 90 secondes de traitement là où un PDF textuel demande
+    quelques millisecondes. Si seuls les mots vous importent et non l'aspect de la page, l'impression en PDF
+    est le meilleur outil ; cette mesure concerne le cas où la mise en page fait partie de la preuve.
+  </p>
+</div>
+
+<div class="faq">
+<h2>Questions</h2>
+  <details><summary>Quelle résolution faut-il pour faire un OCR d'un PDF de capture d'écran ?</summary><p>150 dpi. Mesuré sur ce document, 150 dpi ont donné 98,4 % de vrais mots, contre 92,7 % à 110 dpi et 21,3 % à 72 dpi. Au-delà de 150 dpi, le gain a été de 0,3 point de pourcentage pour 29 % de temps de traitement en plus et une image presque deux fois plus grande.</p></details>
+  <details><summary>Pourquoi mon OCR renvoie-t-il des absurdités à partir d'une capture d'écran ?</summary><p>Presque toujours parce que l'image a été rendue trop petite. En dessous d'environ 110 dpi, la reconnaissance ne se dégrade pas progressivement : elle s'effondre. À 72 dpi, quatre mots reconnus sur cinq étaient des déchets dans ce test.</p></details>
+  <details><summary>Quelle part du texte survit au trajet de la page à la capture puis à l'OCR ?</summary><p>Dans cette mesure, 92,6 % du vocabulaire source ont été restitués, et les huit valeurs critiques vérifiées (numéros de normes, années, noms de produits) sont revenues correctement. Les groupes exacts de cinq mots ont fait moins bien, à 73,9 % ; la plupart des erreurs concernaient des fragments de navigation et d'interface plutôt que le corps du texte.</p></details>
+  <details><summary>Puis-je rechercher dans un PDF de capture d'écran sans OCR ?</summary><p>Non. Un PDF de capture d'écran n'a aucune couche de texte : pdftotext n'a renvoyé qu'un seul caractère pour le fichier de test. Tout doit d'abord être récupéré à partir des pixels.</p></details>
+  <details><summary>Faut-il utiliser un PDF de capture d'écran ou imprimer en PDF ?</summary><p>Imprimez en PDF si vous n'avez besoin que des mots : la couche de texte est conservée, aucun OCR n'est nécessaire et le fichier fait à peu près un centième de la taille. Utilisez la capture d'écran si la mise en page elle-même compte, car l'impression reconstruit la page et déplace des éléments.</p></details>
+</div>
+
+<div class="related">
+  <h3>À propos de la capture</h3>
+  <p>
+    Le PDF mesuré ici a été produit avec
+    <a href="../../">Full Page PDF Snap</a>, une extension Firefox qui fait défiler une page et
+    assemble les segments en un seul PDF continu. Il construit le PDF sur l'appareil et n'envoie pas la
+    page, ce qui compte pour ce type de travail : les pages qui méritent d'être archivées sont souvent
+    des pages que l'on n'enverrait pas à un service de conversion. (Depuis la version 2.34.0, chaque
+    capture récupère aussi un ancrage temporel public du réseau drand ; voir la politique de confidentialité.)
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">Une extension n'est aussi dangereuse que ses permissions le permettent</a> : les permissions comme rayon d'impact, et non comme signal de confiance</li>
+    <li><a href="../pdf-extension-permissions/">Votre extension PDF envoie-t-elle la page ?</a> : comment le vérifier en 30 secondes et ce que déclarent les extensions actuelles</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Installer depuis addons.mozilla.org</a> : fonctionne aussi sur Firefox pour Android</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">Code source sur GitHub</a> (MIT)</li>
+    <li><a href="../../privacy.html">Politique de confidentialité</a></li>
+  </ul>
+</div>
+
+<footer>
+  Mesuré le 1er août 2026 sous Ubuntu avec Tesseract 5 et poppler-utils. Le texte source a été
+  récupéré via l'API REST de Wikipédia le même jour. Les chiffres sont des exécutions uniques sur une machine
+  au repos, et non des moyennes : considérez les durées comme des ordres de grandeur et les taux de
+  précision comme fiables.
+  <br><br>
+  <a href="../../">← Retour à Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Avertissement</a></footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Pagina web in PDF per l'OCR: quanto testo sopravvive davvero?</h1>
+  <p class="standfirst">
+    Dare in pasto una pagina web a un OCR o a un modello linguistico di solito significa prima
+    trasformarla in PDF. Ma un PDF ottenuto da uno screenshot non ha uno strato di testo: ogni
+    parola va riletta dai pixel. Quanto dell'originale sopravvive a questo passaggio? L'ho misurato
+    confrontandolo con il testo sorgente, invece di indovinarlo.
+  </p>
+  <p class="meta-line">1 agosto 2026 · Tesseract 5, poppler-utils · metodo e comandi inclusi</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un resoconto personale.</strong> Questa è la relazione privata di una persona, non una
+  valutazione di un'istituzione né un test certificato. Le misurazioni sono singole esecuzioni su
+  input specifici in una data indicata; le valutazioni sono l'opinione personale dell'autore. Le
+  affermazioni su prodotti di terzi provengono esclusivamente da dati pubblicamente dichiarati, con la
+  data di consultazione indicata: nulla è stato decompilato e non si fa alcuna affermazione sulle
+  intenzioni di alcun fornitore. L'autore sviluppa <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>,
+  che compare in alcune di queste misurazioni.
+  Correzioni: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issue su GitHub</a>.
+  Dettagli in <a href="../../about/">Informazioni e dichiarazioni</a>.
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">del vocabolario dell'articolo recuperato dai pixel</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">valori critici letti correttamente</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">sotto questa soglia il riconoscimento crolla</div></div>
+</div>
+
+<h2>La configurazione</h2>
+
+<p>
+  Il soggetto della prova è l'articolo sul PDF della Wikipedia in inglese, acquisito come un unico PDF
+  continuo con un'estensione per la cattura di pagine intere. Il file risultante ha una caratteristica
+  che qui conta:
+</p>
+
+<ul>
+  <li><strong>Una pagina, 700 × 11008 punti</strong>: nessun interruzione di pagina che tagli i paragrafi</li>
+  <li><strong>Nessuno strato di testo</strong>: <code>pdftotext</code> restituisce esattamente un carattere</li>
+  <li>6,7 MB per l'articolo completo</li>
+</ul>
+
+<p>
+  Il secondo punto è tutto il problema. Una pagina stampata in PDF conserva il proprio testo e si può
+  cercare direttamente. Un PDF da screenshot è un'immagine: ogni parola va recuperata con l'OCR. La domanda
+  è quanto si perde lungo la strada.
+</p>
+
+<p>
+  Come riferimento ho scaricato il testo semplice dello stesso articolo tramite l'API di Wikipedia:
+  10.285 parole. È con questo che si confronta il risultato dell'OCR.
+</p>
+
+<h2>Risultato: il 92,6 % del vocabolario torna indietro</h2>
+
+<p>
+  Renderizzato a 150 dpi ed elaborato con Tesseract, lo screenshot produce 10.343 parole contro le 10.285
+  dell'originale. Dopo la normalizzazione di entrambi i lati (minuscole, punteggiatura eliminata, parole
+  sotto i tre caratteri escluse):
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Misura</th><th class="num">Valore</th></tr></thead>
+  <tbody>
+    <tr><td>Parole distinte nella fonte</td><td class="num">2.184</td></tr>
+    <tr><td>Parole distinte nell'output OCR</td><td class="num">2.364</td></tr>
+    <tr><td><strong>Richiamo: parole della fonte trovate nell'OCR</strong></td><td class="num r-good">92,6 %</td></tr>
+    <tr><td>Frasi di cinque parole recuperate alla lettera</td><td class="num r-warn">73,9 %</td></tr>
+    <tr><td>Controllo: parole estranee trovate nell'OCR</td><td class="num">0,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Quest'ultima riga non è decorativa. Prima di fidarsi dei numeri sopra, il metodo deve fallire dove
+  dovrebbe: un insieme di parole che non compaiono mai nell'articolo ottiene lo 0,0 %. Se avesse ottenuto
+  il 30 %, l'intera misurazione sarebbe rumore e il 92,6 % non significherebbe nulla.
+</p>
+
+<h3>I valori che di solito si rompono</h3>
+
+<p>
+  I punteggi complessivi nascondono i guasti interessanti. Norme, anni e nomi di prodotto sono proprio ciò
+  che le persone estraggono dai documenti, quindi li ho verificati uno per uno: <code>ISO</code>,
+  <code>32000</code>, <code>1993</code>, <code>Adobe</code>, <code>PostScript</code>, <code>JavaScript</code>,
+  <code>encryption</code>, <code>Acrobat</code>: <strong>tutti e otto sono stati recuperati correttamente</strong>.
+</p>
+
+<p>
+  Il divario tra il 92,6 % di richiamo e il 73,9 % di accuratezza nelle frasi indica dove si trovano gli
+  errori: non nel corpo del testo, ma ai margini. Etichette di navigazione, frammenti della barra laterale
+  e testo dell'interfaccia vengono storpiati o inventati, ed è anche per questo che l'output dell'OCR contiene
+  <em>più</em> parole distinte della fonte.
+</p>
+
+<h2>La soglia di risoluzione è più netta del previsto</h2>
+
+<p>
+  È la parte con conseguenze pratiche. Stesso estratto, quattro risoluzioni di resa; si misura quante delle
+  parole riconosciute sono parole reali dell'articolo:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Risoluzione</th><th class="num">Parole</th><th class="num">Parole reali</th><th class="num">Spazzatura</th><th class="num">Tempo OCR</th><th class="num">Immagine</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21,3 %</td>
+      <td class="num r-bad">78,7 %</td><td class="num">2,7 s</td><td class="num">0,8 MB</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1.096</td><td class="num r-warn">92,7 %</td>
+      <td class="num">7,3 %</td><td class="num">3,1 s</td><td class="num">1,6 MB</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1.099</td><td class="num r-good">98,4 %</td>
+      <td class="num">1,6 %</td><td class="num">4,6 s</td><td class="num">2,9 MB</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1.099</td><td class="num r-good">98,7 %</td>
+      <td class="num">1,3 %</td><td class="num">5,9 s</td><td class="num">5,2 MB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>Due soglie, e solo una è ovvia</h3>
+  <p>
+    <strong>Sotto i 110 dpi tutto crolla.</strong> Passare da 110 a 72 dpi non peggiora il risultato
+    gradualmente: lo distrugge. Quattro parole riconosciute su cinque diventano spazzatura. Se generi
+    anteprime e ti chiedi perché l'OCR restituisce insensatezze, ecco il motivo.
+  </p>
+  <p>
+    <strong>Oltre i 150 dpi paghi per niente.</strong> Il salto da 150 a 220 dpi porta 0,3 punti percentuali
+    in cambio di un 29 % di tempo in più e di un'immagine quasi il doppio. 150 dpi è il punto in cui la qualità
+    smette di migliorare mentre il costo continua a salire.
+  </p>
+</div>
+
+<h2>Riprodurlo</h2>
+
+<p>
+  Tutto quanto sopra funziona con due strumenti standard. Nessun servizio, nessun account, nessuna pagina
+  viene caricata. (L'estensione stessa effettua una richiesta per ogni cattura alla rete pubblica di ancoraggio
+  temporale drand, che vede l'indirizzo IP e l'ora.) I due strumenti:
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> non è un dettaglio estetico. Tesseract usa internamente più thread, e nei
+  lavori in batch questo parallelismo interno si scontra con qualunque parallelismo si aggiunga sopra; eseguirlo
+  con un solo thread e parallelizzare tra i file è misurabilmente più veloce.
+</p>
+
+<p>
+  Per dare un'idea delle proporzioni: il rendering dell'intero foglio da 11.008 punti a 150 dpi ha richiesto
+  30 secondi e ha prodotto un'immagine di 1459 × 22934 pixel da 22 MB. L'OCR su di essa ha richiesto 90 secondi.
+  Le catture lunghe di una sola pagina sono economiche da creare e costose da leggere: conviene saperlo prima di
+  mettere in coda qualche centinaio di file.
+</p>
+
+<h2>Che cosa significa in pratica</h2>
+
+<h3>Se archivi pagine per la ricerca successiva</h3>
+<p>
+  Un PDF da screenshot è una testimonianza visiva fedele, ma da solo è un cattivo obiettivo di ricerca. Esegui
+  l'OCR una volta a 150 dpi e conserva il testo accanto al PDF. Così hai entrambi: l'immagine come prova, il testo
+  per ritrovarla.
+</p>
+
+<h3>Se passi pagine a un modello linguistico</h3>
+<p>
+  Il foglio continuo conta più di quanto sembri. Una pagina divisa in fogli A4 taglia tabelle e paragrafi in punti
+  arbitrari, e ogni taglio costa contesto. Un'immagine ininterrotta conserva l'ordine di lettura.
+</p>
+
+<h3>Se devi citare alla lettera</h3>
+<p>
+  Un'accuratezza del 73,9 % nelle frasi significa che circa una sequenza di cinque parole su quattro torna
+  imperfetta. Usa il testo OCR per <em>localizzare</em> un passaggio, poi leggi la formulazione dall'immagine stessa.
+  Non incollare mai l'output dell'OCR in una citazione senza verificarlo: vale per qualsiasi motore OCR, non solo per questo.
+</p>
+
+<div class="box">
+  <h3>Dove la strada dello screenshot perde davvero</h3>
+  <p>
+    6,7 MB per un articolo, contro forse 80 KB per lo stesso testo stampato in PDF. Nessuno strato di testo, quindi
+    ogni ricerca richiede prima l'OCR. E 90 secondi di elaborazione dove un PDF di testo richiede millisecondi. Se ti
+    interessano solo le parole e non l'aspetto della pagina, stampare in PDF è lo strumento migliore; questa misurazione
+    riguarda il caso in cui l'impaginazione fa parte della prova.
+  </p>
+</div>
+
+<div class="faq">
+<h2>Domande</h2>
+  <details><summary>Quale risoluzione serve per fare l'OCR di un PDF da screenshot?</summary><p>150 dpi. Misurato su questo documento, 150 dpi hanno dato il 98,4 % di parole reali, contro il 92,7 % a 110 dpi e il 21,3 % a 72 dpi. Oltre i 150 dpi si è guadagnato 0,3 punti percentuali per un 29 % di tempo di elaborazione in più e un'immagine quasi doppia.</p></details>
+  <details><summary>Perché l'OCR mi restituisce insensatezze da uno screenshot?</summary><p>Quasi sempre perché l'immagine è stata renderizzata troppo piccola. Sotto circa 110 dpi il riconoscimento non peggiora gradualmente: crolla. A 72 dpi, in questo test, quattro parole riconosciute su cinque erano spazzatura.</p></details>
+  <details><summary>Quanto testo sopravvive al percorso da pagina a screenshot a OCR?</summary><p>In questa misurazione è stato recuperato il 92,6 % del vocabolario della fonte, e tutti gli otto valori critici verificati (numeri di norme, anni, nomi di prodotto) sono tornati correttamente. Le frasi esatte di cinque parole hanno fatto peggio, con il 73,9 %; la maggior parte degli errori riguardava frammenti di navigazione e interfaccia più che il corpo del testo.</p></details>
+  <details><summary>Posso cercare in un PDF da screenshot senza OCR?</summary><p>No. Un PDF da screenshot non ha alcuno strato di testo: pdftotext ha restituito esattamente un carattere per il file di prova. Tutto va recuperato prima dai pixel.</p></details>
+  <details><summary>Devo usare un PDF da screenshot o stampare in PDF?</summary><p>Stampa in PDF se ti servono solo le parole: mantiene lo strato di testo, non richiede OCR e produce un file di circa un centesimo della dimensione. Usa la cattura dello screenshot se conta l'impaginazione stessa, perché la stampa ricostruisce la pagina e sposta degli elementi.</p></details>
+</div>
+
+<div class="related">
+  <h3>Informazioni sulla cattura</h3>
+  <p>
+    Il PDF misurato qui è stato prodotto con
+    <a href="../../">Full Page PDF Snap</a>, un'estensione per Firefox che scorre una pagina e unisce i segmenti
+    in un unico PDF continuo. Il PDF viene costruito sul dispositivo e la pagina non viene caricata, un aspetto
+    rilevante per questo tipo di lavoro, perché le pagine che vale la pena archiviare sono spesso pagine che non
+    caricheresti su un servizio di conversione. (Dalla versione 2.34.0 ogni cattura recupera anche un ancoraggio
+    temporale pubblico dalla rete drand; vedi l'informativa sulla privacy.)
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">Un'estensione è pericolosa solo quanto lo consentono i suoi permessi</a>: i permessi come raggio d'azione, non come segnale di fiducia</li>
+    <li><a href="../pdf-extension-permissions/">La tua estensione PDF carica la pagina?</a>: come verificarlo in 30 secondi e cosa dichiarano quelle attuali</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Installazione da addons.mozilla.org</a>: funziona anche su Firefox per Android</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">Codice sorgente su GitHub</a> (MIT)</li>
+    <li><a href="../../privacy.html">Informativa sulla privacy</a></li>
+  </ul>
+</div>
+
+<footer>
+  Misurato il 1 agosto 2026 su Ubuntu con Tesseract 5 e poppler-utils. Il testo sorgente è stato scaricato
+  dall'API REST di Wikipedia lo stesso giorno. I numeri sono singole esecuzioni su una macchina inattiva, non medie:
+  considera i tempi come ordini di grandezza e le cifre di accuratezza come affidabili.
+  <br><br>
+  <a href="../../">← Torna a Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Avvertenza</a></footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>ウェブページをOCR用PDFにする: 実際にどれだけのテキストが残るのか</h1>
+  <p class="standfirst">
+    ウェブページをOCRや言語モデルに読み込ませるには、通常まずPDFに変換します。しかし、画面キャプチャのPDFにはテキストレイヤーがなく、
+    すべての単語をピクセルから読み直す必要があります。この往復で元のテキストはどれだけ残るのでしょうか。
+    推測ではなく、元のソーステキストと比較して測定しました。
+  </p>
+  <p class="meta-line">2026年8月1日 · Tesseract 5、poppler-utils · 方法とコマンドを掲載</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>個人的なレポートです。</strong> これは個人による私的な報告であり、機関による審査や認証済みのテストではありません。
+  測定は、記載された日付に特定の入力に対して行った単発の実行結果です。評価は著者個人の見解です。第三者の製品に関する記述は、
+  取得日を明記した公開データのみに基づいています。逆コンパイルは行っておらず、いかなる提供者の意図についても主張していません。
+  著者は、これらの測定の一部に登場する <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a> を開発しています。
+  訂正は <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a> へ。
+  詳細は <a href="../../about/">概要と開示</a> をご覧ください。
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">記事の語彙のうち、ピクセルから復元された割合</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">重要な値が正しく読み取られた数</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">これを下回ると認識が崩壊する</div></div>
+</div>
+
+<h2>測定の条件</h2>
+
+<p>
+  測定対象は、英語版Wikipediaの「PDF」記事です。全ページキャプチャ用の拡張機能を使い、1つの連続したPDFとして取得しました。
+  生成されたファイルには、ここで重要になる特徴が1つあります。
+</p>
+
+<ul>
+  <li><strong>1ページ、700 × 11008ポイント</strong>: 段落を分断するページ区切りがない</li>
+  <li><strong>テキストレイヤーが全くない</strong>: <code>pdftotext</code> は1文字しか返さない</li>
+  <li>記事全体で6.7 MB</li>
+</ul>
+
+<p>
+  この2つ目の点こそが問題の核心です。ページを印刷してPDFにした場合はテキストが残り、直接検索できます。
+  一方、画面キャプチャのPDFは画像であり、すべての単語をOCRで認識し直す必要があります。問題は、その過程でどれだけ失われるかです。
+</p>
+
+<p>
+  基準として、同じ記事のプレーンテキストをWikipedia APIから取得しました。語数は10,285語です。
+  OCRの結果はこれと比較されます。
+</p>
+
+<h2>結果: 語彙の92.6 %が復元される</h2>
+
+<p>
+  150 dpiでレンダリングしてTesseractに通したところ、キャプチャからは10,343語が得られました。原文は10,285語です。
+  両者を正規化した後（小文字化、句読点の除去、3文字未満の語の除外）の結果は次のとおりです。
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">指標</th><th class="num">値</th></tr></thead>
+  <tbody>
+    <tr><td>ソース内の異なる語数</td><td class="num">2,184</td></tr>
+    <tr><td>OCR出力内の異なる語数</td><td class="num">2,364</td></tr>
+    <tr><td><strong>再現率: ソースの語がOCR出力に見つかった割合</strong></td><td class="num r-good">92.6 %</td></tr>
+    <tr><td>5語のフレーズが逐語的に復元された割合</td><td class="num r-warn">73.9 %</td></tr>
+    <tr><td>対照: 無関係な語がOCR出力に見つかった割合</td><td class="num">0.0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  最後の行は飾りではありません。上の数値を信用する前に、この方法が失敗すべき場面で本当に失敗することを確認する必要があります。
+  記事に一度も登場しない語の集合が0.0 %となることがその確認です。もしこれが30 %を示していたら、測定全体がノイズであり、92.6 %には意味がなかったでしょう。
+</p>
+
+<h3>よく壊れる値</h3>
+
+<p>
+  全体のスコアでは、興味深い失敗が隠れてしまいます。規格番号、年号、製品名は、人々が文書から実際に抜き出したいものです。そこで個別に確認しました。
+  <code>ISO</code>、<code>32000</code>、<code>1993</code>、<code>Adobe</code>、
+  <code>PostScript</code>、<code>JavaScript</code>、<code>encryption</code>、
+  <code>Acrobat</code> は、<strong>すべて8件とも正しく復元されました</strong>。
+</p>
+
+<p>
+  再現率92.6 %とフレーズ精度73.9 %の差は、誤りがどこにあるかを示しています。本文ではなく、端の部分です。ナビゲーションのラベル、
+  サイドバーの断片、インターフェースのテキストは崩れたり捏造されたりします。そのため、OCR出力にはソースより<em>多くの</em>異なる語が含まれています。
+</p>
+
+<h2>解像度の閾値は予想より鋭い</h2>
+
+<p>
+  ここが実務上重要な部分です。同じ抜粋を4つの描画解像度で処理し、認識された語のうち記事に実際に存在する語がどれだけあるかを測りました。
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">解像度</th><th class="num">語数</th><th class="num">実在する語</th><th class="num">ゴミ</th><th class="num">OCR時間</th><th class="num">画像</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21.3 %</td>
+      <td class="num r-bad">78.7 %</td><td class="num">2.7 s</td><td class="num">0.8 MB</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1,096</td><td class="num r-warn">92.7 %</td>
+      <td class="num">7.3 %</td><td class="num">3.1 s</td><td class="num">1.6 MB</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1,099</td><td class="num r-good">98.4 %</td>
+      <td class="num">1.6 %</td><td class="num">4.6 s</td><td class="num">2.9 MB</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1,099</td><td class="num r-good">98.7 %</td>
+      <td class="num">1.3 %</td><td class="num">5.9 s</td><td class="num">5.2 MB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>閾値は2つ。明白なのは片方だけ</h3>
+  <p>
+    <strong>110 dpi未満ではすべてが崩壊します。</strong> 110 dpiから72 dpiへの低下は結果を徐々に劣化させるのではなく、破壊します。
+    認識された語の5分の4がゴミになります。サムネイルを作成していてOCRが意味不明な結果を返す場合、原因はこれです。
+  </p>
+  <p>
+    <strong>150 dpiを超えると、費用が無駄になります。</strong> 150 dpiから220 dpiへの上昇で得られるのは0.3ポイントだけで、
+    時間は29 %増え、画像はほぼ2倍の大きさになります。150 dpiは、品質の向上が止まり、コストだけが増え続ける地点です。
+  </p>
+</div>
+
+<h2>再現する方法</h2>
+
+<p>
+  上記のすべては、2つの標準ツールで実行できます。サービスもアカウントも不要で、ページがアップロードされることもありません。
+  （拡張機能自体は、キャプチャごとに公開のdrandタイムアンカーネットワークへ1回リクエストを送ります。このネットワークはIPアドレスと時刻を見ることができます。）
+  使用するツールは次のとおりです。
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> は見た目の問題ではありません。Tesseractは内部で複数スレッドを使うため、バッチ処理では
+  その内部の並列性が、上に追加した並列処理と競合します。シングルスレッドで実行し、ファイル単位で並列化するほうが、測定可能なほど高速です。
+</p>
+
+<p>
+  規模感として、11,008ポイントのシート全体を150 dpiでレンダリングするのに30秒かかり、1459 × 22934ピクセル、22 MBの画像ができました。
+  その画像に対するOCRは90秒かかりました。1ページで長いキャプチャは作成するのは安価ですが、読み取るのは高くつきます。
+  数百件をキューに入れる前に知っておく価値があります。
+</p>
+
+<h2>実務上の意味</h2>
+
+<h3>後で検索できるようにページを保存する場合</h3>
+<p>
+  画面キャプチャのPDFは忠実な視覚的記録ですが、それだけでは検索対象としては不向きです。150 dpiでOCRを一度実行し、
+  テキストをPDFと一緒に保存してください。そうすれば、証拠としての画像と、再検索のためのテキストの両方が手に入ります。
+</p>
+
+<h3>ページを言語モデルに入力する場合</h3>
+<p>
+  連続した1枚のシートは、思っている以上に重要です。ページをA4の用紙に分割すると、表や段落が任意の位置で切れ、
+  切れ目ごとにコンテキストが失われます。途切れのない1枚の画像であれば、読み順が保たれます。
+</p>
+
+<h3>正確に引用する必要がある場合</h3>
+<p>
+  フレーズ精度73.9 %は、5語のまとまりのおよそ4つに1つが不完全に戻ってくることを意味します。OCRテキストは箇所を<em>特定する</em>ために使い、
+  言い回しそのものは画像から読み取ってください。OCR出力を検証せずに引用に貼り付けてはいけません。これは、このエンジンに限らず、どのOCRエンジンにも当てはまります。
+</p>
+
+<div class="box">
+  <h3>画面キャプチャの経路が実際に劣る点</h3>
+  <p>
+    1つの記事で6.7 MBです。同じテキストを印刷してPDFにした場合は、おそらく80 KBほどです。テキストレイヤーがないため、どの検索にも先にOCRが必要です。
+    さらに、テキストPDFならミリ秒で済む処理に90秒かかります。語だけが重要で、ページの見た目は重要でないなら、
+    印刷してPDFにするほうが適切な道具です。この測定は、レイアウトそのものが証拠の一部である場合を扱っています。
+  </p>
+</div>
+
+<div class="faq">
+<h2>よくある質問</h2>
+  <details><summary>画面キャプチャのPDFをOCRするには、どの解像度が必要ですか。</summary><p>150 dpiです。この文書で測定したところ、150 dpiでは実在する語が98.4 %、110 dpiでは92.7 %、72 dpiでは21.3 %でした。150 dpiを超えると、処理時間が29 %増え、画像サイズがほぼ2倍になるのに対し、向上は0.3ポイントでした。</p></details>
+  <details><summary>画面キャプチャからOCRすると意味不明な結果が返ってくるのはなぜですか。</summary><p>ほぼ常に、画像が小さすぎる解像度でレンダリングされたためです。約110 dpiを下回ると、認識は徐々に劣化するのではなく崩壊します。このテストでは、72 dpiで認識された語の5分の4がゴミでした。</p></details>
+  <details><summary>ページから画面キャプチャ、OCRへと変換する過程で、どれだけのテキストが残りますか。</summary><p>この測定では、ソースの語彙の92.6 %が復元され、確認した重要な値8件（規格番号、年号、製品名）はすべて正しく復元されました。
+  5語の完全一致のフレーズは73.9 %と成績が劣り、誤りの多くは本文ではなく、ナビゲーションやインターフェースの断片に集中していました。</p></details>
+  <details><summary>OCRを使わずに画面キャプチャのPDFを検索できますか。</summary><p>いいえ。画面キャプチャのPDFにはテキストレイヤーが全くありません。テストファイルではpdftotextが1文字しか返しませんでした。すべてのテキストは、まず画素から復元する必要があります。</p></details>
+  <details><summary>画面キャプチャのPDFを使うべきですか、それともPDFに印刷すべきですか。</summary><p>語だけが必要なら、PDFに印刷してください。テキストレイヤーが残り、OCRは不要で、ファイルはおよそ100分の1の大きさになります。レイアウトそのものが重要な場合は画面キャプチャを使ってください。印刷ではページが組み直され、要素が移動するためです。</p></details>
+</div>
+
+<div class="related">
+  <h3>キャプチャについて</h3>
+  <p>
+    ここで測定したPDFは、<a href="../../">Full Page PDF Snap</a> で作成しました。これはページをスクロールしてセグメントを
+    1つの連続したPDFにまとめるFirefox拡張機能です。PDFは端末上で作成され、ページはアップロードされません。これは、
+    アーカイブに値するページは、変換サービスにはアップロードしたくないページであることが多いため、この種の作業では重要です。
+    （バージョン2.34.0以降、各キャプチャはdrandネットワークから公開のタイムアンカーも取得します。プライバシーポリシーをご覧ください。）
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">拡張機能の危険度は、その権限が許す範囲でしかない</a> — 権限は信頼のシグナルではなく、影響範囲として捉える</li>
+    <li><a href="../pdf-extension-permissions/">お使いのPDF拡張機能はページをアップロードしますか。</a> — 30秒で確認する方法と、現行の拡張機能が宣言している内容</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">addons.mozilla.orgからインストール</a> — Firefox for Androidでも動作します</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">GitHubのソースコード</a>（MIT）</li>
+    <li><a href="../../privacy.html">プライバシーポリシー</a></li>
+  </ul>
+</div>
+
+<footer>
+  2026年8月1日、Ubuntu上でTesseract 5およびpoppler-utilsを使って測定しました。ソースのテキストは同日、Wikipedia REST APIから取得しています。
+  数値は、アイドル状態のマシンでの単発の実行結果であり、平均値ではありません。時間は桁の目安として、精度の数値は確かなものとして扱ってください。
+  <br><br>
+  <a href="../../">← Full Page PDF Snapに戻る</a>
+ · <a href="../../disclaimer/">免責事項</a></footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Página da web para PDF para OCR: quanto texto realmente sobrevive?</h1>
+  <p class="standfirst">
+    Alimentar uma página da web em OCR ou em um modelo de linguagem geralmente exige transformá-la em PDF
+    primeiro. Mas um PDF de captura de tela não tem camada de texto: cada palavra precisa ser lida de volta
+    a partir de pixels. Então, quanto do original sobrevive a esse percurso? Medi em relação ao texto-fonte
+    em vez de adivinhar.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · Tesseract 5, poppler-utils · método e comandos incluídos</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Um relato pessoal.</strong> Trata-se de um relato privado de uma pessoa, e não de uma análise feita por
+  uma instituição nem de um teste certificado. As medições são execuções únicas com entradas específicas em uma
+  data informada; as avaliações são opinião própria do autor. As afirmações sobre produtos de terceiros vêm
+  exclusivamente de dados publicamente declarados, com a data de consulta indicada — nada foi descompilado e
+  nenhuma afirmação é feita sobre as intenções de qualquer fornecedor. O autor desenvolve o
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece em algumas destas medições.
+  Correções: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a>.
+  Detalhes em <a href="../../about/">Sobre e divulgação</a>.
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">do vocabulário do artigo recuperado a partir de pixels</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">valores críticos lidos corretamente</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">abaixo disso, o reconhecimento entra em colapso</div></div>
+</div>
+
+<h2>A configuração</h2>
+
+<p>
+  O objeto do teste é o artigo sobre PDF na Wikipédia em inglês, capturado como um único PDF contínuo com uma
+  extensão de captura de página inteira. O arquivo resultante tem uma característica que importa aqui:
+</p>
+
+<ul>
+  <li><strong>Uma página, 700 × 11008 pontos</strong> — sem quebras de página cortando parágrafos</li>
+  <li><strong>Nenhuma camada de texto</strong> — <code>pdftotext</code> retorna exatamente um caractere</li>
+  <li>6,7 MB para o artigo completo</li>
+</ul>
+
+<p>
+  Esse segundo ponto é todo o problema. Uma página impressa em PDF mantém o texto e pode ser pesquisada
+  diretamente. Um PDF de captura de tela é uma imagem: cada palavra precisa ser recuperada por OCR. A questão
+  é quanto se perde no caminho.
+</p>
+
+<p>
+  Como referência, obtive o texto simples do mesmo artigo pela API da Wikipédia — 10.285 palavras. É com isso
+  que o resultado do OCR é comparado.
+</p>
+
+<h2>Resultado: 92,6 % do vocabulário volta</h2>
+
+<p>
+  Renderizada a 150 dpi e processada pelo Tesseract, a captura de tela gera 10.343 palavras contra 10.285 no
+  original. Depois de normalizar os dois lados (minúsculas, pontuação removida, palavras com menos de três
+  caracteres descartadas):
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Medida</th><th class="num">Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Palavras distintas na fonte</td><td class="num">2.184</td></tr>
+    <tr><td>Palavras distintas na saída do OCR</td><td class="num">2.364</td></tr>
+    <tr><td><strong>Revocação — palavras da fonte encontradas no OCR</strong></td><td class="num r-good">92,6 %</td></tr>
+    <tr><td>Frases de cinco palavras recuperadas literalmente</td><td class="num r-warn">73,9 %</td></tr>
+    <tr><td>Controle: palavras não relacionadas encontradas no OCR</td><td class="num">0,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Essa última linha não é decoração. Antes de confiar em qualquer um dos números acima, o método precisa falhar
+  onde deve: um conjunto de palavras que nunca aparecem no artigo marca 0,0 %. Se tivesse marcado 30 %, toda a
+  medição seria ruído e os 92,6 % não significariam nada.
+</p>
+
+<h3>Os valores que costumam quebrar</h3>
+
+<p>
+  Os escores agregados escondem as falhas interessantes. Normas, anos e nomes de produtos são justamente o que
+  as pessoas extraem de documentos, então verifiquei cada um individualmente: <code>ISO</code>, <code>32000</code>,
+  <code>1993</code>, <code>Adobe</code>, <code>PostScript</code>, <code>JavaScript</code>, <code>encryption</code>,
+  <code>Acrobat</code> — <strong>todos os oito foram recuperados corretamente</strong>.
+</p>
+
+<p>
+  A diferença entre a revocação de 92,6 % e a precisão de 73,9 % em frases mostra onde estão os erros: não no
+  corpo do texto, mas nas bordas. Rótulos de navegação, fragmentos de barra lateral e textos de interface são
+  deformados ou inventados, o que também explica por que a saída do OCR contém <em>mais</em> palavras distintas
+  do que a fonte.
+</p>
+
+<h2>O limite de resolução é mais nítido do que o esperado</h2>
+
+<p>
+  Esta é a parte com consequências práticas. O mesmo trecho, em quatro resoluções de renderização; mede-se quantas
+  das palavras reconhecidas são palavras reais do artigo:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Resolução</th><th class="num">Palavras</th><th class="num">Palavras reais</th><th class="num">Lixo</th><th class="num">Tempo de OCR</th><th class="num">Imagem</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21,3 %</td>
+      <td class="num r-bad">78,7 %</td><td class="num">2,7 s</td><td class="num">0,8 MB</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1.096</td><td class="num r-warn">92,7 %</td>
+      <td class="num">7,3 %</td><td class="num">3,1 s</td><td class="num">1,6 MB</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1.099</td><td class="num r-good">98,4 %</td>
+      <td class="num">1,6 %</td><td class="num">4,6 s</td><td class="num">2,9 MB</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1.099</td><td class="num r-good">98,7 %</td>
+      <td class="num">1,3 %</td><td class="num">5,9 s</td><td class="num">5,2 MB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>Dois limites, e só um é óbvio</h3>
+  <p>
+    <strong>Abaixo de 110 dpi, tudo desmorona.</strong> Passar de 110 para 72 dpi não degrada o resultado
+    gradualmente — destrói. Quatro em cada cinco palavras reconhecidas viram lixo. Se você gera miniaturas e
+    se pergunta por que o OCR devolve besteira, é por isso.
+  </p>
+  <p>
+    <strong>Acima de 150 dpi, você paga por nada.</strong> O salto de 150 para 220 dpi rende 0,3 ponto percentual
+    por 29 % a mais de tempo e uma imagem quase duas vezes maior. 150 dpi é o ponto em que a qualidade deixa de
+    melhorar e o custo continua subindo.
+  </p>
+</div>
+
+<h2>Reproduza</h2>
+
+<p>
+  Tudo acima roda com duas ferramentas padrão. Sem serviços, sem contas, nenhuma página é enviada. (A própria
+  extensão faz uma requisição por captura à rede pública de âncoras de tempo drand, que vê o endereço IP e a hora.)
+  As duas ferramentas:
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> não é cosmético. O Tesseract usa múltiplas threads internamente, e em processos
+  em lote esse paralelismo interno briga com qualquer paralelismo que você coloque por cima; executá-lo com uma
+  única thread e paralelizar entre arquivos é mensuravelmente mais rápido.
+</p>
+
+<p>
+  Para ter escala: renderizar a folha inteira de 11.008 pontos a 150 dpi levou 30 segundos e produziu uma imagem de
+  1459 × 22934 pixels com 22 MB. O OCR sobre ela levou 90 segundos. Capturas longas de página única são baratas de
+  fazer e caras de ler — vale saber disso antes de enfileirar algumas centenas.
+</p>
+
+<h2>O que isso significa na prática</h2>
+
+<h3>Se você arquiva páginas para pesquisar depois</h3>
+<p>
+  Um PDF de captura de tela é um registro visual fiel, mas um mau alvo de pesquisa por si só. Rode o OCR uma vez a
+  150 dpi e guarde o texto junto do PDF. Assim você tem as duas coisas: a imagem como evidência, o texto para encontrá-la de novo.
+</p>
+
+<h3>Se você alimenta páginas em um modelo de linguagem</h3>
+<p>
+  A folha contínua importa mais do que parece. Uma página dividida em folhas A4 corta tabelas e parágrafos em pontos
+  arbitrários, e cada corte custa contexto. Uma imagem ininterrupta preserva a ordem de leitura.
+</p>
+
+<h3>Se você precisa citar com exatidão</h3>
+<p>
+  Precisão de 73,9 % em frases significa que aproximadamente uma em cada quatro sequências de cinco palavras volta
+  imperfeita. Use o texto do OCR para <em>localizar</em> uma passagem e leia a redação na própria imagem. Nunca cole a
+  saída do OCR em uma citação sem conferir — isso vale para qualquer motor de OCR, não só para este.
+</p>
+
+<div class="box">
+  <h3>Onde o caminho da captura de tela realmente perde</h3>
+  <p>
+    6,7 MB para um artigo, contra talvez 80 KB para o mesmo texto impresso em PDF. Sem camada de texto, então cada
+    busca precisa de OCR antes. E 90 segundos de processamento onde um PDF de texto precisa de milissegundos. Se você
+    só se importa com as palavras e não com a aparência da página, imprimir em PDF é a ferramenta melhor; esta medição
+    trata do caso em que o layout faz parte da prova.
+  </p>
+</div>
+
+<div class="faq">
+<h2>Perguntas</h2>
+  <details><summary>Qual resolução preciso para fazer OCR de um PDF de captura de tela?</summary><p>150 dpi. Medido neste documento, 150 dpi renderam 98,4 % de palavras reais, contra 92,7 % a 110 dpi e 21,3 % a 72 dpi. Acima de 150 dpi, ganhou-se 0,3 ponto percentual por 29 % a mais de tempo de processamento e uma imagem quase o dobro do tamanho.</p></details>
+  <details><summary>Por que o meu OCR devolve besteira a partir de uma captura de tela?</summary><p>Quase sempre porque a imagem foi renderizada pequena demais. Abaixo de cerca de 110 dpi, o reconhecimento não piora gradualmente: entra em colapso. A 72 dpi, quatro em cada cinco palavras reconhecidas neste teste eram lixo.</p></details>
+  <details><summary>Quanto texto sobrevive ao percurso da página até a captura de tela e o OCR?</summary><p>Nesta medição, 92,6 % do vocabulário da fonte foram recuperados, e todos os oito valores críticos verificados (números de normas, anos, nomes de produtos) voltaram corretamente. Frases exatas de cinco palavras foram piores, com 73,9 %; a maioria dos erros esteve em fragmentos de navegação e de interface, e não no corpo do texto.</p></details>
+  <details><summary>Consigo pesquisar um PDF de captura de tela sem OCR?</summary><p>Não. Um PDF de captura de tela não tem nenhuma camada de texto — o pdftotext retornou exatamente um caractere para o arquivo de teste. Tudo precisa ser recuperado a partir de pixels antes.</p></details>
+  <details><summary>Devo usar PDF de captura de tela ou imprimir em PDF?</summary><p>Imprima em PDF se você só precisa das palavras: ele mantém a camada de texto, não precisa de OCR e gera um arquivo de cerca de um centésimo do tamanho. Use a captura de tela se o layout em si importa, porque a impressão reconstrói a página e move coisas.</p></details>
+</div>
+
+<div class="related">
+  <h3>Sobre a captura</h3>
+  <p>
+    O PDF medido aqui foi produzido com
+    <a href="../../">Full Page PDF Snap</a>, uma extensão para Firefox que rola uma página e une os segmentos em um
+    único PDF contínuo. Ele constrói o PDF no próprio dispositivo e não envia a página — relevante para esse tipo de
+    trabalho, porque as páginas que valem a pena arquivar costumam ser páginas que você não enviaria a um serviço de
+    conversão. (Desde a versão 2.34.0, cada captura também busca uma âncora de tempo pública na rede drand; veja a
+    política de privacidade.)
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">Uma extensão só é tão perigosa quanto suas permissões permitem</a> — permissões como raio de impacto, não como sinal de confiança</li>
+    <li><a href="../pdf-extension-permissions/">Sua extensão de PDF envia a página?</a> — como verificar em 30 segundos e o que as atuais declaram</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Instalar pelo addons.mozilla.org</a> — também funciona no Firefox para Android</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">Código-fonte no GitHub</a> (MIT)</li>
+    <li><a href="../../privacy.html">Política de privacidade</a></li>
+  </ul>
+</div>
+
+<footer>
+  Medido em 1 de agosto de 2026 no Ubuntu com Tesseract 5 e poppler-utils. O texto-fonte foi obtido pela API REST
+  da Wikipédia no mesmo dia. Os números são execuções únicas em uma máquina ociosa, não médias — trate os tempos como
+  ordens de grandeza e os índices de precisão como sólidos.
+  <br><br>
+  <a href="../../">← Voltar ao Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Веб-страница в PDF для OCR: сколько текста действительно сохраняется?</h1>
+  <p class="standfirst">
+    Чтобы передать веб-страницу в OCR или языковую модель, обычно сначала её нужно превратить в PDF.
+    Но PDF из снимка экрана не содержит текстового слоя: каждое слово приходится восстанавливать по пикселям.
+    Сколько из оригинала сохраняется после такого преобразования? Я измерил это по исходному тексту,
+    а не стал гадать.
+  </p>
+  <p class="meta-line">1 августа 2026 г. · Tesseract 5, poppler-utils · метод и команды приведены</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Личный отчёт.</strong> Это частное изложение одного человека, а не экспертиза организации и не сертифицированный
+  тест. Измерения — разовые прогоны на конкретных входных данных на указанную дату; оценки — личное мнение автора.
+  Утверждения о продуктах третьих лиц основаны исключительно на публично заявленных данных с указанной датой получения:
+  ничего не декомпилировалось, и никаких утверждений о намерениях какого-либо поставщика не делается. Автор разрабатывает
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, который фигурирует в некоторых из этих измерений.
+  Исправления: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+  Подробности — в разделе <a href="../../about/">О проекте и раскрытие информации</a>.
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">словаря статьи восстановлено из пикселей</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">критических значений прочитано верно</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">ниже этого порога распознавание разрушается</div></div>
+</div>
+
+<h2>Постановка</h2>
+
+<p>
+  Объектом проверки стала англоязычная статья о PDF из Википедии, снятая как один непрерывный PDF с помощью
+  расширения для захвата всей страницы. У полученного файла есть особенность, которая здесь важна:
+</p>
+
+<ul>
+  <li><strong>Одна страница, 700 × 11008 пунктов</strong> — без разрывов страниц, которые режут абзацы</li>
+  <li><strong>Совсем нет текстового слоя</strong> — <code>pdftotext</code> возвращает ровно один символ</li>
+  <li>6,7 МБ на всю статью</li>
+</ul>
+
+<p>
+  Вторая особенность и составляет всю проблему. Страница, напечатанная в PDF, сохраняет текст и доступна для
+  прямого поиска. PDF из снимка экрана — это картинка: каждое слово нужно восстановить через OCR. Вопрос в том,
+  сколько теряется по пути.
+</p>
+
+<p>
+  В качестве эталона я получил простой текст той же статьи через API Википедии: 10 285 слов. С ним и сравнивается
+  результат OCR.
+</p>
+
+<h2>Результат: 92,6 % словаря возвращаются</h2>
+
+<p>
+  После растеризации при 150 dpi и распознавания Tesseract снимок дал 10 343 слова против 10 285 в оригинале.
+  После нормализации обеих сторон (нижний регистр, удалены знаки пунктуации, отброшены слова короче трёх символов):
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Показатель</th><th class="num">Значение</th></tr></thead>
+  <tbody>
+    <tr><td>Различных слов в источнике</td><td class="num">2 184</td></tr>
+    <tr><td>Различных слов в выводе OCR</td><td class="num">2 364</td></tr>
+    <tr><td><strong>Полнота — слова источника, найденные в OCR</strong></td><td class="num r-good">92,6 %</td></tr>
+    <tr><td>Пятисловных фраз, восстановленных дословно</td><td class="num r-warn">73,9 %</td></tr>
+    <tr><td>Контроль: посторонние слова, найденные в OCR</td><td class="num">0,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Последняя строка здесь не для красоты. Прежде чем доверять любому числу выше, метод должен ошибаться там, где
+  положено: набор слов, которых в статье никогда нет, получает 0,0 %. Если бы он получил 30 %, всё измерение было бы
+  шумом, а 92,6 % ничего бы не значили.
+</p>
+
+<h3>Значения, которые обычно ломаются</h3>
+
+<p>
+  Общие показатели скрывают интересные сбои. Стандарты, годы и названия продуктов — именно то, что люди извлекают из
+  документов, поэтому я проверил их по отдельности: <code>ISO</code>, <code>32000</code>, <code>1993</code>,
+  <code>Adobe</code>, <code>PostScript</code>, <code>JavaScript</code>, <code>encryption</code>,
+  <code>Acrobat</code> — <strong>все восемь восстановлены верно</strong>.
+</p>
+
+<p>
+  Разница между полнотой 92,6 % и точностью фраз 73,9 % показывает, где находятся ошибки: не в основном тексте, а по краям.
+  Навигационные подписи, фрагменты боковой панели и текст интерфейса искажаются или придумываются, поэтому в выводе OCR
+  оказывается <em>больше</em> различных слов, чем в источнике.
+</p>
+
+<h2>Порог разрешения резче, чем ожидалось</h2>
+
+<p>
+  Это та часть, у которой есть практические последствия. Тот же фрагмент, четыре разрешения растеризации; измеряется,
+  сколько распознанных слов являются настоящими словами статьи:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Разрешение</th><th class="num">Слов</th><th class="num">Настоящих слов</th><th class="num">Мусор</th><th class="num">Время OCR</th><th class="num">Изображение</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21,3 %</td>
+      <td class="num r-bad">78,7 %</td><td class="num">2,7 с</td><td class="num">0,8 МБ</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1 096</td><td class="num r-warn">92,7 %</td>
+      <td class="num">7,3 %</td><td class="num">3,1 с</td><td class="num">1,6 МБ</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1 099</td><td class="num r-good">98,4 %</td>
+      <td class="num">1,6 %</td><td class="num">4,6 с</td><td class="num">2,9 МБ</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1 099</td><td class="num r-good">98,7 %</td>
+      <td class="num">1,3 %</td><td class="num">5,9 с</td><td class="num">5,2 МБ</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>Два порога, и только один из них очевиден</h3>
+  <p>
+    <strong>Ниже 110 dpi всё рушится.</strong> Переход с 110 на 72 dpi не ухудшает результат постепенно — он его
+    уничтожает. Четыре из пяти распознанных слов превращаются в мусор. Если вы делаете миниатюры и не понимаете, почему
+    OCR выдаёт чепуху, — вот причина.
+  </p>
+  <p>
+    <strong>Выше 150 dpi вы платите зря.</strong> Переход с 150 на 220 dpi даёт 0,3 процентного пункта за 29 % дополнительного
+    времени и изображение почти вдвое большего размера. 150 dpi — точка, где качество перестаёт расти, а затраты продолжают
+    увеличиваться.
+  </p>
+</div>
+
+<h2>Воспроизведение</h2>
+
+<p>
+  Всё выше работает с двумя стандартными инструментами. Без сервисов, без учётных записей, ни одна страница не загружается.
+  (Само расширение при каждом снимке делает один запрос к публичной сети временных якорей drand, которая видит IP-адрес
+  и время.) Два инструмента:
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> — не косметика. Tesseract использует несколько потоков внутри себя, и при пакетной
+  обработке это внутреннее распараллеливание конфликтует с любым распараллеливанием, которое вы добавляете сверху.
+  Однопоточный запуск с распараллеливанием по файлам измеримо быстрее.
+</p>
+
+<p>
+  Для масштаба: растеризация всего листа в 11 008 пунктов при 150 dpi заняла 30 секунд и дала изображение 1459 × 22934
+  пикселя объёмом 22 МБ. OCR по нему занял 90 секунд. Длинные снимки одной страницы дёшево создать и дорого прочитать —
+  это стоит знать до того, как ставить в очередь несколько сотен.
+</p>
+
+<h2>Что это означает на практике</h2>
+
+<h3>Если вы архивируете страницы для последующего поиска</h3>
+<p>
+  PDF из снимка экрана — точная визуальная запись, но сам по себе плохо подходит для поиска. Запустите OCR один раз при
+  150 dpi и храните текст рядом с PDF. Тогда у вас есть оба варианта: изображение как доказательство, текст — чтобы
+  найти его снова.
+</p>
+
+<h3>Если вы передаёте страницы языковой модели</h3>
+<p>
+  Непрерывный лист важнее, чем кажется. Страница, разбитая на листы A4, режет таблицы и абзацы в произвольных местах,
+  и каждый разрез стоит контекста. Одно непрерывное изображение сохраняет порядок чтения.
+</p>
+
+<h3>Если нужна точная цитата</h3>
+<p>
+  Точность фраз 73,9 % означает, что примерно одна из четырёх пятисловных последовательностей возвращается с ошибкой.
+  Используйте текст OCR, чтобы <em>найти</em> фрагмент, а сам текст считывайте с изображения. Никогда не вставляйте
+  вывод OCR в цитату без проверки — это относится к любому OCR-движку, а не только к этому.
+</p>
+
+<div class="box">
+  <h3>Где путь через снимок действительно проигрывает</h3>
+  <p>
+    6,7 МБ за одну статью против, возможно, 80 КБ за тот же текст, напечатанный в PDF. Нет текстового слоя, поэтому каждый
+    поиск требует сначала OCR. И 90 секунд обработки там, где текстовый PDF требует миллисекунд. Если важны только слова,
+    а не внешний вид страницы, печать в PDF — лучший инструмент; это измерение относится к случаю, когда вёрстка сама
+    является частью доказательства.
+  </p>
+</div>
+
+<div class="faq">
+<h2>Вопросы</h2>
+  <details><summary>Какое разрешение нужно, чтобы выполнить OCR PDF из снимка экрана?</summary><p>150 dpi. По результатам измерения на этом документе, при 150 dpi получено 98,4 % настоящих слов, против 92,7 % при 110 dpi и 21,3 % при 72 dpi. Переход выше 150 dpi дал 0,3 процентного пункта за 29 % дополнительного времени обработки и почти вдвое больший размер изображения.</p></details>
+  <details><summary>Почему OCR выдаёт чепуху из снимка экрана?</summary><p>Почти всегда потому, что изображение растеризовано слишком мелко. Ниже примерно 110 dpi распознавание не ухудшается постепенно — оно разрушается. При 72 dpi в этом тесте четыре из пяти распознанных слов были мусором.</p></details>
+  <details><summary>Сколько текста сохраняется при переходе от страницы к снимку и затем к OCR?</summary><p>В этом измерении было восстановлено 92,6 % словаря источника, и все восемь проверенных критических значений (номера стандартов, годы, названия продуктов) вернулись верно. Точные пятисловные фразы справились хуже — 73,9 %; большинство ошибок приходилось на навигационные и интерфейсные фрагменты, а не на основной текст.</p></details>
+  <details><summary>Можно ли искать по PDF из снимка экрана без OCR?</summary><p>Нет. У PDF из снимка экрана нет текстового слоя вообще — pdftotext вернул ровно один символ для тестового файла. Всё сначала нужно восстановить из пикселей.</p></details>
+  <details><summary>Что лучше: PDF из снимка экрана или печать в PDF?</summary><p>Если нужны только слова, печатайте в PDF: текстовый слой сохраняется, OCR не нужен, а файл получается примерно в сто раз меньше. Снимок экрана — если важна сама вёрстка, потому что при печати страница перестраивается и элементы смещаются.</p></details>
+</div>
+
+<div class="related">
+  <h3>О снимке</h3>
+  <p>
+    PDF, измеренный здесь, создан с помощью
+    <a href="../../">Full Page PDF Snap</a> — расширения для Firefox, которое прокручивает страницу и склеивает сегменты
+    в один непрерывный PDF. PDF строится на устройстве, и страница не загружается — это важно для такой работы, потому что
+    страницы, которые стоит архивировать, часто именно те, которые вы не стали бы загружать в сервис конвертации.
+    (Начиная с версии 2.34.0 каждый снимок также получает публичный временной якорь из сети drand; см. политику конфиденциальности.)
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">Расширение опасно ровно настолько, насколько позволяют его разрешения</a> — разрешения как радиус поражения, а не как признак доверия</li>
+    <li><a href="../pdf-extension-permissions/">Отправляет ли ваше PDF-расширение страницу?</a> — как проверить это за 30 секунд и что декларируют нынешние расширения</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Установка с addons.mozilla.org</a> — работает также в Firefox для Android</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">Исходный код на GitHub</a> (MIT)</li>
+    <li><a href="../../privacy.html">Политика конфиденциальности</a></li>
+  </ul>
+</div>
+
+<footer>
+  Измерено 1 августа 2026 г. в Ubuntu с Tesseract 5 и poppler-utils. Исходный текст получен через REST API Википедии
+  в тот же день. Числа — разовые прогоны на незанятой машине, а не средние значения: времена воспринимайте как порядки
+  величин, а показатели точности — как надёжные.
+  <br><br>
+  <a href="../../">← Назад к Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Отказ от ответственности</a></footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>网页转 PDF 用于 OCR：到底有多少文字能保留下来？</h1>
+  <p class="standfirst">
+    要把网页交给 OCR 或语言模型处理，通常得先把它转成 PDF。但截图式 PDF 没有文本层，每个字都必须从像素里重新识别出来。
+    这一来回过程中，原文究竟能保留多少？我没有凭感觉猜测，而是用源文本进行了测量。
+  </p>
+  <p class="meta-line">2026 年 8 月 1 日 · Tesseract 5、poppler-utils · 包含方法与命令</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>个人报告。</strong> 这是一个人的私人记述，而非机构的评审，也不是经认证的测试。测量结果是在指定日期对特定输入进行的单次运行；
+  评估仅代表作者本人的观点。关于第三方产品的陈述完全来自公开声明的数据，并注明了检索日期：没有进行任何反编译，也不对任何提供商的意图作出断言。
+  作者开发了 <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>，它出现在其中部分测量中。
+  更正请提交至 <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>。
+  详情见 <a href="../../about/">关于与披露</a>。
+</div>
+
+
+<div class="keyfig">
+  <div class="kf good"><div class="n">92.6 %</div><div class="l">文章词汇从像素中被还原的比例</div></div>
+  <div class="kf good"><div class="n">8 / 8</div><div class="l">关键数值被正确读出</div></div>
+  <div class="kf bad"><div class="n">72 dpi</div><div class="l">低于此值，识别会崩溃</div></div>
+</div>
+
+<h2>测试设置</h2>
+
+<p>
+  测试对象是英文维基百科上关于 PDF 的文章，使用整页截取扩展将其捕获为一个连续的 PDF。生成的文件有一个与此相关的特征：
+</p>
+
+<ul>
+  <li><strong>一页，700 × 11008 点</strong> ——没有会切断段落的分页</li>
+  <li><strong>完全没有文本层</strong> ——<code>pdftotext</code> 只返回一个字符</li>
+  <li>整篇文章 6.7 MB</li>
+</ul>
+
+<p>
+  第二点正是问题的全部所在。直接打印成 PDF 的页面会保留文本，可以直接搜索。截图式 PDF 则是图片：每个词都必须通过 OCR 恢复。
+  关键在于，这一过程中会损失多少。
+</p>
+
+<p>
+  作为基准，我通过维基百科 API 获取了同一篇文章的纯文本，共 10,285 个词。OCR 的结果将与之比较。
+</p>
+
+<h2>结果：92.6 % 的词汇被找回</h2>
+
+<p>
+  以 150 dpi 渲染并经 Tesseract 识别后，截图得到 10,343 个词，原文为 10,285 个。对两边进行规范化处理后（转为小写、去除标点、丢弃少于三个字符的词）：
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">指标</th><th class="num">数值</th></tr></thead>
+  <tbody>
+    <tr><td>源文本中的不同词数</td><td class="num">2,184</td></tr>
+    <tr><td>OCR 输出中的不同词数</td><td class="num">2,364</td></tr>
+    <tr><td><strong>召回率——在 OCR 中找到的源文本词</strong></td><td class="num r-good">92.6 %</td></tr>
+    <tr><td>逐字还原的五词短语</td><td class="num r-warn">73.9 %</td></tr>
+    <tr><td>对照组：在 OCR 中找到的无关词</td><td class="num">0.0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  最后一行并非装饰。在相信上面任何一个数字之前，方法必须在应当失败的地方失败：一组从未出现在文章中的词，得分为 0.0 %。
+  如果它得了 30 %，那么整个测量就是噪声，92.6 % 也就毫无意义。
+</p>
+
+<h3>通常会出错的数值</h3>
+
+<p>
+  总体分数掩盖了有趣的失败。标准编号、年份和产品名称恰恰是人们从文档中真正想提取的内容，因此我逐项检查了它们：
+  <code>ISO</code>、<code>32000</code>、<code>1993</code>、<code>Adobe</code>、
+  <code>PostScript</code>、<code>JavaScript</code>、<code>encryption</code>、
+  <code>Acrobat</code>——<strong>八项全部正确还原</strong>。
+</p>
+
+<p>
+  92.6 % 的召回率与 73.9 % 的短语准确率之间的差距，说明错误出在哪里：不在正文，而在边缘。导航标签、侧边栏片段和界面文字会被弄乱或凭空生成，
+  这也解释了为什么 OCR 输出中的不同词数<em>多于</em>源文本。
+</p>
+
+<h2>分辨率阈值比预想的更为陡峭</h2>
+
+<p>
+  这部分有实际意义。同一段摘录，用四种渲染分辨率，衡量识别出的词中有多少是文章中的真实词汇：
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">分辨率</th><th class="num">词数</th><th class="num">真实词汇</th><th class="num">乱码</th><th class="num">OCR 耗时</th><th class="num">图像</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>72 dpi</td><td class="num">860</td><td class="num r-bad">21.3 %</td>
+      <td class="num r-bad">78.7 %</td><td class="num">2.7 秒</td><td class="num">0.8 MB</td>
+    </tr>
+    <tr>
+      <td>110 dpi</td><td class="num">1,096</td><td class="num r-warn">92.7 %</td>
+      <td class="num">7.3 %</td><td class="num">3.1 秒</td><td class="num">1.6 MB</td>
+    </tr>
+    <tr class="pick">
+      <td><strong>150 dpi</strong></td><td class="num">1,099</td><td class="num r-good">98.4 %</td>
+      <td class="num">1.6 %</td><td class="num">4.6 秒</td><td class="num">2.9 MB</td>
+    </tr>
+    <tr>
+      <td>220 dpi</td><td class="num">1,099</td><td class="num r-good">98.7 %</td>
+      <td class="num">1.3 %</td><td class="num">5.9 秒</td><td class="num">5.2 MB</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box">
+  <h3>两个阈值，只有一个显而易见</h3>
+  <p>
+    <strong>低于 110 dpi，一切都会崩溃。</strong> 从 110 dpi 降到 72 dpi，结果不是逐渐变差，而是被彻底毁掉。识别出的词中有五分之四变成乱码。
+    如果你在生成缩略图，并且奇怪 OCR 为什么返回胡言乱语，原因就在这里。
+  </p>
+  <p>
+    <strong>高于 150 dpi，你是在做无用功。</strong> 从 150 dpi 提高到 220 dpi，只换来 0.3 个百分点，却多花了 29 % 的时间，图像也几乎大了一倍。
+    150 dpi 是质量不再提升、而成本仍在上升的临界点。
+  </p>
+</div>
+
+<h2>自行复现</h2>
+
+<p>
+  以上全部内容只需两个标准工具即可运行。无需服务，无需账号，也不会上传任何页面。
+  （扩展本身每次捕获都会向公共的 drand 时间锚网络发出一次请求，该网络可以看到 IP 地址和时间。）这两个工具是：
+</p>
+
+<pre><code># render the PDF to an image at 150 dpi
+pdftoppm -r 150 -png capture.pdf page
+
+# OCR it — the thread limit matters, see below
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng
+
+# compare against the source text
+python3 compare.py ground_truth.txt out.txt</code></pre>
+
+<p>
+  <code>OMP_THREAD_LIMIT=1</code> 并非可有可无。Tesseract 内部使用多线程，在批处理作业中，这种内部并行会与你在其之上添加的任何并行相互争抢；
+  单线程运行并在文件之间并行，实测更快。
+</p>
+
+<p>
+  以规模来看：以 150 dpi 渲染完整的 11,008 点长页用了 30 秒，生成一张 1459 × 22934 像素、22 MB 的图像。对它进行 OCR 用了 90 秒。
+  单页长截图制作起来很便宜，阅读起来却很昂贵——在排队处理几百张之前，值得先了解这一点。
+</p>
+
+<h2>实际意义</h2>
+
+<h3>如果你归档页面以便日后搜索</h3>
+<p>
+  截图式 PDF 是忠实的视觉记录，但单独作为搜索目标效果很差。以 150 dpi 运行一次 OCR，并将文本与 PDF 一同保存。这样你就同时拥有两者：
+  作为证据的图像，以及用于再次找到它的文本。
+</p>
+
+<h3>如果你要把页面输入语言模型</h3>
+<p>
+  连续的单张页面比听起来更重要。被切分成 A4 纸张的页面会在任意位置切断表格和段落，每一次切断都会损失上下文。一张不间断的图像能保持阅读顺序。
+</p>
+
+<h3>如果你需要精确引用</h3>
+<p>
+  73.9 % 的短语准确率意味着大约每四个五词序列中就有一个返回不完整。用 OCR 文本来<em>定位</em>段落，然后从图像本身读取原文措辞。
+  未经核对就将 OCR 输出粘贴进引用，绝不可取——这适用于任何 OCR 引擎，而不仅是这一款。
+</p>
+
+<div class="box">
+  <h3>截图途径真正吃亏的地方</h3>
+  <p>
+    一篇文章 6.7 MB，而同样的文字打印成 PDF 大概只有 80 KB。没有文本层，因此每次搜索都要先做 OCR。而且处理需要 90 秒，文本 PDF 只需几毫秒。
+    如果你只关心文字，而不关心页面的样子，打印成 PDF 是更好的工具；本次测量针对的是版式本身就是证据一部分的情况。
+  </p>
+</div>
+
+<div class="faq">
+<h2>常见问题</h2>
+  <details><summary>对截图式 PDF 做 OCR 需要什么分辨率？</summary><p>150 dpi。以本文档为例，150 dpi 得到 98.4 % 的真实词汇，110 dpi 为 92.7 %，72 dpi 为 21.3 %。超过 150 dpi 只多获得 0.3 个百分点，却要多花 29 % 的处理时间，图像大小也几乎翻倍。</p></details>
+  <details><summary>为什么我的 OCR 从截图中返回的是乱码？</summary><p>几乎总是因为图像渲染得太小。低于大约 110 dpi 时，识别不会逐渐变差，而是直接崩溃。在本测试中，72 dpi 下识别出的词有五分之四是乱码。</p></details>
+  <details><summary>从页面到截图再到 OCR 的过程中，有多少文字能保留下来？</summary><p>在本次测量中，源文本词汇的 92.6 % 被找回，所检查的八个关键数值（标准编号、年份、产品名称）全部正确还原。精确的五词短语表现较差，为 73.9 %；大部分错误出现在导航和界面片段中，而非正文。</p></details>
+  <details><summary>不做 OCR 能搜索截图式 PDF 吗？</summary><p>不能。截图式 PDF 完全没有文本层——对测试文件，pdftotext 只返回了一个字符。所有内容都必须先从像素中恢复出来。</p></details>
+  <details><summary>应该使用截图式 PDF，还是打印成 PDF？</summary><p>如果只需要文字，就打印成 PDF：它保留文本层，无需 OCR，文件大小大约只有其百分之一。如果版式本身很重要，就用截图，因为打印会重排页面并移动内容。</p></details>
+</div>
+
+<div class="related">
+  <h3>关于此次截取</h3>
+  <p>
+    此处测量的 PDF 是使用 <a href="../../">Full Page PDF Snap</a> 生成的。这是一款 Firefox 扩展，能够滚动页面并将各段拼接成一个连续的 PDF。
+    它在本地设备上生成 PDF，不会上传页面——这对此类工作很重要，因为值得归档的页面，往往是你不会上传到转换服务的页面。
+    （自 2.34.0 版本起，每次捕获还会从 drand 网络获取一个公开时间锚；参见隐私政策。）
+  </p>
+  <ul>
+    <li><a href="../extension-permissions-risk/">扩展的危险程度取决于其权限允许的范围</a>——权限是影响半径，而非信任信号</li>
+    <li><a href="../pdf-extension-permissions/">你的 PDF 扩展会上传页面吗？</a>——如何在 30 秒内检查，以及当前扩展声明了什么</li>
+    <li><a href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">从 addons.mozilla.org 安装</a>——也可在 Firefox for Android 上运行</li>
+    <li><a href="https://github.com/Bubu89/full-page-pdf-snap">GitHub 上的源代码</a>（MIT）</li>
+    <li><a href="../../privacy.html">隐私政策</a></li>
+  </ul>
+</div>
+
+<footer>
+  于 2026 年 8 月 1 日在 Ubuntu 上使用 Tesseract 5 和 poppler-utils 测量。源文本于同日通过维基百科 REST API 获取。
+  数字为空闲机器上的单次运行结果，而非平均值——请将耗时视为数量级参考，将准确率数字视为可靠结论。
+  <br><br>
+  <a href="../../">← 返回 Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">免责声明</a></footer></div>
 </div>
 </body>
 </html>

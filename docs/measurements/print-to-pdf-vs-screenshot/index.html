@@ -7,6 +7,16 @@
 <meta name="description" content="Firefox can already save a page as PDF. So when is a screenshot capture worth it? The same article through both routes: 26 pages against one, 9 sentences cut by page breaks, and, remeasured on 5 August 2026 once the capture carried a text layer, 91.5 % of the text recovered by capture against 87.6 % for print.">
 <meta name="keywords" content="print to PDF, screenshot, page breaks, OCR, web archiving">
 <link rel="canonical" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -30,7 +40,7 @@
   "description": "A direct comparison of Firefox's built-in print-to-PDF against full-page screenshot capture on the same document, with page-break analysis, text recall and file sizes.",
   "datePublished": "2026-08-01",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "mainEntityOfPage": "https://provinglab.dev/measurements/print-to-pdf-vs-screenshot/",
   "author": {
     "@type": "Organization",
@@ -146,6 +156,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -168,6 +182,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>Print to PDF or capture the screen? The same page, measured both ways</h1>
@@ -426,6 +441,1875 @@ page 5 begins:  At the end of a PDF file is a footer containing The ...</code></
   <a href="../../">← Proving Lab</a>
  · <a href="../../disclaimer/">Disclaimer</a></footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Drucken als PDF oder den Bildschirm erfassen? Dieselbe Seite, auf beide Arten gemessen</h1>
+  <p class="standfirst">
+    Firefox speichert Seiten seit Jahren kostenlos als PDF. Die ehrliche Frage bei jeder
+    Erfassungserweiterung lautet daher nicht, ob sie funktioniert, sondern wann sie den Aufwand
+    überhaupt wert ist. Ich habe denselben Artikel am selben Tag über beide Wege laufen lassen
+    und gezählt, was jeder davon behält.
+  </p>
+  <p class="meta-line">1. August 2026 (Full Page PDF Snap 2.16.0, Tesseract 5) · korrigiert 5. August 2026 (2.30.0, Textebene) · Chrome-Druckengine</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Ein persönlicher Bericht.</strong> Eine private Darstellung einer Einzelperson, keine Prüfung durch eine
+  Institution und kein zertifizierter Test. Einzelläufe an einem Dokument an einem genannten Datum;
+  die Einschätzungen sind die eigene Meinung des Autors. Der Autor entwickelt
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, eine der beiden hier gemessenen Methoden. Die Zahlen
+  bitte entsprechend lesen. Die <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Rohdaten</a>
+  sind veröffentlicht, damit Sie den Angaben nicht blind vertrauen müssen.
+  Korrekturen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">Seiten — ein durchgehendes Blatt gegen sechsundzwanzig</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">von 25 Seitenumbrüchen treffen mitten in einen Satz</div></div>
+  <div class="kf a"><div class="n">91,5 %</div><div class="l">Text per Erfassung wiedergewonnen gegen 87,6 % beim Drucken (5. August 2026, 2.30.0, ein Artikel)</div></div>
+</div>
+
+<h2>Der Aufbau</h2>
+
+<p>
+  Ein Dokument: der englischsprachige Wikipedia-Artikel zu PDF. Zwei Wege, dieselbe URL, derselbe Tag.
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  Beide Ergebnisse wurden mit dem Klartext des Artikels aus der Wikipedia-API verglichen, am selben Tag abgerufen.
+</p>
+
+<h2>Korrektur, 5. August 2026</h2>
+
+<p>
+  <strong>Die folgenden Zahlen wurden an einem Build ohne Textebene gemessen, und die daraus gezogene
+  Schlussfolgerung gilt nicht mehr.</strong> Die Erfassung lief mit Version 2.16.0; ihre 92,7 % stammten
+  daher, dass Tesseract über das Bild lief. Die Textebene — aus dem DOM der Seite statt aus Erkennung
+  gewonnen — kam einen Tag später hinzu.
+</p>
+
+<p>
+  Wiederholung am 5. August mit Version 2.30.0, derselbe Artikel, derselbe Druckbefehl; der Text der
+  Erfassung wurde mit <code>pdftotext</code> aus der Textebene gelesen, statt ihn zu erkennen:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Drucken als PDF</th><th class="num">Erfassung</th></tr></thead>
+  <tbody>
+    <tr><td>Trefferquote, gegen Klartext-Referenz</td><td class="num">99,7 %</td><td class="num">99,9 %</td></tr>
+    <tr><td>Trefferquote, gegen gerendertes HTML</td><td class="num">87,6 %</td><td class="num win">91,5 %</td></tr>
+    <tr><td>Dieselbe Erfassung, stattdessen per OCR gelesen</td><td class="num">—</td><td class="num">87,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Zwei Dinge folgen daraus. Gegen die Klartext-Referenz sind die Wege nicht mehr zu unterscheiden — 99,7
+  gegen 99,9 —, weil diese Referenz nur laufenden Text enthält, den beide fast vollständig übernehmen.
+  Gegen die strengere Referenz, die Infoboxen, Tabellen und Bildunterschriften einschließt, <strong>liegt
+  die Erfassung 3,9 Punkte vorn</strong>. Und beim identischen Bild ist die Textebene
+  <strong>4,5 Punkte mehr wert als OCR</strong>: 91,5 gegen 87,0. Geändert hat sich nicht das Bild,
+  sondern die Herkunft des Textes.
+</p>
+
+<p>
+  <strong>Die alten Zahlen werden zurückgezogen, nicht angepasst.</strong> Die Wiederholung konnte sie nicht
+  reproduzieren: gegen dieselbe Art Referenz ergibt sie für den Druck 99,7 %, wo am 1. August 94,8 %
+  notiert wurden, und für OCR 98,7 %, wo 92,7 % notiert wurden. Diese Differenz kann nicht vom Produkt
+  herrühren. Sie liegt in der Wortzählung oder darin, wie die Referenz abgerufen wurde; die ursprünglichen
+  Rohdaten beschreiben das nur als „Wikipedia REST API plain text“. Statt eine Zahl nach unten zu korrigieren,
+  ohne den Grund zu kennen, bleibt der frühere Lauf als Protokoll dessen stehen, was getan wurde, und ist als
+  überholt gekennzeichnet.
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">Rohdaten der Wiederholung</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Issue 18</a>
+</p>
+
+<p>
+  Was sich nicht geändert hat: Der Druck erzeugt weiterhin eine deutlich kleinere Datei, und er bricht
+  weiterhin Sätze über Seiten hinweg. Diese Teile des Vergleichs bleiben gültig.
+</p>
+
+<h2>Die ursprüngliche Messung, 1. August</h2>
+
+<h3>Ergebnis, wie am 1. August gemessen</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Drucken als PDF</th><th class="num">Bildschirmerfassung</th></tr></thead>
+  <tbody>
+    <tr><td>Seiten</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>Seitenumbrüche</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>Umbrüche, die einen Satz zerschneiden</td><td class="num lose">9 (36 %)</td><td class="num win">0</td></tr>
+    <tr><td>Wiedergewonnene Wörter</td><td class="num">9.620</td><td class="num">8.316</td></tr>
+    <tr><td>Trefferquote gegen Quelle</td><td class="num win">94,8 %</td><td class="num">92,7 %</td></tr>
+    <tr><td>Textebene</td><td class="num win">ja</td><td class="num lose">nein — OCR nötig</td></tr>
+    <tr><td>Eingebettete Bilder</td><td class="num">2</td><td class="num">die Seite selbst</td></tr>
+    <tr><td>Dateigröße</td><td class="num win">1,1 MB</td><td class="num lose">6,7 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  So wie am 1. August geschrieben gelesen: <strong>Druck gewinnt bei Text und Größe, Erfassung bei Zusammenhang.</strong>
+  Die erste Hälfte davon gilt nicht mehr — siehe die Korrektur oben.
+  Der Druck behält eine echte Textebene, braucht kein OCR und erzeugt eine sechsmal kleinere Datei. Er gewinnt
+  außerdem mehr Wörter zurück, was nicht überrascht — Text aus einer Datei zu lesen ist leichter, als ihn aus
+  Pixeln zu lesen.
+</p>
+
+<h2>Wo die sechsundzwanzig Seiten schmerzen</h2>
+
+<p>
+  Neun von 25 Seitenumbrüchen fallen mitten in einen Satz. Drei Beispiele, wörtlich aus der gedruckten Datei:
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  Auf einem bedruckten Blatt überbrückt ein Leser diese Lücke, ohne es zu merken. Ein Parser kann das nicht. Füttert
+  man OCR oder ein Sprachmodell mit diesen sechsundzwanzig Seiten, wird jeder Umbruch zu einer Stelle, an der der
+  Kontext endet und neu beginnt, mit Kopfzeile, Fußzeile und Seitenzahl dazwischen. Genau das vermeidet das eine
+  durchgehende Blatt — nicht, weil es klüger wäre, sondern weil es nie etwas zerschneidet.
+</p>
+
+<div class="box">
+  <h3>Der Teil, den niemand zählt: die Ränder</h3>
+  <p>
+    Ein Letter-Blatt mit üblichen Rändern nutzt <strong>80 % seiner Fläche</strong> für Inhalt.
+    Das restliche Fünftel ist weißer Raum, der existiert, weil Papier einen Griffrand braucht — eine
+    Vorgabe aus einem physischen Vorgang, angewandt auf eine Datei, die niemand je drucken wird.
+    Über sechsundzwanzig Seiten summiert sich das.
+  </p>
+</div>
+
+<h2>Was der Druck stillschweigend verändert</h2>
+
+<p>
+  Der tiefere Unterschied liegt nicht in der Seitenzahl, sondern darin, was die Druckengine tut, um dorthin zu
+  gelangen. Beim Drucken wird die Seite an einen Layout-Durchlauf übergeben, der sie für Papier neu aufbaut:
+  Spalten werden umgebrochen, Hintergründe standardmäßig entfernt, Seitenleisten verschwinden oder wiederholen
+  sich, und jede <code>@media print</code>-Regel, die der Seitenautor geschrieben hat, tritt in Kraft — Regeln,
+  die Navigation entfernen, Bedienelemente ausblenden und Bilder streichen.
+</p>
+
+<p>
+  Bei einem Lexikonartikel ist das größtenteils harmlos, weshalb Wikipedia ein fairer Test war und kein
+  günstiger. Bei einer Bestellbestätigung im Kundenportal, einer Rechnungsansicht oder einem Support-Verlauf
+  entscheidet genau das Druck-Stylesheet darüber, welche Teile des Bildschirms erhalten bleiben — und es wurde
+  von jemand anderem geschrieben, für einen anderen Zweck.
+</p>
+
+<p>
+  Eine Erfassung trifft diese Entscheidung nicht. Sie fotografiert, was der Browser gezeichnet hat.
+</p>
+
+<h2>Also welches</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Wenn Sie … wollen</th><th scope="col">Nehmen Sie</th><th scope="col">Weil</th></tr></thead>
+  <tbody>
+    <tr><td>die Wörter, durchsuchbar, klein</td><td class="win">Drucken als PDF</td><td>echte Textebene, 1,1 MB, kein OCR-Schritt</td></tr>
+    <tr><td>die Seite, so wie sie aussah</td><td class="win">Erfassung</td><td>kein Umbruch, keine entfernten Hintergründe, kein Druck-Stylesheet</td></tr>
+    <tr><td>eine ununterbrochene Eingabe für OCR oder ein LLM</td><td class="win">Erfassung</td><td>ein Blatt statt 26 Fragmente</td></tr>
+    <tr><td>eine angemeldete Seite, die ein Konverter nicht erreicht</td><td class="win">Erfassung</td><td>läuft in Ihrer eigenen Browser-Sitzung</td></tr>
+    <tr><td>hundert Seiten nachts archivieren</td><td class="win">Drucken als PDF</td><td>Sekunden statt zwei Minuten je Seite, etwa ein Fünftel des Speicherplatzes (5. August)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Firefox' eingebauter Export ist kostenlos und bereits installiert. Erfüllt er, was Sie brauchen, ist er das
+  richtige Werkzeug, und eine Erweiterung ist überflüssiger Aufwand. Der Fall für die Erfassung ist enger, als
+  ihre Befürworter meist zugeben — und stärker, als ihre Kritiker annehmen, genau dann, wenn das Layout Teil
+  dessen ist, was Sie behalten wollen.
+</p>
+
+<div class="faq">
+  <h2>Fragen</h2>
+  <details><summary>Reicht Firefox' eingebautes „Als PDF speichern“?</summary>
+    <p>Für die meisten Seiten ja. Es behält eine echte Textebene, erzeugt kleinere Dateien (1.028 kB gegen 4.665 kB am 5. August) und braucht keine zusätzliche Software. Beim Text liegt es nicht mehr vorn: Neu gemessen am 5. August 2026 hat die Erfassung 91,5 % gegen 87,6 % beim Druck wiedergewonnen (ein Artikel, strengere Referenz), weil die Erfassung jetzt eine aus der Seite übernommene Textebene trägt. Der Druck bleibt kleiner. Nutzen Sie ihn, außer Sie brauchen ausdrücklich das erhaltene Layout oder ein ununterbrochenes Blatt.</p></details>
+  <details><summary>Gibt eine Bildschirm-PDF weniger Text wieder als der Druck?</summary>
+    <p>In dieser Messung nicht mehr. Am 1. August, mit Version 2.16.0 und ohne Textebene, stammte jedes Wort aus OCR (92,7 %). Am 5. August, mit Version 2.30.0 und einer aus der Seite übernommenen Textebene, hat die Erfassung 91,5 % gegen 87,6 % beim Druck wiedergewonnen; dasselbe Bild per OCR gelesen ergab 87,0 %. Ein Artikel, je ein Lauf.</p></details>
+  <details><summary>Was kosten die Seitenumbrüche genau?</summary>
+    <p>In diesem Dokument fielen 9 von 25 Umbrüchen mitten in einen Satz. Ein menschlicher Leser überbrückt das; ein Parser nicht, und jeder Umbruch fügt Kopfzeile, Fußzeile und Seitenzahl in den Textstrom ein. Für OCR-Pipelines und Sprachmodelle ist das der praktische Unterschied zwischen 26 Fragmenten und einer durchgehenden Eingabe.</p></details>
+  <details><summary>Warum ist die Erfassungsdatei größer?</summary>
+    <p>Sie speichert Pixel zusätzlich zu Zeichen. 6,7 MB gegen 1,1 MB am 1. August (2.16.0); 4.665 kB gegen 1.028 kB am 5. August (2.30.0). Wenn Sie hunderte Seiten archivieren, kann dieser Unterschied aus Speichergründen wichtig werden.</p></details>
+  <details><summary>Funktioniert Drucken als PDF bei Seiten hinter einer Anmeldung?</summary>
+    <p>Ja — es läuft in Ihrem eigenen Browser mit Ihrer Sitzung, genau wie eine Erfassung. Der Weg, der angemeldete Seiten nicht erreicht, ist ein serverseitiger Konverter, der die URL als anonymer Besucher selbst abruft. Dieser Unterschied wird in einer <a href="../pdf-extension-permissions/">eigenen Messung</a> behandelt.</p></details>
+</div>
+
+<div class="related">
+  <h3>Verwandte Messungen</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">Wie viel Text übersteht OCR?</a> — 92,6 % Trefferquote und die Auflösungsschwelle, ab der die Erkennung zusammenbricht</li>
+    <li><a href="../pdf-extension-permissions/">Lädt Ihre PDF-Erweiterung die Seite hoch?</a> — was acht Erweiterungen angeben und warum serverseitige Konverter eine Anmeldung nicht erreichen</li>
+    <li><a href="../extension-permissions-risk/">Berechtigungen als Wirkungsradius</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Rohdaten dieser Messung</a> (JSON, CC BY 4.0)</li>
+  </ul>
+</div>
+
+<p>
+  <strong>Diese Zahlen als Daten:</strong> <code>get_measurement_data</code> am
+  <a href="/mcp">Endpunkt</a> liefert diesen Datensatz einschließlich des Kontrolllaufs, sodass sich eine Zahl prüfen
+  lässt, ohne die Seite dafür auszulesen.
+</p>
+
+<footer>
+  <strong>Methode und Grenzen.</strong> Ein Dokument, Einzelläufe, ein Tag. Beide Wege nutzten dieselbe URL.
+  Druck über Chromes Headless-Engine im Letter-Format ohne Kopf- und Fußzeile; Erfassung mit Full Page PDF Snap
+  2.16.0 in Ausgabe als einer Seite, ausgelesen mit Tesseract 5 bei 150 dpi. Trefferquote gemessen gegen den
+  Klartext des Artikels aus der Wikipedia REST API, normalisiert auf Kleinbuchstaben-Wörter mit mindestens drei
+  Zeichen. Wikipedia druckt vergleichsweise gut — Seiten mit aufwendigerem CSS-Layout weichen stärker ab, zugunsten
+  der Erfassung. Zeitangaben sind Größenordnungen, die Genauigkeitswerte sind stabil. Der Autor entwickelt eines
+  der beiden verglichenen Werkzeuge.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Haftungsausschluss</a></footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>¿Imprimir a PDF o capturar la pantalla? La misma página, medida de las dos formas</h1>
+  <p class="standfirst">
+    Firefox guarda páginas como PDF desde hace años, y no cuesta nada. Así que la pregunta
+    honesta para cualquier extensión de captura no es si funciona, sino cuándo merece realmente
+    la pena el esfuerzo. Pasé el mismo artículo por ambas rutas el mismo día y conté lo que
+    conserva cada una.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 (Full Page PDF Snap 2.16.0, Tesseract 5) · corregido el 5 de agosto de 2026 (2.30.0, capa de texto) · motor de impresión de Chrome</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un informe personal.</strong> Un relato privado de una persona, no una revisión de una institución
+  ni una prueba certificada. Ejecuciones únicas sobre un documento en una fecha indicada; las valoraciones son
+  la opinión propia del autor. El autor desarrolla
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, una de las dos rutas medidas aquí; lea las
+  cifras teniendo esto en cuenta. Los <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">datos brutos</a>
+  están publicados para que no tenga que fiarse de ellos a ciegas.
+  Correcciones: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias en GitHub</a>.
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">páginas — una hoja continua frente a veintiséis</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">de 25 saltos de página caen a mitad de frase</div></div>
+  <div class="kf a"><div class="n">91,5 %</div><div class="l">del texto recuperado con la captura frente al 87,6 % de la impresión (5 de agosto de 2026, 2.30.0, un artículo)</div></div>
+</div>
+
+<h2>La configuración</h2>
+
+<p>
+  Un documento: el artículo de la Wikipedia en inglés sobre PDF. Dos rutas, la misma URL, el mismo día.
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  Ambos resultados se compararon con el texto plano del artículo obtenido de la API de Wikipedia el mismo día.
+</p>
+
+<h2>Corrección, 5 de agosto de 2026</h2>
+
+<p>
+  <strong>Las cifras siguientes se midieron con una versión sin capa de texto, y la conclusión extraída de
+  ellas ya no se sostiene.</strong> La captura era la versión 2.16.0; su 92,7 % procedía de pasar Tesseract
+  sobre la imagen. La capa de texto —tomada del DOM de la página en lugar de reconocida— llegó al día siguiente.
+</p>
+
+<p>
+  Repetición del 5 de agosto con la versión 2.30.0, el mismo artículo, el mismo comando de impresión, leyendo la
+  capa de texto de la captura con <code>pdftotext</code> en lugar de reconocerla:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Imprimir a PDF</th><th class="num">Captura</th></tr></thead>
+  <tbody>
+    <tr><td>Recall, frente a la referencia en texto plano</td><td class="num">99,7 %</td><td class="num">99,9 %</td></tr>
+    <tr><td>Recall, frente al HTML renderizado</td><td class="num">87,6 %</td><td class="num win">91,5 %</td></tr>
+    <tr><td>La misma captura, leída por OCR</td><td class="num">—</td><td class="num">87,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  De ello se desprenden dos cosas. Frente a la referencia en texto plano, las dos rutas ya no son distinguibles
+  —99,7 frente a 99,9—, porque esa referencia es solo texto corrido, que ambas recogen casi por completo. Frente a
+  la referencia más exigente, que incluye cuadros de información, tablas y pies de imagen, <strong>la captura
+  aventaja en 3,9 puntos</strong>. Y sobre la misma imagen, la capa de texto vale <strong>4,5 puntos más que el
+  OCR</strong>: 91,5 frente a 87,0. Lo que cambió no es la imagen, sino de dónde procede el texto.
+</p>
+
+<p>
+  <strong>Las cifras antiguas se retiran, no se ajustan.</strong> La repetición no pudo reproducirlas: frente al
+  mismo tipo de referencia da un 99,7 % para la impresión, donde el 1 de agosto se registró un 94,8 %, y un 98,7 %
+  para el OCR, donde se registró un 92,7 %. Esa diferencia no puede proceder del producto. Está en el recuento de
+  palabras o en la forma en que se obtuvo la referencia, y los datos brutos originales solo la describen como
+  «Wikipedia REST API plain text». En lugar de corregir una cifra a la baja por una suposición, la medición anterior
+  se mantiene como registro de lo que se hizo, marcada como superada.
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">Datos brutos de la repetición</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Incidencia 18</a>
+</p>
+
+<p>
+  Lo que no ha cambiado: la impresión sigue produciendo un archivo mucho más pequeño y sigue partiendo frases entre
+  páginas. Esas partes de la comparación siguen vigentes.
+</p>
+
+<h2>La medición original, 1 de agosto</h2>
+
+<h3>Resultado tal como se midió el 1 de agosto</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Imprimir a PDF</th><th class="num">Captura de pantalla</th></tr></thead>
+  <tbody>
+    <tr><td>Páginas</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>Saltos de página</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>Saltos que cortan una frase</td><td class="num lose">9 (36 %)</td><td class="num win">0</td></tr>
+    <tr><td>Palabras recuperadas</td><td class="num">9.620</td><td class="num">8.316</td></tr>
+    <tr><td>Recall frente a la fuente</td><td class="num win">94,8 %</td><td class="num">92,7 %</td></tr>
+    <tr><td>Capa de texto</td><td class="num win">sí</td><td class="num lose">no — requiere OCR</td></tr>
+    <tr><td>Imágenes incrustadas</td><td class="num">2</td><td class="num">la propia página</td></tr>
+    <tr><td>Tamaño del archivo</td><td class="num win">1,1 MB</td><td class="num lose">6,7 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Leído tal como se escribió el 1 de agosto: <strong>la impresión gana en texto y tamaño, la captura en continuidad.</strong>
+  La primera mitad ya no se sostiene; véase la corrección de arriba.
+  La impresión conserva una capa de texto real, no necesita OCR y produce un archivo seis veces más pequeño. Además
+  recupera más palabras, lo cual no sorprende: leer texto desde un archivo es más fácil que leerlo desde píxeles.
+</p>
+
+<h2>Dónde duelen las veintiséis páginas</h2>
+
+<p>
+  Nueve de cada veinticinco saltos de página caen en mitad de una frase. Tres ejemplos, tomados literalmente del
+  archivo impreso:
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  En una hoja impresa, un lector salva ese hueco sin darse cuenta. Un analizador no puede. Si se alimentan esas
+  veintiséis páginas a un OCR o a un modelo de lenguaje, cada salto es un punto donde el contexto termina y vuelve a
+  empezar, con una cabecera, un pie y un número de página en medio. Eso es precisamente lo que evita la hoja continua:
+  no por ser más inteligente, sino por no cortar nunca.
+</p>
+
+<div class="box">
+  <h3>La parte que nadie cuenta: los márgenes</h3>
+  <p>
+    Una hoja Letter con márgenes estándar usa <strong>el 80 % de su superficie</strong> para el contenido.
+    El quinto restante es espacio en blanco que existe porque el papel necesita un borde de agarre: una restricción
+    de un proceso físico, aplicada a un archivo que nadie imprimirá jamás.
+    En veintiséis páginas, eso se suma.
+  </p>
+</div>
+
+<h2>Lo que la impresión cambia en silencio</h2>
+
+<p>
+  La diferencia más profunda no es el número de páginas, sino lo que hace el motor de impresión para llegar a ellas.
+  Imprimir entrega la página a una pasada de maquetación que la reconstruye para el papel: las columnas se reflujan,
+  los fondos se eliminan por defecto, las barras laterales desaparecen o se repiten, y cualquier regla
+  <code>@media print</code> que haya escrito el autor de la web entra en vigor: reglas escritas para quitar la
+  navegación, ocultar elementos de la interfaz y eliminar imágenes.
+</p>
+
+<p>
+  En un artículo de enciclopedia eso es en su mayoría inofensivo, y por eso Wikipedia fue una prueba justa y no una
+  favorable. En una confirmación de pedido en un portal de clientes, una vista de factura o una conversación de
+  soporte, la hoja de estilos de impresión es exactamente lo que decide qué partes de la pantalla sobreviven, y la
+  escribió otra persona, para otro propósito.
+</p>
+
+<p>
+  Una captura no toma esa decisión. Fotografía lo que el navegador dibujó.
+</p>
+
+<h2>Entonces, cuál</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Si quiere…</th><th scope="col">Use</th><th scope="col">Porque</th></tr></thead>
+  <tbody>
+    <tr><td>las palabras, buscables, pequeño</td><td class="win">imprimir a PDF</td><td>capa de texto real, 1,1 MB, sin paso de OCR</td></tr>
+    <tr><td>la página tal como se veía</td><td class="win">captura</td><td>sin reflujo, sin fondos eliminados, sin hoja de estilos de impresión</td></tr>
+    <tr><td>una entrada ininterrumpida para OCR o un LLM</td><td class="win">captura</td><td>una hoja en lugar de 26 fragmentos</td></tr>
+    <tr><td>una página con sesión iniciada que un conversor no puede alcanzar</td><td class="win">captura</td><td>se ejecuta en su propia sesión del navegador</td></tr>
+    <tr><td>archivar cien páginas cada noche</td><td class="win">imprimir a PDF</td><td>segundos en lugar de dos minutos cada una, aproximadamente una quinta parte del almacenamiento (5 de agosto)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  La exportación integrada de Firefox es gratuita y ya está instalada. Si hace lo que necesita, es la herramienta
+  adecuada y una extensión es una sobrecarga innecesaria. El caso a favor de la captura es más estrecho de lo que
+  suelen admitir sus defensores, y más sólido de lo que suponen sus críticos, justo en las situaciones en que el
+  diseño forma parte de lo que se quiere conservar.
+</p>
+
+<div class="faq">
+  <h2>Preguntas</h2>
+  <details><summary>¿Es suficiente la función «Guardar como PDF» integrada en Firefox?</summary>
+    <p>Para la mayoría de las páginas, sí. Conserva una capa de texto real, produce archivos más pequeños (1.028 kB frente a 4.665 kB el 5 de agosto) y no necesita software adicional. En texto ya no lidera: medido de nuevo el 5 de agosto de 2026, la captura recuperó el 91,5 % frente al 87,6 % de la impresión (un artículo, referencia más exigente), porque la captura ahora lleva una capa de texto tomada de la página. La impresión sigue siendo más pequeña. Úsela, salvo que necesite conservar específicamente el diseño o una hoja ininterrumpida.</p></details>
+  <details><summary>¿Recupera un PDF de captura menos texto que la impresión?</summary>
+    <p>No en esta medición. El 1 de agosto, con la versión 2.16.0 y sin capa de texto, todas las palabras procedían del OCR (92,7 %). El 5 de agosto, con la versión 2.30.0 y una capa de texto tomada de la página, la captura recuperó el 91,5 % frente al 87,6 % de la impresión; la misma imagen leída por OCR dio un 87,0 %. Un artículo, una ejecución por cada caso.</p></details>
+  <details><summary>¿Cuánto cuestan exactamente los saltos de página?</summary>
+    <p>En este documento, 9 de 25 saltos cayeron a mitad de frase. Un lector humano lo salva; un analizador, no, y cada salto inserta en el flujo de texto una cabecera, un pie y un número de página. Para canalizaciones de OCR y modelos de lenguaje, esa es la diferencia práctica entre 26 fragmentos y una entrada continua.</p></details>
+  <details><summary>¿Por qué el archivo de captura es más grande?</summary>
+    <p>Guarda píxeles además de caracteres. 6,7 MB frente a 1,1 MB el 1 de agosto (2.16.0); 4.665 kB frente a 1.028 kB el 5 de agosto (2.30.0). Si archiva cientos de páginas, esa diferencia puede importar por motivos de almacenamiento.</p></details>
+  <details><summary>¿Funciona imprimir a PDF en páginas detrás de un inicio de sesión?</summary>
+    <p>Sí: se ejecuta en su propio navegador con su sesión, exactamente igual que una captura. La ruta que no puede llegar a páginas con sesión iniciada es un conversor del lado del servidor, que obtiene la URL por sí mismo como visitante anónimo. Esa distinción se aborda en una <a href="../pdf-extension-permissions/">medición aparte</a>.</p></details>
+</div>
+
+<div class="related">
+  <h3>Mediciones relacionadas</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">¿Cuánto texto sobrevive al OCR?</a> — 92,6 % de recall y el umbral de resolución donde el reconocimiento se derrumba</li>
+    <li><a href="../pdf-extension-permissions/">¿Sube su extensión de PDF la página?</a> — lo que declaran ocho extensiones y por qué los conversores del lado del servidor no pueden llegar a un inicio de sesión</li>
+    <li><a href="../extension-permissions-risk/">Los permisos como radio de impacto</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Datos brutos de esta medición</a> (JSON, CC BY 4.0)</li>
+  </ul>
+</div>
+
+<p>
+  <strong>Estas cifras como datos:</strong> <code>get_measurement_data</code> en
+  <a href="/mcp">el endpoint</a> devuelve este conjunto de datos, incluida la ejecución de control, de modo que una cifra
+  puede comprobarse sin tener que extraerla de la página.
+</p>
+
+<footer>
+  <strong>Método y límites.</strong> Un documento, ejecuciones únicas, un día. Ambas rutas usaron la misma URL.
+  Impresión mediante el motor headless de Chrome en tamaño Letter sin encabezado ni pie; captura con Full Page PDF Snap
+  2.16.0 en salida de una sola página, leída con Tesseract 5 a 150 dpi. Recall medido frente al texto plano del artículo
+  obtenido de la REST API de Wikipedia, normalizado a palabras en minúsculas de tres caracteres o más. Wikipedia imprime
+  comparativamente bien: las páginas con un diseño CSS más pesado divergen más, a favor de la captura. Los tiempos son
+  órdenes de magnitud; las cifras de precisión son estables. El autor desarrolla una de las dos herramientas comparadas.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Imprimer en PDF ou capturer l'écran ? La même page, mesurée des deux façons</h1>
+  <p class="standfirst">
+    Firefox enregistre des pages en PDF depuis des années, et c'est gratuit. La question honnête
+    pour toute extension de capture n'est donc pas de savoir si elle fonctionne, mais quand elle
+    vaut vraiment la peine. J'ai fait passer le même article par les deux voies le même jour et
+    compté ce que chacune conserve.
+  </p>
+  <p class="meta-line">1er août 2026 (Full Page PDF Snap 2.16.0, Tesseract 5) · corrigé le 5 août 2026 (2.30.0, couche de texte) · moteur d'impression de Chrome</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapport personnel.</strong> Le récit privé d'une personne, et non l'examen d'une institution ni un
+  test certifié. Essais uniques sur un document à une date indiquée ; les appréciations sont l'opinion personnelle
+  de l'auteur. L'auteur développe
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, l'une des deux voies mesurées ici — lisez donc
+  les chiffres en conséquence. Les <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">données brutes</a>
+  sont publiées pour que vous n'ayez pas à les croire sur parole.
+  Corrections : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">pages — une feuille continue contre vingt-six</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">des 25 sauts de page tombent au milieu d'une phrase</div></div>
+  <div class="kf a"><div class="n">91,5 %</div><div class="l">du texte récupéré par capture contre 87,6 % pour l'impression (5 août 2026, 2.30.0, un article)</div></div>
+</div>
+
+<h2>Le dispositif</h2>
+
+<p>
+  Un document : l'article de Wikipédia en anglais sur le PDF. Deux voies, la même URL, le même jour.
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  Les deux résultats ont été comparés au texte brut de l'article, extrait de l'API de Wikipédia le même jour.
+</p>
+
+<h2>Correction, 5 août 2026</h2>
+
+<p>
+  <strong>Les chiffres ci-dessous ont été mesurés sur une version sans couche de texte, et la conclusion
+  qu'on en a tirée ne tient plus.</strong> La capture était en version 2.16.0 ; son 92,7 % provenait de
+  l'exécution de Tesseract sur l'image. La couche de texte — prise dans le DOM de la page au lieu d'être
+  reconnue — est arrivée le lendemain.
+</p>
+
+<p>
+  Reprise le 5 août avec la version 2.30.0, même article, même commande d'impression, la couche de texte de la
+  capture étant lue avec <code>pdftotext</code> au lieu d'être reconnue :
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Imprimer en PDF</th><th class="num">Capture</th></tr></thead>
+  <tbody>
+    <tr><td>Rappel, par rapport à la référence en texte brut</td><td class="num">99,7 %</td><td class="num">99,9 %</td></tr>
+    <tr><td>Rappel, par rapport au HTML rendu</td><td class="num">87,6 %</td><td class="num win">91,5 %</td></tr>
+    <tr><td>Même capture, lue par OCR à la place</td><td class="num">—</td><td class="num">87,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Deux choses en découlent. Par rapport à la référence en texte brut, les deux voies ne se distinguent plus —
+  99,7 contre 99,9 —, car cette référence n'est que du texte courant, que les deux restituent presque
+  entièrement. Par rapport à la référence plus stricte, qui inclut les encadrés, les tableaux et les légendes,
+  <strong>la capture prend 3,9 points d'avance</strong>. Et sur la même image identique, la couche de texte vaut
+  <strong>4,5 points de plus que l'OCR</strong> : 91,5 contre 87,0. Ce qui a changé, ce n'est pas l'image, mais
+  l'origine du texte.
+</p>
+
+<p>
+  <strong>Les anciens chiffres sont retirés, et non ajustés.</strong> La reprise n'a pas pu les reproduire : face au
+  même type de référence, elle donne 99,7 % pour l'impression là où le 1er août on avait relevé 94,8 %, et
+  98,7 % pour l'OCR là où on avait relevé 92,7 %. Cet écart ne peut pas provenir du produit. Il tient au
+  décompte des mots ou à la manière dont la référence a été récupérée, et les données brutes d'origine ne le
+  décrivent que comme « Wikipedia REST API plain text ». Plutôt que de corriger un chiffre à la baisse sur la base
+  d'une supposition, la mesure précédente est conservée comme trace de ce qui a été fait, marquée comme
+  remplacée.
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">Données brutes de la reprise</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Ticket 18</a>
+</p>
+
+<p>
+  Ce qui n'a pas changé : l'impression produit toujours un fichier bien plus petit, et elle coupe toujours des
+  phrases entre les pages. Ces volets de la comparaison restent valables.
+</p>
+
+<h2>La mesure initiale, 1er août</h2>
+
+<h3>Résultat tel que mesuré le 1er août</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Imprimer en PDF</th><th class="num">Capture d'écran</th></tr></thead>
+  <tbody>
+    <tr><td>Pages</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>Sauts de page</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>Sauts coupant une phrase</td><td class="num lose">9 (36 %)</td><td class="num win">0</td></tr>
+    <tr><td>Mots récupérés</td><td class="num">9 620</td><td class="num">8 316</td></tr>
+    <tr><td>Rappel par rapport à la source</td><td class="num win">94,8 %</td><td class="num">92,7 %</td></tr>
+    <tr><td>Couche de texte</td><td class="num win">oui</td><td class="num lose">non — OCR nécessaire</td></tr>
+    <tr><td>Images intégrées</td><td class="num">2</td><td class="num">la page elle-même</td></tr>
+    <tr><td>Taille du fichier</td><td class="num win">1,1 Mo</td><td class="num lose">6,7 Mo</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Lu tel qu'il a été rédigé le 1er août : <strong>l'impression gagne sur le texte et la taille, la capture
+  sur la continuité.</strong> La première moitié de cette phrase ne tient plus — voir la correction ci-dessus.
+  L'impression conserve une véritable couche de texte, n'exige pas d'OCR et produit un fichier six fois plus léger.
+  Elle récupère aussi davantage de mots, ce qui n'a rien de surprenant : lire du texte dans un fichier est plus simple
+  que le lire à partir de pixels.
+</p>
+
+<h2>Ce que les vingt-six pages coûtent</h2>
+
+<p>
+  Neuf des 25 sauts de page tombent au milieu d'une phrase. Trois exemples, repris mot pour mot du fichier imprimé :
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  Sur une feuille imprimée, un lecteur comble cet écart sans y penser. Un analyseur, lui, ne le peut pas. Si l'on
+  donne ces vingt-six pages à un OCR ou à un modèle de langage, chaque saut devient un endroit où le contexte
+  s'interrompt puis reprend, avec un en-tête, un pied de page et un numéro de page entre les deux. C'est précisément
+  ce qu'évite la feuille unique continue : non pas parce qu'elle serait plus intelligente, mais parce qu'elle ne coupe
+  jamais.
+</p>
+
+<div class="box">
+  <h3>La partie que personne ne compte : les marges</h3>
+  <p>
+    Une feuille Letter avec des marges standard consacre <strong>80 % de sa surface</strong> au contenu.
+    Le cinquième restant est de l'espace blanc qui existe parce que le papier a besoin d'un bord de préhension : une
+    contrainte issue d'un processus physique, appliquée à un fichier que personne n'imprimera jamais.
+    Sur vingt-six pages, cela finit par peser.
+  </p>
+</div>
+
+<h2>Ce que l'impression modifie en silence</h2>
+
+<p>
+  La différence la plus profonde n'est pas le nombre de pages, mais ce que fait le moteur d'impression pour y parvenir.
+  L'impression confie la page à une passe de mise en forme qui la reconstruit pour le papier : les colonnes sont
+  recomposées, les arrière-plans sont supprimés par défaut, les barres latérales disparaissent ou se répètent, et toute
+  règle <code>@media print</code> écrite par l'auteur du site entre en vigueur — des règles destinées à supprimer la
+  navigation, à masquer les éléments d'interface et à retirer les images.
+</p>
+
+<p>
+  Pour un article d'encyclopédie, c'est pour l'essentiel anodin, et c'est pour cela que Wikipédia était un test
+  équitable et non un test favorable. Pour une confirmation de commande dans un espace client, une vue de facture ou
+  une conversation de support, la feuille de style d'impression est précisément ce qui décide des parties de l'écran
+  qui survivent, et elle a été écrite par quelqu'un d'autre, dans un autre but.
+</p>
+
+<p>
+  Une capture ne prend aucune de ces décisions. Elle photographie ce que le navigateur a dessiné.
+</p>
+
+<h2>Alors lequel</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Si vous voulez…</th><th scope="col">Utilisez</th><th scope="col">Parce que</th></tr></thead>
+  <tbody>
+    <tr><td>les mots, recherchables, léger</td><td class="win">imprimer en PDF</td><td>véritable couche de texte, 1,1 Mo, aucune étape d'OCR</td></tr>
+    <tr><td>la page telle qu'elle apparaissait</td><td class="win">capture</td><td>aucune recomposition, aucun arrière-plan supprimé, aucune feuille de style d'impression</td></tr>
+    <tr><td>une entrée ininterrompue pour un OCR ou un LLM</td><td class="win">capture</td><td>une feuille au lieu de 26 fragments</td></tr>
+    <tr><td>une page connectée qu'un convertisseur ne peut pas atteindre</td><td class="win">capture</td><td>s'exécute dans votre propre session de navigateur</td></tr>
+    <tr><td>archiver cent pages chaque nuit</td><td class="win">imprimer en PDF</td><td>quelques secondes au lieu de deux minutes chacune, environ un cinquième de l'espace de stockage (5 août)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  L'export intégré de Firefox est gratuit et déjà installé. S'il fait ce dont vous avez besoin, c'est le bon outil, et
+  une extension est une surcharge inutile. Le cas en faveur de la capture est plus étroit que ne l'admettent
+  habituellement ses partisans — et plus solide que ne le supposent ses détracteurs, précisément dans les situations
+  où la mise en page fait partie de ce que l'on veut conserver.
+</p>
+
+<div class="faq">
+  <h2>Questions</h2>
+  <details><summary>La fonction « Enregistrer au format PDF » de Firefox suffit-elle ?</summary>
+    <p>Pour la plupart des pages, oui. Elle conserve une véritable couche de texte, produit des fichiers plus petits (1 028 ko contre 4 665 ko le 5 août) et ne nécessite aucun logiciel supplémentaire. Sur le texte, elle n'est plus en tête : mesurée de nouveau le 5 août 2026, la capture a récupéré 91,5 % contre 87,6 % pour l'impression (un article, référence plus stricte), parce que la capture porte désormais une couche de texte prise dans la page. L'impression reste plus légère. Utilisez-la, sauf si vous avez précisément besoin de conserver la mise en page ou une feuille continue.</p></details>
+  <details><summary>Un PDF de capture récupère-t-il moins de texte que l'impression ?</summary>
+    <p>Pas dans cette mesure. Le 1er août, avec la version 2.16.0 et sans couche de texte, chaque mot provenait de l'OCR (92,7 %). Le 5 août, avec la version 2.30.0 et une couche de texte prise dans la page, la capture a récupéré 91,5 % contre 87,6 % pour l'impression ; la même image lue par OCR a donné 87,0 %. Un article, un essai par voie.</p></details>
+  <details><summary>Combien coûtent exactement les sauts de page ?</summary>
+    <p>Dans ce document, 9 sauts sur 25 sont tombés au milieu d'une phrase. Un lecteur humain comble cet écart ; un analyseur ne le peut pas, et chaque saut insère dans le flux de texte un en-tête, un pied de page et un numéro de page. Pour les chaînes d'OCR et les modèles de langage, c'est la différence concrète entre 26 fragments et une entrée continue.</p></details>
+  <details><summary>Pourquoi le fichier de capture est-il plus volumineux ?</summary>
+    <p>Il stocke des pixels en plus des caractères. 6,7 Mo contre 1,1 Mo le 1er août (2.16.0) ; 4 665 ko contre 1 028 ko le 5 août (2.30.0). Si vous archivez des centaines de pages, cette différence peut compter pour des raisons de stockage.</p></details>
+  <details><summary>L'impression en PDF fonctionne-t-elle sur les pages derrière une connexion ?</summary>
+    <p>Oui : elle s'exécute dans votre propre navigateur avec votre session, exactement comme une capture. La voie qui ne peut pas atteindre les pages connectées est le convertisseur côté serveur, qui récupère lui-même l'URL en tant que visiteur anonyme. Cette distinction fait l'objet d'une <a href="../pdf-extension-permissions/">mesure distincte</a>.</p></details>
+</div>
+
+<div class="related">
+  <h3>Mesures associées</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">Quelle part du texte survit à l'OCR ?</a> — 92,6 % de rappel et le seuil de résolution à partir duquel la reconnaissance s'effondre</li>
+    <li><a href="../pdf-extension-permissions/">Votre extension PDF envoie-t-elle la page ?</a> — ce que déclarent huit extensions, et pourquoi les convertisseurs côté serveur ne peuvent pas atteindre une page connectée</li>
+    <li><a href="../extension-permissions-risk/">Les autorisations comme rayon d'impact</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Données brutes de cette mesure</a> (JSON, CC BY 4.0)</li>
+  </ul>
+</div>
+
+<p>
+  <strong>Ces chiffres sous forme de données :</strong> <code>get_measurement_data</code> sur
+  <a href="/mcp">le point d'accès</a> renvoie ce jeu de données, y compris l'essai témoin, de sorte qu'un chiffre
+  peut être vérifié sans avoir à l'extraire de la page.
+</p>
+
+<footer>
+  <strong>Méthode et limites.</strong> Un document, des essais uniques, un jour. Les deux voies ont utilisé la même
+  URL. Impression via le moteur headless de Chrome, format Letter, sans en-tête ni pied de page ; capture avec Full Page
+  PDF Snap 2.16.0 en sortie sur une seule page, relue avec Tesseract 5 à 150 dpi. Rappel mesuré par rapport au texte brut
+  de l'article, extrait de l'API REST de Wikipédia, normalisé en mots en minuscules de trois caractères ou plus.
+  Wikipédia s'imprime relativement bien : les pages à la mise en forme CSS plus lourde divergent davantage, en faveur de
+  la capture. Les durées sont des ordres de grandeur, les chiffres de précision sont stables. L'auteur développe l'un
+  des deux outils comparés.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Avertissement</a></footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Stampa in PDF o cattura dello schermo? La stessa pagina, misurata in entrambi i modi</h1>
+  <p class="standfirst">
+    Firefox salva le pagine in PDF da anni, e non costa nulla. La domanda onesta per qualsiasi
+    estensione di cattura, quindi, non è se funzioni, ma quando valga davvero la pena di farla.
+    Ho fatto passare lo stesso articolo per entrambe le strade lo stesso giorno e ho contato
+    che cosa conserva ciascuna.
+  </p>
+  <p class="meta-line">1 agosto 2026 (Full Page PDF Snap 2.16.0, Tesseract 5) · corretto il 5 agosto 2026 (2.30.0, livello di testo) · motore di stampa di Chrome</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapporto personale.</strong> Un resoconto privato di una persona, non una verifica di un'istituzione
+  né un test certificato. Esecuzioni singole su un documento in una data dichiarata; le valutazioni sono l'opinione
+  dell'autore. L'autore sviluppa
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, una delle due strade misurate qui: legga quindi
+  i numeri di conseguenza. I <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">dati grezzi</a>
+  sono pubblicati, così non dovete fidarvi sulla parola.
+  Correzioni: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">segnalazioni su GitHub</a>.
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">pagine — un unico foglio continuo contro ventisei</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">delle 25 interruzioni di pagina cadono a metà frase</div></div>
+  <div class="kf a"><div class="n">91,5 %</div><div class="l">del testo recuperato dalla cattura contro l'87,6 % della stampa (5 agosto 2026, 2.30.0, un articolo)</div></div>
+</div>
+
+<h2>La configurazione</h2>
+
+<p>
+  Un documento: la voce di Wikipedia in inglese sul PDF. Due strade, lo stesso URL, lo stesso giorno.
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  Entrambi i risultati sono stati confrontati con il testo semplice dell'articolo, ottenuto dall'API di Wikipedia
+  lo stesso giorno.
+</p>
+
+<h2>Correzione, 5 agosto 2026</h2>
+
+<p>
+  <strong>Le cifre seguenti sono state misurate su una build senza livello di testo, e la conclusione tratta da
+  esse non regge più.</strong> La cattura era la versione 2.16.0; il suo 92,7 % derivava dall'esecuzione di
+  Tesseract sull'immagine. Il livello di testo — preso dal DOM della pagina invece che riconosciuto — è arrivato il
+  giorno dopo.
+</p>
+
+<p>
+  Ripetizione del 5 agosto con la versione 2.30.0, stesso articolo, stesso comando di stampa, leggendo il livello di
+  testo della cattura con <code>pdftotext</code> invece di riconoscerlo:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Stampa in PDF</th><th class="num">Cattura</th></tr></thead>
+  <tbody>
+    <tr><td>Recall, rispetto al riferimento in testo semplice</td><td class="num">99,7 %</td><td class="num">99,9 %</td></tr>
+    <tr><td>Recall, rispetto all'HTML renderizzato</td><td class="num">87,6 %</td><td class="num win">91,5 %</td></tr>
+    <tr><td>Stessa cattura, letta con OCR</td><td class="num">—</td><td class="num">87,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Ne derivano due cose. Rispetto al riferimento in testo semplice le due strade non sono più distinguibili — 99,7
+  contro 99,9 — perché quel riferimento è solo testo corrente, che entrambe riprendono quasi per intero. Rispetto al
+  riferimento più severo, che include riquadri informativi, tabelle e didascalie, <strong>la cattura è avanti di
+  3,9 punti</strong>. E sulla stessa identica immagine il livello di testo vale <strong>4,5 punti in più dell'OCR</strong>:
+  91,5 contro 87,0. Non è cambiata l'immagine, ma la provenienza del testo.
+</p>
+
+<p>
+  <strong>I vecchi numeri sono ritirati, non corretti.</strong> La ripetizione non è riuscita a riprodurli: con lo
+  stesso tipo di riferimento dà il 99,7 % per la stampa, dove il 1 agosto era stato registrato un 94,8 %, e il 98,7 %
+  per l'OCR, dove era stato registrato un 92,7 %. Quella differenza non può dipendere dal prodotto. Sta nel conteggio
+  delle parole o nel modo in cui è stato recuperato il riferimento, e i dati grezzi originali lo descrivono solo come
+  «Wikipedia REST API plain text». Invece di correggere una cifra al ribasso su una supposizione, la misura precedente
+  resta come registro di ciò che è stato fatto, contrassegnata come superata.
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">Dati grezzi della ripetizione</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Segnalazione 18</a>
+</p>
+
+<p>
+  Ciò che non è cambiato: la stampa produce ancora un file molto più piccolo e continua a spezzare le frasi tra una
+  pagina e l'altra. Quelle parti del confronto restano valide.
+</p>
+
+<h2>La misura originale, 1 agosto</h2>
+
+<h3>Risultato come misurato il 1 agosto</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Stampa in PDF</th><th class="num">Cattura dello schermo</th></tr></thead>
+  <tbody>
+    <tr><td>Pagine</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>Interruzioni di pagina</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>Interruzioni che tagliano una frase</td><td class="num lose">9 (36 %)</td><td class="num win">0</td></tr>
+    <tr><td>Parole recuperate</td><td class="num">9.620</td><td class="num">8.316</td></tr>
+    <tr><td>Recall rispetto alla fonte</td><td class="num win">94,8 %</td><td class="num">92,7 %</td></tr>
+    <tr><td>Livello di testo</td><td class="num win">sì</td><td class="num lose">no — serve OCR</td></tr>
+    <tr><td>Immagini incorporate</td><td class="num">2</td><td class="num">la pagina stessa</td></tr>
+    <tr><td>Dimensione del file</td><td class="num win">1,1 MB</td><td class="num lose">6,7 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Letto come era stato scritto il 1 agosto: <strong>la stampa vince su testo e dimensioni, la cattura sulla continuità.</strong>
+  La prima metà di questa frase non regge più — si veda la correzione sopra.
+  La stampa conserva un vero livello di testo, non richiede OCR e produce un file sei volte più piccolo. Recupera
+  anche più parole, il che non sorprende: leggere il testo da un file è più semplice che leggerlo dai pixel.
+</p>
+
+<h2>Che cosa costano le ventisei pagine</h2>
+
+<p>
+  Nove delle 25 interruzioni di pagina cadono nel mezzo di una frase. Tre esempi, riportati alla lettera dal file stampato:
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  Su un foglio stampato un lettore colma quel vuoto senza accorgersene. Un parser no. Se si danno quelle ventisei
+  pagine a un OCR o a un modello linguistico, ogni interruzione diventa un punto in cui il contesto finisce e ricomincia,
+  con un'intestazione, un piè di pagina e un numero di pagina in mezzo. È precisamente ciò che evita il foglio unico
+  continuo: non perché sia più intelligente, ma perché non taglia mai.
+</p>
+
+<div class="box">
+  <h3>La parte che nessuno conta: i margini</h3>
+  <p>
+    Un foglio Letter con margini standard usa <strong>l'80 % della sua superficie</strong> per il contenuto.
+    Il quinto restante è spazio bianco che esiste perché la carta ha bisogno di un bordo per la presa: un vincolo di un
+    processo fisico, applicato a un file che nessuno stamperà mai.
+    Su ventisei pagine, la somma si fa notare.
+  </p>
+</div>
+
+<h2>Ciò che la stampa cambia in silenzio</h2>
+
+<p>
+  La differenza più profonda non è il numero di pagine, ma ciò che il motore di stampa fa per arrivarci.
+  La stampa passa la pagina a una fase di impaginazione che la ricostruisce per la carta: le colonne vengono rifluite,
+  gli sfondi vengono eliminati di default, le barre laterali scompaiono o si ripetono, e ogni regola
+  <code>@media print</code> scritta dall'autore del sito entra in vigore — regole scritte per togliere la navigazione,
+  nascondere gli elementi dell'interfaccia ed eliminare le immagini.
+</p>
+
+<p>
+  Per una voce di enciclopedia è in gran parte innocuo, ed è per questo che Wikipedia è stata una prova equa e non
+  favorevole. Per una conferma d'ordine in un portale clienti, una vista di fattura o una conversazione di assistenza,
+  il foglio di stile di stampa è esattamente ciò che decide quali parti dello schermo sopravvivono — e l'ha scritto
+  qualcun altro, per uno scopo diverso.
+</p>
+
+<p>
+  Una cattura non prende questa decisione. Fotografa ciò che il browser ha disegnato.
+</p>
+
+<h2>Allora quale</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Se volete…</th><th scope="col">Usate</th><th scope="col">Perché</th></tr></thead>
+  <tbody>
+    <tr><td>le parole, ricercabili, leggero</td><td class="win">stampa in PDF</td><td>vero livello di testo, 1,1 MB, nessun passaggio OCR</td></tr>
+    <tr><td>la pagina com'era</td><td class="win">cattura</td><td>nessun riflusso, nessuno sfondo eliminato, nessun foglio di stile di stampa</td></tr>
+    <tr><td>un unico input ininterrotto per OCR o un LLM</td><td class="win">cattura</td><td>un foglio invece di 26 frammenti</td></tr>
+    <tr><td>una pagina con accesso che un convertitore non raggiunge</td><td class="win">cattura</td><td>viene eseguita nella vostra sessione del browser</td></tr>
+    <tr><td>archiviare cento pagine ogni notte</td><td class="win">stampa in PDF</td><td>secondi invece di due minuti ciascuna, circa un quinto dello spazio (5 agosto)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  L'esportazione integrata di Firefox è gratuita e già installata. Se fa ciò che vi serve, è lo strumento giusto e
+  un'estensione è un sovraccarico inutile. Il caso a favore della cattura è più ristretto di quanto di solito ammettano
+  i suoi sostenitori — e più solido di quanto supponano i suoi critici, proprio nelle situazioni in cui l'impaginazione
+  fa parte di ciò che si vuole conservare.
+</p>
+
+<div class="faq">
+  <h2>Domande</h2>
+  <details><summary>La funzione «Salva come PDF» integrata in Firefox basta?</summary>
+    <p>Per la maggior parte delle pagine, sì. Conserva un vero livello di testo, produce file più piccoli (1.028 kB contro 4.665 kB il 5 agosto) e non richiede software aggiuntivo. Sul testo non è più in testa: misurata di nuovo il 5 agosto 2026, la cattura ha recuperato il 91,5 % contro l'87,6 % della stampa (un articolo, riferimento più severo), perché ora la cattura porta un livello di testo preso dalla pagina. La stampa resta più piccola. Usatela, a meno che non vi serva proprio conservare l'impaginazione o un foglio continuo.</p></details>
+  <details><summary>Un PDF di cattura recupera meno testo della stampa?</summary>
+    <p>In questa misura no. Il 1 agosto, con la versione 2.16.0 e senza livello di testo, ogni parola proveniva dall'OCR (92,7 %). Il 5 agosto, con la versione 2.30.0 e un livello di testo preso dalla pagina, la cattura ha recuperato il 91,5 % contro l'87,6 % della stampa; la stessa immagine letta con l'OCR ha dato l'87,0 %. Un articolo, una esecuzione per ciascuna.</p></details>
+  <details><summary>Quanto costano esattamente le interruzioni di pagina?</summary>
+    <p>In questo documento, 9 interruzioni su 25 sono cadute a metà di una frase. Un lettore umano colma il vuoto; un parser no, e ogni interruzione inserisce nel flusso di testo un'intestazione, un piè di pagina e un numero di pagina. Per le pipeline OCR e i modelli linguistici, è questa la differenza pratica tra 26 frammenti e un unico input continuo.</p></details>
+  <details><summary>Perché il file di cattura è più grande?</summary>
+    <p>Memorizza pixel oltre ai caratteri. 6,7 MB contro 1,1 MB il 1 agosto (2.16.0); 4.665 kB contro 1.028 kB il 5 agosto (2.30.0). Se archiviate centinaia di pagine, la differenza può contare per lo spazio di archiviazione.</p></details>
+  <details><summary>La stampa in PDF funziona su pagine dietro un accesso?</summary>
+    <p>Sì: viene eseguita nel vostro browser con la vostra sessione, esattamente come una cattura. La strada che non può raggiungere le pagine con accesso è il convertitore lato server, che recupera l'URL da solo come visitatore anonimo. Questa distinzione è trattata in una <a href="../pdf-extension-permissions/">misura separata</a>.</p></details>
+</div>
+
+<div class="related">
+  <h3>Misure correlate</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">Quanto testo sopravvive all'OCR?</a> — 92,6 % di recall e la soglia di risoluzione oltre la quale il riconoscimento crolla</li>
+    <li><a href="../pdf-extension-permissions/">La vostra estensione PDF carica la pagina?</a> — che cosa dichiarano otto estensioni e perché i convertitori lato server non possono raggiungere un accesso</li>
+    <li><a href="../extension-permissions-risk/">I permessi come raggio d'azione</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Dati grezzi di questa misura</a> (JSON, CC BY 4.0)</li>
+  </ul>
+</div>
+
+<p>
+  <strong>Queste cifre come dati:</strong> <code>get_measurement_data</code> sull'
+  <a href="/mcp">endpoint</a> restituisce questo insieme di dati, compresa l'esecuzione di controllo, così una cifra
+  può essere verificata senza doverla estrarre dalla pagina.
+</p>
+
+<footer>
+  <strong>Metodo e limiti.</strong> Un documento, esecuzioni singole, un giorno. Entrambe le strade hanno usato lo stesso
+  URL. Stampa tramite il motore headless di Chrome in formato Letter senza intestazione né piè di pagina; cattura con Full Page
+  PDF Snap 2.16.0 in output su una sola pagina, letta con Tesseract 5 a 150 dpi. Recall misurato rispetto al testo semplice
+  dell'articolo, ottenuto dalla REST API di Wikipedia, normalizzato a parole minuscole di tre caratteri o più.
+  Wikipedia si stampa in modo relativamente buono: le pagine con un layout CSS più pesante divergono di più, a favore della
+  cattura. I tempi sono ordini di grandezza, le cifre di accuratezza sono stabili. L'autore sviluppa uno dei due strumenti
+  confrontati.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>印刷してPDFにするか、画面をキャプチャするか？同じページを両方の方法で測定</h1>
+  <p class="standfirst">
+    Firefoxは何年も前からページをPDFとして保存でき、費用もかかりません。ですから、キャプチャ拡張機能について
+    正直に問うべきことは、動くかどうかではなく、そもそもいつ手間をかける価値があるのか、です。同じ記事を同じ日に
+    両方の経路で処理し、それぞれが何を残すかを数えました。
+  </p>
+  <p class="meta-line">2026年8月1日（Full Page PDF Snap 2.16.0、Tesseract 5）· 2026年8月5日に訂正（2.30.0、テキストレイヤー）· Chromeの印刷エンジン</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>個人的な報告です。</strong> 個人による私的な記録であり、機関による審査でも認証を受けた試験でもありません。
+  特定の日付に1つの文書で行った単発の実行であり、評価は作成者個人の意見です。作成者は、ここで比較している2つの方法の
+  一つである <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a> を開発しています。そのため数値は
+  その前提で読んでください。<a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">生データ</a>も公開して
+  いますので、信じるしかない状態にはなっていません。
+  訂正は <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a> へお願いします。
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">ページ数 — 連続した1枚のシート対 26ページ</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">25回のページ区切りのうち、文の途中で切れた回数</div></div>
+  <div class="kf a"><div class="n">91.5 %</div><div class="l">キャプチャで回収されたテキスト対 印刷の 87.6 %（2026年8月5日、2.30.0、記事1本）</div></div>
+</div>
+
+<h2>測定条件</h2>
+
+<p>
+  対象は1つの文書、英語版Wikipediaの「PDF」記事です。経路は2つ、URLは同じ、日付も同じです。
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  どちらの結果も、同じ日にWikipedia APIから取得した記事のプレーンテキストと照合しました。
+</p>
+
+<h2>訂正、2026年8月5日</h2>
+
+<p>
+  <strong>以下の数値はテキストレイヤーのないビルドで測定されたものであり、そこから導いた結論はもう成り立ちません。</strong>
+  キャプチャは版2.16.0で、その92.7 %は画像に対してTesseractを実行した結果でした。テキストレイヤー（認識ではなく
+  ページのDOMから取得したもの）は翌日に実装されました。
+</p>
+
+<p>
+  8月5日に版2.30.0で再実行しました。記事は同じ、印刷コマンドも同じで、キャプチャのテキストは認識せず
+  <code>pdftotext</code>でテキストレイヤーから読み取りました。
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">PDFに印刷</th><th class="num">キャプチャ</th></tr></thead>
+  <tbody>
+    <tr><td>再現率、プレーンテキストの基準に対して</td><td class="num">99.7 %</td><td class="num">99.9 %</td></tr>
+    <tr><td>再現率、レンダリング済みHTMLに対して</td><td class="num">87.6 %</td><td class="num win">91.5 %</td></tr>
+    <tr><td>同じキャプチャをOCRで読んだ場合</td><td class="num">—</td><td class="num">87.0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  ここから2つのことが言えます。プレーンテキストの基準に対しては、両経路はもう区別できません（99.7 対 99.9）。
+  その基準は本文の文字列だけであり、両方がほぼ完全に拾えるからです。一方、インフォボックス、表、キャプションを含む
+  より厳しい基準に対しては、<strong>キャプチャが3.9ポイント上回ります</strong>。さらに、同一の画像に対して、
+  テキストレイヤーは<strong>OCRより4.5ポイント多く回収</strong>しました（91.5 対 87.0）。変わったのは画像では
+  なく、テキストの出どころです。
+</p>
+
+<p>
+  <strong>古い数値は修正ではなく撤回します。</strong>再実行では再現できませんでした。同じ種類の基準に対して、
+  印刷は8月1日の94.8 %に対して99.7 %、OCRは92.7 %に対して98.7 %となりました。この差は製品によるものではありえません。
+  単語の数え方か、基準の取得方法にあります。元の生データはそれを「Wikipedia REST API plain text」としか記していません。
+  根拠のわからないまま数値を下方修正するのではなく、先の測定は何を行ったかの記録として残し、置き換え済みと明記します。
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">再実行の生データ</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Issue 18</a>
+</p>
+
+<p>
+  変わっていない点もあります。印刷は依然としてはるかに小さなファイルを生成し、依然として文を途中で区切ります。
+  比較のそれらの部分は有効なままです。
+</p>
+
+<h2>当初の測定、8月1日</h2>
+
+<h3>8月1日の測定結果</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">PDFに印刷</th><th class="num">画面キャプチャ</th></tr></thead>
+  <tbody>
+    <tr><td>ページ数</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>ページ区切り</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>文を切る区切り</td><td class="num lose">9（36 %）</td><td class="num win">0</td></tr>
+    <tr><td>回収された単語数</td><td class="num">9,620</td><td class="num">8,316</td></tr>
+    <tr><td>元データに対する再現率</td><td class="num win">94.8 %</td><td class="num">92.7 %</td></tr>
+    <tr><td>テキストレイヤー</td><td class="num win">あり</td><td class="num lose">なし — OCRが必要</td></tr>
+    <tr><td>埋め込み画像</td><td class="num">2</td><td class="num">ページそのもの</td></tr>
+    <tr><td>ファイルサイズ</td><td class="num win">1.1 MB</td><td class="num lose">6.7 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  8月1日に書かれたままに読めば、<strong>印刷はテキストとサイズで勝り、キャプチャは連続性で勝ります。</strong>
+  前半はもう成り立ちません。上の訂正を参照してください。印刷は実際のテキストレイヤーを保ち、OCRを必要とせず、
+  6分の1のサイズのファイルを作ります。また、より多くの単語を回収しますが、これは意外ではありません。ファイルから
+  テキストを読むほうが、ピクセルから読むより容易だからです。
+</p>
+
+<h2>26ページの痛み</h2>
+
+<p>
+  25回のページ区切りのうち9回が文の途中に当たります。印刷されたファイルから一字一句そのまま引用した例を3つ挙げます。
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  紙に印刷された状態であれば、読者はこの隙間を意識せずに埋めます。パーサーはそうはいきません。この26ページを
+  OCRや言語モデルに入力すると、区切りのたびに文脈が途切れ、また始まります。その間にはヘッダー、フッター、
+  ページ番号が入ります。連続した1枚のシートが避けているのはまさにこれです。賢いからではなく、決して途切れないからです。
+</p>
+
+<div class="box">
+  <h3>誰も数えない部分：余白</h3>
+  <p>
+    標準的な余白を取ったLetter判のシートは、内容に<strong>面積の80 %</strong>を使います。残りの5分の1は白い余白で、
+    紙には持ち手となる縁が必要だという理由で存在します。これは物理的な工程からくる制約であり、印刷されることのない
+    ファイルにも適用されています。26ページにわたれば、その分が積み重なります。
+  </p>
+</div>
+
+<h2>印刷が静かに変えてしまうもの</h2>
+
+<p>
+  より深い違いはページ数ではなく、そこに至るために印刷エンジンが何をするかです。印刷はページを紙のためにつくり直す
+  レイアウト処理に渡します。段組みは組み直され、背景は既定で取り除かれ、サイドバーは消えるか繰り返し現れ、
+  そしてサイトの作者が書いた <code>@media print</code> ルールはすべて有効になります。それは、ナビゲーションを取り除き、
+  インターフェース要素を隠し、画像を削除するように書かれたルールです。
+</p>
+
+<p>
+  百科事典の記事であれば、これはほぼ無害です。だからWikipediaは有利な試験ではなく、公平な試験でした。顧客ポータルの
+  注文確認、請求書の表示、サポートのやり取りであれば、画面のどの部分が残るかを決めるのはまさにその印刷用スタイルシートです。
+  しかもそれは、別の目的のために他の人が書いたものです。
+</p>
+
+<p>
+  キャプチャはこの判断をしません。ブラウザが描いたものをそのまま写し取ります。
+</p>
+
+<h2>では、どちらを使うか</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">求めるもの…</th><th scope="col">使うもの</th><th scope="col">理由</th></tr></thead>
+  <tbody>
+    <tr><td>検索できる単語、小さいサイズ</td><td class="win">PDFに印刷</td><td>実際のテキストレイヤー、1.1 MB、OCR工程なし</td></tr>
+    <tr><td>見た目どおりのページ</td><td class="win">キャプチャ</td><td>再配置なし、背景の削除なし、印刷用スタイルシートなし</td></tr>
+    <tr><td>OCRやLLMに渡す途切れのない入力</td><td class="win">キャプチャ</td><td>26の断片ではなく1枚のシート</td></tr>
+    <tr><td>変換サービスでは届かない、ログイン後のページ</td><td class="win">キャプチャ</td><td>自分のブラウザセッションで実行される</td></tr>
+    <tr><td>毎晩100ページをアーカイブ</td><td class="win">PDFに印刷</td><td>1ページあたり2分ではなく数秒、保存容量はおよそ5分の1（8月5日）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Firefoxの標準の書き出し機能は無料で、すでにインストール済みです。必要なことをそれで満たせるなら、それが適切な
+  道具であり、拡張機能は余計な負担です。キャプチャの利点は、支持者が普段認めるよりも狭く、批判者が想定するよりも
+  強いものです。まさに、レイアウトそのものを残したい場面で強くなります。
+</p>
+
+<div class="faq">
+  <h2>よくある質問</h2>
+  <details><summary>Firefoxの標準機能「PDFとして保存」で十分ですか？</summary>
+    <p>多くのページでは十分です。テキストレイヤーを保持し、ファイルも小さくなります（8月5日時点で1,028 kBに対して4,665 kB）。追加のソフトウェアも不要です。テキストについてはもう先行していません。2026年8月5日に再測定したところ、キャプチャは87.6 %の印刷に対して91.5 %を回収しました（記事1本、より厳しい基準）。キャプチャがページから取得したテキストレイヤーを持つようになったためです。サイズでは印刷が小さいままです。レイアウトの保持や途切れのないシートが特に必要でなければ、それを使ってください。</p></details>
+  <details><summary>スクリーンショットのPDFは、印刷よりテキストを少なく回収しますか？</summary>
+    <p>この測定ではもうそうではありません。8月1日は版2.16.0でテキストレイヤーがなく、すべての単語がOCRによるものでした（92.7 %）。8月5日は版2.30.0で、ページから取得したテキストレイヤーを使い、キャプチャは87.6 %の印刷に対して91.5 %を回収しました。同じ画像をOCRで読んだ場合は87.0 %でした。記事1本、各1回の実行です。</p></details>
+  <details><summary>ページ区切りは正確にどのくらいの代償になりますか？</summary>
+    <p>この文書では、25回の区切りのうち9回が文の途中に当たりました。人間の読者はその隙間を埋められますが、パーサーはできません。そして区切りのたびに、ヘッダー、フッター、ページ番号がテキストの流れに入り込みます。OCRのパイプラインや言語モデルにとって、それが26の断片と1つの連続した入力との実際的な違いです。</p></details>
+  <details><summary>キャプチャのファイルが大きいのはなぜですか？</summary>
+    <p>文字に加えてピクセルを保存するからです。8月1日は6.7 MB対1.1 MB（2.16.0）、8月5日は4,665 kB対1,028 kB（2.30.0）です。数百ページをアーカイブするなら、保存容量の点でこの差は重要になることがあります。</p></details>
+  <details><summary>ログインの背後にあるページでも、PDFへの印刷は機能しますか？</summary>
+    <p>はい。キャプチャと同じように、自分のブラウザでセッションを使って実行されます。ログイン後のページに届かないのは、匿名の訪問者として自分でURLを取得するサーバー側の変換サービスです。この違いは<a href="../pdf-extension-permissions/">別の測定</a>で扱っています。</p></details>
+</div>
+
+<div class="related">
+  <h3>関連する測定</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">OCRを通過するテキストはどれだけか？</a> — 92.6 %の再現率と、認識が崩れる解像度の閾値</li>
+    <li><a href="../pdf-extension-permissions/">PDF拡張機能はページをアップロードするか？</a> — 8つの拡張機能が宣言している内容と、サーバー側の変換サービスがログインの背後に届かない理由</li>
+    <li><a href="../extension-permissions-risk/">影響範囲としての権限</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">この測定の生データ</a>（JSON、CC BY 4.0）</li>
+  </ul>
+</div>
+
+<p>
+  <strong>これらの数値をデータとして:</strong> <a href="/mcp">エンドポイント</a>の
+  <code>get_measurement_data</code> が、対照実験を含めたこのデータセットを返します。そのため、数値をページから
+  読み取らなくても確認できます。
+</p>
+
+<footer>
+  <strong>方法と限界。</strong> 1つの文書、単発の実行、1日。両方の経路で同じURLを使用しました。印刷はChromeのヘッドレス
+  エンジンでLetter判、ヘッダーとフッターなし。キャプチャはFull Page PDF Snap 2.16.0の単一ページ出力で、150 dpiで
+  Tesseract 5により読み取りました。再現率は、Wikipedia REST APIから取得した記事のプレーンテキストに対して、
+  小文字の3文字以上の単語に正規化して測定しています。Wikipediaは比較的きれいに印刷されます。CSSレイアウトが重いページでは
+  差が大きくなり、キャプチャに有利になります。時間は桁のオーダーであり、精度の数値は安定しています。作成者は比較した
+  2つのツールのうち1つを開発しています。
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">免責事項</a></footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Imprimir para PDF ou capturar a tela? A mesma página, medida das duas formas</h1>
+  <p class="standfirst">
+    O Firefox salva páginas como PDF há anos, e isso não custa nada. Portanto, a pergunta honesta
+    para qualquer extensão de captura não é se ela funciona, mas quando vale mesmo a pena o
+    trabalho. Passei o mesmo artigo pelas duas rotas no mesmo dia e contei o que cada uma preserva.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 (Full Page PDF Snap 2.16.0, Tesseract 5) · corrigido em 5 de agosto de 2026 (2.30.0, camada de texto) · motor de impressão do Chrome</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Um relato pessoal.</strong> Um registro privado de uma pessoa, não uma avaliação de uma instituição nem um
+  teste certificado. Execuções únicas sobre um documento em uma data informada; as avaliações são a opinião do próprio
+  autor. O autor desenvolve o <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, uma das duas rotas
+  medidas aqui — leia os números levando isso em conta. Os <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">dados brutos</a>
+  estão publicados, para que você não precise acreditar neles às cegas.
+  Correções: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a>.
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">páginas — uma folha contínua contra vinte e seis</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">de 25 quebras de página caem no meio de uma frase</div></div>
+  <div class="kf a"><div class="n">91,5 %</div><div class="l">do texto recuperado pela captura contra 87,6 % da impressão (5 de agosto de 2026, 2.30.0, um artigo)</div></div>
+</div>
+
+<h2>A configuração</h2>
+
+<p>
+  Um documento: o artigo da Wikipédia em inglês sobre PDF. Duas rotas, a mesma URL, o mesmo dia.
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  Os dois resultados foram comparados com o texto simples do artigo, obtido pela API da Wikipédia no mesmo dia.
+</p>
+
+<h2>Correção, 5 de agosto de 2026</h2>
+
+<p>
+  <strong>Os números abaixo foram medidos com uma versão sem camada de texto, e a conclusão tirada deles já não se
+  sustenta.</strong> A captura era a versão 2.16.0; seus 92,7 % vinham de rodar o Tesseract sobre a imagem. A camada de
+  texto — tirada do DOM da página em vez de reconhecida — chegou no dia seguinte.
+</p>
+
+<p>
+  Nova execução em 5 de agosto com a versão 2.30.0, mesmo artigo, mesmo comando de impressão, lendo a camada de texto
+  da captura com <code>pdftotext</code> em vez de reconhecê-la:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Imprimir para PDF</th><th class="num">Captura</th></tr></thead>
+  <tbody>
+    <tr><td>Recall, em relação à referência em texto simples</td><td class="num">99,7 %</td><td class="num">99,9 %</td></tr>
+    <tr><td>Recall, em relação ao HTML renderizado</td><td class="num">87,6 %</td><td class="num win">91,5 %</td></tr>
+    <tr><td>A mesma captura, lida por OCR</td><td class="num">—</td><td class="num">87,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Disso decorrem duas coisas. Em relação à referência em texto simples, as duas rotas já não se distinguem — 99,7
+  contra 99,9 —, porque essa referência é apenas texto corrido, que ambas recuperam quase por completo. Em relação
+  à referência mais rigorosa, que inclui caixas de informações, tabelas e legendas, <strong>a captura leva
+  vantagem de 3,9 pontos</strong>. E sobre a mesma imagem, a camada de texto vale <strong>4,5 pontos a mais que o
+  OCR</strong>: 91,5 contra 87,0. O que mudou não foi a imagem, e sim de onde vem o texto.
+</p>
+
+<p>
+  <strong>Os números antigos são retirados, não ajustados.</strong> A nova execução não conseguiu reproduzi-los: contra
+  o mesmo tipo de referência, dá 99,7 % para a impressão onde em 1 de agosto se registrou 94,8 %, e 98,7 % para o OCR
+  onde se registrou 92,7 %. Essa diferença não pode vir do produto. Ela está na contagem de palavras ou na forma como a
+  referência foi obtida, e os dados brutos originais descrevem isso apenas como «Wikipedia REST API plain text». Em vez de
+  corrigir um número para baixo com base em um palpite, a medição anterior permanece como registro do que foi feito,
+  marcada como superada.
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">Dados brutos da nova execução</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Issue 18</a>
+</p>
+
+<p>
+  O que não mudou: a impressão ainda produz um arquivo muito menor e ainda quebra frases entre as páginas. Essas partes
+  da comparação continuam valendo.
+</p>
+
+<h2>A medição original, 1 de agosto</h2>
+
+<h3>Resultado conforme medido em 1 de agosto</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Imprimir para PDF</th><th class="num">Captura de tela</th></tr></thead>
+  <tbody>
+    <tr><td>Páginas</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>Quebras de página</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>Quebras que cortam uma frase</td><td class="num lose">9 (36 %)</td><td class="num win">0</td></tr>
+    <tr><td>Palavras recuperadas</td><td class="num">9.620</td><td class="num">8.316</td></tr>
+    <tr><td>Recall em relação à fonte</td><td class="num win">94,8 %</td><td class="num">92,7 %</td></tr>
+    <tr><td>Camada de texto</td><td class="num win">sim</td><td class="num lose">não — exige OCR</td></tr>
+    <tr><td>Imagens incorporadas</td><td class="num">2</td><td class="num">a própria página</td></tr>
+    <tr><td>Tamanho do arquivo</td><td class="num win">1,1 MB</td><td class="num lose">6,7 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Lido como foi escrito em 1 de agosto: <strong>a impressão vence em texto e tamanho, a captura em continuidade.</strong>
+  A primeira metade disso já não se sustenta — veja a correção acima.
+  A impressão mantém uma camada de texto real, não precisa de OCR e produz um arquivo seis vezes menor. Ela também
+  recupera mais palavras, o que não surpreende: extrair texto de um arquivo é mais fácil do que extraí-lo de pixels.
+</p>
+
+<h2>Onde as vinte e seis páginas doem</h2>
+
+<p>
+  Nove das 25 quebras de página caem no meio de uma frase. Três exemplos, copiados literalmente do arquivo impresso:
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  Numa folha impressa, o leitor atravessa essa lacuna sem perceber. Um analisador não consegue. Se você alimentar
+  essas vinte e seis páginas a um OCR ou a um modelo de linguagem, cada quebra é um ponto em que o contexto termina e
+  recomeça, com um cabeçalho, um rodapé e um número de página no meio. É exatamente isso que a folha única contínua
+  evita — não por ser mais inteligente, mas por nunca cortar.
+</p>
+
+<div class="box">
+  <h3>A parte que ninguém conta: as margens</h3>
+  <p>
+    Uma folha Letter com margens padrão usa <strong>80 % da sua área</strong> para o conteúdo. O quinto restante é
+    espaço em branco que existe porque o papel precisa de uma borda para ser segurado: uma restrição de um processo
+    físico, aplicada a um arquivo que ninguém vai imprimir.
+    Em vinte e seis páginas, isso se acumula.
+  </p>
+</div>
+
+<h2>O que a impressão muda em silêncio</h2>
+
+<p>
+  A diferença mais profunda não é a contagem de páginas, mas o que o motor de impressão faz para chegar a elas.
+  A impressão entrega a página a uma passagem de diagramação que a reconstrói para o papel: as colunas são
+  redistribuídas, os fundos são removidos por padrão, as barras laterais somem ou se repetem, e qualquer regra
+  <code>@media print</code> que o autor do site tenha escrito entra em vigor — regras escritas para remover a navegação,
+  ocultar elementos da interface e eliminar imagens.
+</p>
+
+<p>
+  Para um verbete de enciclopédia, isso é em grande parte inofensivo, e por isso a Wikipédia foi um teste justo, e não
+  um teste favorável. Para uma confirmação de pedido em um portal do cliente, uma visualização de fatura ou uma conversa
+  de suporte, a folha de estilo de impressão é exatamente o que decide quais partes da tela sobrevivem — e ela foi escrita
+  por outra pessoa, para outra finalidade.
+</p>
+
+<p>
+  Uma captura não toma essa decisão. Ela fotografa o que o navegador desenhou.
+</p>
+
+<h2>Então qual</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Se você quer…</th><th scope="col">Use</th><th scope="col">Porque</th></tr></thead>
+  <tbody>
+    <tr><td>as palavras, pesquisáveis, pequeno</td><td class="win">imprimir para PDF</td><td>camada de texto real, 1,1 MB, sem etapa de OCR</td></tr>
+    <tr><td>a página como ela aparecia</td><td class="win">captura</td><td>sem redistribuição, sem fundos removidos, sem folha de estilo de impressão</td></tr>
+    <tr><td>uma entrada ininterrupta para OCR ou um LLM</td><td class="win">captura</td><td>uma folha em vez de 26 fragmentos</td></tr>
+    <tr><td>uma página com login que um conversor não alcança</td><td class="win">captura</td><td>roda na sua própria sessão do navegador</td></tr>
+    <tr><td>arquivar cem páginas todas as noites</td><td class="win">imprimir para PDF</td><td>segundos em vez de dois minutos cada, cerca de um quinto do armazenamento (5 de agosto)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  A exportação integrada do Firefox é gratuita e já está instalada. Se ela faz o que você precisa, é a ferramenta certa, e
+  uma extensão é um custo desnecessário. O caso a favor da captura é mais estreito do que os seus defensores costumam
+  admitir — e mais forte do que os críticos supõem, exatamente nas situações em que a diagramação faz parte do que se quer
+  preservar.
+</p>
+
+<div class="faq">
+  <h2>Perguntas</h2>
+  <details><summary>A função «Salvar como PDF» embutida no Firefox é suficiente?</summary>
+    <p>Para a maioria das páginas, sim. Ela mantém uma camada de texto real, gera arquivos menores (1.028 kB contra 4.665 kB em 5 de agosto) e não exige software extra. No texto, já não lidera: medida de novo em 5 de agosto de 2026, a captura recuperou 91,5 % contra 87,6 % da impressão (um artigo, referência mais rigorosa), porque a captura agora traz uma camada de texto tirada da página. A impressão continua menor. Use-a, a menos que você precise especificamente preservar a diagramação ou uma folha contínua.</p></details>
+  <details><summary>Um PDF de captura recupera menos texto que a impressão?</summary>
+    <p>Nesta medição, não. Em 1 de agosto, com a versão 2.16.0 e sem camada de texto, todas as palavras vieram do OCR (92,7 %). Em 5 de agosto, com a versão 2.30.0 e uma camada de texto tirada da página, a captura recuperou 91,5 % contra 87,6 % da impressão; a mesma imagem lida por OCR deu 87,0 %. Um artigo, uma execução de cada.</p></details>
+  <details><summary>Quanto custam exatamente as quebras de página?</summary>
+    <p>Neste documento, 9 de 25 quebras caíram no meio de uma frase. Um leitor humano atravessa essa lacuna; um analisador, não, e cada quebra insere no fluxo de texto um cabeçalho, um rodapé e um número de página. Para pipelines de OCR e modelos de linguagem, essa é a diferença prática entre 26 fragmentos e uma entrada contínua.</p></details>
+  <details><summary>Por que o arquivo da captura é maior?</summary>
+    <p>Ele armazena pixels além dos caracteres. 6,7 MB contra 1,1 MB em 1 de agosto (2.16.0); 4.665 kB contra 1.028 kB em 5 de agosto (2.30.0). Se você arquiva centenas de páginas, essa diferença pode importar do ponto de vista de armazenamento.</p></details>
+  <details><summary>Imprimir para PDF funciona em páginas atrás de um login?</summary>
+    <p>Sim — roda no seu próprio navegador, com a sua sessão, exatamente como uma captura. A rota que não alcança páginas com login é o conversor do lado do servidor, que busca a URL por conta própria como visitante anônimo. Essa distinção é tratada em uma <a href="../pdf-extension-permissions/">medição separada</a>.</p></details>
+</div>
+
+<div class="related">
+  <h3>Medições relacionadas</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">Quanto texto sobrevive ao OCR?</a> — 92,6 % de recall e o limite de resolução em que o reconhecimento entra em colapso</li>
+    <li><a href="../pdf-extension-permissions/">Sua extensão de PDF envia a página?</a> — o que oito extensões declaram, e por que conversores do lado do servidor não alcançam um login</li>
+    <li><a href="../extension-permissions-risk/">Permissões como raio de impacto</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Dados brutos desta medição</a> (JSON, CC BY 4.0)</li>
+  </ul>
+</div>
+
+<p>
+  <strong>Estes números como dados:</strong> <code>get_measurement_data</code> no
+  <a href="/mcp">endpoint</a> devolve este conjunto de dados, incluindo a execução de controle, de modo que um número
+  pode ser conferido sem precisar extraí-lo da página.
+</p>
+
+<footer>
+  <strong>Método e limites.</strong> Um documento, execuções únicas, um dia. As duas rotas usaram a mesma URL.
+  Impressão pelo motor headless do Chrome em formato Letter, sem cabeçalho nem rodapé; captura com Full Page PDF Snap
+  2.16.0 em saída de página única, lida com Tesseract 5 a 150 dpi. Recall medido em relação ao texto simples do artigo,
+  obtido pela REST API da Wikipédia, normalizado para palavras em minúsculas com três caracteres ou mais.
+  A Wikipédia imprime comparativamente bem — páginas com layout CSS mais pesado divergem mais, a favor da captura.
+  Os tempos são ordens de grandeza; os números de precisão são estáveis. O autor desenvolve uma das duas ferramentas comparadas.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Печать в PDF или снимок экрана? Одна и та же страница, измеренная обоими способами</h1>
+  <p class="standfirst">
+    Firefox сохраняет страницы в PDF уже много лет, и это ничего не стоит. Поэтому честный вопрос
+    к любому расширению для захвата страниц — не работает ли оно, а когда оно вообще стоит
+    затраченных усилий. Я пропустил одну и ту же статью через оба способа в один и тот же день
+    и подсчитал, что сохраняет каждый из них.
+  </p>
+  <p class="meta-line">1 августа 2026 г. (Full Page PDF Snap 2.16.0, Tesseract 5) · исправлено 5 августа 2026 г. (2.30.0, текстовый слой) · движок печати Chrome</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Личный отчёт.</strong> Частная запись отдельного человека, а не проверка организации и не сертифицированный
+  тест. Единичные запуски на одном документе на указанную дату; оценки — личное мнение автора. Автор разрабатывает
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, один из двух способов, которые здесь измеряются,
+  поэтому читайте цифры с учётом этого. <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Исходные данные</a>
+  опубликованы, чтобы вам не нужно было верить на слово.
+  Исправления: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">страниц — один непрерывный лист против двадцати шести</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">из 25 разрывов страниц приходятся на середину предложения</div></div>
+  <div class="kf a"><div class="n">91,5 %</div><div class="l">текста извлечено снимком против 87,6 % при печати (5 августа 2026 г., 2.30.0, одна статья)</div></div>
+</div>
+
+<h2>Постановка</h2>
+
+<p>
+  Один документ: англоязычная статья «PDF» в Википедии. Два способа, один и тот же URL, один и тот же день.
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  Оба результата сравнивались с простым текстом статьи, полученным через API Википедии в тот же день.
+</p>
+
+<h2>Исправление, 5 августа 2026 г.</h2>
+
+<p>
+  <strong>Приведённые ниже цифры измерены на сборке без текстового слоя, и вывод, сделанный на их основе, больше
+  не верен.</strong> Снимок был сделан версией 2.16.0; её 92,7 % получены распознаванием изображения через Tesseract.
+  Текстовый слой — взятый из DOM страницы, а не распознанный — появился на следующий день.
+</p>
+
+<p>
+  Повторный прогон 5 августа с версией 2.30.0, та же статья, та же команда печати; текст снимка читался из
+  текстового слоя с помощью <code>pdftotext</code>, а не распознавался:
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Печать в PDF</th><th class="num">Снимок</th></tr></thead>
+  <tbody>
+    <tr><td>Полнота, относительно эталона в виде простого текста</td><td class="num">99,7 %</td><td class="num">99,9 %</td></tr>
+    <tr><td>Полнота, относительно отрисованного HTML</td><td class="num">87,6 %</td><td class="num win">91,5 %</td></tr>
+    <tr><td>Тот же снимок, прочитанный OCR</td><td class="num">—</td><td class="num">87,0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Из этого следуют две вещи. Относительно эталона в виде простого текста оба способа уже не различимы — 99,7
+  против 99,9, — потому что этот эталон — всего лишь сплошной текст, который оба почти полностью захватывают. Относительно
+  более строгого эталона, который включает информационные врезки, таблицы и подписи, <strong>снимок опережает на
+  3,9 пункта</strong>. А на одном и том же изображении текстовый слой даёт <strong>на 4,5 пункта больше, чем OCR</strong>:
+  91,5 против 87,0. Изменилось не изображение, а источник текста.
+</p>
+
+<p>
+  <strong>Старые цифры отзываются, а не корректируются.</strong> Повторный прогон не смог их воспроизвести: относительно
+  того же типа эталона он даёт 99,7 % для печати там, где 1 августа было зафиксировано 94,8 %, и 98,7 % для OCR там, где
+  было зафиксировано 92,7 %. Такая разница не может происходить из самого продукта. Она связана с подсчётом слов или с тем,
+  как был получен эталон, а исходные данные описывают это лишь как «Wikipedia REST API plain text». Вместо того чтобы
+  снижать цифру по догадке, более ранний прогон оставлен как запись сделанного и помечен как замещённый.
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">Исходные данные повторного прогона</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Задача 18</a>
+</p>
+
+<p>
+  Что не изменилось: печать по-прежнему даёт файл заметно меньшего размера и по-прежнему разрывает предложения между
+  страницами. Эти части сравнения остаются в силе.
+</p>
+
+<h2>Исходное измерение, 1 августа</h2>
+
+<h3>Результат, как он был измерен 1 августа</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">Печать в PDF</th><th class="num">Снимок экрана</th></tr></thead>
+  <tbody>
+    <tr><td>Страниц</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>Разрывов страниц</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>Разрывов, разрезающих предложение</td><td class="num lose">9 (36 %)</td><td class="num win">0</td></tr>
+    <tr><td>Извлечено слов</td><td class="num">9 620</td><td class="num">8 316</td></tr>
+    <tr><td>Полнота относительно источника</td><td class="num win">94,8 %</td><td class="num">92,7 %</td></tr>
+    <tr><td>Текстовый слой</td><td class="num win">есть</td><td class="num lose">нет — нужен OCR</td></tr>
+    <tr><td>Встроенные изображения</td><td class="num">2</td><td class="num">сама страница</td></tr>
+    <tr><td>Размер файла</td><td class="num win">1,1 МБ</td><td class="num lose">6,7 МБ</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Прочитанное так, как оно было записано 1 августа: <strong>печать выигрывает по тексту и размеру, снимок — по
+  непрерывности.</strong> Первая половина этого вывода уже не верна — см. исправление выше.
+  Печать сохраняет настоящий текстовый слой, не требует OCR и даёт файл в шесть раз меньше. Она также извлекает больше
+  слов, что неудивительно: читать текст из файла проще, чем из пикселей.
+</p>
+
+<h2>Где болят двадцать шесть страниц</h2>
+
+<p>
+  Девять из 25 разрывов страниц приходятся на середину предложения. Три примера, дословно взятые из напечатанного файла:
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  На бумажном листе читатель перешагивает этот разрыв, не замечая его. Синтаксический анализатор — нет. Если скормить
+  эти двадцать шесть страниц OCR или языковой модели, каждый разрыв становится местом, где контекст обрывается и начинается
+  заново, а между ними стоят колонтитул, нижний колонтитул и номер страницы. Именно этого и избегает единый непрерывный
+  лист — не потому, что он умнее, а потому, что никогда ничего не разрезает.
+</p>
+
+<div class="box">
+  <h3>Та часть, которую никто не считает: поля</h3>
+  <p>
+    Лист формата Letter со стандартными полями использует <strong>80 % своей площади</strong> под содержимое.
+    Оставшаяся пятая часть — белое пространство, которое существует потому, что бумаге нужен край для захвата:
+    ограничение физического процесса, применённое к файлу, который никто никогда не напечатает.
+    На двадцати шести страницах это накапливается.
+  </p>
+</div>
+
+<h2>Что печать тихо меняет</h2>
+
+<p>
+  Более глубокое различие — не количество страниц, а то, что делает движок печати, чтобы их получить. Печать передаёт
+  страницу проходу вёрстки, который перестраивает её под бумагу: колонки перетекают, фоны по умолчанию убираются,
+  боковые панели исчезают или повторяются, и вступает в силу любое правило <code>@media print</code>, написанное
+  автором сайта, — правила, которые убирают навигацию, скрывают элементы интерфейса и удаляют изображения.
+</p>
+
+<p>
+  Для статьи из энциклопедии это в основном безобидно, и потому Википедия была честным, а не выгодным тестом. Для
+  подтверждения заказа в клиентском портале, просмотра счёта или переписки в поддержке именно таблица стилей для печати
+  решает, какие части экрана уцелеют, — и написана она кем-то другим, для другой цели.
+</p>
+
+<p>
+  Снимок такого решения не принимает. Он фотографирует то, что нарисовал браузер.
+</p>
+
+<h2>Так какой выбрать</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">Если вам нужно…</th><th scope="col">Используйте</th><th scope="col">Потому что</th></tr></thead>
+  <tbody>
+    <tr><td>слова, доступные для поиска, компактно</td><td class="win">печать в PDF</td><td>настоящий текстовый слой, 1,1 МБ, без шага OCR</td></tr>
+    <tr><td>страница такой, какой она выглядела</td><td class="win">снимок</td><td>без перетекания, без удалённых фонов, без таблицы стилей для печати</td></tr>
+    <tr><td>один непрерывный вход для OCR или LLM</td><td class="win">снимок</td><td>один лист вместо 26 фрагментов</td></tr>
+    <tr><td>страница с входом, до которой не дотягивается конвертер</td><td class="win">снимок</td><td>работает в вашей собственной сессии браузера</td></tr>
+    <tr><td>архивировать сто страниц каждую ночь</td><td class="win">печать в PDF</td><td>секунды вместо двух минут на каждую, примерно пятая часть места (5 августа)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Встроенный экспорт Firefox бесплатен и уже установлен. Если он делает то, что вам нужно, это правильный инструмент,
+  а расширение — лишние накладные расходы. Довод в пользу снимка уже, чем обычно признают его сторонники, и сильнее,
+  чем предполагают критики, — именно в тех ситуациях, когда вёрстка — часть того, что вы хотите сохранить.
+</p>
+
+<div class="faq">
+  <h2>Вопросы</h2>
+  <details><summary>Достаточно ли встроенной функции Firefox «Сохранить как PDF»?</summary>
+    <p>Для большинства страниц — да. Она сохраняет настоящий текстовый слой, создаёт файлы меньшего размера (1 028 kB против 4 665 kB 5 августа) и не требует дополнительного ПО. По тексту она больше не впереди: при повторном измерении 5 августа 2026 г. снимок извлёк 91,5 % против 87,6 % при печати (одна статья, более строгий эталон), поскольку теперь снимок несёт текстовый слой, взятый со страницы. Печать по-прежнему даёт меньший размер. Используйте её, если вам специально не нужно сохранить вёрстку или непрерывный лист.</p></details>
+  <details><summary>Извлекает ли PDF-снимок меньше текста, чем печать?</summary>
+    <p>В этом измерении — нет. 1 августа, с версией 2.16.0 и без текстового слоя, все слова были получены через OCR (92,7 %). 5 августа, с версией 2.30.0 и текстовым слоем, взятым со страницы, снимок извлёк 91,5 % против 87,6 % при печати; то же изображение, прочитанное OCR, дало 87,0 %. Одна статья, по одному прогону на способ.</p></details>
+  <details><summary>Чего именно стоят разрывы страниц?</summary>
+    <p>В этом документе 9 из 25 разрывов пришлись на середину предложения. Человек-читатель преодолевает это; анализатор — нет, и каждый разрыв вставляет в поток текста колонтитул, нижний колонтитул и номер страницы. Для конвейеров OCR и языковых моделей это практическая разница между 26 фрагментами и одним непрерывным входом.</p></details>
+  <details><summary>Почему файл снимка больше?</summary>
+    <p>Он хранит пиксели в дополнение к символам. 6,7 МБ против 1,1 МБ 1 августа (2.16.0); 4 665 kB против 1 028 kB 5 августа (2.30.0). Если вы архивируете сотни страниц, эта разница может быть важна с точки зрения места на диске.</p></details>
+  <details><summary>Работает ли печать в PDF на страницах за входом в аккаунт?</summary>
+    <p>Да — она работает в вашем собственном браузере с вашей сессией, точно так же, как снимок. Способ, который не достаёт до страниц после входа, — это серверный конвертер, который сам запрашивает URL как анонимный посетитель. Это различие разобрано в <a href="../pdf-extension-permissions/">отдельном измерении</a>.</p></details>
+</div>
+
+<div class="related">
+  <h3>Связанные измерения</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">Сколько текста выживает после OCR?</a> — 92,6 % полноты и порог разрешения, при котором распознавание разваливается</li>
+    <li><a href="../pdf-extension-permissions/">Отправляет ли ваше PDF-расширение страницу на сервер?</a> — что декларируют восемь расширений и почему серверные конвертеры не достают до страниц после входа</li>
+    <li><a href="../extension-permissions-risk/">Разрешения как радиус поражения</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">Исходные данные этого измерения</a> (JSON, CC BY 4.0)</li>
+  </ul>
+</div>
+
+<p>
+  <strong>Эти цифры как данные:</strong> <code>get_measurement_data</code> на
+  <a href="/mcp">конечной точке</a> возвращает этот набор данных, включая контрольный прогон, так что цифру можно
+  проверить, не вытаскивая её из страницы.
+</p>
+
+<footer>
+  <strong>Метод и ограничения.</strong> Один документ, единичные прогоны, один день. Оба способа использовали один и тот же
+  URL. Печать — через headless-движок Chrome, формат Letter, без колонтитулов; снимок — Full Page PDF Snap 2.16.0 с выводом
+  на одной странице, чтение Tesseract 5 при 150 dpi. Полнота измерялась относительно простого текста статьи из REST API
+  Википедии, нормализованного до слов в нижнем регистре длиной от трёх символов. Википедия печатается сравнительно хорошо:
+  страницы с более сложной CSS-вёрсткой расходятся сильнее, в пользу снимка. Время — порядки величин, точностные показатели
+  стабильны. Автор разрабатывает один из двух сравниваемых инструментов.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Отказ от ответственности</a></footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>打印为 PDF，还是截取屏幕？同一页面，两种方式测量</h1>
+  <p class="standfirst">
+    Firefox 多年来一直可以把网页保存为 PDF，而且不花钱。因此，对于任何截图类扩展，诚实的问题不是它能不能用，
+    而是它在什么情况下真正值得费这个事。我在同一天让同一篇文章走了两条路线，并统计了每条路线保留下来的内容。
+  </p>
+  <p class="meta-line">2026年8月1日（Full Page PDF Snap 2.16.0，Tesseract 5）· 2026年8月5日更正（2.30.0，文本层）· Chrome 打印引擎</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>个人报告。</strong> 这是个人的私人记录，而非机构审查，也不是经认证的测试。针对一份文档、在标明的日期进行的单次运行；
+  评估是作者本人的观点。作者开发了
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>，这是此处所测两种路线之一，因此请据此理解数字。
+  <a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">原始数据</a>已公开，您无需盲目相信。
+  更正请提交至 <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>。
+</div>
+
+<div class="keyfig">
+  <div class="kf a"><div class="n">1 : 26</div><div class="l">页——一张连续的纸对比二十六页</div></div>
+  <div class="kf b"><div class="n">9</div><div class="l">个（共 25 个）分页符落在句子中间</div></div>
+  <div class="kf a"><div class="n">91.5 %</div><div class="l">截取所恢复的文本，对比打印的 87.6 %（2026 年 8 月 5 日，2.30.0，一篇文章）</div></div>
+</div>
+
+<h2>测试设置</h2>
+
+<p>
+  一份文档：英文维基百科的 PDF 条目。两条路线，同一 URL，同一天。
+</p>
+
+<pre><code># Route A — the print engine
+chrome --headless --no-pdf-header-footer \
+       --print-to-pdf=out.pdf https://en.wikipedia.org/wiki/PDF
+
+# Route B — screenshot capture, then read back
+# (Full Page PDF Snap 2.16.0, single-page output)
+pdftoppm -r 150 -png capture.pdf page
+OMP_THREAD_LIMIT=1 tesseract page-1.png out --psm 6 -l eng</code></pre>
+
+<p>
+  两种结果都与当天通过维基百科 API 获取的文章纯文本进行了比对。
+</p>
+
+<h2>更正，2026 年 8 月 5 日</h2>
+
+<p>
+  <strong>以下数字是在没有文本层的版本上测得的，据此得出的结论已不成立。</strong>
+  截取使用的是 2.16.0 版；其 92.7 % 来自对图像运行 Tesseract。文本层——取自页面的 DOM，而非识别得来——在次日才加入。
+</p>
+
+<p>
+  8 月 5 日使用 2.30.0 版进行了复测，文章相同，打印命令相同，截取的文本层通过 <code>pdftotext</code> 读取，而不是识别：
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">打印为 PDF</th><th class="num">截取</th></tr></thead>
+  <tbody>
+    <tr><td>召回率，相对于纯文本参考</td><td class="num">99.7 %</td><td class="num">99.9 %</td></tr>
+    <tr><td>召回率，相对于渲染后的 HTML</td><td class="num">87.6 %</td><td class="num win">91.5 %</td></tr>
+    <tr><td>同一截取，改用 OCR 读取</td><td class="num">—</td><td class="num">87.0 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  由此得出两点。相对于纯文本参考，两条路线已无法区分——99.7 对 99.9——因为该参考只是连续的正文，两者几乎都能完整提取。
+  相对于更严格的参考（包括信息框、表格和图注），<strong>截取领先 3.9 个百分点</strong>。而在完全相同的图像上，文本层比
+  OCR <strong>多出 4.5 个百分点</strong>：91.5 对 87.0。改变的不是图像，而是文本的来源。
+</p>
+
+<p>
+  <strong>旧数字应当撤回，而非调整。</strong>复测无法重现它们：相对于同类参考，打印得出 99.7 %，而 8 月 1 日记录的是
+  94.8 %；OCR 得出 98.7 %，而记录的是 92.7 %。这种差异不可能来自产品本身。它出在字数统计或参考文本的获取方式上，而原始数据对此仅描述为
+  「Wikipedia REST API plain text」。与其凭猜测把数字向下修正，不如保留先前的运行记录，作为所做工作的记录，并标注为已被取代。
+  <a href="/data/2026-08-05-print-vs-capture-with-text-layer.json">复测原始数据</a> ·
+  <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/18">Issue 18</a>
+</p>
+
+<p>
+  未改变的部分：打印仍然生成小得多的文件，仍然会把句子切断在页面之间。比较中的这些部分依然成立。
+</p>
+
+<h2>最初的测量，8 月 1 日</h2>
+
+<h3>8 月 1 日测得的结果</h3>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col"></th><th class="num">打印为 PDF</th><th class="num">屏幕截取</th></tr></thead>
+  <tbody>
+    <tr><td>页数</td><td class="num">26</td><td class="num win">1</td></tr>
+    <tr><td>分页符</td><td class="num">25</td><td class="num win">0</td></tr>
+    <tr><td>切断句子的分页符</td><td class="num lose">9（36 %）</td><td class="num win">0</td></tr>
+    <tr><td>恢复的词数</td><td class="num">9,620</td><td class="num">8,316</td></tr>
+    <tr><td>相对于来源的召回率</td><td class="num win">94.8 %</td><td class="num">92.7 %</td></tr>
+    <tr><td>文本层</td><td class="num win">有</td><td class="num lose">无——需要 OCR</td></tr>
+    <tr><td>嵌入图像</td><td class="num">2</td><td class="num">页面本身</td></tr>
+    <tr><td>文件大小</td><td class="num win">1.1 MB</td><td class="num lose">6.7 MB</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  若按 8 月 1 日的原文理解：<strong>打印在文本和大小上获胜，截取在连续性上获胜。</strong>前半句已不成立——见上方更正。
+  打印保留了真正的文本层，无需 OCR，生成的文件只有六分之一大小。它还恢复了更多词汇，这并不奇怪——从文件中读取文本比从像素中读取更容易。
+</p>
+
+<h2>二十六页的痛点</h2>
+
+<p>
+  25 个分页符中有 9 个落在句子中间。以下三个例子逐字取自打印出的文件：
+</p>
+
+<pre><code>page 1 ends:    ...displaying pages to any screen and any platform.[8]
+page 2 begins:  Adobe made the PDF specification available free of c...
+
+page 3 ends:    ...D or PRC and various other data formats.[24][25][26]
+page 4 begins:  File format A PDF file is organized using ASCII char...
+
+page 4 ends:    ...e of the new features introduced in version 1.5.[30]
+page 5 begins:  At the end of a PDF file is a footer containing The ...</code></pre>
+
+<p>
+  在纸质页面上，读者会不知不觉地跨过这个缝隙。解析器做不到。如果把这二十六页交给 OCR 或语言模型，每个分页符都是上下文中断又重新开始的地方，
+  中间还夹着页眉、页脚和页码。这正是那张连续纸面所避免的——不是因为它更聪明，而是因为它从不切断。
+</p>
+
+<div class="box">
+  <h3>无人计算的部分：页边距</h3>
+  <p>
+    采用标准页边距的 Letter 纸张，有 <strong>80 % 的面积</strong>用于内容。其余的五分之一是空白，之所以存在，是因为纸张需要一个可供抓握的边缘——
+    这是物理工艺的约束，却被套用在一个没人会打印的文件上。
+    二十六页下来，这些空白累积得相当可观。
+  </p>
+</div>
+
+<h2>打印会悄悄改变什么</h2>
+
+<p>
+  更深层的差异不在于页数，而在于打印引擎为达到这些页数做了什么。打印会把页面交给一次排版过程，为纸张重新构建：分栏被重排，背景默认被去除，
+  侧边栏消失或重复出现，而网站作者编写的任何 <code>@media print</code> 规则都会生效——这些规则原本是为了去除导航、隐藏界面元素和剥离图像而写的。
+</p>
+
+<p>
+  对于百科全书条目，这大多无关紧要，这也是维基百科是一个公平而非有利的测试的原因。对于客户门户中的订单确认、发票视图或支持对话，
+  打印样式表恰恰决定了屏幕上哪些部分能够保留——而它是别人、为另一个目的编写的。
+</p>
+
+<p>
+  截取不做这样的决定。它只是拍下浏览器所绘制的内容。
+</p>
+
+<h2>那么该选哪一个</h2>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th scope="col">如果您想要……</th><th scope="col">使用</th><th scope="col">因为</th></tr></thead>
+  <tbody>
+    <tr><td>文字、可搜索、体积小</td><td class="win">打印为 PDF</td><td>真正的文本层，1.1 MB，无需 OCR 步骤</td></tr>
+    <tr><td>页面原本的样子</td><td class="win">截取</td><td>无重排，无去除背景，无打印样式表</td></tr>
+    <tr><td>供 OCR 或 LLM 使用的不间断输入</td><td class="win">截取</td><td>一张纸，而非 26 个片段</td></tr>
+    <tr><td>需要登录的页面，转换器无法访问</td><td class="win">截取</td><td>在您自己的浏览器会话中运行</td></tr>
+    <tr><td>每晚归档一百个页面</td><td class="win">打印为 PDF</td><td>每页几秒而非两分钟，存储约为五分之一（8 月 5 日）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Firefox 内置的导出功能免费且已安装。如果它能满足您的需求，它就是合适的工具，扩展程序则是多余的负担。
+  截取的理由比其支持者通常承认的要窄，也比批评者所设想的要强——恰好在布局本身就是您想保留的内容的情况下。
+</p>
+
+<div class="faq">
+  <h2>常见问题</h2>
+  <details><summary>Firefox 内置的「另存为 PDF」够用吗？</summary>
+    <p>对于大多数页面，够用。它保留真正的文本层，生成的文件更小（8 月 5 日为 1,028 kB，对比 4,665 kB），而且无需额外软件。在文本方面它已不再领先：2026 年 8 月 5 日重新测量，截取恢复了 91.5 %，打印为 87.6 %（一篇文章，更严格的参考），因为截取现在携带了取自页面的文本层。打印的文件仍然更小。除非您特别需要保留布局或不间断的纸面，否则请使用它。</p></details>
+  <details><summary>截取生成的 PDF 恢复的文字是否比打印少？</summary>
+    <p>在本次测量中不再如此。8 月 1 日，使用 2.16.0 版且没有文本层，所有文字都来自 OCR（92.7 %）。8 月 5 日，使用 2.30.0 版并携带取自页面的文本层，截取恢复了 91.5 %，打印为 87.6 %；同一图像经 OCR 读取得到 87.0 %。一篇文章，每种各运行一次。</p></details>
+  <details><summary>分页符具体有什么代价？</summary>
+    <p>在本文档中，25 个分页符中有 9 个落在句子中间。人类读者能够跨越这个缝隙，解析器则不能，而且每个分页符都会向文本流中插入页眉、页脚和页码。对于 OCR 流水线和语言模型而言，这正是 26 个片段与一个连续输入之间的实际差别。</p></details>
+  <details><summary>为什么截取生成的文件更大？</summary>
+    <p>它除了字符之外还存储像素。8 月 1 日为 6.7 MB，对比 1.1 MB（2.16.0）；8 月 5 日为 4,665 kB，对比 1,028 kB（2.30.0）。如果您归档数百个页面，出于存储考虑，这一差异可能很重要。</p></details>
+  <details><summary>打印为 PDF 能用于需要登录的页面吗？</summary>
+    <p>可以——它在您自己的浏览器中、使用您的会话运行，与截取完全相同。无法访问需要登录页面的路线是服务器端转换器，它以匿名访客的身份自行获取 URL。这一区别在<a href="../pdf-extension-permissions/">另一项测量</a>中有所说明。</p></details>
+</div>
+
+<div class="related">
+  <h3>相关测量</h3>
+  <ul>
+    <li><a href="../webpage-to-pdf-for-ocr/">有多少文字能在 OCR 后保留？</a>——92.6 % 的召回率，以及识别开始崩溃的分辨率阈值</li>
+    <li><a href="../pdf-extension-permissions/">您的 PDF 扩展会上传页面吗？</a>——八个扩展声明了什么，以及为什么服务器端转换器无法访问需要登录的页面</li>
+    <li><a href="../extension-permissions-risk/">作为影响范围的权限</a></li>
+    <li><a href="../../data/2026-08-05-print-vs-capture-with-text-layer.json">本次测量的原始数据</a>（JSON，CC BY 4.0）</li>
+  </ul>
+</div>
+
+<p>
+  <strong>这些数字的数据形式：</strong> <a href="/mcp">端点</a>上的 <code>get_measurement_data</code> 会返回此数据集，包括对照运行，
+  因此无需从页面中抓取即可核对数字。
+</p>
+
+<footer>
+  <strong>方法与局限。</strong>一份文档，单次运行，一天之内完成。两条路线使用同一 URL。打印通过 Chrome 的无头引擎完成，采用 Letter 尺寸，
+  无页眉页脚；截取使用 Full Page PDF Snap 2.16.0 的单页输出，并以 150 dpi 通过 Tesseract 5 读回。召回率相对于通过维基百科 REST API
+  获取的文章纯文本进行测量，统一为小写、三个字符及以上的词。维基百科的打印效果相对较好——CSS 布局较重的页面差异更大，且更有利于截取。
+  时间为数量级估计，准确率数字是稳定的。作者开发了所比较的两款工具之一。
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">免责声明</a></footer></div>
 </div>
 </body>
 </html>

@@ -7,6 +7,16 @@
 <meta name="description" content="An MCP endpoint that turns any URL into a reference with RIS and BibTeX — or names the paywall that stopped it. Seven complete records from ten sources in 4.8 s.">
 <meta name="keywords" content="MCP server, Model Context Protocol, JSON-RPC, llms.txt, citation endpoint, context cost">
 <link rel="canonical" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/notes/mcp-server-what-it-solves/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -31,7 +41,7 @@
   "description": "An MCP endpoint at /mcp with four tools. Three read this site's measurement datasets and methods and together return about 1,300 tokens — less than the llms.txt file on the same domain, so for that job the protocol solves no size problem. The fourth, extract_citation, turns any URL into a structured reference with RIS and BibTeX, or a refusal naming the paywall or bot check that stopped it: ten scholarly URLs on 3 August 2026 gave seven complete records and three named refusals in 4.8 seconds. What that is good for, and what it does not solve.",
   "datePublished": "2026-08-02",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "url": "https://provinglab.dev/notes/mcp-server-what-it-solves/",
   "author": {
     "@type": "Organization",
@@ -154,6 +164,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -176,6 +190,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>This site runs an MCP server. Measured: it is smaller than the file it competes with</h1>
@@ -359,6 +374,1219 @@ done</code></pre>
       <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
     </footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Diese Seite betreibt einen MCP-Server. Gemessen: Er ist kleiner als die Datei, mit der er konkurriert</h1>
+  <p class="standfirst">
+    Seit dem 2. August 2026 gibt es unter <code>/mcp</code> einen Endpunkt, der auf Anfrage die Messdatensätze und die veröffentlichten Methoden an einen KI-Client übergibt — und seitdem außerdem jede URL in eine Zitierung mit einem RIS-Datensatz verwandelt. Bevor jemandem empfohlen wird, selbst einen zu bauen, hier, was er tatsächlich zurückgibt, die Zahl, die darüber entscheidet, ob er sich gelohnt hat, und die eine Aufgabe, die ihn am Ende doch gerechtfertigt hat.
+  </p>
+<p class="meta-line"><!--mcp-->MCP-Server Version 1.29.0, 12 Werkzeuge (Stand 1. Dezember 2026)<!--/mcp--></p>
+  <p class="meta">2. August 2026, Abschnitt zum Workflow am 3. August ergänzt · Protokoll MCP 2025-06-18 ·
+    Transport streamable HTTP ·
+    <a href="/.well-known/mcp/server-card.json">Server-Karte</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Was er kann</h2>
+<p>
+  Vier Werkzeuge, keine Authentifizierung, kein Zustand:
+</p>
+<table>
+  <thead><tr><th scope="col">Werkzeug</th><th scope="col">Eingabe</th><th scope="col">Rückgabe</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>keine</td>
+        <td>jede Messung mit ihrer Datensatz-URL und der Seite, die die Methode dokumentiert</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>ein Datensatz als JSON — gemessene Werte, Kontrolllauf, Bedingungen</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code> (optional)</td>
+        <td>eine reproduzierbare Methode oder die Liste aller Methoden</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>die Zitierangabe, die eine Seite über sich selbst macht — Autoren, Titel, Zeitschrift, Jahr, DOI, Lizenz — dazu ein sofort importierbarer RIS-Datensatz und ein BibTeX-Eintrag, oder eine benannte Ablehnung, wenn die Seite eine Sperre und kein Werk ist</td></tr>
+  </tbody>
+</table>
+
+<h2>Die Zahl, die zählt</h2>
+<p>
+  Alles, was die ersten drei Werkzeuge zusammen zurückgeben können, umfasst etwa
+  <strong>1.300 Token</strong>. Die Datei <a href="/llms.txt">llms.txt</a> auf
+  derselben Domain — eine einfache Textzusammenfassung, die jedes Modell in einer
+  Anfrage lesen kann — umfasst etwa <strong>1.988 Token</strong>.
+</p>
+<p>
+  Ein Modell, das einfach eine Textdatei liest, hat also <em>mehr</em> Kontext als
+  eines, das alle drei Werkzeuge aufruft. Für die veröffentlichten Messungen löst das
+  Protokoll ein Größenproblem, das diese Seite nicht hat. Das muss klar gesagt werden,
+  weil meist das Gegenteil unterstellt wird: Ein MCP-Server klingt nach Leistungsumfang,
+  und zum Auslesen dieser Seite ist er das größtenteils nicht.
+</p>
+<p>
+  Das vierte Werkzeug ist die Ausnahme, und es ist der Grund, warum der Endpunkt
+  überhaupt existiert. <code>extract_citation</code> liest diese Seite gar nicht,
+  sondern die Seite, auf die es gerichtet wird. Eine Textdatei kann das in keiner
+  Größe leisten, weil die Antwort erst existiert, wenn die Frage gestellt wird.
+</p>
+
+<h2>Wo er sich trotzdem lohnt</h2>
+<p>
+  Eines tut er, was eine Textdatei nicht kann: <strong>er macht eine Zahl im
+  Moment der Verwendung überprüfbar.</strong> Fragt man, wie viel Text bei der
+  OCR eines Screenshots erhalten bleibt, kann ein Modell entweder etwas Ungefähres
+  aus dem Gedächtnis nennen oder <code>get_measurement_data</code> aufrufen und die
+  92,6&nbsp;% aus dem Datensatz ablesen, zusammen mit dem Kontrolllauf, der die Zahl
+  erst aussagekräftig macht. Die zweite Antwort lässt sich prüfen, die erste nicht.
+</p>
+<p>
+  Aus derselben Eigenschaft folgen zwei kleinere Vorteile. Die Daten sind strukturiert
+  — JSON statt Fließtext, sodass sie direkt in eine Berechnung gehen können. Und sie
+  sind aktuell: llms.txt wird von Hand gepflegt und veraltet, der Endpunkt liest
+  dieselben Dateien, die die Seite ausliefert.
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">Der Workflow, für den er tatsächlich gebaut wurde</h2>
+<p>
+  Jemand hat eine Leseliste — zwölf Tabs, eine Literaturliste, die zusammengestellt
+  werden muss, eine Reihe von Links, in einen Chat eingefügt — und möchte jeden davon
+  in eine ablegbare Referenz verwandeln. Das ist eine Schleife: Für jede URL die Seite
+  fragen, was sie über sich selbst sagt, und die Antwort oder den Grund notieren, warum
+  es keine gibt.
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  Zehn wissenschaftliche URLs durch diese Schleife am 3. August 2026: <strong>sieben
+  kamen vollständig zurück</strong> — Autoren, Jahr, DOI, Zeitschrift, mit einem
+  RIS-Datensatz und einem BibTeX-Eintrag zum Importieren — und <strong>drei wurden
+  abgelehnt</strong>, mit <code>complete: false</code> markiert und einer Warnung, die
+  die Sperre benennt, an der sie gescheitert sind. Gesamtzeit <strong>4,8 Sekunden</strong>,
+  Median 0,45 s pro Quelle. Ein längerer Lauf ist in <a href="/measurements/citation-triage/">der
+  Triage-Notiz</a> gemessen; die Genauigkeit im Vergleich zu Wikimedias Citoid ist
+  <a href="/measurements/citation-extraction/">separat</a> gemessen.
+</p>
+<p>
+  <strong>Die Warnung lesen, nicht den Titel.</strong> Ein abgelehnter Datensatz
+  enthält trotzdem einen <code>title</code>, und dieser lautet etwa <em>Checking your
+  browser</em>. Alles, was diesen Endpunkt verwendet, muss <code>complete</code> prüfen,
+  bevor es das Ergebnis ablegt — dieser Fehler wurde beim Schreiben dieses Absatzes
+  gemacht, und deshalb steht der Satz hier.
+</p>
+
+<h2>Was er herausgibt und was nicht</h2>
+<p>
+  Der Endpunkt liefert <strong>die Referenz, nie das Dokument</strong>. Er liest die
+  Seite von einem Server aus, sieht also, was jeder anonyme Besucher sieht: keine
+  Bibliothekslizenz, keine Sitzung, keine Bezahlschranke und keine Seite, die sich erst
+  im Browser zusammensetzt. Die drei Ablehnungen oben sind genau diese Fälle.
+</p>
+<p>
+  Den anderen Teil der Arbeit erledigt stattdessen der Browser.
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> speichert die Seite als
+  PDF <em>und</em> schreibt dieselben Angaben hinein — Autoren, DOI, Lizenz, Abrufzeit —
+  und legt den RIS-Datensatz daneben ab. Er erreicht, was der Server nicht erreicht,
+  weil er dort läuft, wo der Leser ohnehin angemeldet ist; er kostet einen Klick pro
+  Seite, wo der Endpunkt keinen kostet.
+</p>
+<p>
+  Die Aufteilung ist also kein Kompromiss, sondern das Konzept: <strong>der Endpunkt
+  für die Masse, die Erweiterung für die, die er ablehnt</strong> — und die Liste der
+  Ablehnungen zeigt, welche Seite zu welchem Weg gehört. Beide schreiben dasselbe
+  RIS-Format, sodass die Ergebnisse unabhängig vom Weg in einer einzigen Citavi- oder
+  Zotero-Bibliothek landen.
+</p>
+
+<h2 id="what-it-does-not-solve">Was er nicht löst</h2>
+<ul>
+  <li><strong>Ein Bot-Filter steht davor.</strong> Anfragen, die sich als
+    <code>Python-urllib</code> ausgeben, werden vom CDN mit HTTP 403 beantwortet, bevor
+    der Worker sie sieht — schon ein eigener User-Agent genügt. Gemessen am 3. August 2026;
+    <code>curl</code> und echte MCP-Clients sind nicht betroffen.</li>
+  <li><strong>Reichweite.</strong> Niemand findet eine Seite, weil sie einen MCP-Endpunkt
+    hat. Der Server hat einige Dutzend Aufrufe verarbeitet, fast alle davon unsere eigenen
+    Tests.</li>
+  <li><strong>Auffindbarkeit.</strong> Ein Client muss die Adresse erfahren. Die
+    <a href="/.well-known/mcp/server-card.json">Server-Karte</a> hilft nur Clients, die dort
+    ohnehin nachsehen.</li>
+  <li><strong>Alles im großen Maßstab.</strong> Fünf Datensätze und drei Methoden passen
+    in jedes Kontextfenster. Bei fünfzig kehrt sich die Rechnung um — ab dann lohnt sich der
+    Endpunkt.</li>
+</ul>
+
+<h2>So verbinden Sie ihn</h2>
+<p>
+  Der Endpunkt spricht JSON-RPC 2.0 über HTTP POST. Eine Authentifizierung wird angeboten,
+  ist aber <strong>nicht erforderlich</strong>; anonyme Anfragen erhalten dieselben Antworten.
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  In einem Client, der entfernte MCP-Server unterstützt, fügen Sie
+  <code>https://provinglab.dev/mcp</code> als streamable-HTTP-Connector hinzu. Ein
+  <code>GET</code> auf den Endpunkt antwortet mit 405: Der Server ist zustandslos und öffnet
+  keinen vom Server initiierten Stream, was die Spezifikation erlaubt.
+</p>
+
+<h2>Fragen</h2>
+<h3>Warum bauen, wenn die Zahlen sagen, dass er kaum hilft?</h3>
+<p>
+  Weil der Aufwand eine einzige Datei war und der Fehlerfall begrenzt ist: Bricht der Worker,
+  wird die Seite unverändert ausgeliefert. Und weil die Aussage „Messungen, die Sie prüfen
+  können“ der Begegnung mit einem Agenten standhalten sollte, der sie prüfen will. Nicht
+  vertretbar wäre es gewesen, den Endpunkt zu veröffentlichen und dabei zu suggerieren, er
+  könne mehr, als er kann.
+</p>
+<h3>Ist dahinter etwas geschützt?</h3>
+<p>
+  Nein. Jede Ressource dieser Domain ist öffentlich. Ein OAuth-Ablauf existiert, weil manche
+  Clients sich nur mit einem solchen verbinden. Er gewährt aber keinen Zugriff über anonym
+  hinaus, und <a href="/auth.md">auth.md</a> sagt das schon im ersten Absatz.
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">Offenlegung: Diese Seite wird vom Entwickler von Full Page PDF Snap betrieben, der auf dieser Seite genannten Erweiterung. <a href="/measurements/print-to-pdf-vs-screenshot/">Die eigene Druckfunktion des Browsers als PDF wird dagegen gemessen</a>, einschließlich der Fälle, in denen der Druck gewinnt. Korrekturen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a> · <a href="/disclaimer/">Haftungsausschluss</a></p>
+<footer>
+      Token-Zahlen sind Schätzungen bei vier Zeichen pro Token, gemessen an den Antworten vom
+      2. August 2026. Der Endpunkt wird vom Autor dieser Seite betrieben; die zurückgegebenen
+      Angaben stammen aus den hier veröffentlichten Messungen.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Haftungsausschluss</a>
+    </footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>Este sitio ejecuta un servidor MCP. Medido: es más pequeño que el archivo con el que compite</h1>
+  <p class="standfirst">
+    Desde el 2 de agosto de 2026 existe un endpoint en <code>/mcp</code> que entrega los conjuntos de datos de medición y los métodos publicados a un cliente de IA cuando se le pide y, desde entonces, convierte cualquier URL en una cita con un registro RIS. Antes de recomendar que alguien construya uno, aquí está lo que realmente devuelve, la cifra que decide si valió la pena y el único trabajo que, al final, lo justificó.
+  </p>
+<p class="meta-line"><!--mcp-->Servidor MCP versión 1.29.0, 12 herramientas (a 1 de diciembre de 2026)<!--/mcp--></p>
+  <p class="meta">2 de agosto de 2026, sección de flujo de trabajo añadida el 3 de agosto · Protocolo MCP 2025-06-18 ·
+    transporte HTTP en streaming ·
+    <a href="/.well-known/mcp/server-card.json">ficha del servidor</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Qué puede hacer</h2>
+<p>
+  Cuatro herramientas, sin autenticación, sin estado:
+</p>
+<table>
+  <thead><tr><th scope="col">Herramienta</th><th scope="col">Entrada</th><th scope="col">Devuelve</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>ninguna</td>
+        <td>cada medición con la URL de su conjunto de datos y la página que documenta el método</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>un conjunto de datos como JSON: valores medidos, ejecución de control, condiciones</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code> (opcional)</td>
+        <td>un método reproducible, o la lista de ellos</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>la cita que la página declara sobre sí misma (autores, título, revista, año, DOI, licencia), además de un registro RIS listo para importar y una entrada BibTeX, o un rechazo con nombre cuando la página es un muro y no una obra</td></tr>
+  </tbody>
+</table>
+
+<h2>La cifra que importa</h2>
+<p>
+  Todo lo que pueden devolver las tres primeras herramientas, sumado, son unos
+  <strong>1.300 tokens</strong>. El archivo <a href="/llms.txt">llms.txt</a> del mismo
+  dominio, un resumen en texto plano que cualquier modelo puede leer en una sola solicitud,
+  ocupa unos <strong>1.988 tokens</strong>.
+</p>
+<p>
+  Así que un modelo que simplemente lee un archivo de texto acaba con <em>más</em> contexto
+  que uno que llama a las tres herramientas. Para las mediciones publicadas, el protocolo
+  resuelve un problema de tamaño que este sitio no tiene. Conviene decirlo con claridad,
+  porque lo habitual es suponer lo contrario: un servidor MCP suena a capacidad, y para leer
+  este sitio, en gran parte, no lo es.
+</p>
+<p>
+  La cuarta herramienta es la excepción, y es la razón por la que el endpoint sigue existiendo.
+  <code>extract_citation</code> no lee este sitio en absoluto: lee la página a la que se
+  apunte. Un archivo de texto no puede hacer eso, sea cual sea su tamaño, porque la respuesta
+  no existe hasta que se formula la pregunta.
+</p>
+
+<h2>Dónde se justifica de todos modos</h2>
+<p>
+  Hay algo que hace y que un archivo de texto no puede: <strong>hace que una cifra sea
+  comprobable en el momento de usarla.</strong> Si se pregunta qué porcentaje de texto sobrevive
+  al OCR de una captura de pantalla, un modelo puede recordar algo aproximado o llamar a
+  <code>get_measurement_data</code> y leer el 92,6&nbsp;% del conjunto de datos, junto con la
+  ejecución de control que da sentido a la cifra. La segunda respuesta se puede verificar; la
+  primera, no.
+</p>
+<p>
+  De la misma propiedad se derivan dos ventajas menores. Los datos están estructurados (JSON
+  en lugar de prosa), así que pueden pasar directamente a un cálculo. Y están al día: llms.txt
+  se mantiene a mano y se desfasa, mientras que el endpoint lee los mismos archivos que sirve el sitio.
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">El flujo de trabajo para el que realmente se construyó</h2>
+<p>
+  Alguien tiene una lista de lectura (doce pestañas, una bibliografía por montar, un conjunto de
+  enlaces pegados en un chat) y quiere convertir cada uno en una referencia que se pueda archivar.
+  Eso es un bucle: para cada URL, preguntarle a la página qué dice sobre sí misma, y anotar la
+  respuesta o la razón por la que no hay ninguna.
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  Diez URL académicas por ese bucle el 3 de agosto de 2026: <strong>siete llegaron completas</strong>
+  (autores, año, DOI, revista, con un registro RIS y una entrada BibTeX listos para importar) y
+  <strong>tres llegaron rechazadas</strong>, marcadas con <code>complete: false</code> y con una
+  advertencia que nombra el muro que las detuvo. Total: <strong>4,8 segundos</strong>, mediana de
+  0,45 s por fuente. Una ejecución más larga se mide en <a href="/measurements/citation-triage/">la
+  nota de triaje</a>; la exactitud frente a Citoid de Wikimedia se mide
+  <a href="/measurements/citation-extraction/">por separado</a>.
+</p>
+<p>
+  <strong>Lea la advertencia, no el título.</strong> Un registro rechazado sigue conteniendo un
+  <code>title</code>, y será algo como <em>Checking your browser</em>. Cualquier cosa que consuma
+  este endpoint tiene que comprobar <code>complete</code> antes de archivar el resultado; ese error
+  se cometió mientras se escribía este párrafo, y por eso está la frase.
+</p>
+
+<h2>Qué entrega y qué no</h2>
+<p>
+  El endpoint devuelve <strong>la referencia, nunca el documento</strong>. Lee la página desde un
+  servidor, así que ve lo que ve cualquier visitante anónimo: ninguna licencia de biblioteca, ninguna
+  sesión, ningún muro de pago y ninguna página que solo se arme en el navegador. Los tres rechazos
+  de arriba son exactamente esos casos.
+</p>
+<p>
+  La otra mitad del trabajo se hace en el navegador.
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> guarda la página como PDF <em>y</em>
+  escribe en él los mismos campos (autores, DOI, licencia, momento de la descarga), con el registro
+  RIS guardado junto a él. Llega a lo que el servidor no puede porque se ejecuta donde el lector ya
+  tiene la sesión iniciada; cuesta un clic por página, mientras que el endpoint no cuesta ninguno.
+</p>
+<p>
+  Así que la división no es un compromiso, es el diseño: <strong>el endpoint para el volumen, la
+  extensión para las que este rechaza</strong>, y la lista de rechazos es lo que indica cuál es cuál.
+  Ambos escriben el mismo formato RIS, de modo que los resultados acaban en una sola biblioteca de
+  Citavi o Zotero, sea cual sea la vía que los produjo.
+</p>
+
+<h2 id="what-it-does-not-solve">Lo que no resuelve</h2>
+<ul>
+  <li><strong>Hay un filtro antibots delante.</strong> Las solicitudes que se identifican como
+    <code>Python-urllib</code> reciben HTTP 403 del CDN antes de que el worker las vea; basta con
+    enviar cualquier user agent propio. Medido el 3 de agosto de 2026; <code>curl</code> y los
+    clientes MCP reales no se ven afectados.</li>
+  <li><strong>Alcance.</strong> Nadie encuentra un sitio porque tenga un endpoint MCP. El servidor
+    ha atendido unas pocas docenas de llamadas, casi todas nuestras propias pruebas.</li>
+  <li><strong>Descubrimiento.</strong> Hay que indicarle al cliente la dirección. La
+    <a href="/.well-known/mcp/server-card.json">ficha del servidor</a> solo ayuda a los clientes que
+    ya miran allí.</li>
+  <li><strong>Cualquier cosa a gran escala.</strong> Cinco conjuntos de datos y tres métodos caben en
+    cualquier ventana de contexto. Con cincuenta, el cálculo se invierte: ahí es cuando el endpoint
+    empieza a rentabilizarse.</li>
+</ul>
+
+<h2>Cómo conectarlo</h2>
+<p>
+  El endpoint habla JSON-RPC 2.0 sobre HTTP POST. Se ofrece autenticación, pero <strong>no es
+  obligatoria</strong>; las solicitudes anónimas reciben respuestas idénticas.
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  En un cliente que admita servidores MCP remotos, añada
+  <code>https://provinglab.dev/mcp</code> como conector HTTP en streaming. Un <code>GET</code> al
+  endpoint responde 405: el servidor no tiene estado y no abre ningún flujo iniciado por el servidor,
+  lo que permite la especificación.
+</p>
+
+<h2>Preguntas</h2>
+<h3>¿Por qué construirlo si las cifras dicen que apenas ayuda?</h3>
+<p>
+  Porque el coste fue un solo archivo y el modo de fallo está acotado: si el worker se rompe, vuelve
+  a servir el sitio sin cambios. Y porque la afirmación «mediciones que puede verificar» debería
+  sobrevivir al encuentro con un agente que quiera verificarlas. Lo que no habría sido defendible es
+  publicar el endpoint sugiriendo que hace más de lo que hace.
+</p>
+<h3>¿Hay algo protegido detrás?</h3>
+<p>
+  No. Todo recurso de este dominio es público. Existe un flujo OAuth porque algunos clientes se niegan
+  a conectarse sin él, pero no concede acceso más allá del anónimo, y <a href="/auth.md">auth.md</a>
+  lo dice en su primer párrafo.
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">Aviso: este sitio lo gestiona el desarrollador de Full Page PDF Snap, la extensión mencionada en esta página. <a href="/measurements/print-to-pdf-vs-screenshot/">La función de imprimir a PDF del propio navegador se mide frente a ella</a>, incluidos los casos en que gana la impresión. Correcciones: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias en GitHub</a> · <a href="/disclaimer/">Aviso legal</a></p>
+<footer>
+      Las cifras de tokens son estimaciones a razón de cuatro caracteres por token, medidas sobre las
+      respuestas del 2 de agosto de 2026. El endpoint lo opera el autor de este sitio; las cifras que
+      devuelve proceden de las mediciones publicadas aquí.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Ce site exploite un serveur MCP. Mesuré : il est plus petit que le fichier auquel il fait concurrence</h1>
+  <p class="standfirst">
+    Depuis le 2 août 2026, un point d'accès situé sur <code>/mcp</code> fournit à un client d'IA, sur demande, les jeux de données de mesure et les méthodes publiées, et il transforme depuis lors toute URL en citation accompagnée d'un enregistrement RIS. Avant de recommander à quiconque d'en construire un, voici ce qu'il renvoie réellement, le chiffre qui détermine si cela en valait la peine, et l'unique tâche qui l'a finalement justifié.
+  </p>
+<p class="meta-line"><!--mcp-->Serveur MCP version 1.29.0, 12 outils (au 1er décembre 2026)<!--/mcp--></p>
+  <p class="meta">2 août 2026, section sur le flux de travail ajoutée le 3 août · Protocole MCP 2025-06-18 ·
+    transport HTTP en continu ·
+    <a href="/.well-known/mcp/server-card.json">fiche du serveur</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Ce qu'il peut faire</h2>
+<p>
+  Quatre outils, sans authentification, sans état :
+</p>
+<table>
+  <thead><tr><th scope="col">Outil</th><th scope="col">Entrée</th><th scope="col">Renvoie</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>aucune</td>
+        <td>chaque mesure avec l'URL de son jeu de données et la page qui décrit la méthode</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>un jeu de données au format JSON : valeurs mesurées, essai témoin, conditions</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code> (facultatif)</td>
+        <td>une méthode reproductible, ou la liste de toutes les méthodes</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>la citation que la page déclare à son propre sujet (auteurs, titre, revue, année, DOI, licence), plus un enregistrement RIS prêt à importer et une entrée BibTeX, ou un refus motivé lorsque la page est un mur et non une œuvre</td></tr>
+  </tbody>
+</table>
+
+<h2>Le chiffre qui compte</h2>
+<p>
+  Tout ce que peuvent renvoyer les trois premiers outils, additionné, représente environ
+  <strong>1 300 jetons</strong>. Le fichier <a href="/llms.txt">llms.txt</a> du même domaine, un
+  résumé en texte brut qu'un modèle peut lire en une seule requête, représente environ
+  <strong>1 988 jetons</strong>.
+</p>
+<p>
+  Un modèle qui lit simplement un fichier texte dispose donc de <em>davantage</em> de contexte qu'un
+  modèle qui appelle les trois outils. Pour les mesures publiées, le protocole résout un problème de
+  taille que ce site n'a pas. Il faut le dire clairement, car on suppose généralement le contraire :
+  un serveur MCP évoque une capacité, et pour lire ce site, il n'en est en grande partie pas une.
+</p>
+<p>
+  Le quatrième outil fait exception, et c'est la raison pour laquelle le point d'accès existe encore.
+  <code>extract_citation</code> ne lit pas du tout ce site : il lit la page vers laquelle on le dirige.
+  Un fichier texte ne peut le faire à aucune taille, car la réponse n'existe pas tant que la question
+  n'a pas été posée.
+</p>
+
+<h2>Là où il se justifie malgré tout</h2>
+<p>
+  Il fait une chose qu'un fichier texte ne peut pas faire : <strong>il rend un chiffre vérifiable au
+  moment de son utilisation.</strong> Si l'on demande quelle part du texte survit à la reconnaissance
+  optique (OCR) d'une capture d'écran, un modèle peut soit se remémorer une valeur approximative, soit
+  appeler <code>get_measurement_data</code> et lire les 92,6&nbsp;% dans le jeu de données, ainsi que
+  l'essai témoin qui donne sa signification au chiffre. La seconde réponse peut être vérifiée ; la
+  première ne le peut pas.
+</p>
+<p>
+  Deux avantages plus modestes découlent de la même propriété. Les données sont structurées (du JSON
+  plutôt que de la prose), elles peuvent donc entrer directement dans un calcul. Et elles sont à jour :
+  llms.txt est maintenu à la main et dérive, alors que le point d'accès lit les mêmes fichiers que
+  ceux que le site sert.
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">Le flux de travail pour lequel il a réellement été conçu</h2>
+<p>
+  Quelqu'un dispose d'une liste de lecture (douze onglets, une bibliographie à constituer, une série de
+  liens collés dans un chat) et veut transformer chacun d'eux en une référence classable. C'est une
+  boucle : pour chaque URL, demander à la page ce qu'elle dit d'elle-même, et noter la réponse ou la
+  raison de son absence.
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  Dix URL scientifiques passées dans cette boucle le 3 août 2026 : <strong>sept sont revenues complètes</strong>
+  (auteurs, année, DOI, revue, avec un enregistrement RIS et une entrée BibTeX prêts à importer), et
+  <strong>trois ont été refusées</strong>, marquées <code>complete: false</code> et accompagnées d'un
+  avertissement nommant le mur qui les a arrêtées. Durée totale : <strong>4,8 secondes</strong>, médiane
+  de 0,45 s par source. Une exécution plus longue est mesurée dans <a href="/measurements/citation-triage/">la
+  note de tri</a> ; la précision face à Citoid de Wikimedia est mesurée
+  <a href="/measurements/citation-extraction/">séparément</a>.
+</p>
+<p>
+  <strong>Lire l'avertissement, pas le titre.</strong> Un enregistrement refusé contient tout de même un
+  <code>title</code>, et il s'agit de quelque chose comme <em>Checking your browser</em>. Tout ce qui
+  consomme ce point d'accès doit vérifier <code>complete</code> avant de classer le résultat ; cette
+  erreur a été commise pendant la rédaction de ce paragraphe, et c'est la raison de cette phrase.
+</p>
+
+<h2>Ce qu'il fournit, et ce qu'il ne fournit pas</h2>
+<p>
+  Le point d'accès renvoie <strong>la référence, jamais le document</strong>. Il lit la page depuis un
+  serveur, il voit donc ce que voit n'importe quel visiteur anonyme : ni licence de bibliothèque, ni
+  session, ni paywall, ni page qui ne s'assemble que dans un navigateur. Les trois refus ci-dessus
+  correspondent exactement à ces cas.
+</p>
+<p>
+  L'autre moitié du travail se fait plutôt dans le navigateur.
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> enregistre la page au format PDF <em>et</em>
+  y inscrit les mêmes champs (auteurs, DOI, licence, date de récupération), l'enregistrement RIS étant
+  sauvegardé à côté. Il atteint ce que le serveur ne peut pas atteindre, car il s'exécute là où le lecteur
+  est déjà connecté ; il coûte un clic par page, là où le point d'accès n'en coûte aucun.
+</p>
+<p>
+  La répartition n'est donc pas un compromis, c'est le principe de conception : <strong>le point d'accès
+  pour le volume, l'extension pour ceux qu'il refuse</strong> — et la liste des refus indique lequel est
+  lequel. Les deux écrivent le même format RIS, si bien que les résultats atterrissent dans une seule
+  bibliothèque Citavi ou Zotero, quel que soit le chemin qui les a produits.
+</p>
+
+<h2 id="what-it-does-not-solve">Ce qu'il ne résout pas</h2>
+<ul>
+  <li><strong>Un filtre anti-robots se trouve devant.</strong> Les requêtes qui s'identifient comme
+    <code>Python-urllib</code> reçoivent une réponse HTTP 403 du CDN avant que le worker ne les voie ;
+    il suffit d'envoyer n'importe quel agent utilisateur personnalisé. Mesuré le 3 août 2026 ;
+    <code>curl</code> et les vrais clients MCP ne sont pas concernés.</li>
+  <li><strong>Portée.</strong> Personne ne trouve un site parce qu'il dispose d'un point d'accès MCP.
+    Le serveur a traité quelques dizaines d'appels, presque tous issus de nos propres tests.</li>
+  <li><strong>Découverte.</strong> Un client doit connaître l'adresse. La
+    <a href="/.well-known/mcp/server-card.json">fiche du serveur</a> n'aide que les clients qui la
+    consultent déjà.</li>
+  <li><strong>Tout ce qui est à grande échelle.</strong> Cinq jeux de données et trois méthodes tiennent
+    dans n'importe quelle fenêtre de contexte. À cinquante, le calcul s'inverse : c'est alors que le
+    point d'accès commence à être rentable.</li>
+</ul>
+
+<h2>Comment le connecter</h2>
+<p>
+  Le point d'accès parle JSON-RPC 2.0 sur HTTP POST. Une authentification est proposée, mais elle n'est
+  <strong>pas requise</strong> ; les requêtes anonymes reçoivent des réponses identiques.
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  Dans un client qui prend en charge les serveurs MCP distants, ajoutez
+  <code>https://provinglab.dev/mcp</code> comme connecteur HTTP en continu. Une requête <code>GET</code>
+  sur le point d'accès renvoie 405 : le serveur est sans état et n'ouvre aucun flux initié par le serveur,
+  ce que la spécification autorise.
+</p>
+
+<h2>Questions</h2>
+<h3>Pourquoi le construire si les chiffres disent qu'il aide à peine ?</h3>
+<p>
+  Parce que le coût se résumait à un seul fichier et que le mode de défaillance est borné : si le worker
+  tombe en panne, le site continue d'être servi sans modification. Et parce que l'affirmation « des mesures
+  que vous pouvez vérifier » doit résister à la rencontre avec un agent qui veut justement les vérifier.
+  Ce qui n'aurait pas été défendable, c'est de publier le point d'accès en laissant entendre qu'il fait
+  davantage que ce qu'il fait.
+</p>
+<h3>Quelque chose est-il protégé derrière ?</h3>
+<p>
+  Non. Toute ressource de ce domaine est publique. Un flux OAuth existe parce que certains clients refusent
+  de se connecter sans lui, mais il n'accorde aucun accès au-delà de l'anonyme, et <a href="/auth.md">auth.md</a>
+  le précise dans son premier paragraphe.
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">Information : ce site est exploité par le développeur de Full Page PDF Snap, l'extension citée sur cette page. <a href="/measurements/print-to-pdf-vs-screenshot/">L'impression en PDF intégrée au navigateur est mesurée par rapport à elle</a>, y compris dans les cas où l'impression l'emporte. Corrections : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a> · <a href="/disclaimer/">Mentions légales</a></p>
+<footer>
+      Les nombres de jetons sont des estimations à raison de quatre caractères par jeton, mesurées sur les
+      réponses du 2 août 2026. Le point d'accès est exploité par l'auteur de ce site ; les valeurs qu'il
+      renvoie proviennent des mesures publiées ici.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Mentions légales</a>
+    </footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Questo sito gestisce un server MCP. Misurato: è più piccolo del file con cui compete</h1>
+  <p class="standfirst">
+    Dal 2 agosto 2026 esiste un endpoint su <code>/mcp</code> che consegna i set di dati delle misurazioni e i metodi pubblicati a un client di IA su richiesta e, da allora, trasforma qualsiasi URL in una citazione con un record RIS. Prima di consigliare a qualcuno di costruirne uno, ecco che cosa restituisce davvero, il numero che decide se ne è valsa la pena e l'unico lavoro che alla fine l'ha giustificato.
+  </p>
+<p class="meta-line"><!--mcp-->Server MCP versione 1.29.0, 12 strumenti (al 1° dicembre 2026)<!--/mcp--></p>
+  <p class="meta">2 agosto 2026, sezione sul flusso di lavoro aggiunta il 3 agosto · Protocollo MCP 2025-06-18 ·
+    trasporto HTTP in streaming ·
+    <a href="/.well-known/mcp/server-card.json">scheda del server</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Che cosa sa fare</h2>
+<p>
+  Quattro strumenti, nessuna autenticazione, nessuno stato:
+</p>
+<table>
+  <thead><tr><th scope="col">Strumento</th><th scope="col">Input</th><th scope="col">Restituisce</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>nessuno</td>
+        <td>ogni misurazione con l'URL del suo set di dati e la pagina che documenta il metodo</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>un set di dati in JSON: valori misurati, prova di controllo, condizioni</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code> (facoltativo)</td>
+        <td>un metodo riproducibile, oppure l'elenco di tutti</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>la citazione che una pagina dichiara su se stessa (autori, titolo, rivista, anno, DOI, licenza), più un record RIS pronto per l'importazione e una voce BibTeX, oppure un rifiuto con nome quando la pagina è un muro e non un'opera</td></tr>
+  </tbody>
+</table>
+
+<h2>Il numero che conta</h2>
+<p>
+  Tutto ciò che possono restituire i primi tre strumenti, sommato, corrisponde a circa
+  <strong>1.300 token</strong>. Il file <a href="/llms.txt">llms.txt</a> dello stesso dominio, un
+  riassunto in testo semplice che qualsiasi modello può leggere in una sola richiesta, corrisponde a circa
+  <strong>1.988 token</strong>.
+</p>
+<p>
+  Quindi un modello che legge semplicemente un file di testo finisce con <em>più</em> contesto di uno che
+  chiama tutti e tre gli strumenti. Per le misurazioni pubblicate, il protocollo risolve un problema di
+  dimensioni che questo sito non ha. Va detto chiaramente, perché di solito si presuppone il contrario: un
+  server MCP suona come una capacità, e per leggere questo sito, in gran parte, non lo è.
+</p>
+<p>
+  Il quarto strumento è l'eccezione, ed è il motivo per cui l'endpoint esiste ancora.
+  <code>extract_citation</code> non legge affatto questo sito: legge la pagina verso cui viene indirizzato.
+  Un file di testo non può farlo a nessuna dimensione, perché la risposta non esiste finché non viene posta
+  la domanda.
+</p>
+
+<h2>Dove si giustifica comunque</h2>
+<p>
+  C'è una cosa che fa e che un file di testo non può fare: <strong>rende un numero verificabile nel momento
+  in cui viene usato.</strong> Se si chiede quanto testo sopravvive all'OCR di uno screenshot, un modello può
+  ricordare qualcosa di approssimativo oppure chiamare <code>get_measurement_data</code> e leggere il
+  92,6&nbsp;% dal set di dati, insieme alla prova di controllo che dà senso al numero. La seconda risposta si
+  può verificare; la prima no.
+</p>
+<p>
+  Dalla stessa proprietà derivano due vantaggi minori. I dati sono strutturati (JSON invece che prosa), quindi
+  possono entrare direttamente in un calcolo. E sono aggiornati: llms.txt viene mantenuto a mano e si disallinea,
+  mentre l'endpoint legge gli stessi file che il sito pubblica.
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">Il flusso di lavoro per cui è stato realmente costruito</h2>
+<p>
+  Qualcuno ha un elenco di letture (dodici schede, una bibliografia da mettere insieme, una serie di link incollati
+  in una chat) e vuole trasformare ciascuno in un riferimento archiviabile. È un ciclo: per ogni URL, chiedere alla
+  pagina che cosa dice di se stessa, e annotare la risposta o il motivo per cui non ce n'è una.
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  Dieci URL scientifici passati in questo ciclo il 3 agosto 2026: <strong>sette sono tornati completi</strong>
+  (autori, anno, DOI, rivista, con un record RIS e una voce BibTeX pronti per l'importazione) e
+  <strong>tre sono tornati rifiutati</strong>, contrassegnati con <code>complete: false</code> e con un avviso che
+  nomina il muro che li ha fermati. Tempo totale: <strong>4,8 secondi</strong>, mediana di 0,45 s per fonte. Un'esecuzione
+  più lunga è misurata nella <a href="/measurements/citation-triage/">nota di triage</a>; l'accuratezza rispetto a
+  Citoid di Wikimedia è misurata <a href="/measurements/citation-extraction/">separatamente</a>.
+</p>
+<p>
+  <strong>Leggere l'avviso, non il titolo.</strong> Un record rifiutato contiene comunque un <code>title</code>, e
+  sarà qualcosa come <em>Checking your browser</em>. Tutto ciò che utilizza questo endpoint deve verificare
+  <code>complete</code> prima di archiviare il risultato; quell'errore è stato commesso mentre si scriveva questo
+  paragrafo, ed è il motivo di questa frase.
+</p>
+
+<h2>Che cosa consegna e che cosa no</h2>
+<p>
+  L'endpoint restituisce <strong>il riferimento, mai il documento</strong>. Legge la pagina da un server, quindi vede
+  ciò che vede qualsiasi visitatore anonimo: nessuna licenza di biblioteca, nessuna sessione, nessun paywall e nessuna
+  pagina che si assembla soltanto nel browser. I tre rifiuti sopra sono esattamente questi casi.
+</p>
+<p>
+  L'altra metà del lavoro viene svolta nel browser.
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> salva la pagina come PDF <em>e</em> vi scrive gli stessi
+  campi (autori, DOI, licenza, momento del recupero), con il record RIS salvato accanto. Raggiunge ciò che il server non
+  può raggiungere, perché viene eseguito dove il lettore è già connesso; costa un clic per pagina, mentre l'endpoint
+  non costa nulla.
+</p>
+<p>
+  La divisione quindi non è un compromesso, è il progetto: <strong>l'endpoint per il volume, l'estensione per quelle che
+  l'endpoint rifiuta</strong> — e l'elenco dei rifiuti indica quale sia quale. Entrambi scrivono lo stesso formato RIS, quindi
+  i risultati finiscono in un'unica biblioteca Citavi o Zotero, indipendentemente dal percorso che li ha prodotti.
+</p>
+
+<h2 id="what-it-does-not-solve">Che cosa non risolve</h2>
+<ul>
+  <li><strong>Davanti c'è un filtro antibot.</strong> Le richieste che si identificano come
+    <code>Python-urllib</code> ricevono HTTP 403 dal CDN prima che il worker le veda; basta inviare un user agent proprio.
+    Misurato il 3 agosto 2026; <code>curl</code> e i client MCP reali non sono interessati.</li>
+  <li><strong>Portata.</strong> Nessuno trova un sito perché ha un endpoint MCP. Il server ha gestito qualche decina di
+    chiamate, quasi tutte nostri test.</li>
+  <li><strong>Scoperta.</strong> Un client deve conoscere l'indirizzo. La
+    <a href="/.well-known/mcp/server-card.json">scheda del server</a> aiuta solo i client che già la cercano lì.</li>
+  <li><strong>Qualsiasi cosa su larga scala.</strong> Cinque set di dati e tre metodi stanno in qualsiasi finestra di
+    contesto. Con cinquanta il calcolo si inverte: è allora che l'endpoint comincia a ripagarsi.</li>
+</ul>
+
+<h2>Come collegarlo</h2>
+<p>
+  L'endpoint parla JSON-RPC 2.0 su HTTP POST. È prevista un'autenticazione, ma <strong>non è obbligatoria</strong>; le
+  richieste anonime ricevono risposte identiche.
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  In un client che supporta i server MCP remoti, aggiungere
+  <code>https://provinglab.dev/mcp</code> come connettore HTTP in streaming. Una richiesta <code>GET</code> all'endpoint
+  risponde 405: il server è senza stato e non apre alcun flusso avviato dal server, cosa che la specifica consente.
+</p>
+
+<h2>Domande</h2>
+<h3>Perché costruirlo se i numeri dicono che aiuta appena?</h3>
+<p>
+  Perché il costo è stato un solo file e la modalità di guasto è circoscritta: se il worker si rompe, il sito viene
+  servito invariato. E perché l'affermazione «misurazioni che si possono verificare» deve reggere all'incontro con un
+  agente che vuole proprio verificarle. Non sarebbe stato difendibile pubblicare l'endpoint lasciando intendere che fa
+  più di quanto faccia.
+</p>
+<h3>C'è qualcosa di protetto dietro?</h3>
+<p>
+  No. Ogni risorsa di questo dominio è pubblica. Esiste un flusso OAuth perché alcuni client rifiutano di connettersi
+  senza, ma non concede accesso oltre l'anonimo, e <a href="/auth.md">auth.md</a> lo dice nel primo paragrafo.
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">Avviso: questo sito è gestito dallo sviluppatore di Full Page PDF Snap, l'estensione citata in questa pagina. <a href="/measurements/print-to-pdf-vs-screenshot/">La funzione di stampa in PDF del browser è misurata a confronto</a>, comprese le situazioni in cui vince la stampa. Correzioni: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">segnalazioni su GitHub</a> · <a href="/disclaimer/">Note legali</a></p>
+<footer>
+      I conteggi dei token sono stime a quattro caratteri per token, misurate sulle risposte del 2 agosto 2026. L'endpoint
+      è gestito dall'autore di questo sito; i valori che restituisce provengono dalle misurazioni pubblicate qui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Note legali</a>
+    </footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>このサイトはMCPサーバーを運用しています。測定の結果、競合するファイルよりも小さいことがわかりました</h1>
+  <p class="standfirst">
+    2026年8月2日から、<code>/mcp</code> にエンドポイントがあります。これはリクエストに応じて測定データセットと公開された手法をAIクライアントに渡し、それ以降は任意のURLをRISレコード付きの引用に変換します。誰かに同様のものを作るよう勧める前に、実際に何を返すのか、それが価値があったかどうかを決める数値、そして最終的にそれを正当化した唯一の作業を示します。
+  </p>
+<p class="meta-line"><!--mcp-->MCP サーバー バージョン 1.29.0、ツール 12 件(2026年12月1日 時点)<!--/mcp--></p>
+  <p class="meta">2026年8月2日公開、ワークフローの節を8月3日に追加 · プロトコル MCP 2025-06-18 ·
+    トランスポート ストリーミング可能なHTTP ·
+    <a href="/.well-known/mcp/server-card.json">サーバーカード</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>できること</h2>
+<p>
+  ツールは4つ。認証なし、状態なしです。
+</p>
+<table>
+  <thead><tr><th scope="col">ツール</th><th scope="col">入力</th><th scope="col">返すもの</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>なし</td>
+        <td>すべての測定値。それぞれのデータセットURLと、手法を説明するページを含みます</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>1つのデータセットをJSONで。測定値、対照実験、条件を含みます</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code>（任意）</td>
+        <td>再現可能な手法1つ、またはその一覧</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>ページ自身が宣言している引用情報（著者、タイトル、雑誌名、年、DOI、ライセンス）と、そのままインポートできるRISレコードおよびBibTeXエントリ。ページが著作物ではなく壁である場合は、その旨を示す拒否理由</td></tr>
+  </tbody>
+</table>
+
+<h2>重要な数値</h2>
+<p>
+  最初の3つのツールが返せるものをすべて合計すると、約<strong>1,300トークン</strong>です。同じドメインにある
+  <a href="/llms.txt">llms.txt</a> は、どのモデルでも1回のリクエストで読める平文の要約ですが、こちらは約<strong>1,988トークン</strong>です。
+</p>
+<p>
+  つまり、テキストファイルを1つ読むだけのモデルは、3つのツールをすべて呼ぶモデルよりも<em>多くの</em>コンテキストを得ることになります。公開された測定値に関しては、このプロトコルはこのサイトにはない規模の問題を解決するものです。普通は逆のことが想定されがちなので、はっきり述べておきます。MCPサーバーは能力があるように聞こえますが、このサイトを読むという用途では、大部分においてそうではありません。
+</p>
+<p>
+  4つ目のツールが例外であり、エンドポイントが今も存在する理由です。<code>extract_citation</code> はこのサイトを読むのではなく、指定されたページを読みます。テキストファイルはどんなサイズであっても、これはできません。問いが発せられるまで答えは存在しないからです。
+</p>
+
+<h2>それでも価値がある点</h2>
+<p>
+  テキストファイルにはできないことを1つします。<strong>利用の時点で数値を検証可能にすることです。</strong> スクリーンショットのOCRでどれだけのテキストが残るかを尋ねられたとき、モデルは曖昧な記憶で答えることもできますし、<code>get_measurement_data</code> を呼んで、データセットから92.6&nbsp;%を読み取り、その数値に意味を与える対照実験とあわせて示すこともできます。2つ目の答えは検証できますが、1つ目はできません。
+</p>
+<p>
+  同じ性質から、小さな利点が2つ生まれます。データは構造化されている（散文ではなくJSON）ため、そのまま計算に使えます。また最新の状態に保たれます。llms.txtは手作業で管理されるため古くなりがちですが、エンドポイントはサイトが配信するのと同じファイルを読みます。
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">実際にこのために作られたワークフロー</h2>
+<p>
+  読書リスト（タブが12個、まとめるべき参考文献、チャットに貼り付けたリンク群）を持つ人が、それぞれを整理可能な参考文献に変えたいとします。これはループです。各URLについて、そのページ自身に何と書かれているかを尋ね、答えか、答えがない理由を書き留めます。
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  2026年8月3日に学術URLを10件このループに通したところ、<strong>7件は完全な結果</strong>（著者、年、DOI、雑誌名。RISレコードとBibTeXエントリをインポート可能な状態で取得）が返り、<strong>3件は拒否</strong>されました。拒否の結果には <code>complete: false</code> が付き、停止させた壁を名指しする警告が添えられていました。合計時間は<strong>4.8秒</strong>、ソース1件あたりの中央値は0.45秒でした。より長い実行は<a href="/measurements/citation-triage/">トリアージのノート</a>で測定しています。Wikimediaの Citoid との精度比較は<a href="/measurements/citation-extraction/">別途測定</a>しています。
+</p>
+<p>
+  <strong>タイトルではなく警告を読んでください。</strong>拒否されたレコードにも <code>title</code> は入っており、<em>Checking your browser</em> のようなものになります。このエンドポイントを利用するものは、結果を保存する前に必ず <code>complete</code> を確認しなければなりません。この段落を書いている最中にもその誤りを犯しており、この一文はそのために書かれています。
+</p>
+
+<h2>提供するものと提供しないもの</h2>
+<p>
+  エンドポイントが返すのは<strong>文書ではなく、参考文献情報です</strong>。サーバーからページを読むため、匿名の訪問者が見るものと同じものしか見えません。図書館のライセンスも、セッションも、ペイウォールも、ブラウザ内でしか組み上がらないページも扱えません。上の3件の拒否は、まさにそのケースです。
+</p>
+<p>
+  作業のもう半分はブラウザで行います。
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> はページをPDFとして保存し、<em>同時に</em>同じ項目（著者、DOI、ライセンス、取得日時）をそのPDFに書き込みます。RISレコードもその隣に保存されます。読者がすでにログインしている場所で動くため、サーバーには届かないものに届きます。1ページにつき1クリックかかりますが、エンドポイントにはコストがかかりません。
+</p>
+<p>
+  つまり、この分担は妥協ではなく設計です。<strong>大量のものはエンドポイント、エンドポイントが拒否したものは拡張機能</strong>で扱います。拒否の一覧が、どちらで扱うべきかを示します。どちらも同じRIS形式で書き出すため、どちらの経路で得た結果であっても、1つのCitaviまたはZoteroのライブラリにまとまります。
+</p>
+
+<h2 id="what-it-does-not-solve">解決しないこと</h2>
+<ul>
+  <li><strong>手前にボット対策フィルターがあります。</strong><code>Python-urllib</code> と名乗るリクエストは、ワーカーが受け取る前にCDNがHTTP 403で拒否します。独自のユーザーエージェントを送るだけで十分です。2026年8月3日に測定。<code>curl</code> と実際のMCPクライアントは影響を受けません。</li>
+  <li><strong>到達範囲。</strong>MCPエンドポイントがあるという理由でサイトを見つける人はいません。このサーバーが処理したのは数十件の呼び出しで、そのほとんどは自分たちのテストです。</li>
+  <li><strong>発見。</strong>クライアントにはアドレスを教える必要があります。<a href="/.well-known/mcp/server-card.json">サーバーカード</a>は、そこを見にくるクライアントにしか役立ちません。</li>
+  <li><strong>大規模な用途すべて。</strong>5つのデータセットと3つの手法は、どのコンテキストウィンドウにも収まります。50になると計算が逆転し、その時点でエンドポイントが元を取り始めます。</li>
+</ul>
+
+<h2>接続方法</h2>
+<p>
+  エンドポイントはHTTP POST上のJSON-RPC 2.0で通信します。認証は用意されていますが<strong>必須ではありません</strong>。匿名のリクエストにも同じ応答が返ります。
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  リモートMCPサーバーに対応しているクライアントでは、<code>https://provinglab.dev/mcp</code> をストリーミング可能なHTTPコネクタとして追加します。エンドポイントへの <code>GET</code> は405を返します。サーバーは状態を持たず、サーバーから始まるストリームも開かないためです。仕様でこれは許容されています。
+</p>
+
+<h2>質問</h2>
+<h3>数値を見ると大して役立たないのに、なぜ作ったのですか？</h3>
+<p>
+  コストはファイル1つ分で、失敗時の影響は限定されているからです。ワーカーが壊れても、サイトは変更なしで配信され続けます。また、「検証できる測定値」という主張は、それを検証しようとするエージェントと向き合っても耐えられるべきだからです。エンドポイントが実際以上のことをするかのように公開するのは、擁護できなかったでしょう。
+</p>
+<h3>その背後で保護されているものはありますか？</h3>
+<p>
+  いいえ。このドメインのリソースはすべて公開されています。OAuthの流れがあるのは、認証なしでは接続を拒否するクライアントがあるからです。ただし匿名以上のアクセスは与えられず、<a href="/auth.md">auth.md</a> が最初の段落でそう明記しています。
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">注記：このサイトは、このページで紹介している拡張機能 Full Page PDF Snap の開発者が運営しています。<a href="/measurements/print-to-pdf-vs-screenshot/">ブラウザ標準のPDF印刷機能との比較測定</a>も公開しており、印刷が勝る場合も含みます。訂正は <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a> へ · <a href="/disclaimer/">免責事項</a></p>
+<footer>
+      トークン数は1トークン4文字として見積もったもので、2026年8月2日の応答に基づいて測定しています。エンドポイントはこのサイトの作者が運営しており、返される値はここで公開している測定結果に由来します。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免責事項</a>
+    </footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Este site executa um servidor MCP. Medido: ele é menor que o arquivo com o qual concorre</h1>
+  <p class="standfirst">
+    Desde 2 de agosto de 2026 há um endpoint em <code>/mcp</code> que entrega, sob demanda, os conjuntos de dados de medição e os métodos publicados a um cliente de IA e, desde então, transforma qualquer URL em uma citação com um registro RIS. Antes de recomendar que alguém construa um, eis o que ele realmente devolve, o número que decide se valeu a pena e o único trabalho que, no fim, o justificou.
+  </p>
+<p class="meta-line"><!--mcp-->Servidor MCP versão 1.29.0, 12 ferramentas (em 1º de dezembro de 2026)<!--/mcp--></p>
+  <p class="meta">2 de agosto de 2026, seção de fluxo de trabalho acrescentada em 3 de agosto · Protocolo MCP 2025-06-18 ·
+    transporte HTTP em streaming ·
+    <a href="/.well-known/mcp/server-card.json">cartão do servidor</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>O que ele faz</h2>
+<p>
+  Quatro ferramentas, sem autenticação, sem estado:
+</p>
+<table>
+  <thead><tr><th scope="col">Ferramenta</th><th scope="col">Entrada</th><th scope="col">Retorna</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>nenhuma</td>
+        <td>cada medição com a URL do seu conjunto de dados e a página que documenta o método</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>um conjunto de dados em JSON: valores medidos, execução de controle, condições</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code> (opcional)</td>
+        <td>um método reproduzível, ou a lista deles</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>a citação que a página declara sobre si mesma (autores, título, periódico, ano, DOI, licença), mais um registro RIS pronto para importar e uma entrada BibTeX, ou uma recusa nomeada quando a página é um muro e não uma obra</td></tr>
+  </tbody>
+</table>
+
+<h2>O número que importa</h2>
+<p>
+  Tudo o que as três primeiras ferramentas podem retornar, somado, dá cerca de
+  <strong>1.300 tokens</strong>. O arquivo <a href="/llms.txt">llms.txt</a> do mesmo domínio, um
+  resumo em texto simples que qualquer modelo pode ler em uma única requisição, tem cerca de
+  <strong>1.988 tokens</strong>.
+</p>
+<p>
+  Assim, um modelo que apenas lê um arquivo de texto acaba com <em>mais</em> contexto do que outro que chama
+  as três ferramentas. Para as medições publicadas, o protocolo resolve um problema de tamanho que este site
+  não tem. Vale dizer isso com clareza, porque normalmente se presume o contrário: um servidor MCP soa como
+  capacidade, e para ler este site, em grande parte, não é.
+</p>
+<p>
+  A quarta ferramenta é a exceção, e é a razão pela qual o endpoint ainda existe.
+  <code>extract_citation</code> não lê este site: lê a página para a qual for apontado. Um arquivo de texto não
+  consegue fazer isso em nenhum tamanho, porque a resposta não existe até que a pergunta seja feita.
+</p>
+
+<h2>Onde ele se justifica mesmo assim</h2>
+<p>
+  Ele faz uma coisa que um arquivo de texto não faz: <strong>torna um número verificável no momento do uso.</strong>
+  Perguntado sobre quanto texto sobrevive ao OCR de uma captura de tela, um modelo pode recordar algo aproximado
+  ou chamar <code>get_measurement_data</code> e ler os 92,6&nbsp;% do conjunto de dados, junto com a execução de
+  controle que torna o número significativo. A segunda resposta pode ser verificada; a primeira não.
+</p>
+<p>
+  Duas vantagens menores decorrem da mesma propriedade. Os dados são estruturados (JSON em vez de prosa), então
+  podem ir direto para um cálculo. E estão atualizados: o llms.txt é mantido à mão e se desatualiza, enquanto o
+  endpoint lê os mesmos arquivos que o site serve.
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">O fluxo de trabalho para o qual ele foi realmente construído</h2>
+<p>
+  Alguém tem uma lista de leitura (doze abas, uma bibliografia a montar, um conjunto de links colados em um chat) e
+  quer transformar cada um em uma referência arquivável. Isso é um laço: para cada URL, perguntar à página o que ela
+  diz sobre si mesma e anotar a resposta ou o motivo pelo qual não há nenhuma.
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  Dez URLs científicas passadas por esse laço em 3 de agosto de 2026: <strong>sete voltaram completas</strong>
+  (autores, ano, DOI, periódico, com um registro RIS e uma entrada BibTeX prontos para importar) e
+  <strong>três voltaram recusadas</strong>, marcadas com <code>complete: false</code> e com um aviso que nomeia o
+  muro que as deteve. Total: <strong>4,8 segundos</strong>, mediana de 0,45 s por fonte. Uma execução mais longa
+  está medida na <a href="/measurements/citation-triage/">nota de triagem</a>; a precisão em comparação com o Citoid
+  da Wikimedia está medida <a href="/measurements/citation-extraction/">à parte</a>.
+</p>
+<p>
+  <strong>Leia o aviso, não o título.</strong> Um registro recusado ainda traz um <code>title</code>, e será algo como
+  <em>Checking your browser</em>. Qualquer coisa que consuma este endpoint precisa testar <code>complete</code> antes
+  de arquivar o resultado; esse erro foi cometido enquanto este parágrafo era escrito, e é por isso que a frase existe.
+</p>
+
+<h2>O que ele entrega e o que não entrega</h2>
+<p>
+  O endpoint retorna <strong>a referência, nunca o documento</strong>. Ele lê a página a partir de um servidor, então
+  vê o que qualquer visitante anônimo vê: nenhuma licença de biblioteca, nenhuma sessão, nenhum paywall e nenhuma página
+  que só se monta no navegador. As três recusas acima são exatamente esses casos.
+</p>
+<p>
+  A outra metade do trabalho é feita no navegador.
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> salva a página como PDF <em>e</em> escreve nela os mesmos
+  campos (autores, DOI, licença, momento da recuperação), com o registro RIS salvo ao lado. Ele alcança o que o servidor
+  não alcança porque roda onde o leitor já está autenticado; custa um clique por página, enquanto o endpoint não custa nenhum.
+</p>
+<p>
+  Portanto a divisão não é um compromisso, é o desenho: <strong>o endpoint para o volume, a extensão para as que ele
+  recusa</strong> — e a lista de recusas mostra qual é qual. Ambos gravam o mesmo formato RIS, então os resultados caem
+  em uma única biblioteca Citavi ou Zotero, qualquer que seja a rota que os produziu.
+</p>
+
+<h2 id="what-it-does-not-solve">O que ele não resolve</h2>
+<ul>
+  <li><strong>Há um filtro antibot na frente.</strong> Requisições que se identificam como <code>Python-urllib</code>
+    recebem HTTP 403 do CDN antes que o worker as veja; basta enviar um user agent próprio. Medido em 3 de agosto de 2026;
+    <code>curl</code> e os clientes MCP reais não são afetados.</li>
+  <li><strong>Alcance.</strong> Ninguém encontra um site porque ele tem um endpoint MCP. O servidor atendeu algumas
+    dezenas de chamadas, quase todas dos nossos próprios testes.</li>
+  <li><strong>Descoberta.</strong> Um cliente precisa ser informado do endereço. O
+    <a href="/.well-known/mcp/server-card.json">cartão do servidor</a> ajuda apenas os clientes que já olham ali.</li>
+  <li><strong>Qualquer coisa em escala.</strong> Cinco conjuntos de dados e três métodos cabem em qualquer janela de
+    contexto. Com cinquenta, o cálculo se inverte: é aí que o endpoint começa a se pagar.</li>
+</ul>
+
+<h2>Como conectar</h2>
+<p>
+  O endpoint fala JSON-RPC 2.0 sobre HTTP POST. A autenticação é oferecida, mas <strong>não é obrigatória</strong>;
+  requisições anônimas recebem respostas idênticas.
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  Em um cliente que aceite servidores MCP remotos, adicione
+  <code>https://provinglab.dev/mcp</code> como conector HTTP em streaming. Um <code>GET</code> no endpoint responde 405:
+  o servidor é sem estado e não abre nenhum fluxo iniciado pelo servidor, o que a especificação permite.
+</p>
+
+<h2>Perguntas</h2>
+<h3>Por que construí-lo se os números dizem que ele quase não ajuda?</h3>
+<p>
+  Porque o custo foi um único arquivo e o modo de falha é limitado: se o worker quebrar, o site volta a ser servido sem
+  alterações. E porque a afirmação «medições que você pode verificar» deve sobreviver ao encontro com um agente que quer
+  justamente verificá-las. O que não seria defensável seria publicar o endpoint dando a entender que ele faz mais do que faz.
+</p>
+<h3>Há algo protegido por trás?</h3>
+<p>
+  Não. Todo recurso deste domínio é público. Existe um fluxo OAuth porque alguns clientes se recusam a conectar sem ele,
+  mas ele não concede acesso além do anônimo, e o <a href="/auth.md">auth.md</a> diz isso já no primeiro parágrafo.
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">Aviso: este site é mantido pelo desenvolvedor do Full Page PDF Snap, a extensão citada nesta página. <a href="/measurements/print-to-pdf-vs-screenshot/">A função de imprimir em PDF do próprio navegador é medida em comparação com ela</a>, inclusive os casos em que a impressão vence. Correções: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a> · <a href="/disclaimer/">Aviso legal</a></p>
+<footer>
+      As contagens de tokens são estimativas de quatro caracteres por token, medidas nas respostas de 2 de agosto de 2026. O
+      endpoint é operado pelo autor deste site; os valores que ele retorna vêm das medições publicadas aqui.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Этот сайт работает на MCP-сервере. Измерено: он меньше файла, с которым конкурирует</h1>
+  <p class="standfirst">
+    С 2 августа 2026 года по адресу <code>/mcp</code> доступна конечная точка, которая по запросу передаёт ИИ-клиенту наборы данных измерений и опубликованные методики, а с того же времени превращает любой URL в ссылку с записью RIS. Прежде чем рекомендовать кому-либо строить такой сервер, вот что он действительно возвращает, цифра, которая решает, стоило ли это делать, и единственная задача, которая в итоге его оправдала.
+  </p>
+<p class="meta-line"><!--mcp-->MCP-сервер версии 1.29.0, инструментов: 12 (по состоянию на 1 декабря 2026)<!--/mcp--></p>
+  <p class="meta">2 августа 2026, раздел о рабочем процессе добавлен 3 августа · Протокол MCP 2025-06-18 ·
+    транспорт HTTP со потоковой передачей ·
+    <a href="/.well-known/mcp/server-card.json">карточка сервера</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Что он умеет</h2>
+<p>
+  Четыре инструмента, без аутентификации, без состояния:
+</p>
+<table>
+  <thead><tr><th scope="col">Инструмент</th><th scope="col">Вход</th><th scope="col">Возвращает</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>нет</td>
+        <td>все измерения с URL их набора данных и страницей, описывающей методику</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>один набор данных в формате JSON: измеренные значения, контрольный прогон, условия</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code> (необязательно)</td>
+        <td>воспроизводимую методику или список всех методик</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>ссылку, которую страница сама о себе заявляет (авторы, название, журнал, год, DOI, лицензия), плюс готовую к импорту запись RIS и запись BibTeX либо названный отказ, если страница является стеной, а не произведением</td></tr>
+  </tbody>
+</table>
+
+<h2>Цифра, которая важна</h2>
+<p>
+  Всё, что могут вернуть первые три инструмента, в сумме составляет примерно
+  <strong>1 300 токенов</strong>. Файл <a href="/llms.txt">llms.txt</a> на том же домене, сводка
+  в простом текстовом виде, которую любая модель может прочитать одним запросом, составляет примерно
+  <strong>1 988 токенов</strong>.
+</p>
+<p>
+  Поэтому модель, которая просто читает текстовый файл, получает <em>больше</em> контекста, чем модель,
+  которая вызывает все три инструмента. Для опубликованных измерений протокол решает проблему размера,
+  которой у этого сайта нет. Это стоит сказать прямо, потому что обычно подразумевается обратное: MCP-сервер
+  звучит как возможность, а для чтения этого сайта он в основном ею не является.
+</p>
+<p>
+  Четвёртый инструмент — исключение, и именно ради него конечная точка всё ещё существует.
+  <code>extract_citation</code> вообще не читает этот сайт: он читает ту страницу, на которую его направили.
+  Текстовый файл не может этого сделать ни при каком размере, потому что ответ не существует до того, как задан вопрос.
+</p>
+
+<h2>Где он всё же оправдан</h2>
+<p>
+  Он делает то, чего не может текстовый файл: <strong>делает число проверяемым в момент использования.</strong>
+  Если спросить, какая доля текста сохраняется после OCR скриншота, модель может либо вспомнить что-то приблизительное,
+  либо вызвать <code>get_measurement_data</code> и считать 92,6&nbsp;% из набора данных вместе с контрольным прогоном,
+  который придаёт этой цифре смысл. Второй ответ можно проверить, первый — нет.
+</p>
+<p>
+  Из того же свойства вытекают два меньших преимущества. Данные структурированы — JSON, а не проза, поэтому их
+  можно сразу использовать в расчётах. И они актуальны: llms.txt ведётся вручную и устаревает, тогда как конечная
+  точка читает те же файлы, которые отдаёт сайт.
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">Рабочий процесс, для которого он действительно создавался</h2>
+<p>
+  У кого-то есть список для чтения (двенадцать вкладок, библиография, которую нужно собрать, набор ссылок,
+  вставленных в чат), и он хочет превратить каждую из них в ссылку, которую можно сохранить. Это цикл: для каждого
+  URL спросить страницу, что она сама о себе говорит, и записать ответ или причину, по которой его нет.
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  Десять научных URL, пропущенных через этот цикл 3 августа 2026 года: <strong>семь вернулись полными</strong>
+  (авторы, год, DOI, журнал, с готовой к импорту записью RIS и записью BibTeX), а <strong>три вернулись с отказом</strong>,
+  помеченные <code>complete: false</code> и с предупреждением, которое называет стену, остановившую их. Общее время:
+  <strong>4,8 секунды</strong>, медиана 0,45 с на источник. Более длинный прогон измерен в
+  <a href="/measurements/citation-triage/">заметке о сортировке</a>; точность в сравнении с Citoid от Wikimedia измерена
+  <a href="/measurements/citation-extraction/">отдельно</a>.
+</p>
+<p>
+  <strong>Читайте предупреждение, а не заголовок.</strong> Отклонённая запись всё равно содержит <code>title</code>,
+  и это будет что-то вроде <em>Checking your browser</em>. Всё, что использует эту конечную точку, должно проверять
+  <code>complete</code> до того, как сохранит результат; эта ошибка была допущена при написании этого абзаца, поэтому
+  эта фраза здесь и стоит.
+</p>
+
+<h2>Что он отдаёт, а что нет</h2>
+<p>
+  Конечная точка возвращает <strong>ссылку, никогда не документ</strong>. Она читает страницу с сервера, поэтому видит
+  то же, что любой анонимный посетитель: никакой библиотечной лицензии, никакой сессии, никакого платного доступа и никакой
+  страницы, которая собирается только в браузере. Три отказа выше — именно такие случаи.
+</p>
+<p>
+  Другую половину работы выполняет браузер.
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> сохраняет страницу как PDF <em>и</em> записывает в неё те же
+  поля (авторы, DOI, лицензия, время получения), а запись RIS сохраняется рядом. Он достигает того, чего не может сервер,
+  потому что работает там, где читатель уже вошёл в систему; он стоит один клик на страницу, тогда как конечная точка не стоит ничего.
+</p>
+<p>
+  Так что разделение — не компромисс, а замысел: <strong>конечная точка для объёма, расширение для тех, которые она
+  отклоняет</strong>, и список отказов показывает, что есть что. Оба пишут один и тот же формат RIS, поэтому результаты
+  попадают в одну библиотеку Citavi или Zotero, какой бы путь их ни создал.
+</p>
+
+<h2 id="what-it-does-not-solve">Чего он не решает</h2>
+<ul>
+  <li><strong>Перед ним стоит фильтр ботов.</strong> Запросы, которые представляются как <code>Python-urllib</code>, получают
+    HTTP 403 от CDN до того, как их увидит worker; достаточно отправить собственный user agent. Измерено 3 августа 2026 года;
+    <code>curl</code> и настоящие MCP-клиенты не затронуты.</li>
+  <li><strong>Охват.</strong> Никто не находит сайт потому, что у него есть MCP-конечная точка. Сервер обслужил несколько
+    десятков вызовов, почти все из наших собственных тестов.</li>
+  <li><strong>Обнаружение.</strong> Клиенту нужно сообщить адрес. <a href="/.well-known/mcp/server-card.json">Карточка сервера</a>
+    помогает только тем клиентам, которые уже там смотрят.</li>
+  <li><strong>Всё в масштабе.</strong> Пять наборов данных и три методики помещаются в любое контекстное окно. При пятидесяти
+    расчёт меняется: именно тогда конечная точка начинает окупаться.</li>
+</ul>
+
+<h2>Как подключить</h2>
+<p>
+  Конечная точка работает через JSON-RPC 2.0 поверх HTTP POST. Аутентификация предлагается, но <strong>не требуется</strong>;
+  анонимные запросы получают идентичные ответы.
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  В клиенте, который поддерживает удалённые MCP-серверы, добавьте
+  <code>https://provinglab.dev/mcp</code> как коннектор streamable HTTP. <code>GET</code> на конечную точку отвечает 405:
+  сервер не хранит состояния и не открывает потоков, инициированных сервером, что спецификация допускает.
+</p>
+
+<h2>Вопросы</h2>
+<h3>Зачем его строить, если цифры говорят, что он почти не помогает?</h3>
+<p>
+  Потому что затраты составили один файл, а режим отказа ограничен: если worker сломается, сайт будет отдаваться без изменений.
+  И потому что утверждение «измерения, которые можно проверить» должно выдерживать встречу с агентом, который как раз хочет их
+  проверить. Защитить было бы нельзя только одно: публиковать конечную точку, подразумевая, что она делает больше, чем делает.
+</p>
+<h3>Есть ли что-то защищённое за ним?</h3>
+<p>
+  Нет. Все ресурсы этого домена общедоступны. Поток OAuth существует потому, что некоторые клиенты отказываются подключаться без него,
+  но он не даёт доступа сверх анонимного, и <a href="/auth.md">auth.md</a> говорит об этом уже в первом абзаце.
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">Примечание: этот сайт ведёт разработчик Full Page PDF Snap, расширения, упомянутого на этой странице. <a href="/measurements/print-to-pdf-vs-screenshot/">Встроенная в браузер печать в PDF измерена в сравнении с ним</a>, включая случаи, когда побеждает печать. Исправления: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a> · <a href="/disclaimer/">Отказ от ответственности</a></p>
+<footer>
+      Количество токенов — оценки из расчёта четыре символа на токен, измеренные по ответам от 2 августа 2026 года. Конечную точку
+      ведёт автор этого сайта; возвращаемые ею значения взяты из измерений, опубликованных здесь.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Отказ от ответственности</a>
+    </footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>本站运行一个 MCP 服务器。实测结果：它比与之竞争的文件还要小</h1>
+  <p class="standfirst">
+    自 2026 年 8 月 2 日起，<code>/mcp</code> 上有一个端点，应 AI 客户端的请求，提供测量数据集和已发布的方法；此后，它还能把任意 URL 转换为带 RIS 记录的引用。在建议他人自行搭建之前，先说明它实际返回的内容、决定其是否值得的那个数字，以及最终使它得以成立的唯一一项工作。
+  </p>
+<p class="meta-line"><!--mcp-->MCP 服务器版本 1.29.0,12 个工具(截至 2026 年 12 月 1 日)<!--/mcp--></p>
+  <p class="meta">2026 年 8 月 2 日发布，8 月 3 日补充工作流一节 · 协议 MCP 2025-06-18 ·
+    传输方式 streamable HTTP ·
+    <a href="/.well-known/mcp/server-card.json">服务器卡片</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>它能做什么</h2>
+<p>
+  四个工具，无需认证，无状态：
+</p>
+<table>
+  <thead><tr><th scope="col">工具</th><th scope="col">输入</th><th scope="col">返回</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_measurements</code></th><td>无</td>
+        <td>每项测量及其数据集 URL，以及记录该方法的页面</td></tr>
+    <tr><th scope="row"><code>get_measurement_data</code></th><td><code>dataset</code></td>
+        <td>一个数据集的 JSON：测量值、对照运行、实验条件</td></tr>
+    <tr><th scope="row"><code>get_method</code></th><td><code>name</code>（可选）</td>
+        <td>一个可复现的方法，或全部方法的列表</td></tr>
+    <tr><th scope="row"><code>extract_citation</code></th><td><code>url</code></td>
+        <td>页面自我声明的引用信息（作者、标题、期刊、年份、DOI、许可证），外加可直接导入的 RIS 记录和 BibTeX 条目；如果页面是一堵墙而非作品，则返回带名称的拒绝说明</td></tr>
+  </tbody>
+</table>
+
+<h2>关键数字</h2>
+<p>
+  前三个工具能返回的全部内容加起来，约为 <strong>1,300 个 token</strong>。同一域名下的
+  <a href="/llms.txt">llms.txt</a> 文件是一份任何模型一次请求即可读完的纯文本摘要，约为 <strong>1,988 个 token</strong>。
+</p>
+<p>
+  因此，只读取一个文本文件的模型，得到的上下文<em>反而更多</em>，而调用全部三个工具的模型则更少。对于已发布的测量数据，该协议解决的是本站并不存在的体量问题。这一点需要直说，因为人们通常会想当然地认为相反：MCP 服务器听起来像是一种能力，而就读取本站而言，它在很大程度上并不是。
+</p>
+<p>
+  第四个工具是例外，也是该端点之所以仍然存在的原因。<code>extract_citation</code> 根本不读取本站，它读取的是被指向的那个页面。文本文件无论多大都做不到这一点，因为在问题被提出之前，答案并不存在。
+</p>
+
+<h2>尽管如此，它仍有价值的地方</h2>
+<p>
+  它做到了文本文件做不到的一件事：<strong>在使用的那一刻，让数字可以被核验。</strong>当被问到截图经过 OCR 后有多少文字得以保留时，模型既可以凭记忆给出一个大概的数字，也可以调用 <code>get_measurement_data</code>，从数据集中读出 92.6&nbsp;%，并附上使这一数字有意义的对照运行。第二种回答可以核验，第一种则不能。
+</p>
+<p>
+  同一特性还带来两个较小的优点。数据是结构化的（JSON 而非散文），可以直接用于计算。而且数据是最新的：llms.txt 是手工维护的，容易过时，而该端点读取的是本站所提供的同一批文件。
+</p>
+
+<h2 id="the-workflow-it-was-actually-built-for">它真正为之而建的工作流</h2>
+<p>
+  有人手里有一份阅读清单（十二个标签页、一份待整理的参考文献、一组粘贴进聊天框的链接），希望把每一条都变成可归档的参考文献。这是一个循环：对每个 URL，询问页面自己对自身的描述，并记下答案，或没有答案的原因。
+</p>
+<pre><code>for url in $(cat reading-list.txt); do
+  curl -sX POST https://provinglab.dev/mcp \
+    -H 'content-type: application/json' \
+    -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",
+         \"params\":{\"name\":\"extract_citation\",\"arguments\":{\"url\":\"$url\"}}}"
+done</code></pre>
+<p>
+  2026 年 8 月 3 日，用这个循环处理了 10 个学术 URL：<strong>7 个完整返回</strong>（作者、年份、DOI、期刊，并附有可直接导入的 RIS 记录和 BibTeX 条目），<strong>3 个被拒绝</strong>，标记为 <code>complete: false</code>，并附有一条警告，指出阻挡它们的那堵墙。总耗时 <strong>4.8 秒</strong>，每个来源的中位数为 0.45 秒。更长时间的运行记录在<a href="/measurements/citation-triage/">分类笔记</a>中；与 Wikimedia 的 Citoid 相比的准确性则<a href="/measurements/citation-extraction/">单独测量</a>。
+</p>
+<p>
+  <strong>请阅读警告，而不是标题。</strong>被拒绝的记录仍然会带有 <code>title</code>，内容类似于 <em>Checking your browser</em>。任何使用该端点的程序，在归档结果之前都必须检查 <code>complete</code>；撰写本段时就犯过这个错误，这也是这句话存在的原因。
+</p>
+
+<h2>它提供什么，不提供什么</h2>
+<p>
+  该端点返回的是<strong>参考文献信息，而不是文档本身</strong>。它从服务器端读取页面，所以只能看到任何匿名访问者所能看到的内容：没有图书馆许可，没有会话，没有付费墙，也没有只能在浏览器中拼装出来的页面。上面三次拒绝正是这些情况。
+</p>
+<p>
+  工作的另一半改在浏览器中完成。
+  <a href="/tools/full-page-pdf-snap/">Full Page PDF Snap</a> 会把页面保存为 PDF，<em>同时</em>把相同的字段（作者、DOI、许可证、获取时间）写入其中，并将 RIS 记录保存在旁边。它能够触及服务器无法触及的内容，因为它运行在读者已经登录的地方；它每页需要点击一次，而该端点则不需要任何操作。
+</p>
+<p>
+  因此，这种分工并非妥协，而是设计本身：<strong>端点负责批量，扩展负责端点拒绝的那些</strong>，而拒绝清单正是区分两者的依据。两者都写入相同的 RIS 格式，因此无论结果来自哪条路径，最终都会进入同一个 Citavi 或 Zotero 文献库。
+</p>
+
+<h2 id="what-it-does-not-solve">它不能解决的问题</h2>
+<ul>
+  <li><strong>前端有一层机器人过滤。</strong>自称 <code>Python-urllib</code> 的请求，会在 worker 收到之前就被 CDN 以 HTTP 403 拒绝；只要发送自己的 user agent 即可绕过。2026 年 8 月 3 日测得；<code>curl</code> 和真正的 MCP 客户端不受影响。</li>
+  <li><strong>覆盖面。</strong>没有人会因为某个网站有 MCP 端点而找到它。该服务器只处理过几十次调用，几乎全是我们自己的测试。</li>
+  <li><strong>发现。</strong>客户端必须被告知地址。<a href="/.well-known/mcp/server-card.json">服务器卡片</a>只对那些本来就会去那里查看的客户端有帮助。</li>
+  <li><strong>任何大规模场景。</strong>五个数据集和三个方法放进任何上下文窗口都绰绰有余。等到有五十个时，计算方式就会反转，那时端点才开始回本。</li>
+</ul>
+
+<h2>如何连接</h2>
+<p>
+  该端点通过 HTTP POST 使用 JSON-RPC 2.0 通信。提供了认证，但<strong>并非必需</strong>；匿名请求得到的答复完全相同。
+</p>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+<p>
+  在支持远程 MCP 服务器的客户端中，将 <code>https://provinglab.dev/mcp</code> 添加为 streamable-HTTP 连接器即可。对该端点发起 <code>GET</code> 会返回 405：服务器是无状态的，不会开启由服务器发起的流，规范允许这样做。
+</p>
+
+<h2>问答</h2>
+<h3>如果数字表明它几乎没有帮助，为什么还要建？</h3>
+<p>
+  因为成本只是一个文件，而且故障模式是有界的：如果 worker 出了问题，网站会照常原样提供服务。另外，「可以核验的测量数据」这一说法，应当经得起一个想要核验它的代理的检验。真正站不住脚的，是发布该端点并暗示它能做到超出其实际能力的事情。
+</p>
+<h3>背后有什么受保护的内容吗？</h3>
+<p>
+  没有。该域名下的所有资源都是公开的。之所以存在 OAuth 流程，是因为有些客户端在没有它的情况下拒绝连接，但它不会授予超出匿名访问的权限，<a href="/auth.md">auth.md</a> 在第一段就明确说明了这一点。
+</p>
+
+<p style="font-size:.9rem;color:var(--dim)">声明：本站由 Full Page PDF Snap 的开发者运营，本页提及的正是该扩展。<a href="/measurements/print-to-pdf-vs-screenshot/">浏览器自带的打印为 PDF 功能已与之对比测量</a>，包括打印更胜一筹的情况。更正请至 <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a> · <a href="/disclaimer/">免责声明</a></p>
+<footer>
+      token 数量按每个 token 四个字符估算，基于 2026 年 8 月 2 日的响应测得。该端点由本站作者运营；它返回的数值来自此处发布的测量结果。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免责声明</a>
+    </footer></div>
 </div>
 </body>
 </html>
