@@ -9,6 +9,13 @@
 <link rel="canonical" href="https://provinglab.dev/measurements/citation-triage/">
 <link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/citation-triage/">
 <link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/citation-triage/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/citation-triage/">
 <link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/citation-triage/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
@@ -33,10 +40,7 @@
   "description": "Given a mixed reading list, an MCP endpoint turned 8 of 12 sources into complete citations with RIS records in 13 seconds. The other four are blocked to any server-side reader — and saying so precisely is worth more than guessing.",
   "datePublished": "2026-08-03",
   "dateModified": "2026-12-05",
-  "inLanguage": [
-    "en",
-    "de"
-  ],
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "url": "https://provinglab.dev/measurements/citation-triage/",
   "about": [
     "citation",
@@ -187,6 +191,13 @@
 <header>
   <h1 data-lang="en" class="on" lang="en">An agent can cite eight of twelve sources. The useful part is knowing which four it cannot</h1>
   <h1 data-lang="de" lang="de">Ein Agent kann acht von zwölf Quellen zitieren. Wertvoll ist, dass er die vier benennt, die er nicht kann</h1>
+<h1 data-lang="es" lang="es">Un agente puede citar ocho de doce fuentes. Lo útil es saber cuáles cuatro no puede citar</h1>
+<h1 data-lang="fr" lang="fr">Un agent peut citer huit sources sur douze. L'utile, c'est de savoir lesquelles quatre il ne peut pas citer</h1>
+<h1 data-lang="it" lang="it">Un agente può citare otto fonti su dodici. L'utile è sapere quali quattro non può citare</h1>
+<h1 data-lang="ja" lang="ja">エージェントは12件の出典のうち8件を引用できます。役に立つのは、引用できない4件がどれかを把握できることです</h1>
+<h1 data-lang="pt-BR" lang="pt-BR">Um agente consegue citar oito de doze fontes. O útil é saber quais quatro ele não consegue</h1>
+<h1 data-lang="ru" lang="ru">Агент может процитировать восемь из двенадцати источников. Полезно знать, какие четыре он не может</h1>
+<h1 data-lang="zh-CN" lang="zh-CN">智能体可以引用十二个来源中的八个。有用之处在于知道哪四个它无法引用</h1>
   <p class="standfirst on" data-lang="en" lang="en">
     A reading list goes in, citable records come out — for two thirds of it. The
     remaining third is refused by the publishers to any server that asks. What
@@ -200,11 +211,32 @@
     sondern dass er das letzte Drittel so genau benennt, dass man damit
     weiterarbeiten kann.
   </p>
+<p class="standfirst" data-lang="es" lang="es">    Entra una lista de lectura y salen registros citables, y eso solo para dos tercios de ella. El tercio restante lo rechazan los editores a cualquier servidor que lo pida. Lo que hace útil al endpoint no son los dos tercios; es que señala el tercio restante con la precisión suficiente para actuar sobre él.</p>
+<p class="standfirst" data-lang="fr" lang="fr">    Une liste de lecture entre, des notices citables sortent — pour les deux tiers de celle-ci. Le tiers restant est refusé par les éditeurs à tout serveur qui le demande. Ce qui rend l'endpoint utile n'est pas les deux tiers ; c'est qu'il désigne le tiers restant avec assez de précision pour agir.</p>
+<p class="standfirst" data-lang="it" lang="it">    Entra un elenco di letture e ne escono record citabili — per due terzi. Il terzo restante viene rifiutato dagli editori a qualsiasi server che lo richieda. Ciò che rende utile l'endpoint non sono i due terzi; è che individua il terzo restante con una precisione sufficiente per agire.</p>
+<p class="standfirst" data-lang="ja" lang="ja">    読書リストを入力すると、引用可能なレコードが出力されます — ただしその3分の2についてです。残りの3分の1は、要求するあらゆるサーバーに対して出版社が提供を拒否します。このエンドポイントの価値は3分の2にあるのではなく、残りの3分の1を行動に移せる精度で特定できる点にあります。</p>
+<p class="standfirst" data-lang="pt-BR" lang="pt-BR">    Uma lista de leitura entra, e registros citáveis saem — para dois terços dela. O terço restante é recusado pelas editoras a qualquer servidor que o solicite. O que torna o endpoint útil não são os dois terços; é que ele identifica o terço restante com precisão suficiente para agir.</p>
+<p class="standfirst" data-lang="ru" lang="ru">    На вход подаётся список литературы, на выходе — пригодные для цитирования записи, и это для двух третей списка. Оставшуюся треть издатели не отдают любому серверу, который запрашивает. Полезность эндпоинта определяется не этими двумя третями: он точно называет оставшуюся треть, так что с ней можно что-то сделать.</p>
+<p class="standfirst" data-lang="zh-CN" lang="zh-CN">    输入一份阅读清单，输出可用于引用的记录——但只针对其中三分之二。剩下的三分之一，出版商会拒绝向任何提出请求的服务器提供。这个端点的价值并不在于那三分之二，而在于它能足够精确地指出剩下的三分之一，从而便于采取行动。</p>
   <p class="meta"><span data-lang="en" class="on" lang="en">3 August 2026 · 12 sources, one pass ·
     <a href="/data/2026-08-03-citation-triage.json">raw data</a></span><span data-lang="de" lang="de">3. August 2026 · 12 Quellen, ein Durchlauf ·
-    <a href="/data/2026-08-03-citation-triage.json">Rohdaten</a></span></p>
+    <a href="/data/2026-08-03-citation-triage.json">Rohdaten</a></span><span data-lang="es" lang="es">3 de agosto de 2026 · 12 fuentes, una sola pasada ·
+    <a href="/data/2026-08-03-citation-triage.json">datos sin procesar</a></span><span data-lang="fr" lang="fr">3 août 2026 · 12 sources, un seul passage ·
+    <a href="/data/2026-08-03-citation-triage.json">données brutes</a></span><span data-lang="it" lang="it">3 agosto 2026 · 12 fonti, un solo passaggio ·
+    <a href="/data/2026-08-03-citation-triage.json">dati grezzi</a></span><span data-lang="ja" lang="ja">2026年8月3日 · 12件の出典を1回で処理 ·
+    <a href="/data/2026-08-03-citation-triage.json">生データ</a></span><span data-lang="pt-BR" lang="pt-BR">3 de agosto de 2026 · 12 fontes, uma só passada ·
+    <a href="/data/2026-08-03-citation-triage.json">dados brutos</a></span><span data-lang="ru" lang="ru">3 августа 2026 г. · 12 источников, один проход ·
+    <a href="/data/2026-08-03-citation-triage.json">исходные данные</a></span><span data-lang="zh-CN" lang="zh-CN">2026年8月3日 · 12个来源，一次完成 ·
+    <a href="/data/2026-08-03-citation-triage.json">原始数据</a></span></p>
 </header>
 <div data-lang="en" class="on" lang="en"><!--sh--><div class="sh k"><style>.sh{margin:22px 0;padding:16px 18px;border:1px solid var(--good,#3fbf87);border-radius:10px}.sh h2{margin:0 0 6px;font-size:1.15rem}.sh h3{margin:10px 0 4px;font-size:1rem}.sh p{margin:6px 0;font-size:.92rem}.sh ul{margin:4px 0 6px 1.1em;padding:0;font-size:.92rem}.sh .ok{color:var(--good,#3fbf87);font-weight:600;white-space:nowrap}.sh .shb{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--good,#3fbf87);border-radius:8px;text-decoration:none;font-size:.9rem}.sh .shb.p{border-width:2px;font-weight:600}.sh .shg,.sh .shn{opacity:.8;font-size:.85rem}.sh.k{padding:10px 14px}</style><p><strong>Today:</strong> Full Page PDF Snap 2.73.0 in Firefox and Chrome. New: <kbd>Alt+Shift+J</kbd> saves a page and opens the next one, <kbd>Alt+Shift+M</kbd> saves a series (tested in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Add to Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Add to Chrome</a></p><p class="shn">Unless stated otherwise, the figures on this page were measured on the date given here, not with 2.73.0. Current versions: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div><div data-lang="de" lang="de"><!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div>
+<div data-lang="es" lang="es"><!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div>
+<div data-lang="fr" lang="fr"><!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div>
+<div data-lang="it" lang="it"><!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div>
+<div data-lang="ja" lang="ja"><!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh--></div>
+<div data-lang="pt-BR" lang="pt-BR"><!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div>
+<div data-lang="ru" lang="ru"><!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh--></div>
+<div data-lang="zh-CN" lang="zh-CN"><!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh--></div>
 
 <div data-lang="en" class="on" lang="en">
 
@@ -397,6 +429,425 @@
 </p>
 
 </div>
+<div data-lang="es" lang="es"><h2>La tarea</h2>
+<p>
+  Un agente recibe una lista de direcciones y debe prepararlas para una
+  bibliografía. Para cada una llama a <code>extract_citation</code> en el
+  <a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> de este sitio,
+  que lee los datos de citación que la página declara sobre sí misma y devuelve
+  un registro estructurado con RIS y BibTeX.
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">resueltas por el agente</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">devueltas</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">por fuente</div></div>
+</div>
+
+<h2>Lo que llegó de las ocho</h2>
+<p>
+  Registros completos (autores, año, publicación contenedora, identificador), cada uno con una entrada RIS que se importa en Citavi, Zotero o EndNote sin volver a escribir nada. Un artículo de revista de Springer con cinco autores, un artículo de PLOS, un trabajo de PubMed Central, un preprint de arXiv, una entrada de Wikipedia, un registro de Zenodo y un DOI suelto que se resolvió a través de la agencia de registro porque la página del editor lo rechazó.
+</p>
+<p>
+  Dos de las ocho no tienen autor, porque la página no declara ninguno. Es una carencia de la página, no del lector, y se indica como campo vacío en lugar de rellenarlo con una suposición. Una entrada bibliográfica que parece completa y es errónea cuesta más que una con un hueco visible.
+</p>
+
+<h2>Lo devuelto y el motivo</h2>
+<table>
+  <thead><tr><th scope="col">Fuente</th><th scope="col">Motivo</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>muro antibots servido a lectores del lado del servidor</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>respuesta casi vacía para lectores del lado del servidor</td></tr>
+  </tbody>
+</table>
+<p>
+  Cada una de estas fuentes se volvió a consultar desde una red sin relación para comprobar que el bloqueo es real y no un fallo en este lado. Los cuatro bloqueos son reales.
+</p>
+
+<h2>Por qué la negativa es la mitad valiosa</h2>
+<p>
+  Una herramienta de citas que devuelve algo para cada URL suena mejor y es peor. Alimentada con un muro antibots, produce una referencia cuyo título dice <em>Making sure you're not a bot!</em>: formateada, de aspecto completo y sin valor. <a href="/measurements/citation-extraction/">Hemos medido que eso ocurre</a> con un servicio consolidado, en dos de dieciocho fuentes aleatorias.
+</p>
+<p>
+  Una negativa, en cambio, es accionable. El agente puede indicar a su usuario exactamente cuatro direcciones para abrir en un navegador, donde una <a href="/tools/full-page-pdf-snap/">extensión de captura</a> llega a lo que ningún servidor alcanza: la página se carga en la sesión del propio lector, con su propio acceso. Esta división del trabajo no es un rodeo; se deriva de quién tiene permiso para ver qué.
+</p>
+
+<h2>Lo que esto no resuelve</h2>
+<ul>
+  <li><strong>La división cambia.</strong> EUR-Lex empezó a devolver una respuesta casi vacía a los lectores del lado del servidor entre dos ejecuciones del mismo día. Cualquier cifra aquí es una lectura de una sola tarde, no una constante.</li>
+  <li><strong>Doce fuentes son una demostración, no un estudio.</strong> Para la cobertura hay que citar la <a href="/measurements/citation-extraction/">medición por muestra aleatoria</a>; este caso solo muestra la forma del flujo de trabajo.</li>
+  <li><strong>Nada aquí supera a la exportación propia de un editor.</strong> Cuando una página ofrece una descarga RIS o BibTeX, ese archivo es el válido y esto no lo es.</li>
+</ul>
+
+<h2>Probarlo</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  Sin clave ni cuenta. Úselo con medida: es un endpoint pequeño y una lista de lectura son unas pocas llamadas, no un rastreo. Cada registro devuelto trae un campo <code>source</code> que indica de dónde se tomaron los datos, y un campo <code>warning</code> que queda vacío cuando no hay nada que advertir.
+</p></div>
+<div data-lang="fr" lang="fr"><h2>La tâche</h2>
+<p>
+  Un agent reçoit une liste d'adresses et doit les préparer pour une
+  bibliographie. Pour chacune, il appelle <code>extract_citation</code> sur
+  l'<a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> de ce site, qui
+  lit les données de citation que la page déclare sur elle-même et renvoie un
+  enregistrement structuré avec RIS et BibTeX.
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">traitées par l'agent</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">renvoyées</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">par source</div></div>
+</div>
+
+<h2>Ce qui est revenu pour les huit</h2>
+<p>
+  Des notices complètes (auteurs, année, support, identifiant), chacune avec une entrée RIS qui s'importe dans Citavi, Zotero ou EndNote sans ressaisie. Un article de revue Springer à cinq auteurs, un article PLOS, un article PubMed Central, un préprint arXiv, une entrée Wikipédia, une notice Zenodo, et un DOI nu résolu par l'agence d'enregistrement, parce que la page de l'éditeur refusait.
+</p>
+<p>
+  Deux des huit n'ont aucun auteur, car la page n'en déclare aucun. C'est le manque de la page, pas celui du lecteur ; il est signalé par un champ vide plutôt que comblé par une supposition. Une entrée bibliographique qui paraît complète et qui est fausse coûte plus cher qu'une entrée avec un trou visible.
+</p>
+
+<h2>Ce qui a été renvoyé, et pourquoi</h2>
+<table>
+  <thead><tr><th scope="col">Source</th><th scope="col">Motif</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>mur anti-robot servi aux lecteurs côté serveur</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>réponse presque vide pour les lecteurs côté serveur</td></tr>
+  </tbody>
+</table>
+<p>
+  Chacune de ces sources a été interrogée à nouveau depuis un réseau sans rapport, pour vérifier que le blocage est réel et non une panne de ce côté. Les quatre blocages sont réels.
+</p>
+
+<h2>Pourquoi le refus est la moitié utile</h2>
+<p>
+  Un outil de citation qui renvoie quelque chose pour chaque URL semble meilleur et est pire. Alimenté par un mur anti-robot, il produit une référence dont le titre dit <em>Making sure you're not a bot!</em> — formatée, d'apparence complète et sans valeur. <a href="/measurements/citation-extraction/">Nous avons mesuré que cela arrive</a> à un service établi, sur deux sources parmi dix-huit tirées au hasard.
+</p>
+<p>
+  Un refus, en revanche, est exploitable. L'agent peut indiquer à son utilisateur exactement quatre adresses à ouvrir dans un navigateur, où une <a href="/tools/full-page-pdf-snap/">extension de capture</a> atteint ce qu'aucun serveur ne peut atteindre : la page est chargée dans la session du lecteur lui-même, avec ses propres accès. Cette répartition n'est pas un contournement ; elle découle de qui a le droit de voir quoi.
+</p>
+
+<h2>Ce que cela ne tranche pas</h2>
+<ul>
+  <li><strong>La répartition change.</strong> EUR-Lex a commencé à renvoyer une réponse presque vide aux lecteurs côté serveur entre deux passages le même jour. Tout chiffre ici est une lecture d'un seul après-midi, pas une constante.</li>
+  <li><strong>Douze sources forment une démonstration, non une étude.</strong> Pour la couverture, c'est la <a href="/measurements/citation-extraction/">mesure par échantillon aléatoire</a> qu'il faut citer ; celle-ci montre seulement la forme du flux de travail.</li>
+  <li><strong>Rien ici ne remplace l'export propre d'un éditeur.</strong> Quand une page propose un téléchargement RIS ou BibTeX, ce fichier fait foi, et ceci non.</li>
+</ul>
+
+<h2>Essayer</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  Sans clé ni compte. Utilisez-le avec mesure : c'est un petit endpoint, et une liste de lecture représente quelques appels, pas une exploration. Un enregistrement renvoyé comporte un champ <code>source</code> qui indique où les détails ont été lus, et un champ <code>warning</code> resté vide lorsqu'il n'y a rien à signaler.
+</p></div>
+<div data-lang="it" lang="it"><h2>Il compito</h2>
+<p>
+  A un agente viene consegnato un elenco di indirizzi e gli viene chiesto di prepararli per una
+  bibliografia. Per ciascuno chiama <code>extract_citation</code> sull'
+  <a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> di questo sito, che
+  legge i dati di citazione che la pagina dichiara su se stessa e restituisce
+  un record strutturato con RIS e BibTeX.
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">completate dall'agente</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">restituite</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">per fonte</div></div>
+</div>
+
+<h2>Cosa è arrivato per le otto</h2>
+<p>
+  Record completi (autori, anno, contenitore, identificatore), ciascuno con una voce RIS che si importa in Citavi, Zotero o EndNote senza riscrivere nulla. Un articolo di rivista Springer con cinque autori, un articolo PLOS, un articolo di PubMed Central, un preprint arXiv, una voce di Wikipedia, un record Zenodo e un DOI nudo risolto tramite l'agenzia di registrazione, perché la pagina dell'editore lo rifiutava.
+</p>
+<p>
+  Due delle otto non hanno autore, perché la pagina non ne dichiara nessuno. È una lacuna della pagina, non del lettore, e viene riportata come campo vuoto invece che riempita con una congettura. Una voce bibliografica che sembra completa ed è sbagliata costa più di una con un buco visibile.
+</p>
+
+<h2>Cosa è stato restituito, e perché</h2>
+<table>
+  <thead><tr><th scope="col">Fonte</th><th scope="col">Motivo</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>muro anti-bot servito ai lettori lato server</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>risposta quasi vuota per i lettori lato server</td></tr>
+  </tbody>
+</table>
+<p>
+  Ognuna di queste fonti è stata richiesta di nuovo da una rete non collegata, per verificare che il blocco sia reale e non un guasto da questa parte. I quattro blocchi sono reali.
+</p>
+
+<h2>Perché il rifiuto è la metà utile</h2>
+<p>
+  Uno strumento di citazione che restituisce qualcosa per ogni URL sembra migliore ed è peggiore. Alimentato con un muro anti-bot, produce un riferimento il cui titolo dice <em>Making sure you're not a bot!</em> — formattato, dall'aspetto completo e privo di valore. <a href="/measurements/citation-extraction/">Abbiamo misurato che succede</a> con un servizio affermato, su due fonti su diciotto scelte a caso.
+</p>
+<p>
+  Un rifiuto, invece, è utilizzabile. L'agente può indicare al suo utente esattamente quattro indirizzi da aprire in un browser, dove un'<a href="/tools/full-page-pdf-snap/">estensione di acquisizione</a> raggiunge ciò che nessun server può raggiungere: la pagina viene caricata nella sessione del lettore, con i suoi stessi accessi. Questa divisione del lavoro non è un espediente; deriva da chi ha il permesso di vedere cosa.
+</p>
+
+<h2>Ciò che non chiarisce</h2>
+<ul>
+  <li><strong>La divisione si sposta.</strong> EUR-Lex ha iniziato a restituire una risposta quasi vuota ai lettori lato server tra due esecuzioni dello stesso giorno. Ogni cifra qui è la lettura di un solo pomeriggio, non una costante.</li>
+  <li><strong>Dodici fonti sono una dimostrazione, non uno studio.</strong> Per la copertura va citata la <a href="/measurements/citation-extraction/">misurazione su campione casuale</a>; questo esempio mostra solo la forma del flusso di lavoro.</li>
+  <li><strong>Niente di qui batte l'esportazione propria di un editore.</strong> Quando una pagina offre un download RIS o BibTeX, quel file fa fede, e questo no.</li>
+</ul>
+
+<h2>Provarlo</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  Nessuna chiave e nessun account. Usalo con misura: è un endpoint piccolo, e un elenco di letture sono poche chiamate, non una scansione. Ogni record restituito ha un campo <code>source</code> che indica da dove sono stati letti i dettagli, e un campo <code>warning</code> vuoto quando non c'è nulla da segnalare.
+</p></div>
+<div data-lang="ja" lang="ja"><h2>タスク</h2>
+<p>
+  エージェントにはアドレスの一覧が渡され、参考文献リストに載せる準備をするよう求められます。各アドレスについて、エージェントはこのサイトの<a href="/notes/mcp-server-what-it-solves/">MCPエンドポイント</a>上で<code>extract_citation</code>を呼び出します。これは、ページ自身が宣言している引用データを読み取り、RISとBibTeXを含む構造化レコードを返します。
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">エージェントが処理</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">差し戻し</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">出典ごと</div></div>
+</div>
+
+<h2>8件について返されたもの</h2>
+<p>
+  完全なレコード（著者、年、掲載媒体、識別子）で、いずれにもRISエントリが含まれます。これは、書き直しなしでCitavi、Zotero、EndNoteにインポートできます。5名の著者によるSpringerの学術誌論文、PLOSの論文、PubMed Centralの論文、arXivのプレプリント、Wikipediaの項目、Zenodoのレコード、そして出版社のページが拒否したため登録機関経由で解決されたDOIのみの出典です。
+</p>
+<p>
+  8件のうち2件には著者がありません。ページが著者を宣言していないためです。これはページの欠落であり、読者の問題ではありません。推測で埋めるのではなく、空欄として報告されます。完全に見えて誤っている文献情報は、目に見える空白があるものよりも高くつきます。
+</p>
+
+<h2>差し戻された出典とその理由</h2>
+<table>
+  <thead><tr><th scope="col">出典</th><th scope="col">理由</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>サーバー側の読み手に対するボット遮断ページ</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>サーバー側の読み手に対するほぼ空の応答</td></tr>
+  </tbody>
+</table>
+<p>
+  これらの出典はいずれも、無関係のネットワークから再取得し、遮断がこちら側の障害ではなく実際のものであることを確認しました。4件とも実際の遮断です。
+</p>
+
+<h2>拒否が価値のある半分である理由</h2>
+<p>
+  すべてのURLに対して何かを返す引用ツールは、一見より良く見えますが、実際には劣ります。ボット遮断ページを与えられると、<em>Making sure you're not a bot!</em> というタイトルの参考文献を生成します。体裁は整っており完全そうに見えますが、価値はありません。<a href="/measurements/citation-extraction/">確立されたサービスでそれが起きることを測定しました</a>。無作為に選んだ18件の出典のうち2件でした。
+</p>
+<p>
+  一方、拒否は行動につなげられます。エージェントは、ユーザーがブラウザで開くべき4つのアドレスを正確に示せます。そこでは<a href="/tools/full-page-pdf-snap/">キャプチャ拡張機能</a>が、どのサーバーにも届かないものに到達します。ページは読者自身のセッション、読者自身のアクセス権で読み込まれます。この役割分担は回避策ではありません。誰が何を見られるかによって決まるものです。
+</p>
+
+<h2>これが決めないこと</h2>
+<ul>
+  <li><strong>境界は動きます。</strong>EUR-Lexは、同じ日の2回の実行の間に、サーバー側の読み手へほぼ空の応答を返すようになりました。ここに示す数値は、ある午後の一度の読み取りであり、定数ではありません。</li>
+  <li><strong>12件は実証であり、研究ではありません。</strong>網羅性について引用すべきものは<a href="/measurements/citation-extraction/">無作為抽出による測定</a>です。この例は、作業の流れの形を示すだけです。</li>
+  <li><strong>出版社自身のエクスポートには何も勝てません。</strong>ページがRISまたはBibTeXのダウンロードを提供している場合、そのファイルが正式なものであり、ここでの結果はそうではありません。</li>
+</ul>
+
+<h2>試してみる</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  キーもアカウントも不要です。適度にご利用ください。これは小さなエンドポイントであり、読書リストは数回の呼び出しで足ります。クロールではありません。レコードには、詳細をどこから読み取ったかを示す<code>source</code>フィールドと、警告することがない場合は空になる<code>warning</code>フィールドが含まれます。
+</p></div>
+<div data-lang="pt-BR" lang="pt-BR"><h2>A tarefa</h2>
+<p>
+  Um agente recebe uma lista de endereços e deve prepará-los para uma
+  bibliografia. Para cada um, ele chama <code>extract_citation</code> no
+  <a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> deste site, que
+  lê os dados de citação que a própria página declara sobre si e devolve um
+  registro estruturado com RIS e BibTeX.
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">feitas pelo agente</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">devolvidas</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">por fonte</div></div>
+</div>
+
+<h2>O que voltou das oito</h2>
+<p>
+  Registros completos (autores, ano, veículo, identificador), cada um com uma entrada RIS que pode ser importada no Citavi, no Zotero ou no EndNote sem redigitação. Um artigo de periódico da Springer com cinco autores, um artigo da PLOS, um artigo do PubMed Central, um preprint do arXiv, um verbete da Wikipédia, um registro do Zenodo e um DOI isolado que foi resolvido pela agência de registro porque a página da editora recusou o acesso.
+</p>
+<p>
+  Duas das oito não têm autor, porque a página não declara nenhum. Essa lacuna é da página, não do leitor, e ela é informada como campo vazio em vez de preenchida com um palpite. Uma entrada bibliográfica que parece completa e está errada custa mais do que uma com um buraco visível.
+</p>
+
+<h2>O que foi devolvido, e por quê</h2>
+<table>
+  <thead><tr><th scope="col">Fonte</th><th scope="col">Motivo</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>barreira anti-bot servida a leitores do lado do servidor</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>resposta quase vazia para leitores do lado do servidor</td></tr>
+  </tbody>
+</table>
+<p>
+  Cada uma dessas fontes foi consultada novamente a partir de uma rede não relacionada, para verificar se o bloqueio é real e não uma falha deste lado. Os quatro bloqueios são reais.
+</p>
+
+<h2>Por que a recusa é a metade valiosa</h2>
+<p>
+  Uma ferramenta de citação que devolve algo para cada URL parece melhor e é pior. Alimentada com uma barreira anti-bot, ela produz uma referência cujo título diz <em>Making sure you're not a bot!</em> — formatada, com aparência completa e sem valor. <a href="/measurements/citation-extraction/">Medimos que isso acontece</a> com um serviço estabelecido, em duas de dezoito fontes aleatórias.
+</p>
+<p>
+  Uma recusa, por outro lado, é acionável. O agente pode indicar ao usuário exatamente quatro endereços para abrir em um navegador, onde uma <a href="/tools/full-page-pdf-snap/">extensão de captura</a> alcança o que nenhum servidor alcança: a página é carregada na sessão do próprio leitor, com o acesso dele. Essa divisão de trabalho não é um contorno; ela decorre de quem tem permissão para ver o quê.
+</p>
+
+<h2>O que isto não resolve</h2>
+<ul>
+  <li><strong>A divisão muda.</strong> A EUR-Lex passou a devolver uma resposta quase vazia a leitores do lado do servidor entre duas execuções no mesmo dia. Qualquer número aqui é a leitura de uma única tarde, não uma constante.</li>
+  <li><strong>Doze fontes são uma demonstração, não um estudo.</strong> Para a cobertura, deve-se citar a <a href="/measurements/citation-extraction/">medição por amostra aleatória</a>; este exemplo mostra apenas a forma do fluxo de trabalho.</li>
+  <li><strong>Nada aqui substitui a exportação da própria editora.</strong> Quando uma página oferece download RIS ou BibTeX, esse arquivo é o autoritativo, e isto não é.</li>
+</ul>
+
+<h2>Experimentando</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  Sem chave e sem conta. Use com moderação: é um endpoint pequeno, e uma lista de leitura são algumas chamadas, não um rastreamento. Cada registro devolvido traz um campo <code>source</code> indicando de onde os dados foram lidos, e um campo <code>warning</code> que fica vazio quando não há nada a alertar.
+</p></div>
+<div data-lang="ru" lang="ru"><h2>Задача</h2>
+<p>
+  Агенту передают список адресов и просят подготовить их для библиографии. Для каждого он вызывает <code>extract_citation</code> на
+  <a href="/notes/mcp-server-what-it-solves/">MCP-эндпоинте</a> этого сайта, который
+  читает данные для цитирования, которые страница сообщает о себе, и возвращает
+  структурированную запись с RIS и BibTeX.
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">обработано агентом</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">возвращено</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">на источник</div></div>
+</div>
+
+<h2>Что вернулось по восьми</h2>
+<p>
+  Полные записи (авторы, год, издание, идентификатор), каждая с записью RIS, которую можно импортировать в Citavi, Zotero или EndNote без перепечатки. Статья из журнала Springer с пятью авторами, статья PLOS, статья PubMed Central, препринт arXiv, статья Википедии, запись Zenodo и голый DOI, который был разрешён через регистрирующее агентство, потому что страница издателя отказала.
+</p>
+<p>
+  У двух из восьми нет автора, потому что страница его не указывает. Это пробел страницы, а не читателя, и он отмечен пустым полем, а не заполнен догадкой. Библиографическая запись, которая выглядит полной и при этом неверна, обходится дороже, чем запись с заметной дырой.
+</p>
+
+<h2>Что было возвращено и почему</h2>
+<table>
+  <thead><tr><th scope="col">Источник</th><th scope="col">Причина</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>антибот-заслон для серверных читателей</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>почти пустой ответ для серверных читателей</td></tr>
+  </tbody>
+</table>
+<p>
+  Каждый из этих источников был запрошен повторно из постороннего сетевого окружения, чтобы проверить, что блокировка настоящая, а не сбой на нашей стороне. Все четыре блокировки настоящие.
+</p>
+
+<h2>Почему отказ — полезная половина</h2>
+<p>
+  Инструмент цитирования, который возвращает что-нибудь для каждого URL, выглядит лучше и работает хуже. Получив антибот-заслон, он выдаёт ссылку с заголовком <em>Making sure you're not a bot!</em> — оформленную, на вид полную и бесполезную. <a href="/measurements/citation-extraction/">Мы измерили, что это происходит</a> с устоявшимся сервисом: в двух из восемнадцати случайно выбранных источников.
+</p>
+<p>
+  Отказ же можно использовать. Агент может указать своему пользователю ровно четыре адреса для открытия в браузере, где <a href="/tools/full-page-pdf-snap/">расширение для захвата</a> достаёт то, до чего не дотянется ни один сервер: страница загружается в сессии самого читателя, с его собственным доступом. Такое разделение работы — не обходной путь, а следствие того, кто имеет право что видеть.
+</p>
+
+<h2>Что это не решает</h2>
+<ul>
+  <li><strong>Граница смещается.</strong> EUR-Lex между двумя запусками в один день начал возвращать серверным читателям почти пустой ответ. Любая цифра здесь — результат одного дня, а не константа.</li>
+  <li><strong>Двенадцать источников — это демонстрация, а не исследование.</strong> Для покрытия нужно ссылаться на <a href="/measurements/citation-extraction/">измерение на случайной выборке</a>; здесь показан только вид рабочего процесса.</li>
+  <li><strong>Ничто здесь не заменяет собственный экспорт издателя.</strong> Если страница предлагает загрузку RIS или BibTeX, этот файл является авторитетным, а результат здесь — нет.</li>
+</ul>
+
+<h2>Попробовать</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  Ключ и учётная запись не нужны. Пользуйтесь разумно: это небольшой эндпоинт, а список литературы — это несколько вызовов, а не обход сайта. В ответе каждой записи есть поле <code>source</code>, которое указывает, откуда взяты данные, и поле <code>warning</code>, которое пусто, если предупреждать не о чем.
+</p></div>
+<div data-lang="zh-CN" lang="zh-CN"><h2>任务</h2>
+<p>
+  智能体拿到一份地址列表，需要为参考文献表做准备。对每个地址，它都会在本站的
+  <a href="/notes/mcp-server-what-it-solves/">MCP 端点</a>上调用 <code>extract_citation</code>。该端点读取页面自身声明的引用数据，并返回包含 RIS 和 BibTeX 的结构化记录。
+</p>
+
+<div class="kf-row">
+  <div class="kf b"><div class="n">8/12</div><div class="l">由智能体完成</div></div>
+  <div class="kf"><div class="n">4</div><div class="l">退回</div></div>
+  <div class="kf"><div class="n">1.09 s</div><div class="l">每个来源</div></div>
+</div>
+
+<h2>八个来源的返回结果</h2>
+<p>
+  完整记录（作者、年份、载体、标识符），每条都带有一个 RIS 条目，可直接导入 Citavi、Zotero 或 EndNote，无需重新输入。包括一篇五位作者的 Springer 期刊论文、一篇 PLOS 论文、一篇 PubMed Central 论文、一篇 arXiv 预印本、一个 Wikipedia 条目、一条 Zenodo 记录，以及一个仅有 DOI 的来源——由于出版商页面拒绝访问，它通过注册机构完成了解析。
+</p>
+<p>
+  八个中有两个没有作者，因为页面没有声明作者。这是页面的缺口，而不是读者的问题，因此以空字段报告，而不是用猜测填充。一条看起来完整却是错误的参考文献，比一条有明显空缺的记录代价更高。
+</p>
+
+<h2>退回的来源及原因</h2>
+<table>
+  <thead><tr><th scope="col">来源</th><th scope="col">原因</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>www.mdpi.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.sciencedirect.com</code></th><td>http-403</td></tr>
+    <tr><th scope="row"><code>www.ssoar.info</code></th><td>向服务器端读取者返回机器人拦截页</td></tr>
+    <tr><th scope="row"><code>eur-lex.europa.eu</code></th><td>向服务器端读取者返回几乎为空的响应</td></tr>
+  </tbody>
+</table>
+<p>
+  这四个来源都从无关的网络环境重新请求过，以确认拦截确实存在，而不是本端出了故障。四处拦截均属实。
+</p>
+
+<h2>为什么拒绝是有价值的一半</h2>
+<p>
+  对每个 URL 都返回内容的引用工具看起来更好，实际上更差。遇到机器人拦截页时，它会生成一条标题为 <em>Making sure you're not a bot!</em> 的参考文献——格式规范、看似完整，却毫无价值。<a href="/measurements/citation-extraction/">我们已测量过，一家成熟服务在十八个随机来源中就有两个出现这种情况</a>。
+</p>
+<p>
+  相比之下，拒绝是可以采取行动的。智能体可以向用户准确指出四个需要在浏览器中打开的地址，在那里，<a href="/tools/full-page-pdf-snap/">截图扩展</a>能够访问任何服务器都无法触及的内容：页面在读者自己的会话中、以读者自己的访问权限加载。这种分工不是变通办法，而是由谁有权查看什么所决定的。
+</p>
+
+<h2>这并未解决的问题</h2>
+<ul>
+  <li><strong>界线会移动。</strong>同一天的两次运行之间，EUR-Lex 开始向服务器端读取者返回几乎为空的响应。这里的任何数字都只是某个下午的一次读数，而不是常量。</li>
+  <li><strong>十二个来源是演示，不是研究。</strong>关于覆盖范围，应引用<a href="/measurements/citation-extraction/">随机抽样测量</a>；本例只展示工作流程的形态。</li>
+  <li><strong>这里的结果无法替代出版商自己的导出。</strong>当页面提供 RIS 或 BibTeX 下载时，该文件才是权威的，而这里的结果不是。</li>
+</ul>
+
+<h2>试用</h2>
+<pre><code>curl -X POST https://provinglab.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+       "name":"extract_citation",
+       "arguments":{"url":"https://arxiv.org/abs/1706.03762"}}}'</code></pre>
+<p>
+  无需密钥，也无需账户。请适度使用：这是一个小型端点，一份阅读清单只需几次调用，而不是爬取。每条返回的记录都包含一个 <code>source</code> 字段，说明详细信息读取自何处；当没有需要警告的内容时，<code>warning</code> 字段为空。
+</p></div>
 
 <footer>
       Measured on 3 August 2026 in a single pass from a Cloudflare Workers edge.
