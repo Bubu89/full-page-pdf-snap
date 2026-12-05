@@ -16,8 +16,9 @@ was written down (Firefox 153, Chrome for Testing 145, local fixtures plus
 public shop, reference and news pages). The test suites and the command-line
 wrapper used for these runs are not in the public repository yet; they follow
 with the next source release. The Firefox store has carried
-2.73.0 since 1 December 2026 (the runs described here used 2.70.0; 2.71.0 to 2.73.0 add reading visible lists as products with source list-dom, and keyboard shortcuts for people); the Chrome store may carry an earlier version -
-check the version on the store page.
+2.73.0 since 1 December 2026 (the runs described here used 2.70.0; 2.71.0 to 2.73.0 add reading visible lists as products with source list-dom, and keyboard shortcuts for people); the Chrome Web Store also serves 2.73.0
+(checked 5 December 2026). Current versions of both stores:
+https://provinglab.dev/.well-known/extension-versions.json
 
 Test record (1 December 2026): all suites by version with predecessor values,
 13 agent tasks on the store file 2.70.0 (13 of 13; the two runs before 9 of 10)

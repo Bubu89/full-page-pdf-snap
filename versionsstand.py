@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single place for the store versions of Full Page PDF Snap that the pages state (1 December 2026).
+"""Single place for the store versions of Full Page PDF Snap that the pages state (1 December 2026, Chrome updated 5 December 2026).
 
 When a store delivers a new version, change ONLY the values below and run  python3 versionsstand.py --anwenden
 (rewrites every marked status line  <!--vs-->...<!--/vs-->  in docs/, nine languages) and then the checks.
@@ -11,9 +11,9 @@ import re, sys, json, urllib.request
 from pathlib import Path
 
 FIREFOX = {"version": "2.73.0", "seit": (2026, 12, 1)}          # addons.mozilla.org, checked 1 December 2026
-CHROME = {"version": "2.70.0", "in_pruefung": "2.73.0", "stand": (2026, 12, 1), "seit": None}
+CHROME = {"version": "2.73.0", "in_pruefung": None, "stand": (2026, 12, 5), "seit": None}   # update service + store page, checked 5 December 2026 (release day unknown)
 MCP = {"version": "1.29.0", "tools": 12, "stand": (2026, 12, 1)}   # read from the live server (initialize / tools/list), 1 December 2026
-# Chrome Web Store: when 2.73.0 is delivered, set  version = "2.73.0",  in_pruefung = None,  seit = (Y, M, D).
+# Chrome Web Store: when a new version is in review set in_pruefung; once delivered set version, in_pruefung = None and seit = (Y, M, D) if the release day is known, otherwise stand = day checked.
 
 MONATE = {
  "en": ["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -58,7 +58,15 @@ def zeile(lang):
         s += pruef.format(cp=CHROME["in_pruefung"], cd=datum(lang, CHROME["stand"]))
     elif CHROME.get("seit"):
         s += seit.format(cd=datum(lang, CHROME["seit"]))
+    elif CHROME.get("stand"):
+        s += STAND[lang].format(cd=datum(lang, CHROME["stand"]))
     return s
+
+
+STAND = {   # Chrome delivers the version, release day not known: say when it was checked
+ "en": " (as of {cd})", "de": " (Stand {cd})", "es": " (a {cd})", "fr": " (au {cd})", "it": " (al {cd})",
+ "pt-BR": " (em {cd})", "ru": " (по состоянию на {cd})", "ja": "({cd} 時点)", "zh-CN": "(截至 {cd})",
+}
 
 
 MCPV = {

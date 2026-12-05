@@ -73,7 +73,7 @@
       "type": "skill",
       "description": "Drive Full Page PDF Snap (Firefox, current version on addons.mozilla.org) from an agent through the extension's own agent page - capture a page to a searchable PDF that carries a checksum of its image data, or read text, product data with evidence, a navigation map with next/previous page and lists that load more, without a PDF. Lists every parameter and result field, what differs between Firefox and Chrome, the exit codes of the command-line wrapper, and the limits (what \"in stock\" does and does not mean).",
       "url": "https://provinglab.dev/.well-known/agent-skills/use-the-agent-page.md",
-      "sha256": "756872000c10915e6bab05691d7896b018d7d56944b07581fb1afd63af503b01",
+      "sha256": "8bc713156412ed59ce59dc01c4717929faeb1a3d7498463b0f85822007a313a7",
       "license": "CC-BY-4.0"
     }
   ]

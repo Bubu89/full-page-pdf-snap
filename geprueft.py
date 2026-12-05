@@ -69,8 +69,10 @@ def lauf(einsetzen):
             lang = lang_of(t, m.start()); b = block(lang, voll, first["v"]); first["v"] = False
             return "<!--gp-->" + b + "<!--/gp-->"
         t = MARK.sub(g, t)
-        if voll and "ItemList" not in t and "<!--gp-->" in t:
-            t = t.replace("</head>", jsonld() + "\n</head>", 1)
+        if voll and "<!--gp-->" in t:
+            alt = re.compile(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "ItemList", "name": "' + re.escape(T.T["en"]["h"]) + r'".*?</script>', re.S)
+            if alt.search(t): t = alt.sub(lambda m: jsonld(), t, count=1)   # keep the ItemList in step with the table
+            elif "ItemList" not in t: t = t.replace("</head>", jsonld() + "\n</head>", 1)
         p.write_text(t, encoding="utf-8"); print(rel, t.count("<!--gp-->"))
 
 

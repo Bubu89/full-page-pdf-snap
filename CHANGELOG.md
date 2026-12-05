@@ -1,3 +1,20 @@
+## 2026-12-05 (1) — Website: Chrome Web Store serves 2.73.0 (no new build)
+
+Why: on 5 December 2026 the Chrome Web Store update service and the store page both report 2.73.0 (the release day is not
+known, so the pages say "as of 5 December 2026", not "since"). The store file was downloaded; its manifest is 2.73.0 and
+declares Alt+Shift+Y, Alt+Shift+J and Alt+Shift+M (SHA-256 of the CRX 63d214f1…334b0b0).
+
+- `versionsstand.py`: Chrome 2.73.0, new "as of" wording when the release day is unknown (nine languages); 146 status lines
+  rewritten. The dated version notices of five older notes now use the same marker, so the next store change updates them too.
+- `extension-versions.json` regenerated (Chromium 2.73.0; the notice "stores deliver different versions" is gone).
+- How-to "save a hit list page by page": the shortcuts are in the Chrome store file too; Chrome itself is stated as not tested.
+- "Tested with" block: the Chrome row is labelled with the store version 2.73.0; the test cell still names the built package
+  2.70.0 it was run on and says the store file 2.73.0 is not tested yet. `geprueft.py` now also rewrites the ItemList
+  JSON-LD from the table (before, it was written once and kept stale values).
+- Tool page: the two "Chrome store served 2.70.0" remarks (scope line, FAQ in HTML and JSON-LD) name both store states.
+- Note "from 2.16 to 2.73", `llms.txt`, `llms-full.txt`, agent skill `use-the-agent-page.md` (checksum in the skill index
+  updated). dateModified 2026-12-05 on every changed page.
+
 ## 2026-12-01 (8) — Website: P1-P4 of the 51-page review, browser split, "Tested with" block (no new build)
 
 Why: the review by holo-9a found withdrawn figures, drand-contradicting statements and stale store states. All fixes are statements
