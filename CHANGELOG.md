@@ -1,3 +1,19 @@
+## 2026-12-05 (2) — Website: box "Today: version 2.73.0 in Firefox and Chrome" on the most visited pages (no new build)
+
+Why: the older pages opened with history and limits; a visitor (or an agent) had to read far to learn what the
+extension does today. Guideline: benefit and buttons first, "New in 2.73", measured strengths in green with date and
+version, limits stated plainly at the end.
+
+- `stand_heute.py` + `texte_stand_heute.py` (nine languages) write the box between `<!--sh-->` markers, like the
+  "Tested with" block; a version change means editing the text module and running `--anwenden`.
+- Full box on home, /tools/, the tool page, /mitmachen/, /for-agents/, /firefox-for-agents/: Firefox and Chrome
+  buttons, Alt+Shift+J/M, list-dom (2.71.0), 86 of 86 / 11 of 11 / 13 of 13 each with version and date, limits
+  (40,000 px, drand time anchor, Chrome store file 2.73.0 and Firefox for Android not tested).
+- Short box on the OCR, citation, print-to-pdf and reading-list measurements: one line plus the statement that the
+  page's figures belong to the date given there, not to 2.73.0.
+- Checked in a local Chromium render: exactly one box visible per chosen language (en, de, ja, zh-CN, fallback pages).
+  Colour is not the only signal (check mark). dateModified 2026-12-05.
+
 ## 2026-12-05 (1) — Website: Chrome Web Store serves 2.73.0 (no new build)
 
 Why: on 5 December 2026 the Chrome Web Store update service and the store page both report 2.73.0 (the release day is not
