@@ -10,6 +10,7 @@ Placement modes:
   je_header    after the first </header> inside each language block
   nach_vs      after the status line <!--vs-->...<!--/vs--></p> of each language block
   geteilt      after the single shared </header>: one wrapper per page language (plain English if the page has none)
+  nach_mcp     after the MCP status line (page without a header)
 """
 import html, re, sys
 from pathlib import Path
@@ -35,6 +36,34 @@ SEITEN = {
  "measurements/citation-extraction/index.html": ("kurz", "geteilt"),
  "measurements/print-to-pdf-vs-screenshot/index.html": ("kurz", "geteilt"),
  "measurements/reading-list-to-bibliography/index.html": ("kurz", "geteilt"),
+ # older notes, measurements and how-tos (short box)
+ "measurements/android-capture-extensions/index.html": ("kurz", "je_header"),
+ "measurements/citation-by-platform/index.html": ("kurz", "geteilt"),
+ "measurements/citation-triage/index.html": ("kurz", "geteilt"),
+ "measurements/de-plattformen/index.html": ("kurz", "geteilt"),
+ "measurements/extension-permissions-risk/index.html": ("kurz", "geteilt"),
+ "measurements/full-page-pdf-size-without-losing-text/index.html": ("kurz", "je_header"),
+ "measurements/install-an-extension-without-a-click/index.html": ("kurz", "geteilt"),
+ "measurements/mcp-source-capture/index.html": ("kurz", "geteilt"),
+ "measurements/pdf-extension-permissions/index.html": ("kurz", "geteilt"),
+ "measurements/web-citations-that-vanish/index.html": ("kurz", "geteilt"),
+ "notes/a-download-that-never-arrives/index.html": ("kurz", "je_header"),
+ "notes/agent-cites-a-source/index.html": ("kurz", "nach_mcp"),
+ "notes/building-with-ai-what-went-wrong/index.html": ("kurz", "geteilt"),
+ "notes/installing-your-own-tool/index.html": ("kurz", "geteilt"),
+ "notes/mcp-server-what-it-solves/index.html": ("kurz", "geteilt"),
+ "notes/nineteen-issues/index.html": ("kurz", "je_header"),
+ "notes/pages-gone-before-you-need-them/index.html": ("kurz", "geteilt"),
+ "notes/smaller-files-better-ocr/index.html": ("kurz", "je_header"),
+ "notes/sources-a-machine-cannot-cite/index.html": ("kurz", "je_header"),
+ "notes/what-an-agent-can-do-with-an-extension/index.html": ("kurz", "geteilt"),
+ "notes/what-an-agent-may-install/index.html": ("kurz", "je_header"),
+ "notes/who-actually-reads-this/index.html": ("kurz", "je_header"),
+ "how-to/abrufdatum-literaturverzeichnis/index.html": ("kurz", "je_header"),
+ "how-to/firefox-and-chrome/index.html": ("kurz", "geteilt"),
+ "how-to/for-students/index.html": ("kurz", "geteilt"),
+ "how-to/save-a-webpage-as-pdf/index.html": ("kurz", "je_header"),
+ "anleitung/webseite-als-pdf-speichern/index.html": ("kurz", "je_header"),
 }
 MARK = re.compile(r"<!--sh-->.*?<!--/sh-->", re.S)
 BLOCK = re.compile(r'<(div|article|section)\b[^>]*\bdata-lang="([^"]+)"[^>]*>')
@@ -75,9 +104,12 @@ def einsetzen(t, modus):
             if i >= 0: stellen.append(i + len(such)); gesehen.add(lang)
         for i in sorted(stellen, reverse=True): t = t[:i] + "\n" + E + t[i:]
         return t
+    if modus == "nach_mcp":
+        return t.replace("<!--/mcp--></p>", "<!--/mcp--></p>\n" + E, 1)
     if modus == "geteilt":
         langs = []
-        for lang, s, e in blocks(t):
+        body = t[t.find("</nav>"):] if "</nav>" in t else t
+        for lang in re.findall(r'\bdata-lang="([^"]+)"', body):
             if lang in T.T and lang not in langs: langs.append(lang)
         if not langs: wr = E
         else: wr = "".join(f'<div data-lang="{l}"{" class=\"on\"" if l == "en" else ""} lang="{l}">{E}</div>' for l in langs)

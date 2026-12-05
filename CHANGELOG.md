@@ -1,3 +1,15 @@
+## 2026-12-05 (3) — Website: short "Today" box on 27 older pages, PushDictate 3.5.0, JSON-LD (no new build)
+
+- Short box (`stand_heute.py`, mode per page) on the older measurements, notes and how-tos, including the German
+  how-to: version 2.73.0 in both stores, Alt+Shift+J/M (tested in Firefox), store buttons, and the statement that the
+  page's figures belong to the date given there, not to 2.73.0. Checked in a local Chromium render: exactly one box
+  visible per page in en, de and ja (37 pages).
+- PushDictate 3.5.0 (repository Bubu89/pushdictate, 1 December 2026): /tools/ (nine languages) and /tools/pushdictate/
+  (en/de, box "New in 3.5.0"): German hesitation sounds are removed, rule-based, no extra network call; 19 of 19 tests
+  of the text function on Linux; not yet tested with a microphone on Windows. JSON-LD softwareVersion 3.5.0.
+- Tool page JSON-LD: Chrome 116+ in operatingSystem and browserRequirements, dateModified 2026-12-05.
+- dateModified 2026-12-05 on every changed page (article blocks only; dataset blocks keep their date).
+
 ## 2026-12-05 (2) — Website: box "Today: version 2.73.0 in Firefox and Chrome" on the most visited pages (no new build)
 
 Why: the older pages opened with history and limits; a visitor (or an agent) had to read far to learn what the
