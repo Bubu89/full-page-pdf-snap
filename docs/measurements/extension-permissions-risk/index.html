@@ -7,6 +7,16 @@
 <meta name="description" content="On 1 August 2025 Mozilla warned that add-on developer accounts were being phished. That is why permissions matter more than trust: they decide what a compromised extension could do. A practical way to judge the risk before installing.">
 <meta name="keywords" content="extension permissions, activeTab, host permissions, browser extension security, risk assessment">
 <link rel="canonical" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/extension-permissions-risk/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/extension-permissions-risk/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -32,7 +42,7 @@
   "description": "Why permission scope, not developer reputation, determines the damage a compromised browser extension can cause — with a practical assessment method.",
   "datePublished": "2026-08-01",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "mainEntityOfPage": "https://provinglab.dev/measurements/extension-permissions-risk/",
   "author": {
     "@type": "Organization",
@@ -137,6 +147,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -159,6 +173,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>An extension is only as dangerous as its permissions allow</h1>
@@ -442,6 +457,1739 @@
   <a href="../../">← Back to Full Page PDF Snap</a>
  · <a href="../../disclaimer/">Disclaimer</a></footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Eine Erweiterung ist nur so gefährlich, wie ihre Berechtigungen es erlauben</h1>
+  <p class="standfirst">
+    Am 1. August 2025 warnte Mozilla davor, dass Entwicklerkonten von Erweiterungen gezielt per Phishing angegriffen wurden. Diese Warnung ist der Grund, mit der Frage „Vertraue ich diesem Entwickler?“ aufzuhören und eine bessere Frage zu stellen: <em>Was könnte diese Erweiterung tun, wenn morgen jemand anderes sie kontrolliert?</em> Die Antwort steht in ihrer Berechtigungsliste und ist in einer halben Minute lesbar.
+  </p>
+  <p class="meta-line">1. August 2026 · Quellen durchgehend verlinkt</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 seit 1. Dezember 2026 · Chrome Web Store: 2.73.0 (Stand 5. Dezember 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Ein persönlicher Bericht.</strong> Dies ist die private Darstellung einer Einzelperson, keine Prüfung durch eine Institution und kein zertifizierter Test. Messungen sind Einzelläufe mit bestimmten Eingaben an einem angegebenen Datum; Bewertungen sind die eigene Meinung des Autors. Aussagen über Produkte Dritter stammen ausschließlich aus öffentlich erklärten Daten mit angegebenem Abrufdatum – nichts wurde dekompiliert, und es wird keine Aussage über die Absichten eines Anbieters getroffen. Der Autor entwickelt
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, das in einigen dieser Messungen vorkommt.
+  Korrekturen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+  Details unter <a href="../../about/">Über &amp; Offenlegung</a>.
+</div>
+
+
+<h2>Was am 1. August 2025 geschah</h2>
+
+<p>
+  Am 1. August 2025 veröffentlichte das Add-ons-Team von Mozilla eine Warnung vor einer aktiven Phishing-Kampagne gegen Erweiterungsentwickler. Die Mails behaupteten, für den weiteren Zugriff auf die Entwicklerfunktionen sei eine Kontoaktualisierung nötig:
+</p>
+
+<blockquote>
+  „Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.“
+  <cite>— zitiert aus Mozillas Warnung, <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog, 1. August 2025</a></cite>
+</blockquote>
+
+<p>
+  Das Ziel waren nicht die Nutzer. Es waren die Konten, die Updates veröffentlichen. AMO hostet mehr als
+  60.000 Erweiterungen, und Updates werden automatisch und stillschweigend installiert. Ein Entwicklerkonto in den falschen Händen ist ein Auslieferungsweg zu allen, die diese Erweiterung installiert haben.
+</p>
+
+<p>
+  Das ist keine hypothetische Angriffsklasse, und Mozilla ist mit diesem Problem nicht allein. Der Fall wird hier nur verwendet, weil er dokumentiert und datiert ist.
+</p>
+
+<h2>Warum Vertrauen der falsche Maßstab ist</h2>
+
+<p>
+  Eine Erweiterung nach dem Ruf ihres Entwicklers zu beurteilen, setzt drei Dinge voraus, die über die Zeit nicht gelten:
+</p>
+
+<ul>
+  <li>
+    <strong>Dass das Konto in denselben Händen bleibt.</strong> Phishing ist ein Weg.
+    Ein anderer ist legitim: Erweiterungen werden verkauft, und der neue Eigentümer erbt die Installationsbasis.
+  </li>
+  <li>
+    <strong>Dass man bei jedem Update neu bewertet.</strong> Das tut man nicht. Updates kommen von selbst, und der Berechtigungsdialog erscheint nur dann erneut, wenn die angeforderten Berechtigungen wachsen.
+  </li>
+  <li>
+    <strong>Dass der heutige Code der Code von morgen ist.</strong> Was man installiert hat und was nächsten Monat läuft, sind verschiedene Artefakte.
+  </li>
+</ul>
+
+<p>
+  Berechtigungen sind der einzige Teil, der von all dem nicht abhängt. Sie sind eine harte Grenze, die der Browser durchsetzt, und sie legen den schlimmsten Fall fest, unabhängig davon, wer die Kontrolle hat.
+</p>
+
+<h2>Was jede Berechtigung im schlimmsten Fall bedeutet</h2>
+
+<p>
+  Die nützliche Übung ist nicht „Ist diese Berechtigung normal?“, sondern „Was würde diese Berechtigung erlauben, wenn die Erweiterung gegen mich arbeitete?“
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Berechtigung</th><th scope="col">Im schlimmsten Fall</th><th scope="col">Schweregrad</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>Jede Seite lesen und verändern, die Sie öffnen, jederzeit und ohne jede Handlung Ihrerseits – auch während Sie bei einer Bank, einem Mailkonto oder einem Arbeitgebersystem angemeldet sind</td>
+      <td class="sev-high">höchste</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>Sitzungs-Cookies lesen, die einer Anmeldung als Sie gleichwertig sein können</td>
+      <td class="sev-high">höchste</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>Ein vollständiges Protokoll Ihrer Besuche lesen</td>
+      <td class="sev-mid">hoch</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>URLs und Titel aller offenen Tabs fortlaufend sehen</td>
+      <td class="sev-mid">mittel</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>Mit einem auf dem Computer installierten Programm sprechen – verlässt die Browser-Sandbox</td>
+      <td class="sev-high">höchste</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>Einen Tab lesen – und nur, nachdem Sie die Erweiterung auf diesem Tab aktiv gestartet haben. Kein Hintergrundzugriff, keine Historie, nichts, während Sie nicht hinsehen</td>
+      <td class="sev-low">begrenzt</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>Dateien in den Download-Ordner schreiben, Einstellungen speichern, Meldungen anzeigen. Lästig bei Missbrauch, für sich allein aber kein Datenkanal</td>
+      <td class="sev-low">begrenzt</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>Was dies nicht ist</h3>
+  <p>
+    Diese Tabelle handelt von schlimmsten Fällen, nicht von Vorwürfen. <code>&lt;all_urls&gt;</code> ist
+    auch der einfache Weg, ein Werkzeug zu bauen, das auf jeder Seite funktionieren muss, und viele sorgfältige Open-Source-Erweiterungen fordern es aus genau diesem Grund an. Eine breite Berechtigung ist ein größerer Wirkungsradius, kein Beleg für böse Absicht.
+  </p>
+  <p>
+    Eine enge Berechtigung macht eine Erweiterung ebenso wenig sicher. Sie begrenzt nur, was eine Kompromittierung erreichen könnte – mehr leistet sie nicht, und sie ist gerade deshalb wertvoll, weil alles andere vom Fortbestehen des Vertrauens abhängt.
+  </p>
+</div>
+
+<h2>Eine praktische Prüfung, der Reihe nach</h2>
+
+<div class="checklist">
+  <h3>Vor der Installation</h3>
+  <ol>
+    <li>
+      <strong>Die Berechtigungsliste lesen</strong> auf der Store-Seite, unter „Berechtigungen und Daten“. Steht dort <em>Daten für alle Websites abrufen</em>, prüfen Sie, ob die Funktion das tatsächlich braucht.
+    </li>
+    <li>
+      <strong>Umfang mit Zweck abgleichen.</strong> Ein Werkzeug, das Sie bewusst aufrufen – eine Bildschirmaufnahme, ein Konverter, ein Formatierer –, braucht selten dauerhaften Zugriff auf alles. Ein Content-Blocker braucht ihn tatsächlich.
+    </li>
+    <li>
+      <strong>Das Aktualisierungsdatum prüfen.</strong> Eine Erweiterung mit breiten Berechtigungen, die seit Jahren nicht angefasst wurde, vereint den größten Wirkungsradius mit der geringsten Pflege.
+    </li>
+    <li>
+      <strong>Überprüfbares dem Versprochenen vorziehen.</strong> Ist die Quelle öffentlich und sind die eingereichten Dateien die Quelldateien, lassen sich Behauptungen prüfen, statt ihnen zu glauben.
+    </li>
+    <li>
+      <strong>Den Datenverkehr einmal beobachten</strong>, wenn es Ihnen wichtig ist:
+      <code>about:debugging</code> → Untersuchen → Netzwerk, dann die Erweiterung benutzen. Ein lokal arbeitendes Werkzeug zeigt keinen Seiteninhalt, der dorthin abfließt. Full Page PDF Snap sendet pro Aufnahme eine Anfrage an das drand-Zeitankernetz, das die IP-Adresse und die Uhrzeit sieht.
+    </li>
+  </ol>
+</div>
+
+<h2>Angewendet auf diese Erweiterung</h2>
+
+<p>
+  Wir entwickeln eine der Erweiterungen aus dieser Kategorie, deshalb wende ich denselben Test auf uns selbst an. Unter Chrome/Chromium deklariert Full Page PDF Snap:
+</p>
+
+<p>
+  <code>activeTab</code>, <code>downloads</code>, <code>downloads.open</code>,
+  <code>storage</code>, <code>contextMenus</code>, <code>notifications</code>,
+  <code>scripting</code> – und überhaupt keine Host-Berechtigungen.
+</p>
+
+<p>
+  Im schlimmsten Fall auf Chrome – das Konto kompromittiert, ein bösartiges Update ausgeliefert – ist die erreichbare Fläche eine Seite, auf der der Nutzer gerade den Knopf gedrückt hat. Es gibt keinen dauerhaften Zugriff auf das Surfen, keine Cookies, keine Historie, kein Hintergrundfenster in offene Tabs. Das ist keine Immunität. Es ist ein kleinerer Wirkungsradius, und er ist der Teil, der bleibt, wenn das Vertrauen nicht bleibt.
+</p>
+
+<div class="box caution">
+  <h3>Update, 29. September 2026 – der Firefox-Build entspricht dem nicht mehr</h3>
+  <p>
+    Seit Version 2.52.0 deklariert der Firefox-Build zusätzlich <code>&lt;all_urls&gt;</code>, angefordert bei der Installation wie bei den anderen Erweiterungen in der obigen Tabelle, nicht pro Klick. Der Grund ist eine Einschränkung der Firefox-API: Firefox stellt <code>tabs.captureTab</code> – eine Aufnahme in einem Durchgang über den sichtbaren Bereich hinaus – nur Erweiterungen mit dieser Host-Berechtigung zur Verfügung; ohne sie fällt die Aufnahme auf abschnittsweises Scrollen zurück. Im schlimmsten Fall ist die erreichbare Fläche des Firefox-Builds daher die breitere aus der obigen Tabelle – jede Seite, jederzeit –, nicht der enge Fall <code>activeTab</code> von eben, der jetzt nur noch für den Chrome-Build gilt. Was den Firefox-Build in der Praxis begrenzt, ist, dass sein eigener Code einen Tab nur liest, während eine Aufnahme läuft, und zwar den Tab, auf dem die Aufnahme gestartet wurde. Anders als bei <code>activeTab</code> ist das eine Eigenschaft des Codes, keine vom Browser erzwungene Grenze. Deshalb sollte man es gegen den
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">veröffentlichten Quellcode</a> oder den oben beschriebenen Netzwerk-Tab-Test prüfen, statt es ungeprüft zu glauben. Die Berechtigung lässt sich in den Erweiterungseinstellungen von Firefox wieder abschalten; sie wird dann beim nächsten Aufnehmen erneut angefragt.
+  </p>
+</div>
+
+<div class="box">
+  <h3>Was sie ausdrücklich nicht tut</h3>
+  <p>
+    Sie verschlüsselt das entstandene PDF nicht, setzt kein Passwort darauf, entfernt keine Metadaten, anonymisiert nichts und verbirgt Ihre IP-Adresse nicht. Dafür gibt es keinen Code – Sie können es prüfen: Die Wörter <code>encrypt</code>,
+    <code>password</code> und <code>anonym</code> kommen im Quellcode nicht vor.
+  </p>
+  <p>
+    Ein erzeugtes PDF ist eine gewöhnliche Datei im Download-Ordner, lesbar für alles, was Zugriff auf diesen Ordner hat. Datenminimierung im Sinne von Art. 5 Abs. 1 lit. c DSGVO bedeutet, Daten gar nicht erst zu erheben – sie ist keine Gerätesicherheit und kein Schutz vor Schadsoftware, die bereits auf dem Gerät ist.
+  </p>
+</div>
+
+<h2>Warum das auf dem Telefon mehr zählt</h2>
+
+<p>
+  Unter Android hält der Browser mehr vom Alltag als am Desktop – Banking-Apps, Mail, Portale, alles in einem Prozess und immer angemeldet. Gleichzeitig zeigt die Oberfläche weniger: keine dauerhafte Erweiterungsleiste, keine einfache Übersicht darüber, was läuft.
+</p>
+
+<p>
+  Die Berechtigungsfrage ist dort deshalb mehr wert, nicht weniger, während die Werkzeuge, sie zu beantworten, schwerer erreichbar sind. Wenn Sie eine Erweiterung auf dem Telefon installieren, ist das einmalige Lesen der Berechtigungsliste zum Zeitpunkt der Installation realistisch gesehen die einzige Prüfung, die Sie vornehmen werden.
+</p>
+
+<div class="related">
+  <h3>Verwandt</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">Lädt Ihre PDF-Erweiterung die Seite hoch?</a>
+      – was die aktuellen PDF-Erweiterungen deklarieren und wie Sie es selbst prüfen
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Webseite als PDF für OCR: wie viel Text bleibt erhalten?</a>
+      – ein gemessener Test mit 92,6&nbsp;% Trefferquote und der relevante Auflösungsschwellenwert
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">Datenschutzerklärung</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Quellen und Einschränkungen.</strong> Die Phishing-Kampagne ist in Mozillas eigenem
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Beitrag im Add-ons Community Blog vom 1. August 2025</a> dokumentiert;
+  der zitierte Mail-Text stammt aus diesem Beitrag. Die Auswirkungen der Berechtigungen beschreiben die von Mozilla dokumentierte WebExtensions-API und sind bewusst als schlimmste Fälle formuliert, nicht als Aussagen über eine bestimmte Erweiterung oder einen bestimmten Anbieter. Dies ist keine rechtliche oder sicherheitstechnische Beratung, und keine Erweiterung wurde über ihr öffentlich erklärtes Manifest hinaus analysiert. Wir veröffentlichen eine der besprochenen Erweiterungen – den Abschnitt dazu entsprechend behandeln und gegen den
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">öffentlichen Quellcode</a> prüfen.
+  Korrekturen über <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+  <br><br>
+  <a href="../../">← Zurück zu Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Haftungsausschluss</a></footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>Una extensión es tan peligrosa como lo permitan sus permisos</h1>
+  <p class="standfirst">
+    El 1 de agosto de 2025, Mozilla advirtió de que las cuentas de desarrollador de complementos estaban siendo objeto de phishing. Esa advertencia es la razón para dejar de preguntarse «¿confío en este desarrollador?» y empezar a preguntarse algo mejor: <em>qué podría hacer esta extensión si mañana la controlara otra persona</em>. La respuesta está escrita en su lista de permisos, y se puede leer en medio minuto.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · fuentes enlazadas en todo el texto</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 desde el 1 de diciembre de 2026 · Chrome Web Store: 2.73.0 (a 5 de diciembre de 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un informe personal.</strong> Es un relato privado de una persona, no una revisión de una institución ni una prueba certificada. Las mediciones son ejecuciones únicas con entradas concretas en una fecha indicada; las valoraciones son la opinión propia del autor. Las afirmaciones sobre productos de terceros proceden exclusivamente de datos declarados públicamente, con la fecha de consulta indicada: no se ha descompilado nada y no se afirma nada sobre las intenciones de ningún proveedor. El autor desarrolla
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece en algunas de estas mediciones.
+  Correcciones: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias en GitHub</a>.
+  Detalles en <a href="../../about/">Acerca de y declaración</a>.
+</div>
+
+
+<h2>Qué ocurrió el 1 de agosto de 2025</h2>
+
+<p>
+  El 1 de agosto de 2025, el equipo de complementos de Mozilla publicó una advertencia sobre una campaña de phishing activa dirigida a los desarrolladores de extensiones. Los correos afirmaban que era necesaria una actualización de la cuenta para seguir accediendo a las funciones de desarrollador:
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— citado en la advertencia de Mozilla, <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog, 1 de agosto de 2025</a></cite>
+</blockquote>
+
+<p>
+  El objetivo no eran los usuarios. Eran las cuentas que publican actualizaciones. AMO aloja más de
+  60.000 extensiones, y las actualizaciones se instalan automáticamente y sin avisar. Una cuenta de desarrollador en manos equivocadas es un canal de distribución hacia todos los que tienen instalada esa extensión.
+</p>
+
+<p>
+  No se trata de una clase de ataque hipotética, y Mozilla no es una excepción al enfrentarse a ello. Es simplemente el caso que está documentado y fechado, por eso se usa aquí.
+</p>
+
+<h2>Por qué la confianza es la medida equivocada</h2>
+
+<p>
+  Juzgar una extensión por la reputación de su desarrollador supone tres cosas que, con el tiempo, no se cumplen:
+</p>
+
+<ul>
+  <li>
+    <strong>Que la cuenta siga en las mismas manos.</strong> El phishing es una vía.
+    Otra es legítima: las extensiones se venden, y el nuevo propietario hereda la base de instalaciones.
+  </li>
+  <li>
+    <strong>Que se reevalúa en cada actualización.</strong> No se hace. Las actualizaciones llegan por sí solas, y el cuadro de permisos solo vuelve a aparecer cuando crecen los permisos solicitados.
+  </li>
+  <li>
+    <strong>Que el código de hoy es el de mañana.</strong> Lo que se instaló y lo que se ejecuta el mes siguiente son artefactos distintos.
+  </li>
+</ul>
+
+<p>
+  Los permisos son la única parte que no depende de nada de esto. Son un límite estricto que impone el navegador, y definen el peor caso sea quien sea quien tenga el control.
+</p>
+
+<h2>Qué significa cada permiso en el peor caso</h2>
+
+<p>
+  El ejercicio útil no es «¿es normal este permiso?», sino «¿qué permitiría este permiso si la extensión actuara contra mí?».
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Permiso</th><th scope="col">En el peor caso</th><th scope="col">Gravedad</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>Leer y modificar cada página que abra, en cualquier momento y sin ninguna acción por su parte, también mientras tenga la sesión iniciada en un banco, una cuenta de correo o el sistema de una empresa</td>
+      <td class="sev-high">máxima</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>Leer las cookies de sesión, que pueden equivaler a estar conectado como usted</td>
+      <td class="sev-high">máxima</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>Leer un registro completo de lo que visita</td>
+      <td class="sev-mid">alta</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>Ver de forma continua las URL y los títulos de todas las pestañas abiertas</td>
+      <td class="sev-mid">media</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>Comunicarse con un programa instalado en el ordenador: sale del entorno aislado del navegador</td>
+      <td class="sev-high">máxima</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>Leer una pestaña, y solo después de que usted inicie activamente la extensión en ella. Sin acceso en segundo plano, sin historial, nada mientras no esté mirando</td>
+      <td class="sev-low">limitada</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>Escribir archivos en la carpeta de descargas, guardar ajustes y mostrar mensajes. Molesto si se abusa, pero no es por sí solo un canal de datos</td>
+      <td class="sev-low">limitada</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>Lo que esto no es</h3>
+  <p>
+    Esta tabla trata de peores casos, no de acusaciones. <code>&lt;all_urls&gt;</code> es
+    también la forma directa de construir una herramienta que tiene que funcionar en cualquier página, y muchas extensiones de código abierto cuidadosas lo piden precisamente por ese motivo. Un permiso amplio supone un radio de daño mayor, no es una prueba de mala intención.
+  </p>
+  <p>
+    Tampoco un permiso restringido hace segura una extensión. Solo limita lo que podría alcanzar un compromiso, y eso es todo lo que hace, pero merece la pena precisamente porque todo lo demás depende de que la confianza se mantenga.
+  </p>
+</div>
+
+<h2>Una evaluación práctica, por orden</h2>
+
+<div class="checklist">
+  <h3>Antes de instalar</h3>
+  <ol>
+    <li>
+      <strong>Lea la lista de permisos</strong> en la página de la ficha, bajo «Permisos y datos». Si dice <em>acceder a sus datos en todos los sitios web</em>, pregúntese si la función realmente lo necesita.
+    </li>
+    <li>
+      <strong>Compare el alcance con la finalidad.</strong> Una herramienta que usted invoca deliberadamente —una captura de pantalla, un conversor, un formateador— rara vez necesita acceso permanente a todo. Un bloqueador de contenido sí lo necesita de verdad.
+    </li>
+    <li>
+      <strong>Compruebe la fecha de la última actualización.</strong> Una extensión con permisos amplios que no se ha tocado en años reúne el mayor radio de daño con el menor mantenimiento.
+    </li>
+    <li>
+      <strong>Prefiera lo verificable a lo prometido.</strong> Cuando el código fuente es público y los archivos enviados son los archivos fuente, las afirmaciones se pueden comprobar en lugar de creerlas.
+    </li>
+    <li>
+      <strong>Observe el tráfico una vez</strong> si le importa:
+      <code>about:debugging</code> → Inspeccionar → Red, y luego use la extensión. Una herramienta que funciona en local no muestra contenido de páginas que salga hacia fuera. Full Page PDF Snap envía una solicitud por captura a la red de anclaje temporal drand, que ve la dirección IP y la hora.
+    </li>
+  </ol>
+</div>
+
+<h2>Aplicado a esta extensión</h2>
+
+<p>
+  Nosotros desarrollamos una de las extensiones de esta categoría, así que aplico la misma prueba a nosotros mismos. En Chrome/Chromium, Full Page PDF Snap declara:
+</p>
+
+<p>
+  <code>activeTab</code>, <code>downloads</code>, <code>downloads.open</code>,
+  <code>storage</code>, <code>contextMenus</code>, <code>notifications</code>,
+  <code>scripting</code>, y ningún permiso de host en absoluto.
+</p>
+
+<p>
+  En el peor caso en Chrome —la cuenta comprometida, una actualización maliciosa distribuida—, la superficie alcanzable es una página en la que el usuario acaba de pulsar el botón. No hay acceso permanente a la navegación, ni cookies, ni historial, ni ventana de fondo sobre las pestañas abiertas. Eso no es inmunidad. Es un radio de daño menor, y es la parte que sobrevive cuando la confianza no lo hace.
+</p>
+
+<div class="box caution">
+  <h3>Actualización, 29 de septiembre de 2026: la versión de Firefox ya no coincide con esto</h3>
+  <p>
+    Desde la versión 2.52.0, la versión para Firefox declara además <code>&lt;all_urls&gt;</code>, solicitado en la instalación como las otras extensiones de la tabla anterior, no por clic. El motivo es una restricción de la API de Firefox: Firefox solo expone <code>tabs.captureTab</code> —una captura en una sola pasada más allá de la ventana visible— a las extensiones que tienen ese permiso de host; sin él, la captura recurre a secciones desplazando la página. En el peor caso, la superficie alcanzable de la versión de Firefox es, por tanto, la más amplia de la tabla anterior —cada página, en cualquier momento—, no el caso restringido de <code>activeTab</code> que se ha descrito justo antes, que ahora solo se aplica a la versión de Chrome. Lo que en la práctica limita la versión de Firefox es que su propio código solo lee una pestaña mientras se ejecuta una captura, y en la pestaña en la que se inició la captura; a diferencia de <code>activeTab</code>, eso es una propiedad del código, no un límite que imponga el navegador. Por eso conviene comprobarlo en el
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">código fuente publicado</a> o con la prueba de la pestaña de red descrita arriba, en lugar de aceptarlo sin verificar. El permiso puede desactivarse de nuevo en los ajustes de extensiones de Firefox; en ese caso se volverá a pedir en la siguiente captura.
+  </p>
+</div>
+
+<div class="box">
+  <h3>Lo que explícitamente no hace</h3>
+  <p>
+    No cifra el PDF resultante, no le asigna una contraseña, no elimina metadatos, no anonimiza nada y no oculta su dirección IP. No hay código para nada de eso; puede comprobarlo: las palabras <code>encrypt</code>,
+    <code>password</code> y <code>anonym</code> no aparecen en el código fuente.
+  </p>
+  <p>
+    Un PDF generado es un archivo corriente en su carpeta de descargas, legible por cualquier cosa que tenga acceso a esa carpeta. La minimización de datos en el sentido del art. 5, apartado 1, letra c), del RGPD consiste en no recopilar datos en primer lugar; no es seguridad del dispositivo ni protección frente a malware que ya esté en la máquina.
+  </p>
+</div>
+
+<h2>Por qué esto importa más en el móvil</h2>
+
+<p>
+  En Android, el navegador contiene más de la vida diaria que en el escritorio: aplicaciones bancarias, correo, portales, todo en un mismo proceso y siempre con la sesión iniciada. Al mismo tiempo, la interfaz muestra menos: no hay barra permanente de extensiones ni una vista sencilla de lo que se está ejecutando.
+</p>
+
+<p>
+  Por eso la cuestión de los permisos vale más allí, no menos, mientras que las herramientas para responderla son más difíciles de alcanzar. Si instala una extensión en el teléfono, leer su lista de permisos una vez, en el momento de la instalación, es, de forma realista, la única comprobación que hará.
+</p>
+
+<div class="related">
+  <h3>Relacionado</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">¿Su extensión de PDF sube la página?</a>
+      —qué declaran las extensiones de PDF actuales y cómo comprobarlo usted mismo
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">De página web a PDF para OCR: ¿cuánto texto se conserva?</a>
+      —una prueba medida con un 92,6&nbsp;% de recall y el umbral de resolución que importa
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">Política de privacidad</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Fuentes y limitaciones.</strong> La campaña de phishing está documentada en la propia
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">entrada del Add-ons Community Blog de Mozilla del 1 de agosto de 2025</a>;
+  el texto del correo citado procede de esa entrada. Los efectos de los permisos describen la API de WebExtensions tal como la documenta Mozilla y se formulan deliberadamente como peores casos, no como afirmaciones sobre una extensión o un proveedor concreto. Nada de esto es asesoramiento jurídico ni de seguridad, y no se ha analizado ninguna extensión más allá de su manifiesto declarado públicamente. Publicamos una de las extensiones tratadas: lea la sección que le corresponde con ese criterio y compruébela frente al
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">código fuente público</a>.
+  Correcciones mediante <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias en GitHub</a>.
+  <br><br>
+  <a href="../../">← Volver a Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Une extension n'est jamais plus dangereuse que ce que ses permissions lui autorisent</h1>
+  <p class="standfirst">
+    Le 1er août 2025, Mozilla a alerté sur le fait que des comptes de développeurs de modules complémentaires faisaient l'objet d'hameçonnage. Cet avertissement est la raison d'arrêter de se demander « puis-je faire confiance à ce développeur ? » pour se poser une meilleure question : <em>que pourrait faire cette extension si demain quelqu'un d'autre en prenait le contrôle ?</em> La réponse figure dans sa liste de permissions, et elle se lit en une demi-minute.
+  </p>
+  <p class="meta-line">1er août 2026 · sources liées tout au long du texte</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons : 2.73.0 depuis le 1er décembre 2026 · Chrome Web Store : 2.73.0 (au 5 décembre 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapport personnel.</strong> Il s'agit du récit privé d'une personne, et non d'un examen par une institution ni d'un test certifié. Les mesures sont des exécutions uniques sur des données précises à une date donnée ; les évaluations sont l'opinion personnelle de l'auteur. Les affirmations concernant des produits tiers proviennent exclusivement de données publiquement déclarées, avec la date de consultation indiquée : rien n'a été décompilé, et aucune hypothèse n'est formulée sur les intentions d'un fournisseur. L'auteur développe
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, qui apparaît dans certaines de ces mesures.
+  Corrections : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+  Détails dans <a href="../../about/">À propos et mentions</a>.
+</div>
+
+
+<h2>Ce qui s'est passé le 1er août 2025</h2>
+
+<p>
+  Le 1er août 2025, l'équipe des modules complémentaires de Mozilla a publié un avertissement concernant une campagne d'hameçonnage active visant les développeurs d'extensions. Les courriels affirmaient qu'une mise à jour du compte était nécessaire pour conserver l'accès aux fonctions développeur :
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— cité dans l'avertissement de Mozilla, <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog, 1er août 2025</a></cite>
+</blockquote>
+
+<p>
+  La cible n'était pas les utilisateurs. C'étaient les comptes qui publient les mises à jour. AMO héberge plus de
+  60 000 extensions, et les mises à jour s'installent automatiquement et silencieusement. Un compte développeur tombé entre de mauvaises mains devient un canal de diffusion vers tous ceux qui ont installé l'extension.
+</p>
+
+<p>
+  Il ne s'agit pas d'une classe d'attaque hypothétique, et Mozilla n'est pas le seul à y faire face. C'est simplement le cas qui est documenté et daté, raison pour laquelle il est repris ici.
+</p>
+
+<h2>Pourquoi la confiance est le mauvais critère</h2>
+
+<p>
+  Juger une extension sur la réputation de son développeur suppose trois choses qui ne se vérifient pas dans la durée :
+</p>
+
+<ul>
+  <li>
+    <strong>Que le compte reste entre les mêmes mains.</strong> L'hameçonnage en est une voie.
+    Une autre est légitime : les extensions se vendent, et le nouveau propriétaire hérite de la base d'installations.
+  </li>
+  <li>
+    <strong>Que l'on réévalue à chaque mise à jour.</strong> On ne le fait pas. Les mises à jour arrivent d'elles-mêmes, et la fenêtre de permissions ne réapparaît que lorsque les permissions demandées augmentent.
+  </li>
+  <li>
+    <strong>Que le code d'aujourd'hui sera celui de demain.</strong> Ce que l'on a installé et ce qui tourne le mois suivant sont deux artefacts différents.
+  </li>
+</ul>
+
+<p>
+  Les permissions sont la seule partie qui ne dépend d'aucun de ces éléments. Ce sont une limite stricte appliquée par le navigateur, et elles définissent le pire scénario, quel que soit celui qui a la main.
+</p>
+
+<h2>Ce que chaque permission signifie dans le pire des cas</h2>
+
+<p>
+  L'exercice utile n'est pas « cette permission est-elle normale ? », mais « que permettrait cette permission si l'extension travaillait contre moi ? ».
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Permission</th><th scope="col">Dans le pire des cas</th><th scope="col">Gravité</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>Lire et modifier chaque page que vous ouvrez, à tout moment et sans aucune action de votre part — y compris lorsque vous êtes connecté à une banque, à une messagerie ou au système de votre employeur</td>
+      <td class="sev-high">maximale</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>Lire les cookies de session, qui peuvent équivaloir à être connecté à votre place</td>
+      <td class="sev-high">maximale</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>Lire un relevé complet de ce que vous consultez</td>
+      <td class="sev-mid">élevée</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>Voir en permanence les URL et les titres de tous les onglets ouverts</td>
+      <td class="sev-mid">moyenne</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>Communiquer avec un programme installé sur l'ordinateur — sort du bac à sable du navigateur</td>
+      <td class="sev-high">maximale</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>Lire un onglet — et seulement après que vous avez activement lancé l'extension sur celui-ci. Aucun accès en arrière-plan, aucun historique, rien tant que vous ne regardez pas</td>
+      <td class="sev-low">limitée</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>Écrire des fichiers dans le dossier de téléchargement, conserver des réglages, afficher des messages. Gênant en cas d'abus, mais pas un canal de données à lui seul</td>
+      <td class="sev-low">limitée</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>Ce que ce n'est pas</h3>
+  <p>
+    Ce tableau traite de pires scénarios, pas d'accusations. <code>&lt;all_urls&gt;</code> est
+    aussi la façon directe de construire un outil qui doit fonctionner sur chaque page, et de nombreuses extensions open source soigneuses le demandent précisément pour cette raison. Une permission large représente un rayon d'impact plus grand, pas la preuve d'une intention malveillante.
+  </p>
+  <p>
+    Une permission restreinte ne rend pas non plus une extension sûre. Elle limite seulement ce qu'une compromission pourrait atteindre — c'est tout ce qu'elle fait, et elle vaut justement la peine d'être là parce que tout le reste repose sur le maintien de la confiance.
+  </p>
+</div>
+
+<h2>Une évaluation pratique, étape par étape</h2>
+
+<div class="checklist">
+  <h3>Avant l'installation</h3>
+  <ol>
+    <li>
+      <strong>Lisez la liste des permissions</strong> sur la page de la fiche, sous « Permissions et données ». Si elle indique <em>accéder à vos données sur tous les sites web</em>, demandez-vous si la fonction en a réellement besoin.
+    </li>
+    <li>
+      <strong>Comparez le périmètre à l'usage.</strong> Un outil que vous lancez délibérément — une capture d'écran, un convertisseur, un formateur — a rarement besoin d'un accès permanent à tout. Un bloqueur de contenus, lui, en a réellement besoin.
+    </li>
+    <li>
+      <strong>Vérifiez la date de dernière mise à jour.</strong> Une extension aux permissions étendues qui n'a pas été touchée depuis des années cumule le plus grand rayon d'impact et la plus faible maintenance.
+    </li>
+    <li>
+      <strong>Préférez le vérifiable à la promesse.</strong> Lorsque le code source est public et que les fichiers soumis sont les fichiers source, les affirmations peuvent être vérifiées au lieu d'être crues.
+    </li>
+    <li>
+      <strong>Observez le trafic une fois</strong> si cela vous importe :
+      <code>about:debugging</code> → Inspecter → Réseau, puis utilisez l'extension. Un outil qui fonctionne en local ne montre aucun contenu de page sortant vers l'extérieur. Full Page PDF Snap envoie une requête par capture vers le réseau d'ancrage temporel drand, qui voit l'adresse IP et l'heure.
+    </li>
+  </ol>
+</div>
+
+<h2>Appliqué à cette extension</h2>
+
+<p>
+  Nous développons l'une des extensions de cette catégorie, voici donc le même test appliqué à nous-mêmes. Sous Chrome/Chromium, Full Page PDF Snap déclare :
+</p>
+
+<p>
+  <code>activeTab</code>, <code>downloads</code>, <code>downloads.open</code>,
+  <code>storage</code>, <code>contextMenus</code>, <code>notifications</code>,
+  <code>scripting</code> — et aucune permission d'hôte du tout.
+</p>
+
+<p>
+  Dans le pire des cas sous Chrome — le compte compromis, une mise à jour malveillante diffusée —, la surface atteignable est une page sur laquelle l'utilisateur vient d'appuyer sur le bouton. Il n'y a aucun accès permanent à la navigation, aucun cookie, aucun historique, aucune fenêtre d'arrière-plan sur les onglets ouverts. Ce n'est pas une immunité. C'est un rayon d'impact plus petit, et c'est la partie qui subsiste lorsque la confiance, elle, ne tient plus.
+</p>
+
+<div class="box caution">
+  <h3>Mise à jour, 29 septembre 2026 — la version Firefox ne correspond plus à cela</h3>
+  <p>
+    Depuis la version 2.52.0, la version Firefox déclare en plus <code>&lt;all_urls&gt;</code>, demandée à l'installation comme pour les autres extensions du tableau ci-dessus, et non à chaque clic. La raison est une restriction de l'API Firefox : Firefox n'expose <code>tabs.captureTab</code> — une capture en une seule passe au-delà de la zone visible — qu'aux extensions disposant de cette permission d'hôte ; sans elle, la capture se rabat sur une capture section par section pendant le défilement. Dans le pire des cas, la surface atteignable de la version Firefox est donc celle, plus large, du tableau ci-dessus — chaque page, à tout moment —, et non le cas restreint <code>activeTab</code> décrit juste avant, qui ne s'applique désormais plus qu'à la version Chrome. Ce qui limite en pratique la version Firefox, c'est que son propre code ne lit un onglet que pendant qu'une capture s'exécute, sur l'onglet où la capture a été lancée ; contrairement à <code>activeTab</code>, il s'agit d'une propriété du code et non d'une limite imposée par le navigateur. Il vaut donc la peine de la vérifier dans le
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">code source publié</a> ou avec le test de l'onglet réseau décrit plus haut, plutôt que de la croire sur parole. La permission peut être désactivée à nouveau dans les paramètres des extensions de Firefox ; elle sera alors redemandée à la capture suivante.
+  </p>
+</div>
+
+<div class="box">
+  <h3>Ce qu'elle ne fait explicitement pas</h3>
+  <p>
+    Elle ne chiffre pas le PDF obtenu, ne lui attribue pas de mot de passe, ne supprime pas les métadonnées, ne rend rien anonyme et ne masque pas votre adresse IP. Il n'existe aucun code pour cela — vous pouvez le vérifier : les mots <code>encrypt</code>,
+    <code>password</code> et <code>anonym</code> n'apparaissent pas dans le code source.
+  </p>
+  <p>
+    Un PDF produit est un fichier ordinaire dans votre dossier de téléchargement, lisible par tout ce qui a accès à ce dossier. La minimisation des données au sens de l'article 5, paragraphe 1, point c), du RGPD consiste à ne pas collecter de données en premier lieu — ce n'est ni la sécurité de l'appareil, ni une protection contre un logiciel malveillant déjà présent sur la machine.
+  </p>
+</div>
+
+<h2>Pourquoi cela compte davantage sur téléphone</h2>
+
+<p>
+  Sous Android, le navigateur contient une plus grande part de la vie quotidienne que sur ordinateur : applications bancaires, messagerie, portails, tout dans un même processus, toujours connecté. Dans le même temps, l'interface montre moins : pas de barre d'extensions permanente, pas de vue simple sur ce qui s'exécute.
+</p>
+
+<p>
+  La question des permissions y a donc davantage de poids, et non moins, alors que les outils pour y répondre sont plus difficiles d'accès. Si vous installez une extension sur votre téléphone, lire une fois sa liste de permissions au moment de l'installation est, réalistement, la seule vérification que vous ferez.
+</p>
+
+<div class="related">
+  <h3>Voir aussi</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">Votre extension PDF envoie-t-elle la page ?</a>
+      — ce que déclarent les extensions PDF actuelles et comment le vérifier vous-même
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Page web vers PDF pour l'OCR : quelle part du texte subsiste ?</a>
+      — un test mesuré avec un rappel de 92,6&nbsp;% et le seuil de résolution qui compte
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">Politique de confidentialité</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Sources et limites.</strong> La campagne d'hameçonnage est documentée dans le
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">billet du Add-ons Community Blog de Mozilla du 1er août 2025</a> lui-même ;
+  le texte du courriel cité provient de ce billet. Les effets des permissions décrivent l'API WebExtensions telle que documentée par Mozilla et sont volontairement présentés comme des pires scénarios, et non comme des affirmations sur une extension ou un fournisseur particulier. Rien de ceci ne constitue un conseil juridique ou de sécurité, et aucune extension n'a été analysée au-delà de son manifeste publiquement déclaré. Nous publions l'une des extensions évoquées — lisez la section qui la concerne en conséquence et vérifiez-la dans le
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">code source public</a>.
+  Corrections via <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+  <br><br>
+  <a href="../../">← Retour à Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Avertissement</a></footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Un'estensione è pericolosa solo quanto consentono le sue autorizzazioni</h1>
+  <p class="standfirst">
+    Il 1° agosto 2025 Mozilla ha avvertito che gli account degli sviluppatori di componenti aggiuntivi erano oggetto di phishing. Quell'avvertimento è il motivo per smettere di chiedersi «mi fido di questo sviluppatore?» e porsi una domanda migliore: <em>che cosa potrebbe fare questa estensione se domani la controllasse qualcun altro?</em> La risposta è scritta nell'elenco delle sue autorizzazioni, ed è leggibile in mezzo minuto.
+  </p>
+  <p class="meta-line">1° agosto 2026 · fonti collegate in tutto il testo</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 dal 1° dicembre 2026 · Chrome Web Store: 2.73.0 (al 5 dicembre 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un resoconto personale.</strong> Si tratta del racconto privato di una persona, non di una verifica istituzionale né di un test certificato. Le misurazioni sono singole esecuzioni su input specifici in una data indicata; le valutazioni sono l'opinione personale dell'autore. Le affermazioni su prodotti di terzi provengono esclusivamente da dati dichiarati pubblicamente, con la data di consultazione indicata: nulla è stato decompilato e non si formula alcuna ipotesi sulle intenzioni di alcun fornitore. L'autore sviluppa
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, che compare in alcune di queste misurazioni.
+  Correzioni: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">segnalazioni su GitHub</a>.
+  Dettagli in <a href="../../about/">Info e dichiarazioni</a>.
+</div>
+
+
+<h2>Che cosa è successo il 1° agosto 2025</h2>
+
+<p>
+  Il 1° agosto 2025 il team dei componenti aggiuntivi di Mozilla ha pubblicato un avviso su una campagna di phishing in corso rivolta agli sviluppatori di estensioni. Le email sostenevano che fosse necessario un aggiornamento dell'account per continuare ad accedere alle funzioni per sviluppatori:
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— citato nell'avviso di Mozilla, <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog, 1° agosto 2025</a></cite>
+</blockquote>
+
+<p>
+  Il bersaglio non erano gli utenti. Erano gli account che pubblicano gli aggiornamenti. AMO ospita più di
+  60.000 estensioni, e gli aggiornamenti si installano automaticamente e senza avvisi. Un account di sviluppatore in mani sbagliate è un canale di distribuzione verso tutti quelli che hanno installato quell'estensione.
+</p>
+
+<p>
+  Non si tratta di una classe di attacco ipotetica, e Mozilla non è un caso isolato nell'affrontarla. È semplicemente il caso documentato e datato, ed è per questo che viene usato qui.
+</p>
+
+<h2>Perché la fiducia è il metro sbagliato</h2>
+
+<p>
+  Giudicare un'estensione in base alla reputazione del suo sviluppatore presuppone tre cose che nel tempo non reggono:
+</p>
+
+<ul>
+  <li>
+    <strong>Che l'account resti nelle stesse mani.</strong> Il phishing è una via.
+    Un'altra è legittima: le estensioni vengono vendute, e il nuovo proprietario eredita la base di installazioni.
+  </li>
+  <li>
+    <strong>Che si rivaluti a ogni aggiornamento.</strong> Non succede. Gli aggiornamenti arrivano da soli, e la finestra delle autorizzazioni ricompare solo quando le autorizzazioni richieste aumentano.
+  </li>
+  <li>
+    <strong>Che il codice di oggi sia quello di domani.</strong> Ciò che si è installato e ciò che gira il mese dopo sono artefatti diversi.
+  </li>
+</ul>
+
+<p>
+  Le autorizzazioni sono l'unica parte che non dipende da nulla di tutto questo. Sono un limite rigido imposto dal browser, e definiscono il caso peggiore indipendentemente da chi ne ha il controllo.
+</p>
+
+<h2>Che cosa significa ogni autorizzazione nel caso peggiore</h2>
+
+<p>
+  L'esercizio utile non è «questa autorizzazione è normale?», ma «che cosa permetterebbe questa autorizzazione se l'estensione lavorasse contro di me?».
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Autorizzazione</th><th scope="col">Nel caso peggiore</th><th scope="col">Gravità</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>Leggere e modificare ogni pagina che apre, in qualsiasi momento e senza alcuna azione da parte sua, anche mentre è connesso a una banca, a un account di posta o al sistema di un datore di lavoro</td>
+      <td class="sev-high">massima</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>Leggere i cookie di sessione, che possono equivalere a essere connessi al suo posto</td>
+      <td class="sev-high">massima</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>Leggere un registro completo di ciò che visita</td>
+      <td class="sev-mid">alta</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>Vedere in modo continuo URL e titoli di tutte le schede aperte</td>
+      <td class="sev-mid">media</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>Comunicare con un programma installato sul computer: esce dalla sandbox del browser</td>
+      <td class="sev-high">massima</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>Leggere una scheda, e solo dopo che lei avvia attivamente l'estensione su di essa. Nessun accesso in background, nessuna cronologia, nulla mentre non guarda</td>
+      <td class="sev-low">limitata</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>Scrivere file nella cartella dei download, conservare le impostazioni, mostrare messaggi. Fastidioso se abusato, ma di per sé non è un canale di dati</td>
+      <td class="sev-low">limitata</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>Che cosa non è</h3>
+  <p>
+    Questa tabella riguarda i casi peggiori, non le accuse. <code>&lt;all_urls&gt;</code> è
+    anche il modo più diretto per costruire uno strumento che deve funzionare su ogni pagina, e molte estensioni open source accurate lo richiedono proprio per questo motivo. Un'autorizzazione ampia significa un raggio d'azione più grande, non una prova di cattive intenzioni.
+  </p>
+  <p>
+    Nemmeno un'autorizzazione ristretta rende un'estensione sicura. Limita soltanto ciò che una compromissione potrebbe raggiungere: è tutto ciò che fa, ed è utile proprio perché tutto il resto dipende dal fatto che la fiducia regga.
+  </p>
+</div>
+
+<h2>Una valutazione pratica, in ordine</h2>
+
+<div class="checklist">
+  <h3>Prima di installare</h3>
+  <ol>
+    <li>
+      <strong>Leggere l'elenco delle autorizzazioni</strong> nella pagina della scheda, sotto «Autorizzazioni e dati». Se riporta <em>accesso ai dati su tutti i siti web</em>, chieda se la funzione ne ha davvero bisogno.
+    </li>
+    <li>
+      <strong>Confrontare la portata con lo scopo.</strong> Uno strumento che si avvia deliberatamente — una cattura dello schermo, un convertitore, un formattatore — raramente ha bisogno di accesso permanente a tutto. Un blocco dei contenuti, invece, ne ha davvero bisogno.
+    </li>
+    <li>
+      <strong>Controllare la data dell'ultimo aggiornamento.</strong> Un'estensione con autorizzazioni ampie che non viene toccata da anni unisce il raggio d'azione più grande alla manutenzione più scarsa.
+    </li>
+    <li>
+      <strong>Preferire ciò che è verificabile a ciò che è promesso.</strong> Quando il codice sorgente è pubblico e i file inviati sono i file sorgente, le affermazioni si possono verificare invece che credere.
+    </li>
+    <li>
+      <strong>Osservare il traffico una volta</strong> se per lei è importante:
+      <code>about:debugging</code> → Ispeziona → Rete, quindi usi l'estensione. Uno strumento che funziona in locale non mostra contenuti di pagina in uscita. Full Page PDF Snap invia una richiesta per cattura alla rete di ancoraggio temporale drand, che vede l'indirizzo IP e l'ora.
+    </li>
+  </ol>
+</div>
+
+<h2>Applicato a questa estensione</h2>
+
+<p>
+  Noi sviluppiamo una delle estensioni di questa categoria, quindi applico lo stesso test a noi stessi. Su Chrome/Chromium, Full Page PDF Snap dichiara:
+</p>
+
+<p>
+  <code>activeTab</code>, <code>downloads</code>, <code>downloads.open</code>,
+  <code>storage</code>, <code>contextMenus</code>, <code>notifications</code>,
+  <code>scripting</code> — e nessuna autorizzazione per gli host.
+</p>
+
+<p>
+  Nel caso peggiore su Chrome — l'account compromesso, un aggiornamento dannoso distribuito —, la superficie raggiungibile è una pagina sulla quale l'utente ha appena premuto il pulsante. Non esiste alcun accesso permanente alla navigazione, nessun cookie, nessuna cronologia, nessuna finestra in background sulle schede aperte. Non è un'immunità. È un raggio d'azione più piccolo, ed è la parte che sopravvive quando la fiducia non regge.
+</p>
+
+<div class="box caution">
+  <h3>Aggiornamento, 29 settembre 2026: la versione per Firefox non corrisponde più a questo</h3>
+  <p>
+    Dalla versione 2.52.0, la versione per Firefox dichiara in più <code>&lt;all_urls&gt;</code>, richiesto all'installazione come per le altre estensioni della tabella sopra, non a ogni clic. Il motivo è una restrizione dell'API di Firefox: Firefox espone <code>tabs.captureTab</code> — una cattura in un unico passaggio oltre la parte visibile della pagina — solo alle estensioni che possiedono quell'autorizzazione per gli host; senza di essa, la cattura ripiega su una modalità a sezioni durante lo scorrimento. Nel caso peggiore, la superficie raggiungibile della versione per Firefox è quindi quella più ampia della tabella sopra — ogni pagina, in qualsiasi momento —, non il caso ristretto <code>activeTab</code> descritto poco prima, che ora vale solo per la versione per Chrome. Ciò che in pratica limita la versione per Firefox è che il suo codice legge una scheda solo mentre è in corso una cattura, sulla scheda in cui la cattura è stata avviata; a differenza di <code>activeTab</code>, questa è una proprietà del codice, non un limite imposto dal browser. Vale quindi la pena verificarla nel
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">codice sorgente pubblicato</a> o con il test della scheda di rete descritto sopra, invece di darla per buona. L'autorizzazione può essere disattivata di nuovo nelle impostazioni delle estensioni di Firefox; verrà poi richiesta di nuovo alla cattura successiva.
+  </p>
+</div>
+
+<div class="box">
+  <h3>Che cosa non fa esplicitamente</h3>
+  <p>
+    Non cifra il PDF risultante, non gli imposta una password, non rimuove i metadati, non rende anonimo nulla e non nasconde il suo indirizzo IP. Per nulla di tutto questo esiste del codice: può verificarlo, perché le parole <code>encrypt</code>,
+    <code>password</code> e <code>anonym</code> non compaiono nel codice sorgente.
+  </p>
+  <p>
+    Un PDF prodotto è un normale file nella sua cartella dei download, leggibile da qualsiasi cosa abbia accesso a quella cartella. La minimizzazione dei dati ai sensi dell'art. 5, par. 1, lett. c), del GDPR consiste nel non raccogliere dati in primo luogo — non è sicurezza del dispositivo né protezione contro un malware già presente sulla macchina.
+  </p>
+</div>
+
+<h2>Perché questo conta di più sul telefono</h2>
+
+<p>
+  Su Android il browser contiene più della vita quotidiana di quanto non faccia sul desktop — app bancarie, posta, portali, tutto in un unico processo, sempre connesso. Allo stesso tempo l'interfaccia mostra meno: nessuna barra permanente delle estensioni, nessuna vista semplice di ciò che è in esecuzione.
+</p>
+
+<p>
+  La questione delle autorizzazioni vale quindi di più lì, non di meno, mentre gli strumenti per rispondervi sono più difficili da raggiungere. Se installa un'estensione sul telefono, leggere una volta l'elenco delle autorizzazioni al momento dell'installazione è, realisticamente, l'unico controllo che farà.
+</p>
+
+<div class="related">
+  <h3>Correlati</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">La sua estensione per PDF carica la pagina?</a>
+      — che cosa dichiarano le estensioni per PDF attuali e come verificarlo da sé
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Da pagina web a PDF per OCR: quanto testo sopravvive?</a>
+      — un test misurato con un richiamo del 92,6&nbsp;% e la soglia di risoluzione che conta
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">Informativa sulla privacy</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Fonti e limiti.</strong> La campagna di phishing è documentata nel
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">post dell'Add-ons Community Blog di Mozilla del 1° agosto 2025</a> stesso;
+  il testo dell'email citata è tratto da quel post. Gli effetti delle autorizzazioni descrivono l'API WebExtensions come documentata da Mozilla e sono volutamente formulati come casi peggiori, non come affermazioni su una specifica estensione o fornitore. Nulla di questo costituisce consulenza legale o di sicurezza, e nessuna estensione è stata analizzata oltre il proprio manifesto dichiarato pubblicamente. Pubblichiamo una delle estensioni discusse: legga la sezione che la riguarda di conseguenza e la verifichi nel
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">codice sorgente pubblico</a>.
+  Correzioni tramite <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">segnalazioni su GitHub</a>.
+  <br><br>
+  <a href="../../">← Torna a Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Avvertenze legali</a></footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>拡張機能の危険性は、その権限が許す範囲に等しい</h1>
+  <p class="standfirst">
+    2025年8月1日、Mozillaはアドオン開発者アカウントがフィッシング攻撃を受けていると警告しました。この警告を受けて、「この開発者を信頼してよいか？」と問うのをやめ、より良い問いを立てる必要があります。<em>明日、別の誰かがこの拡張機能を管理していたら、何ができるだろうか？</em>その答えは権限の一覧に書かれており、30秒もあれば読めます。
+  </p>
+  <p class="meta-line">2026年8月1日 · 出典はすべて本文中にリンクしています</p>
+  <p class="meta-line"><!--vs-->Firefox アドオン:2.73.0(2026年12月1日から) · Chrome ウェブストア:2.73.0(2026年12月5日 時点)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>個人的なレポート。</strong>これは個人による私的な報告であり、機関による審査や認証済みのテストではありません。計測は特定の日付に特定の入力で行った単発の実行結果であり、評価は著者個人の見解です。第三者の製品に関する記述は、取得日を明示した公開情報のみに基づいています。逆コンパイルは行っておらず、いかなる提供者の意図についても主張はしていません。著者は
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>を開発しており、その一部がこれらの計測に登場します。
+  訂正は<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a>へどうぞ。
+  詳細は<a href="../../about/">About &amp; 開示事項</a>をご覧ください。
+</div>
+
+
+<h2>2025年8月1日に何が起きたか</h2>
+
+<p>
+  2025年8月1日、Mozillaのアドオンチームは、拡張機能の開発者を狙った進行中のフィッシングキャンペーンについて警告を公開しました。メールは、開発者向け機能へのアクセスを続けるにはアカウントの更新が必要だと主張していました。
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— Mozillaの警告文より引用、<a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog、2025年8月1日</a></cite>
+</blockquote>
+
+<p>
+  標的はユーザーではありませんでした。標的は、更新を公開するアカウントでした。AMOには
+  60,000を超える拡張機能が掲載されており、更新は自動的かつ無通知でインストールされます。誤った手に渡った開発者アカウントは、その拡張機能をインストールしているすべての人への配信経路になります。
+</p>
+
+<p>
+  これは仮定上の攻撃類型ではなく、Mozillaも例外ではありません。ここでこの事例を使うのは、単に文書化され日付が明らかだからです。
+</p>
+
+<h2>信頼が誤った指標である理由</h2>
+
+<p>
+  開発者の評判で拡張機能を判断するには、時間の経過とともに成り立たない三つの前提が必要です。
+</p>
+
+<ul>
+  <li>
+    <strong>アカウントが同じ人の手に留まっていること。</strong>フィッシングはその一つの経路です。
+    正当な経路もあります。拡張機能は売買されることがあり、新しい所有者はインストール基盤を引き継ぎます。
+  </li>
+  <li>
+    <strong>更新のたびに再評価していること。</strong>実際にはそうしていません。更新は自動で届き、権限ダイアログが再び表示されるのは、要求される権限が増えたときだけです。
+  </li>
+  <li>
+    <strong>今日のコードが明日のコードであること。</strong>インストールしたものと、来月実行されるものは別物です。
+  </li>
+</ul>
+
+<p>
+  権限は、これらのいずれにも依存しない唯一の部分です。ブラウザが強制する厳格な境界であり、誰が制御していようと最悪の場合を定めています。
+</p>
+
+<h2>最悪の場合に各権限が意味すること</h2>
+
+<p>
+  役に立つ検討は「この権限は普通か？」ではなく、「拡張機能が自分に敵対して動いていたら、この権限で何ができるか？」です。
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">権限</th><th scope="col">最悪の場合</th><th scope="col">深刻度</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>開いたすべてのページを、いつでも、あなたが何もしなくても読み取り・改変できる。銀行、メール、勤務先のシステムにログインしている間も含む</td>
+      <td class="sev-high">最高</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>セッションCookieを読み取れる。これはあなたとしてログインしているのと同等になりうる</td>
+      <td class="sev-high">最高</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>閲覧したものの完全な記録を読み取れる</td>
+      <td class="sev-mid">高</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>開いているすべてのタブのURLとタイトルを継続的に見られる</td>
+      <td class="sev-mid">中</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>コンピューターにインストールされたプログラムと通信できる。ブラウザのサンドボックスの外に出る</td>
+      <td class="sev-high">最高</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>1つのタブを読み取れる。ただし、そのタブで拡張機能をあなたが能動的に起動した後に限る。バックグラウンドアクセスも、履歴もなく、あなたが見ていない間は何もしない</td>
+      <td class="sev-low">限定的</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>ダウンロードフォルダーにファイルを書き込み、設定を保存し、メッセージを表示する。悪用されれば迷惑だが、それだけではデータの経路にはならない</td>
+      <td class="sev-low">限定的</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>これが何でないか</h3>
+  <p>
+    この表は最悪の場合を扱うものであり、告発ではありません。<code>&lt;all_urls&gt;</code>は、あらゆるページで動作しなければならないツールを作る最も素直な方法でもあり、慎重なオープンソースの拡張機能の多くがまさにその理由でこれを要求しています。広い権限は被害の及ぶ範囲が大きいという意味であり、悪意の証拠ではありません。
+  </p>
+  <p>
+    一方、権限が狭いからといって拡張機能が安全になるわけでもありません。狭い権限にできるのは、侵害された場合に到達できる範囲を制限することだけです。それでも価値があるのは、他のすべてが信頼の維持に依存しているからです。
+  </p>
+</div>
+
+<h2>実践的な評価、手順順</h2>
+
+<div class="checklist">
+  <h3>インストール前</h3>
+  <ol>
+    <li>
+      <strong>権限一覧を読む。</strong>ストアの掲載ページの「権限とデータ」にある一覧を確認してください。<em>すべてのWebサイトでデータにアクセス</em>と書かれていたら、その機能が本当にそれを必要とするかを問いましょう。
+    </li>
+    <li>
+      <strong>範囲と目的を照らし合わせる。</strong>スクリーンショット、変換ツール、整形ツールのように、意図的に呼び出すツールが、すべてに常時アクセスする必要があることはほとんどありません。コンテンツブロッカーは実際に必要です。
+    </li>
+    <li>
+      <strong>最終更新日を確認する。</strong>広い権限を持ちながら何年も更新されていない拡張機能は、被害範囲が最も大きく、保守が最も少ないという組み合わせです。
+    </li>
+    <li>
+      <strong>約束より検証可能なものを優先する。</strong>ソースが公開され、提出されたファイルがソースファイルと同じであれば、主張は信じるのではなく確かめられます。
+    </li>
+    <li>
+      <strong>重要なら、通信を一度確認する。</strong><code>about:debugging</code> → 検証 → ネットワーク の順に開き、拡張機能を使ってください。ローカルで動作するツールであれば、ページの内容が外部へ送信されることはありません。Full Page PDF Snapは、撮影1回ごとに1件のリクエストを、時刻の基準を提供するdrandのネットワークへ送ります。そのネットワークはIPアドレスと時刻を知ることができます。
+    </li>
+  </ol>
+</div>
+
+<h2>この拡張機能への適用</h2>
+
+<p>
+  私たちはこのカテゴリーの拡張機能の一つを開発しているので、同じ検証を自分たちに対して行います。Chrome/Chromiumでは、Full Page PDF Snapは次のものを宣言しています。
+</p>
+
+<p>
+  <code>activeTab</code>、<code>downloads</code>、<code>downloads.open</code>、
+  <code>storage</code>、<code>contextMenus</code>、<code>notifications</code>、
+  <code>scripting</code>。ホストに対する権限は一切ありません。
+</p>
+
+<p>
+  Chromeでの最悪の場合、つまりアカウントが侵害され、悪意のある更新が配布された場合でも、到達可能な範囲は、ユーザーがたった今ボタンを押したページに限られます。閲覧への常時アクセス、Cookie、履歴、開いているタブの背後にあるバックグラウンドウィンドウは存在しません。これは免疫ではありません。被害範囲がより小さいということであり、信頼が維持されないときにも残る部分です。
+</p>
+
+<div class="box caution">
+  <h3>更新、2026年9月29日：Firefoxのビルドはこれと一致しなくなりました</h3>
+  <p>
+    バージョン2.52.0以降、Firefox版は上の表の他の拡張機能と同様に、<code>&lt;all_urls&gt;</code>を追加で宣言しています。これはクリックごとではなく、インストール時に要求されます。理由はFirefox APIの制限です。Firefoxは、表示領域の外まで一度の取得で撮影する<code>tabs.captureTab</code>を、そのホスト権限を持つ拡張機能にしか公開しません。この権限がないと、撮影はスクロールしながら区間ごとに撮影する方式に切り替わります。したがって最悪の場合、Firefox版の到達可能な範囲は上の表にあるより広いもの、つまりあらゆるページをいつでも対象とするものになります。直前に説明した狭い<code>activeTab</code>のケースは、今ではChrome版にのみ当てはまります。実際にFirefox版を制限しているのは、そのコード自体が撮影の実行中、そして撮影を開始したタブに対してのみタブを読み取るという点です。これは<code>activeTab</code>と違い、ブラウザが強制する境界ではなく、コードの性質です。ですから、信じるのではなく、
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">公開されているソースコード</a>または上記のネットワークタブでの検査で確認する価値があります。この権限は、Firefoxの拡張機能設定でいつでもオフにできます。その場合、次回の撮影時に改めて要求されます。
+  </p>
+</div>
+
+<div class="box">
+  <h3>明示的にしないこと</h3>
+  <p>
+    生成されたPDFを暗号化せず、パスワードも設定せず、メタデータも削除せず、何も匿名化せず、IPアドレスも隠しません。そのためのコードは存在しません。確認できます。ソースコードには<code>encrypt</code>、
+    <code>password</code>、<code>anonym</code>の各語は出てきません。
+  </p>
+  <p>
+    生成されたPDFは、ダウンロードフォルダーにある普通のファイルであり、そのフォルダーにアクセスできるものなら何でも読めます。GDPR第5条第1項(c)の意味でのデータ最小化とは、そもそもデータを収集しないことです。それは端末のセキュリティではなく、すでに端末にあるマルウェアに対する保護でもありません。
+  </p>
+</div>
+
+<h2>スマートフォンでなぜより重要か</h2>
+
+<p>
+  Androidでは、ブラウザがデスクトップよりも日常生活の多くを抱えています。バンキングアプリ、メール、ポータル、すべてが一つのプロセスの中にあり、常にログインした状態です。同時に、インターフェースはより少ししか見せません。拡張機能の常設バーもなく、何が動いているかを簡単に確認する手段もありません。
+</p>
+
+<p>
+  そのため、権限の問題はそこではむしろより重要になりますが、それに答えるためのツールは手に届きにくくなっています。スマートフォンに拡張機能を入れるなら、インストール時に権限一覧を一度読むことが、現実的にあなたが行う唯一の確認になるでしょう。
+</p>
+
+<div class="related">
+  <h3>関連記事</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">あなたのPDF拡張機能はページをアップロードしますか？</a>
+      ——現在のPDF拡張機能が何を宣言しているか、そしてご自身で確認する方法
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">OCR向けのウェブページからPDF：どれだけのテキストが残るか？</a>
+      ——再現率92.6&nbsp;%の計測テストと、重要になる解像度のしきい値
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">プライバシーポリシー</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>出典と制限事項。</strong>このフィッシングキャンペーンは、Mozilla自身の
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">2025年8月1日付のAdd-ons Community Blogの投稿</a>に記録されています。
+  引用されたメール本文はその投稿から取りました。権限の影響は、Mozillaが文書化しているWebExtensions APIに基づいて説明しており、特定の拡張機能や提供者についての主張ではなく、意図的に最悪の場合として述べています。ここに書かれたことは法律上または安全性に関する助言ではなく、公開されたマニフェスト以上に拡張機能を分析したものでもありません。ここで取り上げた拡張機能の一つは、私たちが公開しているものです。その部分はそのように扱い、
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">公開されたソースコード</a>で検証してください。
+  訂正は<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a>からお送りください。
+  <br><br>
+  <a href="../../">← Full Page PDF Snapに戻る</a>
+ · <a href="../../disclaimer/">免責事項</a></footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Uma extensão só é tão perigosa quanto as permissões que ela tem</h1>
+  <p class="standfirst">
+    Em 1º de agosto de 2025, a Mozilla alertou que contas de desenvolvedores de complementos estavam sendo alvo de phishing. Esse alerta é o motivo para parar de perguntar “confio nesse desenvolvedor?” e começar a fazer uma pergunta melhor: <em>o que esta extensão poderia fazer se amanhã outra pessoa a controlasse?</em> A resposta está escrita na lista de permissões, e ela pode ser lida em meio minuto.
+  </p>
+  <p class="meta-line">1º de agosto de 2026 · fontes vinculadas ao longo do texto</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 desde 1º de dezembro de 2026 · Chrome Web Store: 2.73.0 (em 5 de dezembro de 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Um relato pessoal.</strong> Este é um relato particular de um indivíduo, não uma análise de uma instituição nem um teste certificado. As medições são execuções únicas com entradas específicas em uma data informada; as avaliações são a opinião pessoal do autor. As afirmações sobre produtos de terceiros vêm exclusivamente de dados declarados publicamente, com a data de consulta informada — nada foi descompilado, e não se faz nenhuma afirmação sobre as intenções de qualquer fornecedor. O autor desenvolve
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece em algumas dessas medições.
+  Correções: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a>.
+  Detalhes em <a href="../../about/">Sobre &amp; divulgação</a>.
+</div>
+
+
+<h2>O que aconteceu em 1º de agosto de 2025</h2>
+
+<p>
+  Em 1º de agosto de 2025, a equipe de complementos da Mozilla publicou um alerta sobre uma campanha de phishing ativa direcionada a desenvolvedores de extensões. Os e-mails afirmavam que era preciso atualizar a conta para continuar acessando os recursos de desenvolvedor:
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— citado no alerta da Mozilla, <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog, 1º de agosto de 2025</a></cite>
+</blockquote>
+
+<p>
+  O alvo não eram os usuários. Eram as contas que publicam atualizações. A AMO hospeda mais de
+  60.000 extensões, e as atualizações são instaladas automática e silenciosamente. Uma conta de desenvolvedor nas mãos erradas é um canal de entrega para todos que têm aquela extensão instalada.
+</p>
+
+<p>
+  Isso não é uma classe hipotética de ataque, e a Mozilla não é exceção ao enfrentá-la. É simplesmente o caso que está documentado e datado, e por isso é usado aqui.
+</p>
+
+<h2>Por que a confiança é a medida errada</h2>
+
+<p>
+  Avaliar uma extensão pela reputação de seu desenvolvedor pressupõe três coisas que não se sustentam com o tempo:
+</p>
+
+<ul>
+  <li>
+    <strong>Que a conta continua nas mesmas mãos.</strong> O phishing é um caminho.
+    Outro é legítimo: extensões são vendidas, e o novo dono herda a base de instalações.
+  </li>
+  <li>
+    <strong>Que você reavalia a cada atualização.</strong> Você não faz isso. As atualizações chegam sozinhas, e a caixa de permissões só reaparece quando as permissões solicitadas aumentam.
+  </li>
+  <li>
+    <strong>Que o código de hoje é o código de amanhã.</strong> O que você instalou e o que roda no mês seguinte são artefatos diferentes.
+  </li>
+</ul>
+
+<p>
+  As permissões são a única parte que não depende de nada disso. Elas são um limite rígido imposto pelo navegador, e definem o pior cenário independentemente de quem esteja no controle.
+</p>
+
+<h2>O que cada permissão significa no pior caso</h2>
+
+<p>
+  O exercício útil não é “essa permissão é normal?”, e sim “o que essa permissão permitiria, se a extensão estivesse trabalhando contra mim?”.
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Permissão</th><th scope="col">No pior caso</th><th scope="col">Gravidade</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>Ler e alterar cada página que você abre, a qualquer momento, sem nenhuma ação sua — inclusive enquanto você estiver conectado a um banco, a uma conta de e-mail ou ao sistema de um empregador</td>
+      <td class="sev-high">máxima</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>Ler cookies de sessão, que podem equivaler a estar logado como você</td>
+      <td class="sev-high">máxima</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>Ler um registro completo do que você visita</td>
+      <td class="sev-mid">alta</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>Ver URLs e títulos de todas as abas abertas, continuamente</td>
+      <td class="sev-mid">média</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>Conversar com um programa instalado no computador — sai do sandbox do navegador</td>
+      <td class="sev-high">máxima</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>Ler uma aba — e somente depois que você iniciar a extensão ativamente nela. Sem acesso em segundo plano, sem histórico, nada enquanto você não estiver olhando</td>
+      <td class="sev-low">limitada</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>Gravar arquivos na pasta de downloads, guardar configurações, exibir mensagens. Incômodo se usado indevidamente, mas não é, por si só, um canal de dados</td>
+      <td class="sev-low">limitada</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>O que isto não é</h3>
+  <p>
+    Esta tabela trata de piores casos, não de acusações. <code>&lt;all_urls&gt;</code> também é
+    a forma direta de construir uma ferramenta que precisa funcionar em todas as páginas, e muitas extensões de código aberto cuidadosas o solicitam exatamente por esse motivo. Uma permissão ampla é um raio de impacto maior, não uma prova de má intenção.
+  </p>
+  <p>
+    Uma permissão restrita também não torna uma extensão segura. Ela apenas limita o que um comprometimento poderia alcançar — isso é tudo o que faz, e vale a pena justamente porque todo o resto depende de a confiança se manter.
+  </p>
+</div>
+
+<h2>Uma avaliação prática, em ordem</h2>
+
+<div class="checklist">
+  <h3>Antes de instalar</h3>
+  <ol>
+    <li>
+      <strong>Leia a lista de permissões</strong> na página da extensão, em “Permissões e dados”. Se ela disser <em>acessar seus dados em todos os sites</em>, pergunte se a função realmente precisa disso.
+    </li>
+    <li>
+      <strong>Compare o escopo com a finalidade.</strong> Uma ferramenta que você aciona de propósito — uma captura de tela, um conversor, um formatador — raramente precisa de acesso permanente a tudo. Um bloqueador de conteúdo realmente precisa.
+    </li>
+    <li>
+      <strong>Verifique a data da última atualização.</strong> Uma extensão com permissões amplas que não é mexida há anos combina o maior raio de impacto com a menor manutenção.
+    </li>
+    <li>
+      <strong>Prefira o verificável ao prometido.</strong> Quando a fonte é pública e os arquivos enviados são os arquivos-fonte, as afirmações podem ser checadas em vez de acreditadas.
+    </li>
+    <li>
+      <strong>Observe o tráfego uma vez</strong> se isso for importante para você:
+      <code>about:debugging</code> → Inspecionar → Rede, e então use a extensão. Uma ferramenta que funciona localmente não mostra conteúdo de página saindo para lugar nenhum. O Full Page PDF Snap envia uma requisição por captura à rede de âncora de tempo drand, que vê o endereço IP e a hora.
+    </li>
+  </ol>
+</div>
+
+<h2>Aplicando isso a esta extensão</h2>
+
+<p>
+  Nós desenvolvemos uma das extensões desta categoria, então aqui está o mesmo teste aplicado a nós mesmos. No Chrome/Chromium, o Full Page PDF Snap declara:
+</p>
+
+<p>
+  <code>activeTab</code>, <code>downloads</code>, <code>downloads.open</code>,
+  <code>storage</code>, <code>contextMenus</code>, <code>notifications</code>,
+  <code>scripting</code> — e nenhuma permissão de host.
+</p>
+
+<p>
+  No pior caso no Chrome — a conta comprometida, uma atualização maliciosa distribuída —, a superfície alcançável é uma página na qual o usuário acabou de apertar o botão. Não há acesso permanente à navegação, nem cookies, nem histórico, nem janela de fundo sobre as abas abertas. Isso não é imunidade. É um raio de impacto menor, e é a parte que sobrevive quando a confiança não sobrevive.
+</p>
+
+<div class="box caution">
+  <h3>Atualização, 29 de setembro de 2026 — a versão para Firefox não corresponde mais a isso</h3>
+  <p>
+    Desde a versão 2.52.0, a versão para Firefox declara adicionalmente <code>&lt;all_urls&gt;</code>, solicitada na instalação como as outras extensões da tabela acima, e não por clique. O motivo é uma restrição da API do Firefox: o Firefox só expõe <code>tabs.captureTab</code> — uma captura em uma única passagem além da área visível — a extensões que possuem essa permissão de host; sem ela, a captura recorre a seções rolando a página. No pior caso, a superfície alcançável da versão para Firefox é, portanto, a mais ampla da tabela acima — cada página, a qualquer momento —, e não o caso restrito de <code>activeTab</code> descrito logo antes, que agora se aplica apenas à versão para Chrome. O que na prática limita a versão para Firefox é que o próprio código só lê uma aba enquanto uma captura está em execução, na aba em que a captura foi iniciada; ao contrário do <code>activeTab</code>, isso é uma propriedade do código, não um limite imposto pelo navegador. Por isso vale a pena verificar no
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">código-fonte publicado</a> ou com o teste da aba de rede descrito acima, em vez de aceitar sem checar. A permissão pode ser desligada de novo nas configurações de extensões do Firefox; ela então será solicitada novamente na próxima captura.
+  </p>
+</div>
+
+<div class="box">
+  <h3>O que ela expressamente não faz</h3>
+  <p>
+    Não criptografa o PDF resultante, não define senha nele, não remove metadados, não anonimiza nada e não oculta seu endereço IP. Não há código para nada disso — você pode conferir: as palavras <code>encrypt</code>,
+    <code>password</code> e <code>anonym</code> não aparecem no código-fonte.
+  </p>
+  <p>
+    Um PDF gerado é um arquivo comum na sua pasta de downloads, legível por qualquer coisa com acesso a essa pasta. A minimização de dados no sentido do art. 5º, nº 1, alínea c, do GDPR consiste em não coletar dados para início de conversa — não é segurança do dispositivo nem proteção contra malware que já esteja na máquina.
+  </p>
+</div>
+
+<h2>Por que isso importa mais no celular</h2>
+
+<p>
+  No Android, o navegador concentra mais da vida cotidiana do que no desktop — apps bancários, e-mail, portais, tudo em um mesmo processo, sempre logado. Ao mesmo tempo, a interface mostra menos: não há barra de extensões permanente, nem uma visão fácil do que está em execução.
+</p>
+
+<p>
+  A questão das permissões vale, portanto, mais ali, não menos, enquanto as ferramentas para respondê-la são mais difíceis de alcançar. Se você instala uma extensão no celular, ler a lista de permissões uma vez, no momento da instalação, é, realisticamente, a única verificação que você vai fazer.
+</p>
+
+<div class="related">
+  <h3>Relacionado</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">Sua extensão de PDF envia a página?</a>
+      — o que as extensões de PDF atuais declaram e como verificar você mesmo
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Página da web para PDF para OCR: quanto texto sobrevive?</a>
+      — um teste medido com 92,6&nbsp;% de recall e o limiar de resolução que importa
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">Política de privacidade</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Fontes e limitações.</strong> A campanha de phishing está documentada na própria
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">publicação do Add-ons Community Blog da Mozilla de 1º de agosto de 2025</a>;
+  o texto do e-mail citado vem dessa publicação. Os efeitos das permissões descrevem a API WebExtensions conforme documentada pela Mozilla e são deliberadamente apresentados como piores casos, não como afirmações sobre uma extensão ou fornecedor específico. Nada disto é aconselhamento jurídico ou de segurança, e nenhuma extensão foi analisada além do manifesto publicamente declarado. Publicamos uma das extensões discutidas — trate a seção sobre ela de acordo e verifique-a no
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">código-fonte público</a>.
+  Correções via <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues no GitHub</a>.
+  <br><br>
+  <a href="../../">← Voltar para Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Aviso legal</a></footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Расширение опасно ровно настолько, насколько позволяют его разрешения</h1>
+  <p class="standfirst">
+    1 августа 2025 года Mozilla предупредила, что учётные записи разработчиков дополнений становятся объектом фишинга. Это предупреждение — повод перестать спрашивать себя «доверяю ли я этому разработчику?» и задать лучший вопрос: <em>что могло бы сделать это расширение, если бы завтра его контролировал кто-то другой?</em> Ответ записан в его списке разрешений, и его можно прочитать за полминуты.
+  </p>
+  <p class="meta-line">1 августа 2026 года · источники приведены по всему тексту</p>
+  <p class="meta-line"><!--vs-->Firefox Add-ons: 2.73.0 с 1 декабря 2026 · Chrome Web Store: 2.73.0 (по состоянию на 5 декабря 2026)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Личный отчёт.</strong> Это частное изложение одного человека, а не проверка организации и не сертифицированный тест. Измерения — единичные прогоны на конкретных данных на указанную дату; оценки — собственное мнение автора. Утверждения о продуктах третьих сторон основаны исключительно на публично заявленных данных с указанной датой получения: ничего не декомпилировалось, и никаких выводов о намерениях какого-либо поставщика не делается. Автор разрабатывает
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, который фигурирует в некоторых из этих измерений.
+  Исправления: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+  Подробнее — в разделе <a href="../../about/">О проекте и раскрытии информации</a>.
+</div>
+
+
+<h2>Что произошло 1 августа 2025 года</h2>
+
+<p>
+  1 августа 2025 года команда дополнений Mozilla опубликовала предупреждение об активной фишинговой кампании, направленной против разработчиков расширений. В письмах утверждалось, что для сохранения доступа к функциям разработчика нужно обновить учётную запись:
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— цитата из предупреждения Mozilla, <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog, 1 августа 2025</a></cite>
+</blockquote>
+
+<p>
+  Целью были не пользователи. Целью были учётные записи, которые публикуют обновления. На AMO размещено более
+  60 000 расширений, а обновления устанавливаются автоматически и без уведомления. Учётная запись разработчика в чужих руках — это канал доставки ко всем, у кого установлено это расширение.
+</p>
+
+<p>
+  Это не гипотетический класс атак, и Mozilla здесь не исключение. Этот случай просто задокументирован и датирован, поэтому он и используется здесь.
+</p>
+
+<h2>Почему доверие — неверная мера</h2>
+
+<p>
+  Оценивать расширение по репутации его разработчика значит исходить из трёх допущений, которые со временем перестают выполняться:
+</p>
+
+<ul>
+  <li>
+    <strong>Что учётная запись остаётся в тех же руках.</strong> Фишинг — один из путей.
+    Другой — законный: расширения продают, и новый владелец получает всю базу установок.
+  </li>
+  <li>
+    <strong>Что вы переоцениваете расширение при каждом обновлении.</strong> Этого не происходит. Обновления приходят сами по себе, а диалог разрешений появляется снова только тогда, когда запрашиваемые разрешения расширяются.
+  </li>
+  <li>
+    <strong>Что сегодняшний код — это завтрашний код.</strong> То, что вы установили, и то, что работает через месяц, — разные артефакты.
+  </li>
+</ul>
+
+<p>
+  Разрешения — единственная часть, которая ни от чего из этого не зависит. Это жёсткая граница, которую обеспечивает браузер, и она определяет худший сценарий независимо от того, кто контролирует расширение.
+</p>
+
+<h2>Что означает каждое разрешение в худшем случае</h2>
+
+<p>
+  Полезный вопрос — не «нормально ли это разрешение?», а «что разрешило бы это разрешение, если бы расширение действовало против меня?».
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">Разрешение</th><th scope="col">В худшем случае</th><th scope="col">Серьёзность</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>Читать и изменять каждую открытую вами страницу, в любое время и без каких-либо действий с вашей стороны, — в том числе когда вы вошли в банк, в почту или в систему работодателя</td>
+      <td class="sev-high">наивысшая</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>Читать сеансовые cookie, которые могут равняться входу в систему от вашего имени</td>
+      <td class="sev-high">наивысшая</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>Читать полную запись о том, что вы посещаете</td>
+      <td class="sev-mid">высокая</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>Непрерывно видеть адреса и заголовки всех открытых вкладок</td>
+      <td class="sev-mid">средняя</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>Обмениваться данными с программой, установленной на компьютере, — выход за пределы песочницы браузера</td>
+      <td class="sev-high">наивысшая</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>Читать одну вкладку — и только после того, как вы сами активно запустите расширение на ней. Нет фонового доступа, нет истории, ничего, пока вы не смотрите</td>
+      <td class="sev-low">ограниченная</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>Записывать файлы в папку загрузок, хранить настройки, показывать уведомления. При злоупотреблении неприятно, но само по себе это не канал передачи данных</td>
+      <td class="sev-low">ограниченная</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>Чего это не означает</h3>
+  <p>
+    Эта таблица описывает худшие случаи, а не обвинения. <code>&lt;all_urls&gt;</code> — также прямой способ создать инструмент, который должен работать на каждой странице, и многие аккуратные расширения с открытым исходным кодом запрашивают его именно по этой причине. Широкое разрешение означает больший радиус поражения, а не доказательство злого умысла.
+  </p>
+  <p>
+    Узкое разрешение тоже не делает расширение безопасным. Оно лишь ограничивает то, до чего может добраться компрометация, — и это всё, что оно делает. Оно ценно именно потому, что всё остальное зависит от сохранения доверия.
+  </p>
+</div>
+
+<h2>Практическая оценка по порядку</h2>
+
+<div class="checklist">
+  <h3>До установки</h3>
+  <ol>
+    <li>
+      <strong>Прочитайте список разрешений</strong> на странице расширения, в разделе «Разрешения и данные». Если там написано <em>получать доступ к вашим данным на всех веб-сайтах</em>, спросите себя, действительно ли функция в этом нуждается.
+    </li>
+    <li>
+      <strong>Сопоставьте объём доступа с назначением.</strong> Инструменту, который вы запускаете намеренно — снимок экрана, конвертер, форматировщик, — редко нужен постоянный доступ ко всему. Блокировщику контента такой доступ действительно нужен.
+    </li>
+    <li>
+      <strong>Проверьте дату последнего обновления.</strong> Расширение с широкими разрешениями, которого не касались годами, сочетает самый большой радиус поражения с наименьшим сопровождением.
+    </li>
+    <li>
+      <strong>Предпочитайте проверяемое обещанному.</strong> Если исходный код публичен и отправленные файлы — это исходные файлы, утверждения можно проверить, а не просто принимать на веру.
+    </li>
+    <li>
+      <strong>Понаблюдайте за трафиком один раз,</strong> если это для вас важно:
+      <code>about:debugging</code> → Инспектировать → Сеть, затем используйте расширение. Инструмент, который работает локально, не должен отправлять наружу содержимое страниц. Full Page PDF Snap отправляет по одному запросу на снимок в сеть временных меток drand, которая видит IP-адрес и время.
+    </li>
+  </ol>
+</div>
+
+<h2>Применительно к этому расширению</h2>
+
+<p>
+  Мы разрабатываем одно из расширений этой категории, поэтому приведём тот же тест применительно к себе. В Chrome/Chromium Full Page PDF Snap объявляет:
+</p>
+
+<p>
+  <code>activeTab</code>, <code>downloads</code>, <code>downloads.open</code>,
+  <code>storage</code>, <code>contextMenus</code>, <code>notifications</code>,
+  <code>scripting</code> — и никаких разрешений на узлы (host permissions) вообще.
+</p>
+
+<p>
+  В худшем случае в Chrome — учётная запись скомпрометирована, распространено вредоносное обновление — доступная поверхность ограничена страницей, на которой пользователь только что нажал кнопку. Постоянного доступа к просмотру, cookie, истории и фонового окна над открытыми вкладками нет. Это не неуязвимость. Это меньший радиус поражения, и именно эта часть сохраняется, когда доверие не сохраняется.
+</p>
+
+<div class="box caution">
+  <h3>Обновление, 29 сентября 2026 года: сборка для Firefox уже не соответствует этому описанию</h3>
+  <p>
+    Начиная с версии 2.52.0, сборка для Firefox дополнительно объявляет <code>&lt;all_urls&gt;</code>, которое запрашивается при установке, как у других расширений из таблицы выше, а не при каждом нажатии. Причина — ограничение API Firefox: Firefox предоставляет <code>tabs.captureTab</code> — захват за один проход за пределами видимой области — только расширениям с этим разрешением на узел; без него захват переходит на поразделное прокручивание. Поэтому в худшем случае доступная поверхность сборки для Firefox — это более широкая поверхность из таблицы выше: каждая страница в любое время, а не узкий случай <code>activeTab</code>, описанный непосредственно выше, который теперь относится только к сборке для Chrome. На практике сборку для Firefox ограничивает то, что её собственный код читает вкладку только во время выполнения захвата и только ту вкладку, на которой захват был запущен; в отличие от <code>activeTab</code>, это свойство кода, а не граница, которую обеспечивает браузер. Поэтому стоит проверить это по
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">опубликованному исходному коду</a> или с помощью описанного выше теста вкладки «Сеть», а не принимать на веру. Разрешение можно снова отключить в настройках расширений Firefox; при следующем захвате оно будет запрошено заново.
+  </p>
+</div>
+
+<div class="box">
+  <h3>Чего оно явно не делает</h3>
+  <p>
+    Оно не шифрует получившийся PDF, не задаёт для него пароль, не удаляет метаданные, ничего не анонимизирует и не скрывает ваш IP-адрес. Для этого в коде нет ничего — вы можете проверить: слова <code>encrypt</code>,
+    <code>password</code> и <code>anonym</code> в исходном коде не встречаются.
+  </p>
+  <p>
+    Созданный PDF — обычный файл в вашей папке загрузок, доступный всему, что имеет доступ к этой папке. Минимизация данных в смысле ст. 5(1)(c) GDPR означает, что данные вообще не собираются, — это не безопасность устройства и не защита от вредоносного ПО, уже находящегося в системе.
+  </p>
+</div>
+
+<h2>Почему это важнее на телефоне</h2>
+
+<p>
+  На Android браузер содержит больше повседневной жизни, чем на компьютере: банковские приложения, почта, порталы — всё в одном процессе и всегда с открытым входом. При этом интерфейс показывает меньше: нет постоянной панели расширений и нет простого способа увидеть, что запущено.
+</p>
+
+<p>
+  Поэтому вопрос о разрешениях там важен больше, а не меньше, тогда как инструменты, чтобы на него ответить, труднее доступны. Если вы устанавливаете расширение на телефон, один раз прочитать список разрешений в момент установки — реалистично, единственная проверка, которую вы сделаете.
+</p>
+
+<div class="related">
+  <h3>По теме</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">Отправляет ли ваше PDF-расширение страницу?</a>
+      — что объявляют нынешние PDF-расширения и как проверить это самому
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">Веб-страница в PDF для OCR: сколько текста сохраняется?</a>
+      — измеренный тест с полнотой 92,6&nbsp;% и порогом разрешения, который имеет значение
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">Политика конфиденциальности</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Источники и ограничения.</strong> Фишинговая кампания описана в собственной
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">записи Add-ons Community Blog от Mozilla от 1 августа 2025 года</a>;
+  цитата из письма взята из этой записи. Последствия разрешений описывают API WebExtensions в том виде, как его документирует Mozilla, и намеренно сформулированы как худшие случаи, а не как утверждения о конкретном расширении или поставщике. Ничто из этого не является юридической или информационно-безопасной консультацией, и никакое расширение не анализировалось дальше публично заявленного манифеста. Мы публикуем одно из рассмотренных расширений — соответственно отнеситесь к разделу о нём и проверьте его по
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">публичному исходному коду</a>.
+  Исправления — через <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+  <br><br>
+  <a href="../../">← Назад к Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">Отказ от ответственности</a></footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>扩展程序的危险程度，取决于它被授予的权限</h1>
+  <p class="standfirst">
+    2025年8月1日，Mozilla警告称，附加组件开发者账户正遭受钓鱼攻击。这一警告的意义在于：不要再问“我信任这位开发者吗？”，而应该问一个更好的问题：<em>如果明天这个扩展落入他人之手，它能做什么？</em>答案写在它的权限列表里，半分钟就能读完。
+  </p>
+  <p class="meta-line">2026年8月1日 · 全文均附有来源链接</p>
+  <p class="meta-line"><!--vs-->Firefox 附加组件:2.73.0(自 2026 年 12 月 1 日 起) · Chrome 应用商店:2.73.0(截至 2026 年 12 月 5 日)<!--/vs--></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>个人报告。</strong>这是个人的私人陈述，并非机构审查，也不是经过认证的测试。测量结果是在注明日期、使用特定输入时的单次运行结果；评估则是作者本人的观点。关于第三方产品的陈述，仅来自公开声明的数据，并注明了获取日期。我们没有对任何内容进行反编译，也不对任何提供方的意图作出判断。作者开发了
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>，它出现在部分测量中。
+  更正请提交至<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>。
+  详情见<a href="../../about/">关于与披露</a>。
+</div>
+
+
+<h2>2025年8月1日发生了什么</h2>
+
+<p>
+  2025年8月1日，Mozilla附加组件团队发布了一则警告，指向针对扩展程序开发者的一场正在进行的钓鱼活动。邮件声称，需要更新账户才能继续访问开发者功能：
+</p>
+
+<blockquote>
+  “Your Mozilla Add-ons account requires an update to continue accessing developer
+  features.”
+  <cite>— 引自Mozilla的警告，<a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">Add-ons Community Blog，2025年8月1日</a></cite>
+</blockquote>
+
+<p>
+  目标不是用户，而是发布更新的账户。AMO托管了超过
+  60,000个扩展程序，而且更新会自动、无提示地安装。落入错误之手的开发者账户，就成了送达所有已安装该扩展用户的传递渠道。
+</p>
+
+<p>
+  这并不是假设性的攻击类型，Mozilla也并非个例。之所以在这里使用这个案例，是因为它有文档记录，并且有明确的日期。
+</p>
+
+<h2>为什么信任是错误的衡量标准</h2>
+
+<p>
+  以开发者的声誉来评判一个扩展程序，隐含着三个随时间推移而不再成立的假设：
+</p>
+
+<ul>
+  <li>
+    <strong>账户会一直掌握在同一人手中。</strong>钓鱼只是一种途径。
+    另一种途径是合法的：扩展程序会被出售，新所有者会继承安装用户群。
+  </li>
+  <li>
+    <strong>每次更新时你都会重新评估。</strong>实际上并不会。更新会自动到达，只有在所请求的权限增加时，权限对话框才会再次出现。
+  </li>
+  <li>
+    <strong>今天的代码就是明天的代码。</strong>你安装的东西和下个月运行的东西，是不同的制品。
+  </li>
+</ul>
+
+<p>
+  权限是唯一不依赖上述任何一点的部分。它们是浏览器强制执行的硬性边界，无论由谁控制，它们都界定了最坏的情况。
+</p>
+
+<h2>每项权限在最坏情况下意味着什么</h2>
+
+<p>
+  有用的练习不是问“这项权限正常吗？”，而是问“如果这个扩展程序与我为敌，这项权限会允许它做什么？”。
+</p>
+
+<div class="tblwrap">
+<table>
+  <thead>
+    <tr><th scope="col">权限</th><th scope="col">最坏情况</th><th scope="col">严重程度</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="perm">&lt;all_urls&gt;</td>
+      <td>随时读取并修改你打开的每个页面，无需你做任何操作，包括你登录银行、邮箱或雇主系统的时候</td>
+      <td class="sev-high">最高</td>
+    </tr>
+    <tr>
+      <td class="perm">cookies</td>
+      <td>读取会话Cookie，这可能等同于以你的身份登录</td>
+      <td class="sev-high">最高</td>
+    </tr>
+    <tr>
+      <td class="perm">history / bookmarks</td>
+      <td>读取你访问过内容的完整记录</td>
+      <td class="sev-mid">高</td>
+    </tr>
+    <tr>
+      <td class="perm">tabs</td>
+      <td>持续查看所有已打开标签页的URL和标题</td>
+      <td class="sev-mid">中</td>
+    </tr>
+    <tr>
+      <td class="perm">nativeMessaging</td>
+      <td>与安装在电脑上的程序通信，跳出浏览器沙箱</td>
+      <td class="sev-high">最高</td>
+    </tr>
+    <tr>
+      <td class="perm">activeTab</td>
+      <td>读取一个标签页，而且只有在你主动在该标签页上启动扩展程序之后才行。没有后台访问，没有历史记录，你没有看的时候什么都不做</td>
+      <td class="sev-low">有限</td>
+    </tr>
+    <tr>
+      <td class="perm">downloads, storage, notifications</td>
+      <td>将文件写入下载文件夹、保存设置、显示消息。被滥用时令人讨厌，但它本身并不是数据通道</td>
+      <td class="sev-low">有限</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box caution">
+  <h3>这不是什么</h3>
+  <p>
+    这张表讨论的是最坏情况，而不是指控。<code>&lt;all_urls&gt;</code>也是构建必须在每个页面上运行的工具最直接的方式，许多谨慎的开源扩展程序正是出于这个原因才请求它。宽泛的权限意味着更大的影响范围，而不是恶意意图的证据。
+  </p>
+  <p>
+    而狭窄的权限也不会让扩展程序变得安全。它只会限制一次入侵能够触及的范围——这就是它所做的一切，而且它之所以值得拥有，正是因为其他一切都依赖于信任能够保持。
+  </p>
+</div>
+
+<h2>按顺序进行的实际评估</h2>
+
+<div class="checklist">
+  <h3>安装之前</h3>
+  <ol>
+    <li>
+      <strong>阅读权限列表</strong>，位于商店页面的“权限和数据”下。如果上面写着<em>访问您在所有网站上的数据</em>，请问一问该功能是否真的需要这一权限。
+    </li>
+    <li>
+      <strong>将范围与用途相对照。</strong>你有意调用的工具——截图、转换器、格式化工具——很少需要对所有内容的持续访问权限。内容拦截器则确实需要。
+    </li>
+    <li>
+      <strong>检查更新日期。</strong>一个拥有广泛权限、却已多年未更新的扩展程序，兼具最大的影响范围和最少的维护。
+    </li>
+    <li>
+      <strong>优先相信可验证的，而非仅凭承诺。</strong>如果源代码是公开的，且提交的文件就是源文件，那么声明就可以被核实，而不只是被相信。
+    </li>
+    <li>
+      <strong>如果这对你很重要，就观察一次网络流量：</strong>
+      <code>about:debugging</code> → 检查 → 网络，然后使用该扩展程序。一个在本地工作的工具不会有任何页面内容被发送出去。Full Page PDF Snap每次截图会向drand时间锚定网络发出一个请求，该网络能看到IP地址和时间。
+    </li>
+  </ol>
+</div>
+
+<h2>应用到本扩展程序</h2>
+
+<p>
+  我们开发的正是这一类别中的扩展程序之一，所以这里把同样的测试用到我们自己身上。在Chrome/Chromium上，Full Page PDF Snap声明了：
+</p>
+
+<p>
+  <code>activeTab</code>、<code>downloads</code>、<code>downloads.open</code>、
+  <code>storage</code>、<code>contextMenus</code>、<code>notifications</code>、
+  <code>scripting</code>——并且完全没有主机权限。
+</p>
+
+<p>
+  在Chrome上的最坏情况——账户被入侵，恶意更新被发布——可触及的范围，只是用户刚刚点击过按钮的那一个页面。没有对浏览行为的持续访问，没有Cookie，没有历史记录，也没有可以窥探已打开标签页的后台窗口。这并非免疫。这只是更小的影响范围，也是在信任不再成立时仍然存在的那一部分。
+</p>
+
+<div class="box caution">
+  <h3>更新，2026年9月29日——Firefox版本已不再与此相符</h3>
+  <p>
+    从2.52.0版本开始，Firefox版本还额外声明了<code>&lt;all_urls&gt;</code>，它在安装时请求，与上表中的其他扩展程序相同，而不是每次点击时请求。原因是Firefox API的一项限制：Firefox只向拥有该主机权限的扩展程序开放<code>tabs.captureTab</code>——即一次性捕获可见区域之外的内容的接口；没有该权限时，截图会退回为滚动时分段捕获。因此在最坏情况下，Firefox版本可触及的范围正是上表中更宽的那一种——每个页面，任何时候——而不是前面刚描述的狭窄的<code>activeTab</code>情形，后者现在只适用于Chrome版本。在实践中限制Firefox版本的，是它自身的代码只在截图运行期间读取标签页，并且只读取启动截图的那个标签页；与<code>activeTab</code>不同，这是代码的属性，而不是浏览器强制执行的边界。因此，最好对照
+    <a href="https://github.com/Bubu89/full-page-pdf-snap">已发布的源代码</a>或上面的网络标签页测试进行核实，而不要想当然地相信。该权限可以在Firefox的扩展程序设置中再次关闭；之后下一次截图时会重新请求。
+  </p>
+</div>
+
+<div class="box">
+  <h3>它明确不做的事情</h3>
+  <p>
+    它不加密生成的PDF，不为其设置密码，不删除元数据，不对任何内容进行匿名化处理，也不隐藏你的IP地址。这些功能都没有对应代码——你可以自行检查：源代码中不出现<code>encrypt</code>、
+    <code>password</code>和<code>anonym</code>这些词。
+  </p>
+  <p>
+    它生成的PDF只是下载文件夹里的一个普通文件，任何有权访问该文件夹的程序都能读取。GDPR第5条第1款(c)项意义上的数据最小化，是指首先不去收集数据——它不是设备安全，也不能防御已经存在于机器上的恶意软件。
+  </p>
+</div>
+
+<h2>为什么在手机上这更重要</h2>
+
+<p>
+  在Android上，浏览器承载的日常生活比桌面更多——银行应用、邮件、门户网站，全部在同一个进程中，并且始终处于登录状态。与此同时，界面展示的信息却更少：没有常驻的扩展程序栏，也不容易看出正在运行什么。
+</p>
+
+<p>
+  因此，权限问题在那里反而更加重要，而回答这一问题的工具却更难触及。如果你在手机上安装扩展程序，在安装时阅读一次权限列表，实际上很可能是你会做的唯一一项检查。
+</p>
+
+<div class="related">
+  <h3>相关内容</h3>
+  <ul>
+    <li>
+      <a href="../pdf-extension-permissions/">你的PDF扩展程序会上传页面吗？</a>
+      ——当前的PDF扩展程序声明了什么，以及如何自行验证
+    </li>
+    <li>
+      <a href="../webpage-to-pdf-for-ocr/">用于OCR的网页转PDF：有多少文字能保留下来？</a>
+      ——一项测得92.6&nbsp;%召回率的测试，以及真正重要的分辨率阈值
+    </li>
+    <li><a href="../../">Full Page PDF Snap</a> · <a href="../../privacy.html">隐私政策</a></li>
+  </ul>
+</div>
+
+<footer>
+  <strong>来源与局限性。</strong>该钓鱼活动记录于Mozilla自己发布的
+  <a href="https://blog.mozilla.org/addons/2025/08/01/warning-phishing-campaign-detected/">2025年8月1日Add-ons Community Blog文章</a>中；
+  所引用的邮件文本取自该文章。权限的影响描述的是Mozilla所记录的WebExtensions API，并且有意以最坏情况来表述，而不是对某个具体扩展程序或提供方的断言。本文的内容均不构成法律或安全建议，除公开声明的清单（manifest）之外，我们没有分析任何扩展程序。我们发布了文中讨论的其中一个扩展程序——请据此看待关于它的部分，并对照
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">公开源代码</a>进行核实。
+  更正请通过<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>提交。
+  <br><br>
+  <a href="../../">← 返回Full Page PDF Snap</a>
+ · <a href="../../disclaimer/">免责声明</a></footer></div>
 </div>
 </body>
 </html>

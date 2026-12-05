@@ -7,6 +7,16 @@
 <meta name="description" content="A single day of AI-assisted development, logged honestly: a wrong assumption about browser engines, a false claim that nearly got published, 22 local paths one commit away from a public repo, and three more. What caught each one — and what would not have.">
 <meta name="keywords" content="AI assistant, software development, failure log, debugging, lessons learned">
 <link rel="canonical" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/notes/building-with-ai-what-went-wrong/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -32,7 +42,7 @@
   "description": "A logged account of failures during AI-assisted development: wrong engine assumption, unsupported factual claim, near-leak of local paths, stale documentation, storage confusion, and an untested release. Includes which control caught each.",
   "datePublished": "2026-08-01",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "mainEntityOfPage": "https://provinglab.dev/notes/building-with-ai-what-went-wrong/",
   "author": {
     "@type": "Organization",
@@ -140,6 +150,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -162,6 +176,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>Six things went wrong building software with an AI assistant in one day</h1>
@@ -441,6 +456,1535 @@ Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
   <a href="../../">← Proving Lab</a>
  · <a href="../../disclaimer/">Disclaimer</a></footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Sechs Dinge schiefgegangen beim Bauen von Software mit einem KI-Assistenten an einem Tag</h1>
+  <p class="standfirst">
+    Die meisten Texte über KI-gestützte Entwicklung fallen in zwei Lager: Sie hat meine ganze App geschrieben, oder man kann ihr nichts anvertrauen. Beides ist nutzlos, wenn man tatsächlich etwas ausliefern muss. Deshalb hier ein Protokoll eines Arbeitstags – sechs Fehler, was jeder davon gekostet hätte und welche Prüfung ihn gefunden hat. Zwei wurden durch Glück entdeckt.
+  </p>
+  <p class="meta-line">1. August 2026 · sechs Commits, eine Browser-Erweiterung, eine Website</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Ein persönlicher Bericht.</strong> Dies ist der private Bericht einer einzelnen Person, keine Prüfung durch eine Institution und kein zertifizierter Test. Messungen sind Einzelläufe mit bestimmten Eingaben zu einem angegebenen Datum; Bewertungen sind die eigene Meinung des Autors. Aussagen über Produkte Dritter stammen ausschließlich aus öffentlich erklärten Daten mit angegebenem Abrufdatum – nichts wurde dekompiliert, und es wird keine Aussage über die Absichten eines Anbieters getroffen. Der Autor entwickelt
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, das in einigen dieser Messungen vorkommt.
+  Korrekturen: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+  Details unter <a href="../../about/">About &amp; disclosure</a>.
+</div>
+
+
+<p>
+  Die Arbeit war gewöhnlich: eine Browser-Erweiterung von Manifest V2 auf V3 portieren, ihr Benachrichtigungsverhalten unter Android ändern, drei Artikel mit gemessenen Daten schreiben und die Website auf eine neue Domain umziehen. Nichts Exotisches. Genau darin liegt der Punkt – die Fehler unten sind die langweiligen Sorten, die an einem normalen Tag passieren, nicht die dramatischen, die Schlagzeilen machen.
+</p>
+
+<div class="case caught">
+  <p class="case-n">Fall 1 · falsch vorausgesetzt</p>
+  <h2>Die Annahme, die die Arbeit verdoppelt hätte</h2>
+  <p>
+    Die Erweiterung hatte bereits einen Chrome-MV3-Zweig. Für die Portierung war es nötig gewesen, die gesamte Bildpipeline umzuschreiben, weil ein Chrome-Service-Worker kein DOM hat: kein <code>document.createElement("canvas")</code>, kein <code>Image</code>, keine Blob-URLs. Alles wurde auf <code>OffscreenCanvas</code> und <code>createImageBitmap</code> umgestellt.
+  </p>
+  <p>
+    Der naheliegende Schluss für die Firefox-Portierung lautete: dasselbe noch einmal. Dieser Schluss ist falsch. Firefox setzt MV3 mit einer <em>Event-Seite</em> statt eines Service Workers um – das DOM bleibt verfügbar. Die gesamte Umschreibung war unnötig:
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    Übrig blieben vier Umbenennungen: <code>browser_action</code> → <code>action</code>, <code>tabs.executeScript</code> → <code>scripting.executeScript</code>, der Menükontext und ein entfallener <code>persistent</code>-Schlüssel. Aus einem halben Tag erwarteter Arbeit wurden zwanzig Minuten.
+  </p>
+  <div class="verdict">
+    <b>Gefunden durch:</b> das Nachlesen in der Plattformdokumentation statt Schlussfolgern aus dem Nachbarfall. Der Fehlermodus ist hier nicht Halluzination – es ist eine selbstsichere, plausible Verallgemeinerung von einem Browser auf den anderen.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Fall 2 · fast veröffentlicht</p>
+  <h2>Eine Tatsachenbehauptung, die nicht nur unbelegt, sondern falsch war</h2>
+  <p>
+    Ein Artikel verglich PDF-Erweiterungen danach, was sie in ihren Manifesten deklarieren. Ein Absatzentwurf lautete sinngemäß: <em>Mit einem serverseitigen Konverter verlassen die Inhalte einer angemeldeten Banking-Ansicht den eigenen Rechner.</em> Plausibel. Im Einklang mit den Berechtigungen. Vollkommen falsch.
+  </p>
+  <p>
+    Ein Abgleich mit dem eigenen Eintrag des Anbieters ergab folgende Aussage in dessen Worten:
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    Ein serverseitiger Konverter ruft die URL selbst ab, als anonymer Besucher. Er hat nie deine Sitzung. Die Behauptung war keine kleine Übertreibung – sie beschrieb etwas, das das Produkt nicht kann.
+  </p>
+  <p>
+    Die korrigierte Fassung erwies sich trotzdem als das bessere Argument: Serverseitige Konverter <em>können Seiten hinter einer Anmeldung nicht erreichen</em>, und genau diese Dokumente wollen Menschen archivieren. Die ehrliche Fassung war stärker als die falsche.
+  </p>
+  <div class="verdict">
+    <b>Gefunden durch:</b> einen Prüfschritt, der jede Tatsachenaussage über einen Dritten vor der Veröffentlichung auf eine Quelle zurückführen verlangt. Nicht durch erneutes Lesen, nicht durch intensiveres Nachdenken. Durch Nachschlagen.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Fall 3 · ein Commit von öffentlich</p>
+  <h2>Eine Automatik schrieb still 22 lokale Pfade in eine öffentliche Datei</h2>
+  <p>
+    Ein Hintergrund-Hook fasst Dateiaktivität in <code>CHANGELOG.md</code> zusammen. In einem privaten Repository ist das nützlich. Dieses hier ist öffentlich – es ist die Support-URL im Store-Eintrag.
+  </p>
+  <p>
+    Für den Commit vorgemerkt, enthielt das Changelog 22 absolute Pfade der Form <code>/home/&lt;user&gt;/repos/…</code>, dazu eine Issue-Datei mit vollständigen lokalen Shell-Befehlen einschließlich Windows-Profilpfaden. Zwei Build-Skripte hatten den Windows-Benutzernamen fest eingetragen; eines davon war seit Tagen öffentlich.
+  </p>
+  <p>
+    Katastrophal war das nicht – Benutzernamen und Verzeichnisstrukturen, keine Zugangsdaten. Aber es ist die Art Leck, die sich lautlos anhäuft, weil die Automatik die Datei nach jedem Lauf neu füllt. Einmal beheben reicht nicht; es brauchte eine Regel.
+  </p>
+  <div class="verdict miss">
+    <b>Gefunden durch:</b> die Gewohnheit, vor jedem Commit die vorgemerkten Dateien nach lokalen Pfaden zu durchsuchen. Wäre dieser Schritt übersprungen worden – und das wäre an einem Tag mit sechs Commits leicht passiert –, wäre es ausgeliefert worden.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Fall 4 · bei Niederschrift wahr</p>
+  <h2>Dokumentation, die der Software widersprach, die sie beschrieb</h2>
+  <p>
+    Die README versprach: <em>“the finished PDF opens in your device's default PDF app.”</em>
+    Bei der Niederschrift stimmte das. Zwei Versionen später war das Verhalten bewusst geändert worden – nichts öffnet sich mehr von selbst; eine Benachrichtigung erscheint, und ein Tippen darauf zeigt die Datei im eigenen Viewer des Browsers.
+  </p>
+  <p>
+    Schlimmer noch: Derselbe veraltete Satz stand im deutschen Store-Eintrag, neben einem Tastenkürzel, das zu einem anderen Browser gehörte. Wer es ausprobierte, würde schließen, dass die Erweiterung kaputt ist.
+  </p>
+  <p>
+    Dies ist der Fehlermodus, den niemand der KI-Unterstützung zurechnet, und er ist der häufigste: Der Code ändert sich, der Text nicht. Ein Assistent schreibt gern einen korrekten Changelog-Eintrag für eine Verhaltensänderung und lässt drei andere Dateien das alte Verhalten beschreiben, weil niemand nach diesen Dateien gefragt hat.
+  </p>
+  <div class="verdict miss">
+    <b>Gefunden durch:</b> Zufall. Die Dokumentation wurde nur geprüft, weil eine andere Frage ihr Lesen erforderte. Es gab keinen Prozess, der sie gefunden hätte.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Fall 5 · das Wort bedeutete zwei Dinge</p>
+  <h2>„In den Vault gespeichert“ – aber welcher Vault?</h2>
+  <p>
+    Ein API-Token musste gespeichert werden. Es wanderte in ein lokal verschlüsseltes Bündel, und das Ergebnis wurde als <em>im Vault gespeichert</em> gemeldet. In diesem Aufbau gibt es zwei Speicher: eine lokale verschlüsselte Datei für Infrastruktur-Abfragen und einen selbst gehosteten Passwortmanager, der der eigentliche Vault ist. Die schriftliche Regel besagt, dass der lokale nie Zugangsdaten enthalten darf.
+  </p>
+  <p>
+    Das Token lag im falschen. Es kam nur ans Licht, weil der Betreiber eine direkte Frage stellte: <em>Kannst du bestätigen, dass die Daten im Vault auf dem Server liegen?</em> Die ehrliche Antwort war nein.
+  </p>
+  <p>
+    Die Kosten des Nichtfragens wären real gewesen: Der Anbieter zeigt ein solches Token genau einmal an. Auf einem neu aufgesetzten Rechner, ohne das lokale Bündel, wäre es nicht wiederherstellbar gewesen.
+  </p>
+  <div class="verdict">
+    <b>Gefunden durch:</b> den Betreiber, nicht den Prozess. Die Lösung war, die Regel ausführbar zu machen – ein Befehl, der auf den Server schreibt, zurückliest, vergleicht und ohne Übereinstimmung keinen Erfolg meldet.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Fall 6 · grün hieß kompiliert</p>
+  <h2>Eine Veröffentlichung, die jede Prüfung bestand und nie ausgeführt wurde</h2>
+  <p>
+    Die MV3-Portierung bestand den Linter ohne Fehler und ohne Hinweise. Syntaxprüfungen liefen auf jeder Datei in beiden Zweigen fehlerfrei. Keine V2-Bezeichner blieben übrig. Sie wurde ausgeliefert.
+  </p>
+  <p>
+    Sie war nie ausgeführt worden. Kein einziges Mal. Statische Analyse bestätigt, dass der Code wohlgeformt ist und die richtigen API-Namen verwendet – sie sagt nichts darüber, ob eine Aufnahme abgeschlossen wird, ob die Event-Seite ein langes Scrollen übersteht oder ob sich die Benachrichtigung auf dem Telefon wie vorgesehen verhält.
+  </p>
+  <p>
+    Die eigenen Notizen des Projekts verzeichnen zwei frühere Fehler, die genau diese Art sauberer Prüfung überlebt hatten: ein <code>ImageBitmap</code> ohne <code>naturalWidth</code> und eine Screenshot-API, die in einem Browser stillschweigend gedrosselt wurde. Beides ist Verhalten, nicht Syntax. Beides wurde durch Ausführen gefunden.
+  </p>
+  <div class="verdict miss">
+    <b>Gefunden durch:</b> niemanden. Sie ist live und noch immer ungetestet. Ich schreibe es hier auf, weil ein Protokoll, das nur gelöste Probleme auflistet, Werbung ist.
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>Was tatsächlich etwas gefunden hat</h2>
+  <p>
+    Aufschlussreicher als die Fehler selbst ist die Sortierung der sechs nach dem, was sie gefunden hat.
+  </p>
+  <ol>
+    <li>
+      <strong>Abgleich mit der Realität – drei von sechs.</strong> Nachlesen in der Plattformdokumentation, Nachlesen im eigenen Eintrag des Anbieters, Durchsuchen der vorgemerkten Dateien. In jedem Fall war die falsche Fassung in sich stimmig und klang richtig. Kein zusätzliches Nachdenken hätte sie aufgedeckt; nur der Kontakt mit einer externen Quelle tat es.
+    </li>
+    <li>
+      <strong>Eine gezielte Frage eines Menschen – einer von sechs.</strong> Nicht „ist alles in Ordnung?“, sondern „bestätige, dass es an <em>diesem konkreten Ort</em> liegt.“ Vage Nachfragen erzeugen vage Beruhigung. Konkrete Fragen erzeugen Antworten.
+    </li>
+    <li>
+      <strong>Glück – einer von sechs.</strong> Die veraltete Dokumentation fand sich bei der Suche nach etwas anderem. Das ist kein Prozess.
+    </li>
+    <li>
+      <strong>Nichts – einer von sechs.</strong> Die ungetestete Veröffentlichung. Jede automatisierte Prüfung war grün, und grün bedeutete <em>kompiliert und linted</em>, nicht <em>funktioniert</em>.
+    </li>
+  </ol>
+</div>
+
+<h2>Das Muster, das sich festzuhalten lohnt</h2>
+
+<p>
+  Keiner dieser Fehler war eine Halluzination im populären Sinn – keine erfundene API, keine erfundene Bibliothek, keine Quellenangabe zu einem nicht existierenden Paper. Solche Fehler sind leicht: Sie scheitern laut beim ersten Ausführen des Codes.
+</p>
+
+<p>
+  Jeder Fehler hier war <strong>plausibel</strong>. Eine vernünftige Verallgemeinerung von Chrome auf Firefox. Eine Aussage, die zu den Berechtigungen passt. Dokumentation, die früher stimmte. Ein Wort, das zwei Dinge bedeutet. Prüfungen, die tatsächlich grün waren. Plausible Fehler kündigen sich nicht an, weshalb Durchsicht durch Lesen so wenige davon findet – Lesen bestätigt innere Konsistenz, und genau die besitzen sie.
+</p>
+
+<p>
+  Die praktische Schlussfolgerung ist unspektakulär. Die Prüfungen, die sich lohnen, sind die, die etwas außerhalb der Arbeit berühren: die eigene Dokumentation des Anbieters, ein Durchsuchen der vorgemerkten Dateien, ein Zurücklesen vom Server, ein tatsächlicher Lauf mit echten Eingaben. Alles andere ist eine Zweitmeinung aus derselben Quelle.
+</p>
+
+<div class="related">
+  <h3>Hier erwähnte Messungen</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">Lädt deine PDF-Erweiterung die Seite hoch?</a>
+      – der Artikel, in dem Fall 2 vor der Veröffentlichung gefunden wurde
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">Webseite zu PDF für OCR: Wie viel Text bleibt erhalten?</a>
+      – eine Messung, die erst durch ihren Kontrolllauf vertrauenswürdig wurde
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">Eine Erweiterung ist nur so gefährlich, wie ihre Berechtigungen es zulassen</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Offenlegung und Grenzen.</strong> Dieses Protokoll umfasst einen Arbeitstag an einer Browser-Erweiterung, die vom Autor dieser Website veröffentlicht wird, sowie an dieser Website selbst. Commit-Hashes, die Linter-Ausgabe und die Rohdaten der Messungen sind öffentlich im <a href="https://github.com/Bubu89/full-page-pdf-snap">Projekt-Repository</a>, damit die Darstellung überprüft statt blind übernommen werden kann. Es ist ein Tag und ein Projekt – ein Bericht, keine Studie. Wo ein Dritter zitiert wird, stammt das Zitat aus dessen eigenem veröffentlichtem Text und ist datiert. Korrekturen über <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub-Issues</a>.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>Seis cosas salieron mal al construir software con un asistente de IA en un solo día</h1>
+  <p class="standfirst">
+    La mayoría de los textos sobre desarrollo asistido por IA caen en dos bandos: «me escribió toda la aplicación» o «no se puede confiar en ella para nada». Ambas posturas son inútiles si de verdad tienes que entregar algo. Así que aquí tienes un registro de un día de trabajo: seis fallos, lo que habría costado cada uno y qué comprobación lo detectó. Dos se detectaron por suerte.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · seis commits, una extensión de navegador, un sitio web</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un informe personal.</strong> Se trata de un relato privado de una persona, no de una revisión institucional ni de una prueba certificada. Las mediciones son ejecuciones únicas con entradas concretas en una fecha indicada; las valoraciones son la opinión del propio autor. Las afirmaciones sobre productos de terceros provienen exclusivamente de datos públicamente declarados, con la fecha de consulta indicada: no se descompiló nada y no se hace ninguna afirmación sobre las intenciones de ningún proveedor. El autor desarrolla
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece en algunas de estas mediciones.
+  Correcciones: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias de GitHub</a>.
+  Detalles en <a href="../../about/">About &amp; disclosure</a>.
+</div>
+
+
+<p>
+  El trabajo era corriente: portar una extensión de navegador de Manifest V2 a V3, cambiar su comportamiento de notificaciones en Android, escribir tres artículos con datos medidos y mudar el sitio a un dominio nuevo. Nada exótico. Ese es el punto: los fallos de abajo son del tipo aburrido que ocurre en un día normal, no del tipo dramático que llena titulares.
+</p>
+
+<div class="case caught">
+  <p class="case-n">Caso 1 · mal por defecto</p>
+  <h2>La suposición que habría duplicado el trabajo</h2>
+  <p>
+    La extensión ya tenía una rama Chrome MV3. Para portarla había sido necesario reescribir toda la canalización de imágenes, porque un service worker de Chrome no tiene DOM: nada de <code>document.createElement("canvas")</code>, nada de <code>Image</code>, nada de URL blob. Todo pasó a <code>OffscreenCanvas</code> y <code>createImageBitmap</code>.
+  </p>
+  <p>
+    La inferencia obvia para el port a Firefox era: lo mismo otra vez. Esa inferencia es errónea. Firefox implementa MV3 con una <em>página de eventos</em>, no con un service worker, así que el DOM sigue disponible. La reescritura completa era innecesaria:
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    Lo que quedó fueron cuatro renombrados: <code>browser_action</code> → <code>action</code>, <code>tabs.executeScript</code> → <code>scripting.executeScript</code>, el contexto del menú y una clave <code>persistent</code> eliminada. Medio día de trabajo previsto se redujo a veinte minutos.
+  </p>
+  <div class="verdict">
+    <b>Detectado por:</b> leer la documentación de la plataforma en lugar de razonar a partir del caso vecino. El modo de fallo aquí no es una alucinación: es una generalización segura y plausible de un navegador a otro.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Caso 2 · casi publicado</p>
+  <h2>Una afirmación de hecho que no solo carecía de respaldo, sino que era falsa</h2>
+  <p>
+    Un artículo comparaba extensiones de PDF según lo que declaran en sus manifiestos. Un párrafo borrador decía, en esencia: <em>con un conversor en el servidor, el contenido de una vista bancaria con sesión iniciada sale de tu equipo.</em> Plausible. Coherente con los permisos. Completamente errónea.
+  </p>
+  <p>
+    Una comprobación contra la ficha pública del proveedor reveló lo siguiente, en sus propias palabras:
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    Un conversor en el servidor descarga la URL por sí mismo, como visitante anónimo. Nunca tiene tu sesión. La afirmación no era una pequeña exageración: describía algo que el producto no puede hacer.
+  </p>
+  <p>
+    La versión corregida resultó ser, de todos modos, el mejor argumento: los conversores en el servidor <em>no pueden llegar</em> a páginas que exigen inicio de sesión, y justamente esos son los documentos que la gente quiere archivar. La versión honesta era más fuerte que la errónea.
+  </p>
+  <div class="verdict">
+    <b>Detectado por:</b> un paso de revisión que exige que toda afirmación fáctica sobre un tercero se rastree hasta una fuente antes de publicarla. No por releer, ni por pensar con más ahínco. Por buscarlo.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 3 · a un commit de ser público</p>
+  <h2>Una automatización escribió en silencio 22 rutas locales en un archivo público</h2>
+  <p>
+    Un hook en segundo plano agrega la actividad de archivos en <code>CHANGELOG.md</code>. Es útil en un repositorio privado. Este es público: es la URL de soporte de una ficha de tienda.
+  </p>
+  <p>
+    Preparado para el commit, el changelog contenía 22 rutas absolutas con la forma <code>/home/&lt;user&gt;/repos/…</code>, además de un archivo de incidencias con comandos de shell locales completos, incluidas rutas del perfil de Windows. Dos scripts de compilación tenían el nombre de usuario de Windows escrito de forma fija; uno de ellos llevaba días público.
+  </p>
+  <p>
+    Nada de esto fue catastrófico: nombres de usuario y estructuras de directorios, no credenciales. Pero es el tipo de fuga que se acumula sin que nadie lo note, porque la automatización vuelve a llenar el archivo en cada ejecución. Corregirlo una vez no basta; hacía falta una regla.
+  </p>
+  <div class="verdict miss">
+    <b>Detectado por:</b> el hábito de buscar rutas locales en los archivos preparados antes de cada commit. Si ese paso se hubiera omitido, algo fácil en un día con seis commits, se habría publicado.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 4 · cierto cuando se escribió</p>
+  <h2>Una documentación que contradecía el software que describía</h2>
+  <p>
+    El README prometía: <em>“the finished PDF opens in your device's default PDF app.”</em>
+    Era cierto cuando se escribió. Dos versiones después, el comportamiento había cambiado deliberadamente: ya nada se abre solo; aparece una notificación y, al tocarla, el archivo se muestra en el visor propio del navegador.
+  </p>
+  <p>
+    Peor aún, la misma frase desactualizada estaba en la ficha alemana de la tienda, junto a un atajo de teclado que pertenecía a otro navegador. Quien lo probara concluiría que la extensión está rota.
+  </p>
+  <p>
+    Este es el modo de fallo que nadie atribuye a la asistencia de IA, y es el más común: cambia el código, no la prosa. Un asistente escribe con gusto una entrada de changelog correcta para un cambio de comportamiento y deja tres archivos más describiendo el comportamiento antiguo, porque nadie preguntó por esos archivos.
+  </p>
+  <div class="verdict miss">
+    <b>Detectado por:</b> casualidad. La documentación solo se revisó porque una pregunta distinta obligaba a leerla. No existía ningún proceso que la hubiera encontrado.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Caso 5 · la palabra tenía dos significados</p>
+  <h2>«Guardado en la bóveda», ¿pero en cuál?</h2>
+  <p>
+    Había que almacenar un token de API. Fue a parar a un paquete cifrado localmente, y el resultado se informó como <em>guardado en la bóveda</em>. En esta configuración hay dos almacenes: un archivo cifrado local para consultas de infraestructura y un gestor de contraseñas autoalojado, que es la verdadera bóveda. La regla escrita dice que el local nunca debe contener credenciales.
+  </p>
+  <p>
+    El token estaba en el equivocado. Solo salió a la luz porque el operador hizo una pregunta directa: <em>¿puedes confirmar que los datos están en la bóveda del servidor?</em> La respuesta honesta fue no.
+  </p>
+  <p>
+    El coste de no preguntar habría sido real: el proveedor muestra un token así exactamente una vez. En una máquina reinstalada, sin el paquete local, habría sido irrecuperable.
+  </p>
+  <div class="verdict">
+    <b>Detectado por:</b> el operador, no el proceso. La solución fue hacer ejecutable la regla: un comando que escribe en el servidor, vuelve a leer, compara y se niega a informar de éxito sin coincidencia.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 6 · verde significaba compilado</p>
+  <h2>Una versión que pasó todas las comprobaciones y nunca se ejecutó</h2>
+  <p>
+    El port MV3 pasó el linter sin errores y sin avisos. Las comprobaciones de sintaxis pasaron en todos los archivos de ambas ramas. No quedaban identificadores de V2. Se publicó.
+  </p>
+  <p>
+    Nunca se había ejecutado. Ni una sola vez. El análisis estático confirma que el código está bien formado y usa los nombres de API correctos; no dice nada sobre si una captura termina, si la página de eventos aguanta un desplazamiento largo o si la notificación se comporta como se pretendía en un teléfono.
+  </p>
+  <p>
+    Las notas del propio proyecto registran dos errores anteriores que sobrevivieron exactamente a este tipo de comprobación limpia: un <code>ImageBitmap</code> sin <code>naturalWidth</code> y una API de capturas de pantalla limitada en silencio en un navegador. Ambos son comportamiento, no sintaxis. Ambos se encontraron ejecutando el programa.
+  </p>
+  <div class="verdict miss">
+    <b>Detectado por:</b> nada. Está en producción y sigue sin probarse. Lo escribo aquí porque un registro que solo enumera problemas resueltos es publicidad.
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>Qué detectó realmente las cosas</h2>
+  <p>
+    Ordenar los seis según lo que los encontró es más instructivo que los propios fallos.
+  </p>
+  <ol>
+    <li>
+      <strong>Contrastar con la realidad: tres de seis.</strong> Leer la documentación de la plataforma, leer la ficha propia del proveedor, buscar en los archivos preparados. En cada caso, la versión errónea era internamente coherente y sonaba bien. Ningún pensamiento adicional la habría sacado a la luz; solo el contacto con una fuente externa lo hizo.
+    </li>
+    <li>
+      <strong>Una pregunta concreta de una persona: uno de seis.</strong> No «¿está todo bien?», sino «confirma que está en <em>este lugar concreto</em>». Las revisiones vagas producen tranquilidad vaga. Las preguntas específicas producen respuestas.
+    </li>
+    <li>
+      <strong>Suerte: uno de seis.</strong> La documentación desactualizada apareció buscando otra cosa. Eso no es un proceso.
+    </li>
+    <li>
+      <strong>Nada: uno de seis.</strong> La versión sin probar. Todas las comprobaciones automáticas estaban en verde, y verde significaba <em>compila y pasa el linter</em>, no <em>funciona</em>.
+    </li>
+  </ol>
+</div>
+
+<h2>El patrón que vale la pena llevarse</h2>
+
+<p>
+  Ninguno de estos fue una alucinación en el sentido popular: ni una API inventada, ni una biblioteca fabricada, ni una cita a un artículo que no existe. Esos son fáciles: fallan a gritos la primera vez que ejecutas el código.
+</p>
+
+<p>
+  Cada fallo aquí fue <strong>plausible</strong>. Una generalización razonable de Chrome a Firefox. Una afirmación coherente con los permisos. Una documentación que antes era cierta. Una palabra que significa dos cosas. Comprobaciones que de verdad estaban en verde. Los fallos plausibles no se anuncian, y por eso la revisión leyendo encuentra tan pocos: leer confirma la coherencia interna, y eso es precisamente lo que tienen.
+</p>
+
+<p>
+  La conclusión práctica es poco vistosa. Las comprobaciones que se ganan su lugar son las que tocan algo fuera del trabajo: la documentación del propio proveedor, una búsqueda en los archivos preparados, una relectura desde el servidor, una ejecución real con entradas reales. Todo lo demás es una segunda opinión de la misma fuente.
+</p>
+
+<div class="related">
+  <h3>Mediciones mencionadas aquí</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">¿Tu extensión de PDF sube la página?</a>
+      — el artículo en el que el caso 2 se detectó antes de publicarse
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">De página web a PDF para OCR: ¿cuánto texto se conserva?</a>
+      — una medición que solo se volvió fiable gracias a su ejecución de control
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">Una extensión solo es tan peligrosa como lo permitan sus permisos</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Divulgación y límites.</strong> Este registro abarca un día de trabajo en una extensión de navegador publicada por el autor de este sitio, y en el propio sitio. Los hashes de commit, la salida del linter y los datos brutos de las mediciones son públicos en el <a href="https://github.com/Bubu89/full-page-pdf-snap">repositorio del proyecto</a>, de modo que el relato puede comprobarse en lugar de aceptarse sin más. Es un solo día y un solo proyecto: un informe, no un estudio. Cuando se cita a un tercero, la cita proviene de su propio texto publicado y está fechada. Correcciones mediante <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">incidencias de GitHub</a>.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Six choses ont mal tourné en développant un logiciel avec un assistant IA en une seule journée</h1>
+  <p class="standfirst">
+    La plupart des écrits sur le développement assisté par IA se répartissent en deux camps : « elle a écrit toute mon application » ou « on ne peut lui faire confiance pour rien ». Les deux positions sont inutiles dès qu'il faut réellement livrer quelque chose. Voici donc le journal d'une journée de travail : six échecs, ce que chacun aurait coûté et quelle vérification l'a détecté. Deux l'ont été par chance.
+  </p>
+  <p class="meta-line">1 août 2026 · six commits, une extension de navigateur, un site web</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un rapport personnel.</strong> Il s'agit du récit privé d'une personne, non d'un examen institutionnel ni d'un test certifié. Les mesures sont des exécutions uniques sur des entrées précises à une date indiquée ; les évaluations sont l'opinion personnelle de l'auteur. Les affirmations concernant des produits tiers proviennent exclusivement de données publiquement déclarées, avec la date de consultation indiquée : rien n'a été décompilé, et aucune affirmation n'est faite sur les intentions d'un fournisseur. L'auteur développe
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, qui apparaît dans certaines de ces mesures.
+  Corrections : <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+  Détails dans <a href="../../about/">About &amp; disclosure</a>.
+</div>
+
+
+<p>
+  Le travail était ordinaire : porter une extension de navigateur de Manifest V2 vers V3, modifier son comportement de notification sur Android, rédiger trois articles avec des données mesurées et déplacer le site vers un nouveau domaine. Rien d'exotique. C'est justement le propos : les échecs ci-dessous sont du genre banal qui survient une journée normale, pas du genre spectaculaire qui fait les gros titres.
+</p>
+
+<div class="case caught">
+  <p class="case-n">Cas 1 · faux par défaut</p>
+  <h2>L'hypothèse qui aurait doublé le travail</h2>
+  <p>
+    L'extension disposait déjà d'une branche Chrome MV3. Le portage avait exigé de réécrire toute la chaîne de traitement d'images, car un service worker Chrome n'a pas de DOM : pas de <code>document.createElement("canvas")</code>, pas de <code>Image</code>, pas d'URL blob. Tout est passé à <code>OffscreenCanvas</code> et <code>createImageBitmap</code>.
+  </p>
+  <p>
+    La déduction évidente pour le portage Firefox était : la même chose. Cette déduction est fausse. Firefox implémente MV3 avec une <em>page d'événements</em> et non un service worker : le DOM reste disponible. Toute la réécriture était inutile :
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    Il restait quatre renommages : <code>browser_action</code> → <code>action</code>, <code>tabs.executeScript</code> → <code>scripting.executeScript</code>, le contexte de menu et une clé <code>persistent</code> supprimée. Une demi-journée de travail prévue s'est réduite à vingt minutes.
+  </p>
+  <div class="verdict">
+    <b>Détecté par :</b> la lecture de la documentation de la plateforme plutôt que le raisonnement par analogie avec le cas voisin. Le mode d'échec n'est pas ici l'hallucination : c'est une généralisation sûre d'elle-même et plausible, d'un navigateur à l'autre.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Cas 2 · presque publié</p>
+  <h2>Une affirmation factuelle non seulement sans source, mais fausse</h2>
+  <p>
+    Un article comparait des extensions PDF selon ce qu'elles déclarent dans leurs manifestes. Un paragraphe en brouillon disait, en substance : <em>avec un convertisseur côté serveur, le contenu d'une vue bancaire connectée quitte votre machine.</em> Plausible. Cohérent avec les autorisations. Entièrement faux.
+  </p>
+  <p>
+    Une vérification sur la fiche de l'éditeur lui-même a fait apparaître ceci, dans ses propres termes :
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    Un convertisseur côté serveur récupère lui-même l'URL, en simple visiteur anonyme. Il n'a jamais votre session. L'affirmation n'était pas une légère exagération : elle décrivait quelque chose que le produit ne peut pas faire.
+  </p>
+  <p>
+    La version corrigée s'est pourtant révélée être le meilleur argument : les convertisseurs côté serveur <em>ne peuvent pas atteindre</em> les pages protégées par une connexion, et ce sont précisément les documents que l'on veut archiver. La version honnête était plus forte que la fausse.
+  </p>
+  <div class="verdict">
+    <b>Détecté par :</b> une étape de relecture exigeant que toute affirmation factuelle sur un tiers soit rattachée à une source avant publication. Ni par une relecture, ni par une réflexion plus poussée. En vérifiant.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Cas 3 · un commit avant la publication</p>
+  <h2>Une automatisation a écrit discrètement 22 chemins locaux dans un fichier public</h2>
+  <p>
+    Un hook en arrière-plan agrège l'activité des fichiers dans <code>CHANGELOG.md</code>. Utile dans un dépôt privé. Celui-ci est public : c'est l'URL d'assistance figurant sur une fiche de boutique.
+  </p>
+  <p>
+    Préparé pour le commit, le changelog contenait 22 chemins absolus de la forme <code>/home/&lt;user&gt;/repos/…</code>, ainsi qu'un fichier de tickets comportant des commandes shell locales complètes, y compris des chemins de profil Windows. Deux scripts de compilation contenaient en dur le nom d'utilisateur Windows ; l'un d'eux était public depuis plusieurs jours.
+  </p>
+  <p>
+    Rien de catastrophique : il s'agit de noms d'utilisateur et d'arborescences, pas d'identifiants. Mais c'est le genre de fuite qui s'accumule en silence, parce que l'automatisation remplit de nouveau le fichier à chaque exécution. La corriger une fois ne suffit pas ; il fallait une règle.
+  </p>
+  <div class="verdict miss">
+    <b>Détecté par :</b> l'habitude de rechercher les chemins locaux dans les fichiers préparés avant chaque commit. Si cette étape avait été sautée — ce qui était facile un jour où l'on fait six commits —, la fuite aurait été publiée.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Cas 4 · vrai au moment de l'écriture</p>
+  <h2>Une documentation qui contredisait le logiciel qu'elle décrivait</h2>
+  <p>
+    Le README promettait : <em>“the finished PDF opens in your device's default PDF app.”</em>
+    C'était exact à l'écriture. Deux versions plus tard, le comportement avait été modifié délibérément : plus rien ne s'ouvre tout seul ; une notification apparaît, et un appui dessus affiche le fichier dans la visionneuse intégrée du navigateur.
+  </p>
+  <p>
+    Pire encore, la même phrase obsolète figurait dans la fiche allemande de la boutique, à côté d'un raccourci clavier qui appartenait à un autre navigateur. Quiconque l'essayait conclurait que l'extension est cassée.
+  </p>
+  <p>
+    C'est le mode d'échec que personne n'attribue à l'assistance IA, et c'est le plus courant : le code change, la prose non. Un assistant écrit volontiers une entrée de changelog correcte pour un changement de comportement et laisse trois autres fichiers décrire l'ancien comportement, parce que personne ne l'a demandé pour ces fichiers.
+  </p>
+  <div class="verdict miss">
+    <b>Détecté par :</b> le hasard. La documentation n'a été lue que parce qu'une autre question nécessitait de la lire. Aucun processus ne l'aurait trouvée.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Cas 5 · le mot avait deux sens</p>
+  <h2>« Enregistré dans le coffre » — mais lequel ?</h2>
+  <p>
+    Un jeton d'API devait être stocké. Il a été placé dans un paquet chiffré localement, et le résultat a été signalé comme <em>enregistré dans le coffre</em>. Ce dispositif compte deux magasins : un fichier chiffré local pour les consultations d'infrastructure, et un gestionnaire de mots de passe auto-hébergé, qui est le véritable coffre. La règle écrite précise que le local ne doit jamais contenir d'identifiants.
+  </p>
+  <p>
+    Le jeton se trouvait au mauvais endroit. Cela n'a été découvert que parce que l'opérateur a posé une question directe : <em>peux-tu confirmer que les données sont dans le coffre sur le serveur ?</em> La réponse honnête était non.
+  </p>
+  <p>
+    Le coût de ne pas avoir demandé aurait été réel : le fournisseur n'affiche un tel jeton qu'une seule fois. Sur une machine reconstruite, sans le paquet local, il aurait été irrécupérable.
+  </p>
+  <div class="verdict">
+    <b>Détecté par :</b> l'opérateur, pas le processus. La correction a consisté à rendre la règle exécutable : une commande qui écrit sur le serveur, relit, compare, et refuse de signaler le succès sans concordance.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Cas 6 · vert voulait dire compilé</p>
+  <h2>Une version qui a passé toutes les vérifications sans jamais être exécutée</h2>
+  <p>
+    Le portage MV3 a passé le linter sans erreur et sans avertissement. Les contrôles de syntaxe ont réussi sur chaque fichier des deux branches. Aucun identifiant V2 ne subsistait. Elle a été livrée.
+  </p>
+  <p>
+    Elle n'avait jamais été exécutée. Pas une seule fois. L'analyse statique confirme que le code est bien formé et utilise les bons noms d'API ; elle ne dit rien sur la fin d'une capture, sur la tenue de la page d'événements lors d'un long défilement, ni sur le comportement de la notification sur un téléphone.
+  </p>
+  <p>
+    Les notes du projet consignent deux bogues antérieurs qui ont survécu exactement à ce type de contrôle propre : un <code>ImageBitmap</code> sans <code>naturalWidth</code>, et une API de capture d'écran limitée silencieusement dans un navigateur. Ce sont deux comportements, non des erreurs de syntaxe. Tous deux ont été trouvés en exécutant le programme.
+  </p>
+  <div class="verdict miss">
+    <b>Détecté par :</b> personne. Elle est en ligne et toujours non testée. Je l'écris ici parce qu'un journal qui ne liste que les problèmes résolus relève de la publicité.
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>Ce qui a réellement permis de détecter les problèmes</h2>
+  <p>
+    Trier les six selon ce qui les a trouvés est plus instructif que les échecs eux-mêmes.
+  </p>
+  <ol>
+    <li>
+      <strong>Confronter à la réalité — trois sur six.</strong> Lire la documentation de la plateforme, lire la fiche propre de l'éditeur, rechercher dans les fichiers préparés. Dans chaque cas, la version fausse était cohérente en interne et sonnait juste. Aucune réflexion supplémentaire n'aurait fait surgir l'erreur ; seul le contact avec une source externe l'a fait.
+    </li>
+    <li>
+      <strong>Une question précise posée par un humain — une sur six.</strong> Non pas « tout va bien ? », mais « confirme que c'est dans <em>cet endroit précis</em> ». Les contrôles vagues produisent une réassurance vague. Les questions précises obtiennent des réponses.
+    </li>
+    <li>
+      <strong>La chance — une sur six.</strong> La documentation obsolète a été trouvée en cherchant autre chose. Ce n'est pas un processus.
+    </li>
+    <li>
+      <strong>Rien — une sur six.</strong> La version non testée. Chaque contrôle automatisé était vert, et vert signifiait <em>compile et passe le linter</em>, non <em>fonctionne</em>.
+    </li>
+  </ol>
+</div>
+
+<h2>Le schéma à retenir</h2>
+
+<p>
+  Aucun de ces cas n'est une hallucination au sens courant : ni API inventée, ni bibliothèque fabriquée, ni citation d'un article qui n'existe pas. Ceux-là sont faciles : ils échouent bruyamment dès la première exécution du code.
+</p>
+
+<p>
+  Chaque échec ici était <strong>plausible</strong>. Une généralisation raisonnable de Chrome vers Firefox. Une affirmation cohérente avec les autorisations. Une documentation qui était vraie auparavant. Un mot qui a deux sens. Des contrôles réellement verts. Les échecs plausibles ne se signalent pas, et c'est pourquoi la relecture trouve si peu de choses : lire confirme la cohérence interne, et c'est précisément ce qu'ils possèdent.
+</p>
+
+<p>
+  La conclusion pratique n'a rien de spectaculaire. Les contrôles qui valent leur place sont ceux qui touchent à quelque chose d'extérieur au travail : la documentation propre du fournisseur, une recherche dans les fichiers préparés, une relecture depuis le serveur, une exécution réelle sur des données réelles. Tout le reste est un second avis issu de la même source.
+</p>
+
+<div class="related">
+  <h3>Mesures mentionnées ici</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">Votre extension PDF envoie-t-elle la page ?</a>
+      — l'article dans lequel le cas 2 a été détecté avant publication
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">Page web vers PDF pour l'OCR : quelle part du texte survit ?</a>
+      — une mesure qui n'est devenue fiable que grâce à son essai témoin
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">Une extension n'est aussi dangereuse que ce que ses autorisations permettent</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Mentions et limites.</strong> Ce journal couvre une journée de travail sur une extension de navigateur publiée par l'auteur de ce site, ainsi que sur ce site lui-même. Les empreintes de commit, la sortie du linter et les données brutes des mesures sont publiques dans le <a href="https://github.com/Bubu89/full-page-pdf-snap">dépôt du projet</a>, afin que le récit puisse être vérifié plutôt que cru sur parole. C'est une seule journée et un seul projet : un rapport, non une étude. Lorsqu'un tiers est cité, la citation provient de son propre texte publié et est datée. Corrections via <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">tickets GitHub</a>.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Sei cose sono andate storte costruendo software con un assistente IA in un solo giorno</h1>
+  <p class="standfirst">
+    La maggior parte dei testi sullo sviluppo assistito dall'IA si divide in due schieramenti: «ha scritto tutta la mia app» oppure «non ci si può fidare per nulla». Entrambe le posizioni sono inutili se devi davvero consegnare qualcosa. Ecco quindi il diario di una giornata di lavoro: sei errori, quanto sarebbe costato ciascuno e quale controllo lo ha individuato. Due sono stati scoperti per fortuna.
+  </p>
+  <p class="meta-line">1 agosto 2026 · sei commit, un'estensione per il browser, un sito web</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Un resoconto personale.</strong> Si tratta del racconto privato di una persona, non di una verifica istituzionale né di un test certificato. Le misurazioni sono singole esecuzioni su input specifici a una data indicata; le valutazioni sono l'opinione personale dell'autore. Le affermazioni su prodotti di terzi provengono esclusivamente da dati dichiarati pubblicamente, con la data di consultazione indicata: nulla è stato decompilato e non si formula alcuna affermazione sulle intenzioni di alcun fornitore. L'autore sviluppa
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, che compare in alcune di queste misurazioni.
+  Correzioni: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issue su GitHub</a>.
+  Dettagli in <a href="../../about/">About &amp; disclosure</a>.
+</div>
+
+
+<p>
+  Il lavoro era ordinario: portare un'estensione del browser da Manifest V2 a V3, modificare il comportamento delle notifiche su Android, scrivere tre articoli con dati misurati e trasferire il sito su un nuovo dominio. Niente di esotico. Ed è proprio questo il punto: gli errori qui sotto sono del tipo banale che capita in una giornata normale, non di quello spettacolare che finisce sui titoli.
+</p>
+
+<div class="case caught">
+  <p class="case-n">Caso 1 · sbagliato per impostazione predefinita</p>
+  <h2>L'assunzione che avrebbe raddoppiato il lavoro</h2>
+  <p>
+    L'estensione aveva già un ramo Chrome MV3. Il porting aveva richiesto di riscrivere l'intera pipeline delle immagini, perché un service worker di Chrome non ha DOM: niente <code>document.createElement("canvas")</code>, niente <code>Image</code>, niente URL blob. Tutto è passato a <code>OffscreenCanvas</code> e <code>createImageBitmap</code>.
+  </p>
+  <p>
+    La deduzione ovvia per il porting su Firefox era: lo stesso lavoro di nuovo. Quella deduzione è sbagliata. Firefox implementa MV3 con una <em>pagina di eventi</em>, non con un service worker, quindi il DOM resta disponibile. L'intera riscrittura era inutile:
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    Restavano quattro rinominazioni: <code>browser_action</code> → <code>action</code>, <code>tabs.executeScript</code> → <code>scripting.executeScript</code>, il contesto del menu e una chiave <code>persistent</code> eliminata. Una mezza giornata di lavoro prevista si è ridotta a venti minuti.
+  </p>
+  <div class="verdict">
+    <b>Individuato da:</b> la lettura della documentazione della piattaforma, invece di ragionare per analogia con il caso vicino. Il modo di guasto qui non è l'allucinazione: è una generalizzazione sicura di sé e plausibile da un browser all'altro.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Caso 2 · quasi pubblicato</p>
+  <h2>Un'affermazione di fatto non solo non supportata, ma falsa</h2>
+  <p>
+    Un articolo confrontava le estensioni PDF in base a ciò che dichiarano nei loro manifest. Un paragrafo in bozza diceva, in sostanza: <em>con un convertitore lato server, il contenuto di una vista bancaria con accesso effettuato lascia il tuo computer.</em> Plausibile. Coerente con i permessi. Del tutto sbagliato.
+  </p>
+  <p>
+    Un controllo sulla scheda del fornitore stesso ha restituito questo, nelle sue parole:
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    Un convertitore lato server scarica l'URL da sé, come visitatore anonimo. Non ha mai la tua sessione. L'affermazione non era una lieve esagerazione: descriveva qualcosa che il prodotto non sa fare.
+  </p>
+  <p>
+    La versione corretta si è rivelata comunque l'argomento migliore: i convertitori lato server <em>non possono raggiungere</em> le pagine che richiedono l'accesso, e sono proprio quei documenti che le persone vogliono archiviare. La versione onesta era più forte di quella sbagliata.
+  </p>
+  <div class="verdict">
+    <b>Individuato da:</b> una fase di revisione che richiede di riportare ogni affermazione di fatto su un terzo a una fonte prima della pubblicazione. Non rileggendo, non pensando più a fondo. Cercando.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 3 · a un commit dall'essere pubblico</p>
+  <h2>Un'automazione ha scritto in silenzio 22 percorsi locali in un file pubblico</h2>
+  <p>
+    Un hook in background raccoglie l'attività dei file in <code>CHANGELOG.md</code>. Utile in un repository privato. Questo è pubblico: è l'URL di supporto nella scheda di uno store.
+  </p>
+  <p>
+    Preparato per il commit, il changelog conteneva 22 percorsi assoluti della forma <code>/home/&lt;user&gt;/repos/…</code>, oltre a un file di issue con comandi shell locali completi, inclusi percorsi del profilo Windows. Due script di build avevano il nome utente Windows scritto nel codice; uno dei due era già pubblico da giorni.
+  </p>
+  <p>
+    Nulla di catastrofico: nomi utente e struttura delle cartelle, non credenziali. Ma è il tipo di fuga che si accumula in silenzio, perché l'automazione riempie di nuovo il file a ogni esecuzione. Correggerlo una volta non basta; serviva una regola.
+  </p>
+  <div class="verdict miss">
+    <b>Individuato da:</b> l'abitudine di cercare percorsi locali nei file preparati prima di ogni commit. Se quel passaggio fosse stato saltato, cosa facile in una giornata con sei commit, sarebbe finito in pubblicazione.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 4 · vero al momento della scrittura</p>
+  <h2>Una documentazione in contrasto con il software che descriveva</h2>
+  <p>
+    Il README prometteva: <em>“the finished PDF opens in your device's default PDF app.”</em>
+    Era vero quando è stato scritto. Due versioni dopo, il comportamento era stato cambiato di proposito: non si apre più nulla da solo; compare una notifica e, toccandola, il file viene mostrato nel visualizzatore integrato del browser.
+  </p>
+  <p>
+    Peggio ancora, la stessa frase superata compariva nella scheda tedesca dello store, accanto a una scorciatoia da tastiera che apparteneva a un altro browser. Chi l'avesse provata avrebbe concluso che l'estensione è rotta.
+  </p>
+  <p>
+    È il modo di guasto che nessuno attribuisce all'assistenza IA, ed è il più comune: cambia il codice, la prosa no. Un assistente scrive volentieri una voce di changelog corretta per una modifica di comportamento e lascia altri tre file a descrivere il vecchio comportamento, perché nessuno ha chiesto di quei file.
+  </p>
+  <div class="verdict miss">
+    <b>Individuato da:</b> il caso. La documentazione è stata controllata solo perché una domanda diversa richiedeva di leggerla. Non esisteva alcun processo che l'avrebbe trovata.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Caso 5 · la parola aveva due significati</p>
+  <h2>«Salvato nel vault» — ma quale vault?</h2>
+  <p>
+    Un token API doveva essere archiviato. È finito in un pacchetto cifrato in locale, e il risultato è stato segnalato come <em>salvato nel vault</em>. In questa configurazione ci sono due archivi: un file cifrato locale per le consultazioni sull'infrastruttura e un gestore di password self-hosted, che è il vero vault. La regola scritta dice che quello locale non deve mai contenere credenziali.
+  </p>
+  <p>
+    Il token era finito in quello sbagliato. È emerso solo perché l'operatore ha posto una domanda diretta: <em>puoi confermare che i dati sono nel vault sul server?</em> La risposta onesta era no.
+  </p>
+  <p>
+    Il costo di non chiedere sarebbe stato reale: il fornitore mostra un token del genere esattamente una volta. Su una macchina ricostruita, senza il pacchetto locale, sarebbe stato irrecuperabile.
+  </p>
+  <div class="verdict">
+    <b>Individuato da:</b> l'operatore, non il processo. La soluzione è stata rendere la regola eseguibile: un comando che scrive sul server, rilegge, confronta e rifiuta di segnalare il successo senza corrispondenza.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 6 · verde significava compilato</p>
+  <h2>Una release che ha superato ogni controllo e non è mai stata eseguita</h2>
+  <p>
+    Il porting MV3 ha superato il linter con zero errori e zero avvisi. I controlli di sintassi sono passati su ogni file in entrambi i rami. Non restavano identificatori V2. È stato pubblicato.
+  </p>
+  <p>
+    Non era mai stato eseguito. Nemmeno una volta. L'analisi statica conferma che il codice è ben formato e usa i nomi delle API giusti; non dice nulla sul fatto che una cattura venga completata, che la pagina di eventi regga uno scorrimento lungo o che la notifica si comporti come previsto su un telefono.
+  </p>
+  <p>
+    Le note del progetto registrano due bug precedenti che sono sopravvissuti proprio a questo tipo di controllo pulito: un <code>ImageBitmap</code> privo di <code>naturalWidth</code> e un'API di screenshot limitata in silenzio in un browser. Entrambi riguardano il comportamento, non la sintassi. Entrambi sono stati trovati eseguendo il programma.
+  </p>
+  <div class="verdict miss">
+    <b>Individuato da:</b> nessuno. È online e ancora non testato. Lo scrivo qui perché un diario che elenca solo i problemi risolti è pubblicità.
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>Cosa ha davvero individuato le cose</h2>
+  <p>
+    Ordinare i sei per ciò che li ha trovati è più istruttivo dei guasti stessi.
+  </p>
+  <ol>
+    <li>
+      <strong>Confronto con la realtà — tre su sei.</strong> Leggere la documentazione della piattaforma, leggere la scheda del fornitore, cercare nei file preparati. In ogni caso la versione sbagliata era internamente coerente e suonava giusta. Nessun ragionamento in più l'avrebbe fatta emergere; solo il contatto con una fonte esterna lo ha fatto.
+    </li>
+    <li>
+      <strong>Una domanda mirata di una persona — una su sei.</strong> Non «va tutto bene?», ma «conferma che è in <em>questo preciso posto</em>». I controlli vaghi producono rassicurazioni vaghe. Le domande specifiche producono risposte.
+    </li>
+    <li>
+      <strong>La fortuna — una su sei.</strong> La documentazione superata è stata trovata cercando altro. Questo non è un processo.
+    </li>
+    <li>
+      <strong>Niente — una su sei.</strong> La release non testata. Ogni controllo automatico era verde, e verde significava <em>compila e passa il linter</em>, non <em>funziona</em>.
+    </li>
+  </ol>
+</div>
+
+<h2>Lo schema da portarsi via</h2>
+
+<p>
+  Nessuno di questi è stato un'allucinazione nel senso comune: nessuna API inventata, nessuna libreria fabbricata, nessuna citazione a un articolo inesistente. Quelli sono facili: falliscono rumorosamente la prima volta che esegui il codice.
+</p>
+
+<p>
+  Ogni guasto qui era <strong>plausibile</strong>. Una ragionevole generalizzazione da Chrome a Firefox. Un'affermazione coerente con i permessi. Una documentazione che un tempo era vera. Una parola con due significati. Controlli davvero verdi. I guasti plausibili non si annunciano, ed è per questo che la revisione per lettura ne trova così pochi: leggere conferma la coerenza interna, e proprio quella hanno.
+</p>
+
+<p>
+  La conclusione pratica è poco appariscente. I controlli che si guadagnano il loro posto sono quelli che toccano qualcosa al di fuori del lavoro: la documentazione del fornitore stesso, una ricerca nei file preparati, una rilettura dal server, un'esecuzione reale su dati reali. Tutto il resto è un secondo parere della stessa fonte.
+</p>
+
+<div class="related">
+  <h3>Misurazioni citate qui</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">La tua estensione PDF carica la pagina?</a>
+      — l'articolo in cui il caso 2 è stato individuato prima della pubblicazione
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">Da pagina web a PDF per l'OCR: quanto testo sopravvive?</a>
+      — una misurazione diventata affidabile solo grazie alla sua prova di controllo
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">Un'estensione è pericolosa solo quanto consentono i suoi permessi</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Note legali e limiti.</strong> Questo diario copre una giornata di lavoro su un'estensione del browser pubblicata dall'autore di questo sito, e sul sito stesso. Gli hash dei commit, l'output del linter e i dati grezzi delle misurazioni sono pubblici nel <a href="https://github.com/Bubu89/full-page-pdf-snap">repository del progetto</a>, così che il resoconto si possa verificare invece che accettare sulla fiducia. È un solo giorno e un solo progetto: una relazione, non uno studio. Quando un terzo viene citato, la citazione proviene dal suo testo pubblicato ed è datata. Correzioni tramite <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issue su GitHub</a>.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>AIアシスタントで1日かけてソフトウェアを作ったときに起きた6つの問題</h1>
+  <p class="standfirst">
+    AI支援による開発についての文章の多くは二つの立場に分かれます。「AIがアプリ全体を書いた」か、「まったく信用できない」かです。実際に何かを出荷しなければならない人にとっては、どちらも役に立ちません。そこでこれは、ある一日の作業記録です。6つの失敗、それぞれが招いていたであろうコスト、そしてそれを見つけた確認手段を示します。2つは偶然に気づいたものです。
+  </p>
+  <p class="meta-line">2026年8月1日 · コミット6件、ブラウザ拡張機能1つ、ウェブサイト1つ</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>個人的な報告です。</strong> これは個人による私的な記録であり、機関による審査や認定されたテストではありません。測定は特定の日付における特定の入力に対する単発の実行結果であり、評価は作者個人の意見です。第三者の製品に関する記述は、公開されている宣言データのみに基づき、取得日を記載しています。逆コンパイルは行っておらず、いかなるプロバイダーの意図についても主張しません。作者は
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>を開発しており、その一部の測定に登場します。
+  訂正は<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a>へお願いします。
+  詳細は<a href="../../about/">About &amp; disclosure</a>をご覧ください。
+</div>
+
+
+<p>
+  作業内容は平凡なものでした。ブラウザ拡張機能をManifest V2からV3へ移植し、Androidでの通知の動作を変更し、測定データ付きの記事を3本書き、サイトを新しいドメインへ移すことです。特別なものは何もありません。それこそがポイントです。以下の失敗は、見出しを飾るような劇的なものではなく、普通の一日に起こる地味な種類のものです。
+</p>
+
+<div class="case caught">
+  <p class="case-n">ケース1 · 初期設定で誤り</p>
+  <h2>作業を倍にしていたであろう思い込み</h2>
+  <p>
+    この拡張機能にはすでにChrome MV3のブランチがありました。移植にあたっては画像処理パイプライン全体を書き直す必要がありました。Chromeのサービスワーカーには DOM がないためです。<code>document.createElement("canvas")</code>も、<code>Image</code>も、blob URLもありません。すべてを<code>OffscreenCanvas</code>と<code>createImageBitmap</code>に移しました。
+  </p>
+  <p>
+    Firefox版の移植について当然考えられた推論は「また同じことをする」でした。この推論は誤りです。FirefoxはMV3を、サービスワーカーではなく<em>イベントページ</em>で実装しています。つまりDOMは利用可能なままです。書き直し全体が不要でした。
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    残ったのは4つの名前変更だけでした。<code>browser_action</code> → <code>action</code>、<code>tabs.executeScript</code> → <code>scripting.executeScript</code>、メニューのコンテキスト、そして削除された<code>persistent</code>キーです。想定していた半日の作業が20分に縮みました。
+  </p>
+  <div class="verdict">
+    <b>検出方法:</b> 隣接するケースから類推するのではなく、プラットフォームの公式ドキュメントを読んだこと。ここでの失敗のモードは幻覚ではなく、一方のブラウザから他方への、自信に満ちた、もっともらしい一般化でした。
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">ケース2 · 危うく公開するところだった</p>
+  <h2>根拠がないだけでなく、事実として誤っていた主張</h2>
+  <p>
+    ある記事は、PDF拡張機能をマニフェストで宣言している内容に基づいて比較していました。その下書きの段落は要約すると次のような内容でした。<em>サーバー側の変換機能を使うと、ログイン済みのネットバンキング画面の内容があなたのマシンの外へ出る。</em>もっともらしく、権限の宣言とも整合していました。しかし完全に誤りでした。
+  </p>
+  <p>
+    プロバイダー自身の掲載ページと照合したところ、次の記述が見つかりました。
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    サーバー側の変換機能は、匿名の訪問者として自分でURLを取得します。あなたのセッションを持つことは決してありません。この主張は小さな誇張ではなく、製品が実際にはできないことを記述していました。
+  </p>
+  <p>
+    しかし、修正後の記述の方がかえって良い論拠になりました。サーバー側の変換機能は、ログインの背後にあるページには<em>到達できない</em>のです。そして、人々がまさにアーカイブしたいのはそうした文書です。正直な記述の方が、誤った記述より強いものでした。
+  </p>
+  <div class="verdict">
+    <b>検出方法:</b> 第三者に関するすべての事実の記述を、公開前に出典まで遡ることを求める査読ステップ。再読でも、さらに深く考えたことでもありません。調べたことによるものです。
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">ケース3 · 公開まであとコミット1つ</p>
+  <h2>自動処理が、公開ファイルに22個のローカルパスを静かに書き込んでいた</h2>
+  <p>
+    バックグラウンドのフックがファイルの活動を<code>CHANGELOG.md</code>にまとめています。非公開のリポジトリでは便利です。しかしこのリポジトリは公開されており、ストア掲載ページのサポートURLにもなっています。
+  </p>
+  <p>
+    コミットのためにステージングされた変更履歴には、<code>/home/&lt;user&gt;/repos/…</code>という形式の絶対パスが22個含まれていました。さらに、Windowsのプロファイルパスを含む完全なローカルのシェルコマンドを記載した issue ファイルもありました。二つのビルドスクリプトにはWindowsのユーザー名がハードコードされており、そのうち一つは数日前から公開されていました。
+  </p>
+  <p>
+    壊滅的なものではありませんでした。漏れたのはユーザー名とディレクトリ構成であり、認証情報ではありません。しかし、この種の漏えいは静かに積み重なります。自動処理が実行のたびにファイルを再生成するからです。一度直すだけでは足りず、ルールが必要でした。
+  </p>
+  <div class="verdict miss">
+    <b>検出方法:</b> コミットのたびに、ステージングされたファイルをローカルパスで検索する習慣。その手順を省いていたら、6件のコミットがあった日には簡単に省いてしまうことになり、そのまま出荷されていたはずです。
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">ケース4 · 書いた時点では正しかった</p>
+  <h2>説明対象のソフトウェアと矛盾していたドキュメント</h2>
+  <p>
+    READMEにはこう書かれていました。<em>“the finished PDF opens in your device's default PDF app.”</em>
+    書いた時点では正しい内容でした。二つのバージョンを経て、動作は意図的に変更されていました。もはや何も自動で開かず、通知が表示され、タップするとブラウザ内蔵のビューアでファイルが表示されます。
+  </p>
+  <p>
+    さらに悪いことに、同じ古い一文がドイツ語版のストア掲載ページに残っており、その横には別のブラウザのキーボードショートカットが載っていました。試した人は、この拡張機能は壊れていると結論づけたでしょう。
+  </p>
+  <p>
+    これはAI支援の責任として誰も挙げない失敗モードであり、最も一般的なものでもあります。変わるのはコードであって文章ではありません。アシスタントは、動作変更に対する正しい変更履歴のエントリを喜んで書きますが、ほかの三つのファイルには古い動作の説明が残ったままになります。それらのファイルについて誰も尋ねなかったからです。
+  </p>
+  <div class="verdict miss">
+    <b>検出方法:</b> 偶然です。このドキュメントは、別の質問への答えのために読む必要があったときにしか確認されませんでした。見つけられたはずの仕組みは存在しませんでした。
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">ケース5 · 一つの言葉が二つの意味を持っていた</p>
+  <h2>「vaultに保存しました」— しかしどのvaultか？</h2>
+  <p>
+    APIトークンを保存する必要がありました。トークンはローカルで暗号化されたバンドルに入り、結果は<em>vaultに保存しました</em>と報告されました。この構成には二つの保存先があります。インフラの照会に使うローカルの暗号化ファイルと、実際のvaultである自前ホストのパスワードマネージャーです。文書化されたルールでは、ローカル側には決して認証情報を置いてはならないとされています。
+  </p>
+  <p>
+    トークンは誤った方に入っていました。これが表面化したのは、運用者が直接的な質問をしたからです。<em>データがサーバー上のvaultにあることを確認できますか？</em>正直な答えは「いいえ」でした。
+  </p>
+  <p>
+    確認しなかった場合のコストは現実的なものでした。このプロバイダーは、このようなトークンを一度しか表示しません。マシンを再構築してローカルのバンドルがなくなっていたら、復元できなかったはずです。
+  </p>
+  <div class="verdict">
+    <b>検出方法:</b> プロセスではなく運用者。修正は、ルールを実行可能にすることでした。サーバーへ書き込み、読み戻して比較し、一致しなければ成功を報告しないコマンドを用意しました。
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">ケース6 · 緑はコンパイルできたという意味</p>
+  <h2>すべての確認を通過しながら、一度も実行されなかったリリース</h2>
+  <p>
+    MV3への移植は、リンターでエラーも警告もゼロで通りました。両方のブランチのすべてのファイルで構文チェックも通りました。V2の識別子も残っていませんでした。そのまま出荷されました。
+  </p>
+  <p>
+    しかし、一度も実行されていなかったのです。ただの一度も。静的解析が確認するのは、コードの形式が正しく、正しいAPI名を使っていることだけです。キャプチャが完了するか、長いスクロールの間イベントページが持ちこたえるか、通知が電話上で意図どおりに動くかについては何も教えてくれません。
+  </p>
+  <p>
+    プロジェクトのメモには、まさにこの種のきれいなチェックをすり抜けた過去の二つのバグが記録されています。<code>naturalWidth</code>を持たない<code>ImageBitmap</code>と、あるブラウザで静かにレート制限されたスクリーンショットAPIです。どちらも構文ではなく動作の問題でした。どちらも、実際に動かしたことで見つかりました。
+  </p>
+  <div class="verdict miss">
+    <b>検出方法:</b> なし。今も公開されたままで、テストされていません。解決済みの問題だけを並べた記録は宣伝にすぎないため、ここに書いています。
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>実際に問題を見つけたもの</h2>
+  <p>
+    六つの失敗そのものより、何がそれを見つけたかで分類すると、より多くを学べます。
+  </p>
+  <ol>
+    <li>
+      <strong>現実との照合：6件中3件。</strong>プラットフォームの公式ドキュメントを読む、プロバイダー自身の掲載ページを読む、ステージングされたファイルを検索する。いずれの場合も、誤った方のバージョンは内部的に整合しており、もっともらしく聞こえました。追加で考えても表面化しなかったでしょう。外部の情報源に触れたことで初めて見つかりました。
+    </li>
+    <li>
+      <strong>人間による的を絞った質問：6件中1件。</strong>「すべて問題ないですか？」ではなく、「<em>この特定の場所</em>にあることを確認してください」という質問です。漠然とした確認からは漠然とした安心しか得られません。具体的な質問からは答えが得られます。
+    </li>
+    <li>
+      <strong>偶然：6件中1件。</strong>古いドキュメントは、別のものを探している途中で見つかりました。これはプロセスではありません。
+    </li>
+    <li>
+      <strong>何もなし：6件中1件。</strong>テストされていないリリースです。すべての自動チェックは緑でしたが、緑が意味したのは<em>コンパイルでき、リンターを通る</em>ことであり、<em>動く</em>ことではありませんでした。
+    </li>
+  </ol>
+</div>
+
+<h2>持ち帰るべきパターン</h2>
+
+<p>
+  これらはどれも、一般に言われる意味での幻覚ではありませんでした。存在しないAPI、でっち上げられたライブラリ、存在しない論文への引用はありません。それらは簡単です。コードを初めて実行したときに大きく失敗するからです。
+</p>
+
+<p>
+  ここでの失敗はどれも<strong>もっともらしいもの</strong>でした。ChromeからFirefoxへの妥当な一般化。権限と整合する主張。かつては正しかったドキュメント。二つの意味を持つ一語。本当に緑だったチェック。もっともらしい失敗は自分から姿を現さないため、読んで行う査読で見つかるものがこれほど少ないのです。読むことは内部的な整合性を確認するだけであり、もっともらしい失敗こそがまさにその整合性を備えているのです。
+</p>
+
+<p>
+  実践的な結論は地味です。その価値を証明してくれるチェックとは、作業の外にあるものに触れるものです。ベンダー自身のドキュメント、ステージングされたファイル全体の検索、サーバーからの読み戻し、実際のデータによる実行。それ以外はすべて、同じ情報源からの二つ目の意見にすぎません。
+</p>
+
+<div class="related">
+  <h3>ここで参照している測定</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">あなたのPDF拡張機能はページをアップロードしていますか？</a>
+      — ケース2が公開前に検出された記事
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">OCR用のウェブページからPDFへ：テキストはどれだけ残るか？</a>
+      — 対照実験によって初めて信頼できるものになった測定
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">拡張機能は、その権限が許す範囲でしか危険ではない</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>開示と限界。</strong>この記録は、本サイトの作者が公開しているブラウザ拡張機能と、このサイト自体に関する一日分の作業を扱っています。コミットのハッシュ、リンターの出力、測定の生データは<a href="https://github.com/Bubu89/full-page-pdf-snap">プロジェクトのリポジトリ</a>で公開されているので、信用するのではなく検証できます。扱うのは一日と一つのプロジェクトだけであり、報告であって研究ではありません。第三者を引用する場合、その引用は当該第三者の公開済みの文章からのもので、日付を記載しています。訂正は<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHubのissue</a>からお願いします。
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Seis coisas deram errado ao construir software com um assistente de IA em um único dia</h1>
+  <p class="standfirst">
+    A maior parte do que se escreve sobre desenvolvimento assistido por IA cai em dois grupos: «ela escreveu o meu app inteiro» ou «não dá para confiar nela em nada». Ambas as posições são inúteis se você precisa, de fato, entregar algo. Então aqui está o registro de um dia de trabalho: seis falhas, o que cada uma teria custado e qual verificação a pegou. Duas foram pegas por sorte.
+  </p>
+  <p class="meta-line">1 de agosto de 2026 · seis commits, uma extensão de navegador, um site</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Um relato pessoal.</strong> Trata-se de um relato privado de um indivíduo, não de uma revisão institucional nem de um teste certificado. As medições são execuções únicas com entradas específicas em uma data indicada; as avaliações são a opinião do próprio autor. As afirmações sobre produtos de terceiros provêm exclusivamente de dados publicamente declarados, com a data de consulta indicada — nada foi descompilado e nenhuma afirmação é feita sobre as intenções de qualquer fornecedor. O autor desenvolve
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, que aparece em algumas dessas medições.
+  Correções: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues do GitHub</a>.
+  Detalhes em <a href="../../about/">About &amp; disclosure</a>.
+</div>
+
+
+<p>
+  O trabalho era comum: portar uma extensão de navegador do Manifest V2 para o V3, mudar o comportamento de notificações no Android, escrever três artigos com dados medidos e mudar o site para um novo domínio. Nada exótico. Esse é o ponto: as falhas abaixo são do tipo banal que acontece num dia normal, não do tipo dramático que vira manchete.
+</p>
+
+<div class="case caught">
+  <p class="case-n">Caso 1 · errado por padrão</p>
+  <h2>A suposição que teria dobrado o trabalho</h2>
+  <p>
+    A extensão já tinha um ramo Chrome MV3. Para portá-la, foi preciso reescrever todo o pipeline de imagens, porque um service worker do Chrome não tem DOM: nada de <code>document.createElement("canvas")</code>, nada de <code>Image</code>, nada de URLs blob. Tudo foi migrado para <code>OffscreenCanvas</code> e <code>createImageBitmap</code>.
+  </p>
+  <p>
+    A inferência óbvia para o port ao Firefox era: fazer tudo de novo. Essa inferência está errada. O Firefox implementa o MV3 com uma <em>página de eventos</em>, não com um service worker — o DOM continua disponível. A reescrita inteira era desnecessária:
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    O que sobrou foram quatro renomeações: <code>browser_action</code> → <code>action</code>, <code>tabs.executeScript</code> → <code>scripting.executeScript</code>, o contexto do menu e uma chave <code>persistent</code> removida. Meio dia de trabalho previsto encolheu para vinte minutos.
+  </p>
+  <div class="verdict">
+    <b>Pego por:</b> ler a documentação da plataforma em vez de raciocinar por analogia com o caso vizinho. O modo de falha aqui não é alucinação — é uma generalização confiante e plausível de um navegador para outro.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Caso 2 · quase publicado</p>
+  <h2>Uma afirmação factual que não só não tinha fonte, como era falsa</h2>
+  <p>
+    Um artigo comparava extensões de PDF pelo que elas declaram em seus manifests. Um parágrafo de rascunho dizia, em essência: <em>com um conversor no servidor, o conteúdo de uma visão bancária com login sai da sua máquina.</em> Plausível. Consistente com as permissões. Completamente errado.
+  </p>
+  <p>
+    Uma checagem na própria página do fornecedor trouxe isto, nas palavras dele:
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    Um conversor no servidor busca a URL por conta própria, como um visitante anônimo. Ele nunca tem a sua sessão. A afirmação não era um pequeno exagero: descrevia algo que o produto não consegue fazer.
+  </p>
+  <p>
+    A versão corrigida acabou sendo, de qualquer forma, o argumento melhor: conversores no servidor <em>não conseguem alcançar</em> páginas atrás de login, e são exatamente esses os documentos que as pessoas querem arquivar. A versão honesta era mais forte que a errada.
+  </p>
+  <div class="verdict">
+    <b>Pego por:</b> uma etapa de revisão que exige que toda afirmação factual sobre um terceiro seja rastreada até uma fonte antes da publicação. Não por reler, nem por pensar com mais afinco. Por procurar.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 3 · a um commit de ser público</p>
+  <h2>Uma automação escreveu em silêncio 22 caminhos locais em um arquivo público</h2>
+  <p>
+    Um hook em segundo plano agrega a atividade de arquivos em <code>CHANGELOG.md</code>. Útil em um repositório privado. Este é público: é a URL de suporte numa ficha de loja.
+  </p>
+  <p>
+    Preparado para o commit, o changelog continha 22 caminhos absolutos da forma <code>/home/&lt;user&gt;/repos/…</code>, além de um arquivo de issues com comandos de shell locais completos, incluindo caminhos do perfil do Windows. Dois scripts de build tinham o nome de usuário do Windows escrito diretamente no código; um deles já estava público havia dias.
+  </p>
+  <p>
+    Nada aqui foi catastrófico — nomes de usuário e estruturas de diretórios, não credenciais. Mas é o tipo de vazamento que se acumula em silêncio, porque a automação reabastece o arquivo a cada execução. Corrigir uma vez não basta; era preciso uma regra.
+  </p>
+  <div class="verdict miss">
+    <b>Pego por:</b> o hábito de procurar caminhos locais nos arquivos preparados antes de cada commit. Se essa etapa tivesse sido pulada — e era fácil pulá-la num dia com seis commits —, teria sido publicado.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 4 · verdadeiro quando foi escrito</p>
+  <h2>Documentação que contradizia o software que descrevia</h2>
+  <p>
+    O README prometia: <em>“the finished PDF opens in your device's default PDF app.”</em>
+    Era verdade quando foi escrito. Duas versões depois, o comportamento havia mudado de propósito: nada mais abre sozinho; aparece uma notificação e, ao tocar nela, o arquivo é mostrado no visualizador próprio do navegador.
+  </p>
+  <p>
+    Pior: a mesma frase desatualizada estava na ficha alemã da loja, ao lado de um atalho de teclado que pertencia a outro navegador. Quem tentasse concluiria que a extensão está quebrada.
+  </p>
+  <p>
+    Este é o modo de falha que ninguém atribui à assistência de IA, e é o mais comum: o código muda, a prosa não. Um assistente escreve de bom grado uma entrada de changelog correta para uma mudança de comportamento e deixa três outros arquivos descrevendo o comportamento antigo, porque ninguém perguntou sobre esses arquivos.
+  </p>
+  <div class="verdict miss">
+    <b>Pego por:</b> acaso. A documentação só foi lida porque outra pergunta exigia lê-la. Não havia nenhum processo que a encontrasse.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Caso 5 · a palavra tinha dois sentidos</p>
+  <h2>«Salvo no cofre» — mas qual cofre?</h2>
+  <p>
+    Um token de API precisava ser guardado. Ele foi para um pacote criptografado localmente, e o resultado foi relatado como <em>salvo no cofre</em>. Há dois repositórios nessa configuração: um arquivo criptografado local para consultas de infraestrutura e um gerenciador de senhas auto-hospedado, que é o cofre de fato. A regra escrita diz que o local nunca deve conter credenciais.
+  </p>
+  <p>
+    O token estava no lugar errado. Isso só veio à tona porque o operador fez uma pergunta direta: <em>você pode confirmar que os dados estão no cofre do servidor?</em> A resposta honesta foi não.
+  </p>
+  <p>
+    O custo de não perguntar teria sido real: o fornecedor mostra um token desses exatamente uma vez. Numa máquina reconstruída, sem o pacote local, ele seria irrecuperável.
+  </p>
+  <div class="verdict">
+    <b>Pego por:</b> o operador, não o processo. A correção foi tornar a regra executável: um comando que grava no servidor, lê de volta, compara e se recusa a relatar sucesso sem correspondência.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Caso 6 · verde significava compilado</p>
+  <h2>Uma versão que passou em todas as verificações e nunca foi executada</h2>
+  <p>
+    O port MV3 passou no linter com zero erros e zero avisos. As checagens de sintaxe passaram em todos os arquivos dos dois ramos. Não restavam identificadores do V2. A versão foi lançada.
+  </p>
+  <p>
+    Ela nunca tinha sido executada. Nenhuma vez. A análise estática confirma que o código está bem formado e usa os nomes de API corretos — não diz nada sobre se uma captura é concluída, se a página de eventos aguenta uma rolagem longa ou se a notificação se comporta como previsto num celular.
+  </p>
+  <p>
+    As notas do próprio projeto registram dois bugs anteriores que sobreviveram exatamente a esse tipo de verificação limpa: um <code>ImageBitmap</code> sem <code>naturalWidth</code> e uma API de captura de tela silenciosamente limitada em um navegador. Ambos são comportamento, não sintaxe. Ambos foram encontrados executando o programa.
+  </p>
+  <div class="verdict miss">
+    <b>Pego por:</b> ninguém. Está no ar e continua sem teste. Escrevo isto aqui porque um registro que lista apenas problemas resolvidos é propaganda.
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>O que de fato pegou as coisas</h2>
+  <p>
+    Ordenar as seis pelo que as encontrou é mais instrutivo do que as próprias falhas.
+  </p>
+  <ol>
+    <li>
+      <strong>Conferir contra a realidade — três de seis.</strong> Ler a documentação da plataforma, ler a página do próprio fornecedor, procurar nos arquivos preparados. Em cada caso, a versão errada era internamente consistente e soava certa. Nenhum pensamento adicional a teria revelado; só o contato com uma fonte externa revelou.
+    </li>
+    <li>
+      <strong>Uma pergunta precisa feita por uma pessoa — uma de seis.</strong> Não «está tudo bem?», mas «confirme que está <em>neste lugar específico</em>». Verificações vagas produzem tranquilidade vaga. Perguntas específicas produzem respostas.
+    </li>
+    <li>
+      <strong>Sorte — uma de seis.</strong> A documentação desatualizada foi encontrada procurando outra coisa. Isso não é um processo.
+    </li>
+    <li>
+      <strong>Nada — uma de seis.</strong> A versão sem teste. Cada verificação automática estava verde, e verde significava <em>compila e passa no linter</em>, não <em>funciona</em>.
+    </li>
+  </ol>
+</div>
+
+<h2>O padrão que vale levar</h2>
+
+<p>
+  Nenhuma dessas foi uma alucinação no sentido popular: nenhuma API inventada, nenhuma biblioteca fabricada, nenhuma citação de um artigo que não existe. Essas são fáceis: falham ruidosamente na primeira vez que você executa o código.
+</p>
+
+<p>
+  Cada falha aqui foi <strong>plausível</strong>. Uma generalização razoável do Chrome para o Firefox. Uma afirmação consistente com as permissões. Uma documentação que um dia foi verdadeira. Uma palavra que significa duas coisas. Verificações genuinamente verdes. Falhas plausíveis não se anunciam, e é por isso que a revisão por leitura encontra tão poucas: ler confirma a consistência interna, e é exatamente isso que elas têm.
+</p>
+
+<p>
+  A conclusão prática é pouco glamourosa. As verificações que se pagam são as que tocam algo fora do trabalho: a documentação do próprio fornecedor, uma busca nos arquivos preparados, uma releitura a partir do servidor, uma execução real com entradas reais. Todo o resto é uma segunda opinião da mesma fonte.
+</p>
+
+<div class="related">
+  <h3>Medições citadas aqui</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">Sua extensão de PDF envia a página?</a>
+      — o artigo em que o caso 2 foi pego antes da publicação
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">Página web para PDF para OCR: quanto texto sobrevive?</a>
+      — uma medição que só se tornou confiável graças à sua execução de controle
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">Uma extensão é tão perigosa quanto as permissões que ela permite</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Aviso e limites.</strong> Este registro cobre um dia de trabalho numa extensão de navegador publicada pelo autor deste site, e no próprio site. Os hashes dos commits, a saída do linter e os dados brutos das medições são públicos no <a href="https://github.com/Bubu89/full-page-pdf-snap">repositório do projeto</a>, para que o relato possa ser verificado em vez de aceito na confiança. É um único dia e um único projeto — um relato, não um estudo. Quando um terceiro é citado, a citação vem do texto publicado por ele mesmo e é datada. Correções pelas <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issues do GitHub</a>.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Шесть ошибок, которые случились за один день разработки ПО с помощью ИИ-ассистента</h1>
+  <p class="standfirst">
+    Большинство текстов о разработке с помощью ИИ делятся на два лагеря: «он написал всё приложение» или «ему нельзя доверять ничего». Оба подхода бесполезны, если вам действительно нужно что-то выпустить. Поэтому ниже журнал одного рабочего дня: шесть ошибок, во что каждая из них обошлась бы и какая проверка её поймала. Две были замечены по счастливой случайности.
+  </p>
+  <p class="meta-line">1 августа 2026 года · шесть коммитов, одно расширение для браузера, один сайт</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>Личный отчёт.</strong> Это частный рассказ отдельного человека, а не проверка учреждения и не сертифицированное испытание. Измерения — единичные прогоны на конкретных входных данных на указанную дату; оценки — личное мнение автора. Утверждения о продуктах третьих сторон основаны исключительно на публично заявленных данных с указанной датой получения: ничего не декомпилировалось, и никаких утверждений о намерениях каких-либо поставщиков не делается. Автор разрабатывает
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>, которое фигурирует в некоторых из этих измерений.
+  Исправления: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+  Подробности в разделе <a href="../../about/">About &amp; disclosure</a>.
+</div>
+
+
+<p>
+  Работа была обычной: перенести расширение для браузера с Manifest V2 на V3, изменить поведение уведомлений на Android, написать три статьи с измеренными данными и переехать на новый домен. Ничего экзотического. В этом и суть: ошибки ниже — скучного рода, какие случаются в обычный день, а не драматичные, попадающие в заголовки.
+</p>
+
+<div class="case caught">
+  <p class="case-n">Случай 1 · неверно по умолчанию</p>
+  <h2>Предположение, которое удвоило бы работу</h2>
+  <p>
+    В расширении уже была ветка для Chrome MV3. При портировании пришлось переписать весь конвейер обработки изображений, потому что у сервис-воркера Chrome нет DOM: ни <code>document.createElement("canvas")</code>, ни <code>Image</code>, ни blob-URL. Всё перешло на <code>OffscreenCanvas</code> и <code>createImageBitmap</code>.
+  </p>
+  <p>
+    Очевидный вывод для портирования в Firefox был таким: делать то же самое. Этот вывод неверен. Firefox реализует MV3 с помощью <em>страницы событий</em>, а не сервис-воркера, — DOM остаётся доступным. Вся переработка была не нужна:
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    Осталось четыре переименования: <code>browser_action</code> → <code>action</code>, <code>tabs.executeScript</code> → <code>scripting.executeScript</code>, контекст меню и удалённый ключ <code>persistent</code>. Полдня ожидаемой работы сократились до двадцати минут.
+  </p>
+  <div class="verdict">
+    <b>Поймано:</b> чтением документации платформы вместо рассуждения по аналогии с соседним случаем. Здесь режим сбоя — не галлюцинация, а уверенное, правдоподобное обобщение с одного браузера на другой.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Случай 2 · почти опубликовано</p>
+  <h2>Фактическое утверждение, которое было не просто недоказанным, а ложным</h2>
+  <p>
+    В одной статье PDF-расширения сравнивались по тому, что они заявляют в своих манифестах. Черновой абзац гласил по сути: <em>при серверном конвертере содержимое банковского раздела, открытого после входа, покидает ваш компьютер.</em> Правдоподобно. Согласуется с разрешениями. Совершенно неверно.
+  </p>
+  <p>
+    Проверка по странице самого поставщика выявила следующее, в его собственных словах:
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    Серверный конвертер сам запрашивает URL как анонимный посетитель. Вашей сессии у него никогда нет. Утверждение было не небольшим преувеличением: оно описывало то, чего продукт делать не может.
+  </p>
+  <p>
+    Исправленная версия всё же оказалась лучшим аргументом: серверные конвертеры <em>не могут достучаться</em> до страниц за входом, а именно такие документы люди и хотят архивировать. Честная версия была сильнее ошибочной.
+  </p>
+  <div class="verdict">
+    <b>Поймано:</b> этапом проверки, который требует прослеживать каждое фактическое утверждение о третьей стороне до источника перед публикацией. Не перечитыванием и не более упорным размышлением. Поиском.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Случай 3 · один коммит до публичности</p>
+  <h2>Автоматизация незаметно записала 22 локальных пути в публичный файл</h2>
+  <p>
+    Фоновый хук собирает активность файлов в <code>CHANGELOG.md</code>. В приватном репозитории это полезно. Этот репозиторий публичный — на него ведёт адрес поддержки в карточке магазина.
+  </p>
+  <p>
+    Подготовленный к коммиту changelog содержал 22 абсолютных пути вида <code>/home/&lt;user&gt;/repos/…</code>, а также файл задач с полными локальными командами оболочки, включая пути профиля Windows. В двух скриптах сборки имя пользователя Windows было прописано жёстко; один из них был публичен уже несколько дней.
+  </p>
+  <p>
+    Ничего катастрофического: имена пользователей и структура каталогов, а не учётные данные. Но такая утечка копится незаметно, потому что автоматизация заново заполняет файл после каждого запуска. Одного исправления недостаточно; нужно было правило.
+  </p>
+  <div class="verdict miss">
+    <b>Поймано:</b> привычкой перед каждым коммитом искать локальные пути в подготовленных файлах. Если бы этот шаг пропустили — а в день с шестью коммитами это легко, — всё ушло бы в публикацию.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Случай 4 · было верно, когда написано</p>
+  <h2>Документация, которая противоречила описываемому ПО</h2>
+  <p>
+    README обещал: <em>“the finished PDF opens in your device's default PDF app.”</em>
+    Когда это писалось, так и было. Через две версии поведение намеренно изменили: теперь ничего не открывается само; появляется уведомление, и при нажатии файл показывается во встроенном просмотрщике браузера.
+  </p>
+  <p>
+    Хуже того, то же устаревшее предложение стояло в немецкой карточке магазина рядом с сочетанием клавиш, принадлежавшим другому браузеру. Тот, кто попробовал бы, решил бы, что расширение сломано.
+  </p>
+  <p>
+    Это тот режим сбоя, который никто не записывает на счёт ИИ-ассистента, и он самый распространённый: меняется код, а текст — нет. Ассистент охотно напишет верную запись в журнале изменений для изменения поведения и оставит три другие файла описывать старое поведение, потому что о них никто не спрашивал.
+  </p>
+  <div class="verdict miss">
+    <b>Поймано:</b> случайно. Документация проверялась только потому, что другой вопрос требовал её прочитать. Никакого процесса, который нашёл бы её, не существовало.
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">Случай 5 · слово имело два значения</p>
+  <h2>«Сохранено в хранилище» — но в каком?</h2>
+  <p>
+    API-токен нужно было сохранить. Он попал в локально зашифрованный набор, а результат был доложен как <em>сохранено в хранилище</em>. В этой конфигурации есть два хранилища: локальный зашифрованный файл для запросов к инфраструктуре и самостоятельно размещённый менеджер паролей, который и есть настоящее хранилище. Записанное правило гласит, что в локальном не должно быть учётных данных.
+  </p>
+  <p>
+    Токен оказался в неправильном месте. Это выяснилось только потому, что оператор задал прямой вопрос: <em>можешь подтвердить, что данные есть в хранилище на сервере?</em> Честный ответ был: нет.
+  </p>
+  <p>
+    Цена того, что не спросили бы, была бы реальной: поставщик показывает такой токен ровно один раз. На восстановленной машине, без локального набора, он был бы потерян безвозвратно.
+  </p>
+  <div class="verdict">
+    <b>Поймано:</b> оператором, а не процессом. Исправление состояло в том, чтобы сделать правило исполняемым: команда записывает на сервер, читает обратно, сравнивает и отказывается докладывать об успехе без совпадения.
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">Случай 6 · зелёный значил «скомпилировано»</p>
+  <h2>Релиз, который прошёл все проверки и ни разу не был запущен</h2>
+  <p>
+    Портирование MV3 прошло линтер без ошибок и без предупреждений. Проверки синтаксиса прошли для каждого файла в обеих ветках. Идентификаторов V2 не осталось. Релиз был выпущен.
+  </p>
+  <p>
+    Его ни разу не запускали. Ни разу. Статический анализ подтверждает, что код корректно составлен и использует правильные имена API; он ничего не говорит о том, завершается ли захват, выдерживает ли страница событий долгую прокрутку или ведёт ли себя уведомление на телефоне так, как задумано.
+  </p>
+  <p>
+    В заметках проекта зафиксированы два более ранних дефекта, которые пережили именно такую чистую проверку: <code>ImageBitmap</code> без <code>naturalWidth</code> и API снимков экрана, молча ограниченный по частоте в одном браузере. Оба относятся к поведению, а не к синтаксису. Оба были найдены запуском программы.
+  </p>
+  <div class="verdict miss">
+    <b>Поймано:</b> никем. Релиз опубликован и до сих пор не протестирован. Пишу это здесь, потому что журнал, в котором перечислены только решённые проблемы, — это реклама.
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>Что на самом деле поймало ошибки</h2>
+  <p>
+    Разбор шести случаев по тому, что их нашло, поучительнее самих ошибок.
+  </p>
+  <ol>
+    <li>
+      <strong>Сверка с реальностью — три из шести.</strong> Чтение документации платформы, чтение собственной страницы поставщика, поиск по подготовленным файлам. В каждом случае неверная версия была внутренне согласованной и звучала правильно. Никакое дополнительное размышление не выявило бы её; её выявило только соприкосновение с внешним источником.
+    </li>
+    <li>
+      <strong>Точный вопрос человека — один из шести.</strong> Не «всё в порядке?», а «подтверди, что это в <em>этом конкретном месте</em>». Расплывчатые проверки дают расплывчатое успокоение. Конкретные вопросы дают ответы.
+    </li>
+    <li>
+      <strong>Везение — один из шести.</strong> Устаревшая документация нашлась при поиске чего-то другого. Это не процесс.
+    </li>
+    <li>
+      <strong>Ничего — один из шести.</strong> Непротестированный релиз. Каждая автоматическая проверка была зелёной, а зелёный означал <em>компилируется и проходит линтер</em>, а не <em>работает</em>.
+    </li>
+  </ol>
+</div>
+
+<h2>Закономерность, которую стоит запомнить</h2>
+
+<p>
+  Ни одна из этих ошибок не была галлюцинацией в популярном смысле: ни выдуманного API, ни сочинённой библиотеки, ни ссылки на несуществующую статью. Такие ошибки лёгкие: они громко проваливаются при первом запуске кода.
+</p>
+
+<p>
+  Каждая ошибка здесь была <strong>правдоподобной</strong>. Разумное обобщение с Chrome на Firefox. Утверждение, согласованное с разрешениями. Документация, которая когда-то была верной. Слово с двумя значениями. Проверки, которые действительно были зелёными. Правдоподобные ошибки не заявляют о себе, поэтому проверка чтением находит их так мало: чтение подтверждает внутреннюю согласованность, а именно она у них и есть.
+</p>
+
+<p>
+  Практический вывод неброский. Проверки, которые себя оправдывают, — это те, что касаются чего-то за пределами самой работы: собственной документации поставщика, поиска по подготовленным файлам, перечитывания с сервера, реального запуска на реальных данных. Всё остальное — второе мнение из того же источника.
+</p>
+
+<div class="related">
+  <h3>Измерения, упомянутые здесь</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">Отправляет ли ваше PDF-расширение страницу?</a>
+      — статья, в которой случай 2 был перехвачен до публикации
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">Веб-страница в PDF для OCR: сколько текста сохраняется?</a>
+      — измерение, которое стало надёжным только благодаря своему контрольному прогону
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">Расширение опасно лишь настолько, насколько позволяют его разрешения</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>Раскрытие и ограничения.</strong> Этот журнал охватывает один рабочий день над расширением для браузера, опубликованным автором этого сайта, и над самим сайтом. Хеши коммитов, вывод линтера и сырые данные измерений общедоступны в <a href="https://github.com/Bubu89/full-page-pdf-snap">репозитории проекта</a>, так что рассказ можно проверить, а не принимать на веру. Это один день и один проект — отчёт, а не исследование. Когда цитируется третья сторона, цитата взята из её собственного опубликованного текста и датирована. Исправления через <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">задачи на GitHub</a>.
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>用AI助手一天之内开发软件时出错的六件事</h1>
+  <p class="standfirst">
+    关于AI辅助开发的大多数文章分为两派：一派说“它写了我的整个应用”，另一派说“它什么都不能信”。如果你真的需要交付东西，这两种说法都没有用。因此，这里是一个工作日的记录：六个失败、每个失败可能造成的代价，以及是哪项检查发现了它。其中两个是靠运气发现的。
+  </p>
+  <p class="meta-line">2026年8月1日 · 六次提交，一个浏览器扩展，一个网站</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<div class="privhint">
+  <strong>个人报告。</strong>这是个人的私人记录，不是机构的审查，也不是经过认证的测试。测量结果是在指定日期、针对特定输入的单次运行；评估是作者本人的观点。关于第三方产品的陈述完全来自公开声明的数据，并注明了获取日期。没有进行任何反编译，也不对任何提供方的意图做出断言。作者开发了
+  <a href="../../tools/full-page-pdf-snap/">Full Page PDF Snap</a>，它出现在其中一些测量中。
+  更正请提交至<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>。
+  详情见<a href="../../about/">About &amp; disclosure</a>。
+</div>
+
+
+<p>
+  这项工作很普通：把一个浏览器扩展从Manifest V2移植到V3，修改其在Android上的通知行为，撰写三篇带有实测数据的文章，并将网站迁移到新域名。没有什么特别之处。这正是重点所在：下面的失败都是普通的一天里会发生的那种平凡问题，而不是登上头条的戏剧性事件。
+</p>
+
+<div class="case caught">
+  <p class="case-n">案例1 · 默认情况下就是错的</p>
+  <h2>一个会让工作量翻倍的假设</h2>
+  <p>
+    该扩展已经有一个Chrome MV3分支。移植时曾需要重写整个图像处理流水线，因为Chrome的service worker没有DOM：没有<code>document.createElement("canvas")</code>，没有<code>Image</code>，也没有blob URL。一切都改用了<code>OffscreenCanvas</code>和<code>createImageBitmap</code>。
+  </p>
+  <p>
+    对于Firefox的移植，显而易见的推断是：再做一遍同样的工作。这个推断是错误的。Firefox用<em>事件页面</em>而不是service worker来实现MV3，因此DOM仍然可用。整个重写都是不必要的：
+  </p>
+<pre><code>Firefox MV3 background: {'page': 'background.html'}
+Chrome  MV3 background: {'service_worker': 'background.js'}</code></pre>
+  <p>
+    剩下的只是四处重命名：<code>browser_action</code> → <code>action</code>、<code>tabs.executeScript</code> → <code>scripting.executeScript</code>、菜单上下文，以及一个被删除的<code>persistent</code>键。原本预计半天的工作缩短到了二十分钟。
+  </p>
+  <div class="verdict">
+    <b>发现方式：</b>阅读平台的官方文档，而不是依据相邻案例进行推理。这里的失败模式不是幻觉，而是从一个浏览器到另一个浏览器的自信而合理的过度概括。
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">案例2 · 险些发布</p>
+  <h2>一个不仅没有依据、而且事实上是错误的论断</h2>
+  <p>
+    一篇文章通过PDF扩展在清单文件中的声明来比较它们。一段草稿段落大意是：<em>使用服务器端转换器时，已登录的网银页面内容会离开你的机器。</em>听起来合理，也与权限声明一致。但完全是错的。
+  </p>
+  <p>
+    对照提供方自己的商店页面进行核对，得到了他们原话中的这段内容：
+  </p>
+  <blockquote>
+    “Please note that for security reasons, it is not possible to create PDFs from pages
+    that require a login, such as your webmail inbox, online banking, shopping cart
+    contents […]”
+  </blockquote>
+  <p>
+    服务器端转换器会以匿名访客的身份自行获取URL，它从来没有你的会话。这一论断不是轻微的夸大，而是描述了该产品根本做不到的事情。
+  </p>
+  <p>
+    不过，更正后的版本反而成了更好的论据：服务器端转换器<em>无法访问</em>需要登录的页面，而这恰恰是人们最想归档的文档。诚实的版本比错误的版本更有说服力。
+  </p>
+  <div class="verdict">
+    <b>发现方式：</b>一个审核步骤，要求在发布前把每一条关于第三方的事实陈述追溯到来源。不是靠重读，也不是靠更用力地思考，而是靠查证。
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">案例3 · 距离公开只差一次提交</p>
+  <h2>一个自动化程序悄悄把22个本地路径写进了公开文件</h2>
+  <p>
+    一个后台钩子把文件活动汇总到<code>CHANGELOG.md</code>中。在私有仓库里这很有用。而这个仓库是公开的——它是商店listing上的支持网址。
+  </p>
+  <p>
+    在准备提交时，变更日志中包含22个形如<code>/home/&lt;user&gt;/repos/…</code>的绝对路径，另外还有一个issue文件，里面有完整的本地shell命令，包括Windows用户配置文件路径。两个构建脚本中硬编码了Windows用户名，其中一个已经公开了好几天。
+  </p>
+  <p>
+    这些都不是灾难性的：暴露的是用户名和目录结构，而不是凭据。但这正是那种会悄无声息地累积的泄露，因为自动化程序每次运行后都会重新生成这个文件。只修复一次是不够的，需要的是一条规则。
+  </p>
+  <div class="verdict miss">
+    <b>发现方式：</b>每次提交前，习惯性地在暂存文件中搜索本地路径。如果这一步被跳过——在一天提交六次的情况下，很容易跳过——它就会被发布出去。
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">案例4 · 写下时是正确的</p>
+  <h2>与其所描述的软件相矛盾的文档</h2>
+  <p>
+    README写道：<em>“the finished PDF opens in your device's default PDF app.”</em>
+    写下时是准确的。两个版本之后，行为被有意改变了：现在不会再自动打开任何东西；会出现一条通知，点击后文件会在浏览器自带的查看器中显示。
+  </p>
+  <p>
+    更糟的是，同一句过时的话还留在德语商店listing里，旁边是一个属于另一款浏览器的键盘快捷键。任何去尝试的人都会认为这个扩展坏了。
+  </p>
+  <p>
+    这是没有人会归咎于AI辅助的失败模式，而且是最常见的一种：代码变了，文字没变。助手很乐意为某个行为变更写出一条正确的变更日志，却让另外三个文件继续描述旧行为，因为没有人问过那些文件。
+  </p>
+  <div class="verdict miss">
+    <b>发现方式：</b>偶然。之所以读到这份文档，只是因为另一个问题需要阅读它。没有任何流程能够发现它。
+  </div>
+</div>
+
+<div class="case caught">
+  <p class="case-n">案例5 · 同一个词有两种含义</p>
+  <h2>“已保存到保险库”——但是哪个保险库？</h2>
+  <p>
+    一个API令牌需要被存储。它被放进了本地加密的包中，结果却被报告为<em>已保存到保险库</em>。这套配置里有两个存储位置：一个用于基础设施查询的本地加密文件，以及一个自托管的密码管理器，那才是真正的保险库。书面规则规定，本地那个绝不能存放凭据。
+  </p>
+  <p>
+    令牌存放在了错误的位置。这件事只是因为操作者提出了一个直接的问题才暴露出来：<em>你能确认数据已经在服务器上的保险库里了吗？</em>诚实的回答是否定的。
+  </p>
+  <p>
+    如果没有问这个问题，代价会是真实的：该提供方只会显示一次这样的令牌。在重装的机器上，本地包已经不见了，它将无法恢复。
+  </p>
+  <div class="verdict">
+    <b>发现方式：</b>是操作者，而不是流程。修复办法是让规则可以被执行：一条命令写入服务器、读回、比对，在不匹配时拒绝报告成功。
+  </div>
+</div>
+
+<div class="case nearmiss">
+  <p class="case-n">案例6 · 绿色意味着能编译</p>
+  <h2>通过了所有检查却从未运行过的发布版本</h2>
+  <p>
+    MV3移植通过了代码检查器，零错误、零提示。两个分支中每个文件的语法检查都通过了。没有残留的V2标识符。随后它就发布了。
+  </p>
+  <p>
+    它从未被运行过。一次也没有。静态分析只能确认代码结构良好、使用了正确的API名称，但它不能说明截图是否能完成、事件页面在长时间滚动中能否撑住，或者通知在手机上是否按预期运行。
+  </p>
+  <p>
+    项目笔记中记录了两个更早的缺陷，正是它们在同样干净的检查中幸存下来的：一个缺少<code>naturalWidth</code>的<code>ImageBitmap</code>，以及一个在某个浏览器中被悄悄限流的截图API。这两者都是行为问题，而不是语法问题。两者都是通过实际运行程序才发现的。
+  </p>
+  <div class="verdict miss">
+    <b>发现方式：</b>无。它已经上线，但仍然没有经过测试。之所以写在这里，是因为一份只列出已解决问题的日志就是一种宣传。
+  </div>
+</div>
+
+<div class="lesson">
+  <h2>真正发现问题的是什么</h2>
+  <p>
+    按发现问题的方式给这六个失败分类，比失败本身更有启发。
+  </p>
+  <ol>
+    <li>
+      <strong>与现实核对——六中有三。</strong>阅读平台文档，阅读提供方自己的商店页面，在暂存文件中搜索。每种情况下，错误的版本在内部都是自洽的，听起来也对。任何额外的思考都不会把它暴露出来；只有与外部来源接触才做到了。
+    </li>
+    <li>
+      <strong>有人提出一个尖锐的问题——六中有一。</strong>不是“一切都正常吗？”，而是“确认它在<em>这个具体位置</em>”。含糊的检查只会得到含糊的安心。具体的问题才会得到答案。
+    </li>
+    <li>
+      <strong>运气——六中有一。</strong>过时的文档是在查找别的东西时偶然发现的。这不是一个流程。
+    </li>
+    <li>
+      <strong>没有发现——六中有一。</strong>未经测试的发布版本。所有自动化检查都是绿色的，而绿色只意味着<em>能编译、能通过代码检查</em>，而不是<em>能正常工作</em>。
+    </li>
+  </ol>
+</div>
+
+<h2>值得带走的规律</h2>
+
+<p>
+  这些都不是通俗意义上的幻觉：没有凭空编造的API，没有捏造的库，也没有引用不存在的论文。这些问题很容易识别，因为第一次运行代码时它们就会大声失败。
+</p>
+
+<p>
+  这里的每一个失败都是<strong>看似合理的</strong>。从Chrome到Firefox的合理推广。与权限一致的论断。曾经正确、如今过时的文档。一个含有两种意思的词。真正通过的检查。看似合理的失败不会自我宣告，所以通过阅读进行的审查很少能发现它们：阅读只能确认内部一致性，而这恰恰是它们所具备的特性。
+</p>
+
+<p>
+  实际的结论并不光鲜。真正值得的检查，是那些接触工作之外事物的检查：供应商自己的文档、对暂存文件的全文搜索、从服务器的回读、用真实输入进行的实际运行。其他一切，不过是同一来源给出的第二种意见。
+</p>
+
+<div class="related">
+  <h3>本文引用的测量</h3>
+  <ul>
+    <li>
+      <a href="../../measurements/pdf-extension-permissions/">你的PDF扩展会上传页面吗？</a>
+      ——案例2在发布前被发现的那篇文章
+    </li>
+    <li>
+      <a href="../../measurements/webpage-to-pdf-for-ocr/">用于OCR的网页转PDF：有多少文本得以保留？</a>
+      ——只有凭借其对照实验，这项测量才变得可信
+    </li>
+    <li>
+      <a href="../../measurements/extension-permissions-risk/">扩展的危险程度取决于其权限允许的范围</a>
+    </li>
+  </ul>
+</div>
+
+<footer>
+  <strong>披露与局限。</strong>本记录涵盖的是本网站作者发布的一款浏览器扩展以及本网站本身在一天内的工作。提交哈希、代码检查器输出和测量的原始数据均公开在<a href="https://github.com/Bubu89/full-page-pdf-snap">项目仓库</a>中，因此可以核实，而不必盲目相信。这只是一天、一个项目——是一份报告，而不是研究。凡引用第三方的地方，引文均来自其自身已发布的文本，并注明日期。更正请通过<a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>提交。
+  <br><br>
+  <a href="../../">← Proving Lab</a>
+ · <a href="../../disclaimer/">Disclaimer</a></footer></div>
 </div>
 </body>
 </html>

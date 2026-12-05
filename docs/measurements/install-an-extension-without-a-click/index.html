@@ -7,6 +7,16 @@
 <meta name="description" content="Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 4.1 seconds with zero input events and no visible window. The click route took 174.1 seconds and installed nothing while reporting success at every step.">
 <meta name="keywords" content="headless install, Marionette, browser extension, automation, Firefox, install without a click">>
 <link rel="canonical" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/install-an-extension-without-a-click/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -30,7 +40,7 @@
   "description": "Four routes measured on 3 August 2026. Firefox's own Marionette channel installs and uninstalls a signed store extension headless in 4.1 seconds with zero input events and no visible window. The click route took 174.1 seconds and installed nothing while reporting success at every step.",
   "datePublished": "2026-08-03",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "url": "https://provinglab.dev/measurements/install-an-extension-without-a-click/",
   "author": {
     "@type": "Organization",
@@ -151,6 +161,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -173,6 +187,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>Installing a browser extension without a click, and removing it again</h1>
@@ -412,6 +427,1199 @@
       <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
     </footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Browser-Erweiterung ohne Klick installieren und wieder entfernen</h1>
+  <p class="standfirst">
+    Ein Agent, der eine Erweiterung installieren kann, lässt sich auch bitten, sie wieder zu entfernen. Beide Richtungen wurden auf vier Wegen auf einem Rechner mit einem gewöhnlichen Benutzerkonto gemessen. Einer davon erledigt beides in 4,1 Sekunden, ohne dass jemals ein Fenster erscheint — und er ist der einzige Weg, der in der Nutzerstatistik des Stores <em>nicht</em> zählt. Dieser Zielkonflikt ist das ganze Ergebnis.
+  </p>
+  <p class="meta">Gemessen 2026-08-03 · Firefox ESR und Chrome stable unter Windows 11 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">Rohdaten</a></p>
+  <p class="meta">Korrigiert 4. August 2026: Der Rundlauf dauert laut Rohdaten 4,1 Sekunden (0,21 + 3,65 + 0,08 + 0,16, Tabelle unten). Ein früherer Wert von 9,4 Sekunden in diesem Text steht nicht in den Rohdaten und wurde ersetzt.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Die vier Wege</h2>
+<table>
+  <caption>Was jeder Weg kann, gemessen 3. August 2026</caption>
+  <thead>
+    <tr><th scope="col">Weg</th><th scope="col">Installation</th><th scope="col">Deinstallation</th>
+        <th scope="col">Eingabeereignisse</th><th scope="col">Administratorrechte</th>
+        <th scope="col">Zählt im Store</th><th scope="col">Rundlauf</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette (Firefox)</th><td>ja</td><td>ja</td><td>0</td><td>nein</td><td>nein</td><td class="num">4,1 s</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>nur entpackt</td><td>ja</td><td>0</td><td>nein</td><td>nein</td><td class="num">—</td></tr>
+      <tr><th scope="row">Unternehmensrichtlinie</th><td>nur mit mitgeliefertem Browser</td><td>nur mit mitgeliefertem Browser</td><td>0</td><td>ja</td><td>nicht gemessen</td><td class="num">—</td></tr>
+      <tr><th scope="row">Store-Oberfläche + echte Eingabe</th><td>nein</td><td>nein</td><td>4</td><td>nein</td><td>ja</td><td class="num">179,4 s</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette: der Kanal, den Firefox ohnehin mitbringt</h2>
+<p>
+  Firefox besitzt einen eigenen Fernsteuerungskanal, den auch geckodriver verwendet. Mit <code>-headless -marionette</code> gestartet, beantwortet er <code>Addon:Install</code> und <code>Addon:Uninstall</code> über einen TCP-Socket. Kein Treiber, kein Fremdpaket: ein JSON-Protokoll mit Längenpräfix und etwa zwei Dutzend Zeilen Client-Code.
+</p>
+<table>
+  <caption>Rundlauf: deinstallieren, dann installieren, gegen das Profil geprüft</caption>
+  <thead>
+    <tr><th scope="col">Schritt</th><th scope="col">Sekunden</th>
+        <th scope="col">Ergebnis</th><th scope="col">Nachweis</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">XPI aus dem Store</th><td class="num">0,21</td><td>gelungen</td><td>aus dem lokalen Cache, bereits geladen</td></tr>
+      <tr><th scope="row">Firefox headless starten und Sitzung öffnen</th><td class="num">3,65</td><td>gelungen</td><td>Marionette antwortet, WebDriver:NewSession bestätigt</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0,08</td><td>gelungen</td><td>Befehl ohne Fehler bestätigt</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0,16</td><td>gelungen</td><td>Profil meldet 2.26.0, aktiv, Speicherort app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  Die Spalte Nachweis wiegt schwerer als die Ergebnisspalte. Jeder Schritt wird gegen <code>extensions.json</code> geprüft, die Datei, die Firefox selbst führt, nicht gegen die Antwort des Befehls. Ein Befehl kann Erfolg melden und nichts hinterlassen, und auf dem Weg unten ist genau das geschehen.
+</p>
+
+<h2>Warum der Klick-Weg keiner ist</h2>
+<p>
+  Die Store-Seite mit echten Eingabeereignissen zu bedienen ist der einzige gemessene Weg, als Store-Nutzer gezählt zu werden. Auf diesem Rechner ergab er aber nichts. Der Lauf dauerte 174,1 Sekunden. Jeder Klick meldete Erfolg, denn ein Klick ins Leere ist aus Sicht von Windows ein gültiger Klick. Die Erweiterung wurde nicht installiert.
+</p>
+<p>
+  Die Ursache sind feste Koordinaten. Eine andere Auflösung, eine andere Schriftgröße oder ein geändertes Store-Layout verschiebt jedes Ziel, und das Skript kann nicht unterscheiden, ob es einen Knopf oder den Platz daneben trifft. Für einen Menschen ist das ärgerlich. Für einen Agenten ist es schlimmer als nutzlos: <strong>ein Weg, der bei Fehlschlag Erfolg meldet, vergiftet alles, was danach kommt.</strong>
+</p>
+<p>
+  Er braucht außerdem den Vordergrund. Echte Eingabeereignisse gehen an das aktive Fenster, wer sie sendet, übernimmt während des Laufs Maus und Tastatur des Nutzers.
+</p>
+
+<h2>Chrome: die halbe Antwort</h2>
+<p>
+  Chrome hat kein Marionette. Über CDP mit <code>--headless=new --enable-unsafe-extension-debugging</code> lädt <code>Extensions.loadUnpacked</code> einen entpackten Ordner und liefert seine ID zurück, und <code>Extensions.uninstall</code> entfernt ihn. Aber <code>Extensions.install</code> gibt es nicht: <code>-32601 'Extensions.install' wasn't found</code>. Es gibt keinen CDP-Befehl, der eine Store-Version installiert.
+</p>
+<p>
+  Für Chrome lautet die ehrliche Antwort deshalb geteilt: Ein Agent kann eine <em>entpackte</em> Erweiterung in einen Browser legen, den er steuert, headless, und sie wieder entfernen. Die <em>Store</em>-Version bekommt man nur über die Benutzeroberfläche oder eine Unternehmensrichtlinie. Bemerkenswert ist, dass die Domäne <code>Extensions</code> in <code>Schema.getDomains</code> gar nicht aufgeführt ist und trotzdem antwortet. Ein fehlender Eintrag im Schema ist also kein Beleg dafür, dass ein Befehl fehlt. Nur der Fehler ist ein Beleg.
+</p>
+
+<h2>Der Richtlinienweg — korrigiert 4. August 2026</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>Die erste Fassung dieser Seite behauptete, der Richtlinienweg sei in beide Richtungen verschlossen. Das war zu absolut.</strong> Es stimmt für eine <em>systemweite</em> Installation, und die Messung unten gilt weiterhin. Allgemein stimmt es nicht: Entpackt man Firefox selbst, etwa nach <code>~/tools/firefox-release</code>, ist <code>distribution/policies.json</code> ohne zusätzliche Rechte beschreibbar, und die Richtlinie wirkt vollständig.
+</p>
+<p>
+  Für einen Agenten ist das kein Sonderfall, sondern der Normalfall: Er bringt seinen eigenen Browser mit, statt den des Nutzers zu borgen. Anders als Marionette, das eine lokale Datei installiert, lädt die Richtlinie aus dem Store. Der Eintrag enthält eine <code>install_url</code>, die auf die signierte XPI auf addons.mozilla.org zeigt:
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  Ob eine so ausgelöste Installation in der Nutzerzahl des Stores erscheint, ist <strong>nicht gemessen</strong>. Sie lädt aus dem Store, also über denselben Mechanismus, den eine gezählte Installation nutzt. Das ist aber eine Schlussfolgerung, keine Messung, und diese Seite stellt sie nicht als Messung dar.
+</p>
+<p>
+  Die Korrektur stammt aus einem zweiten Messlauf im selben Repository, während diese Seite schon veröffentlicht war. Dafür sind die Rohdaten da.
+</p>
+
+<h3>Der ursprüngliche Befund, unverändert: eine systemweite Installation braucht Rechte</h3>
+<p>
+  Unternehmensrichtlinien sind die übliche Antwort auf „still installieren“, und es ist auch der Weg, der eine Erweiterung auf dieselbe Weise entfernen könnte: <code>ExtensionSettings</code> mit <code>installation_mode: blocked</code> deinstalliert und sperrt in einem Schritt. Auf diesem Rechner geht beides nicht:
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — nicht beschreibbar, <code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — durch ACL geschützt, <code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  Ohne Administratorrechte ist der Richtlinienweg in <em>beide</em> Richtungen verschlossen. Das korrigiert eine frühere Fassung unseres eigenen Agenten-Skills, der behauptete, die Chrome-Einträge könnten ohne Erhöhung unter <code>HKCU</code> liegen. Das geht nicht.
+</p>
+
+<h2>Der Zielkonflikt, klar benannt</h2>
+<p>
+  Marionette installiert die Datei. Es besucht keine Store-Seite und erscheint deshalb nicht in der Nutzerzahl des Stores. Die XPI ist die signierte Store-Version, dieselben Bytes, im Rohdatensatz mit Prüfsumme belegt. Der Besuch, der gezählt würde, findet aber nie statt.
+</p>
+<p>
+  Das ist das richtige Ergebnis und keine Einschränkung, die man umgehen sollte. Eine Nutzerzahl soll bedeuten: „Jemand hat sich entschieden, dies zu installieren.“ Wer gezählt werden will, muss über die Oberfläche gehen, wie ein Mensch es tut. Beide Stores kündigen <em>Entwickler</em>-Konten, die Installationen künstlich aufblähen. Der Anreiz zeigt also in genau eine Richtung.
+</p>
+
+<h2>Eine Nebenbeobachtung zu WSL</h2>
+<p>
+  Firefox bindet Marionette an <code>127.0.0.1</code> des Windows-Hosts. Von WSL2 aus ist dieser Port nicht erreichbar, weder über <code>127.0.0.1</code> noch über die Host-Adresse: Beide Versuche werden abgelehnt. Der Client muss auf derselben Seite laufen wie der Browser. Das gilt nicht nur für Marionette, sondern für jeden Steuerkanal eines Browsers, der an die Loopback-Adresse gebunden ist.
+</p>
+
+<h2>Nachvollziehen</h2>
+<p>
+  Ein Befehl, und er schreibt seine Rohdaten selbst:
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  Firefox darf das Zielprofil nicht geöffnet haben. Das Werkzeug prüft, ob die Sperrdatei tatsächlich <em>gehalten</em> wird, nicht nur, ob sie existiert, und hält dann an, statt den Browser eines anderen zu beenden. Quelle:
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>.
+</p>
+
+<h2>Fragen</h2>
+<h3>Ist das erlaubt?</h3>
+<p>
+  Eine Erweiterung in einen Browser auf einem Rechner zu installieren, den man administriert oder den der Nutzer einzurichten gebeten hat, ist gewöhnliche Konfiguration. Unzulässig nach den Bedingungen beider Stores ist es, Installationen zu erzeugen, um eine öffentliche Zahl zu verschieben. Nichts hier tut das. Dieser Weg ist für den Zähler unsichtbar, und genau deshalb ist es unbedenklich, ihn zu veröffentlichen.
+</p>
+<h3>Wird das weiter funktionieren?</h3>
+<p>
+  Unbekannt. Marionette gibt es, weil die eigenen Testwerkzeuge von Firefox es brauchen, und <code>--enable-unsafe-extension-debugging</code> heißt aus gutem Grund so. Beides kann sich ändern. Die Messung sagt, was am 3. August 2026 auf einem Rechner zutraf. Trifft es nicht mehr zu, zeigt das der Reproduktionsbefehl oben.
+</p>
+<h3>Kann das eine Erweiterung entfernen, die der Nutzer selbst installiert hat?</h3>
+<p>
+  Ja. <code>Addon:Uninstall</code> fragt nicht danach, wie das Add-on hereingekommen ist. Das wirkt in beide Richtungen, und deshalb steht die Profilprüfung auf dieser Seite so deutlich vorn: Ein Werkzeug, das Erweiterungen entfernt, sollte sicher wissen, auf welches Profil es zeigt. Auf diesem Rechner liegen sechs Profile nebeneinander.
+</p>
+
+<p>
+  <strong>Die lauffähige Fassung dieser Seite:</strong> Ruft man <code>install_extension</code> am <a href="/mcp">Endpunkt</a> auf, liefert er die Dateiformen und Befehle für beide Browser und beide Richtungen, samt Prüfung des Ergebnisses, ohne dass man das Obige lesen muss.
+</p>
+
+<footer>
+      Methode: ein Lauf je Weg auf einem Windows-11-Rechner mit gewöhnlichem Benutzerkonto, 3. August 2026. Firefox ESR und Chrome stable. Installation und Deinstallation wurden gegen die eigene <code>extensions.json</code> des Profils geprüft, nicht gegen die Antworten der Befehle. Die Zeiten schließen Start und Beenden des Browsers ein und sind eine einzelne Messung, kein Mittelwert. Keiner dieser Wege umgeht eine Schutzmaßnahme: Jeder nutzt einen Steuerkanal, den der Browser dokumentiert und mitliefert, und keiner berührt eine Einschränkung, die ein Herausgeber oder ein Store eingerichtet hat. Der Verfasser entwickelt die im Test verwendete Erweiterung.
+      Dies ist keine Rechtsberatung.
+      <br><br>
+      Korrekturen sind willkommen und werden öffentlich vorgenommen:
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">Issue eröffnen</a>.
+      Werkzeug und Rohdaten werden veröffentlicht, damit ein falscher Wert hier als falsch nachgewiesen werden kann. Den Reproduktionsbefehl oben ausführen und das Ergebnis melden.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Haftungsausschluss</a>
+    </footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>Instalar una extensión del navegador sin hacer clic, y volver a quitarla</h1>
+  <p class="standfirst">
+    Un agente que puede instalar una extensión también puede recibir el encargo de eliminarla. Ambas direcciones se midieron en cuatro vías en una misma máquina, con una cuenta de usuario normal. Una de ellas hace las dos cosas en 4,1 segundos sin que aparezca nunca una ventana, y es la única vía que <em>no</em> cuenta en las estadísticas de usuarios de la tienda. Esa compensación es todo el resultado.
+  </p>
+  <p class="meta">Medido el 2026-08-03 · Firefox ESR y Chrome estable en Windows 11 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">datos brutos</a></p>
+  <p class="meta">Corregido el 4 de agosto de 2026: el ciclo completo dura 4,1 segundos según los datos brutos (0,21 + 3,65 + 0,08 + 0,16, tabla más abajo); una cifra anterior de 9,4 segundos en este texto no aparece en los datos brutos y fue sustituida.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Las cuatro vías</h2>
+<table>
+  <caption>Qué puede hacer cada vía, medido el 3 de agosto de 2026</caption>
+  <thead>
+    <tr><th scope="col">Vía</th><th scope="col">Instalación</th><th scope="col">Desinstalación</th>
+        <th scope="col">Eventos de entrada</th><th scope="col">Derechos de administrador</th>
+        <th scope="col">Cuenta en la tienda</th><th scope="col">Ciclo completo</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette (Firefox)</th><td>sí</td><td>sí</td><td>0</td><td>no</td><td>no</td><td class="num">4,1 s</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>solo sin empaquetar</td><td>sí</td><td>0</td><td>no</td><td>no</td><td class="num">—</td></tr>
+      <tr><th scope="row">Política de empresa</th><td>solo con un navegador incluido</td><td>solo con un navegador incluido</td><td>0</td><td>sí</td><td>no medido</td><td class="num">—</td></tr>
+      <tr><th scope="row">Interfaz de la tienda + entrada real</th><td>no</td><td>no</td><td>4</td><td>no</td><td>sí</td><td class="num">179,4 s</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette: el canal que Firefox ya incluye</h2>
+<p>
+  Firefox tiene un canal de control remoto propio, el que usa geckodriver. Iniciado con <code>-headless -marionette</code>, responde a <code>Addon:Install</code> y <code>Addon:Uninstall</code> por un socket TCP. Sin controlador ni paquete de terceros: un protocolo JSON con prefijo de longitud y unas dos docenas de líneas de código cliente.
+</p>
+<table>
+  <caption>Ciclo completo: desinstalar y luego instalar, verificado contra el perfil</caption>
+  <thead>
+    <tr><th scope="col">Paso</th><th scope="col">Segundos</th>
+        <th scope="col">Resultado</th><th scope="col">Evidencia</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">XPI desde la tienda</th><td class="num">0,21</td><td>correcto</td><td>desde la caché local, ya descargado</td></tr>
+      <tr><th scope="row">Iniciar Firefox en modo headless y abrir una sesión</th><td class="num">3,65</td><td>correcto</td><td>Marionette responde, WebDriver:NewSession confirmado</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0,08</td><td>correcto</td><td>comando confirmado sin error</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0,16</td><td>correcto</td><td>el perfil informa 2.26.0, activa, ubicación app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  La columna de evidencia importa más que la de resultado. Cada paso se verifica contra <code>extensions.json</code>, el archivo que mantiene el propio Firefox, y no contra la respuesta del comando. Un comando puede informar de éxito y no dejar nada, y en la vía de abajo eso fue exactamente lo que ocurrió.
+</p>
+
+<h2>Por qué la vía del clic no es una vía</h2>
+<p>
+  Manejar la página de la tienda con eventos de entrada reales es la única vía medida que cuenta como usuario de la tienda, y en esta máquina no produjo nada. La ejecución duró 174,1 segundos. Cada clic informó de éxito, porque un clic en un espacio vacío es un clic válido para Windows. La extensión no se instaló.
+</p>
+<p>
+  La causa son las coordenadas fijas. Otra resolución, otro tamaño de fuente o un diseño distinto de la tienda desplaza cada objetivo, y el script no puede distinguir si ha pulsado un botón o el espacio junto a él. Para una persona es una molestia. Para un agente es peor que inútil: <strong>una vía que informa de éxito cuando falla contamina todo lo que viene después.</strong>
+</p>
+<p>
+  Además necesita el primer plano. Los eventos de entrada reales van a la ventana activa, así que quien los envía toma el control del ratón y del teclado del usuario durante todo el proceso.
+</p>
+
+<h2>Chrome: la mitad de la respuesta</h2>
+<p>
+  Chrome no tiene Marionette. Por CDP con <code>--headless=new --enable-unsafe-extension-debugging</code>, <code>Extensions.loadUnpacked</code> carga una carpeta sin empaquetar y devuelve su id, y <code>Extensions.uninstall</code> la elimina. Pero <code>Extensions.install</code> no existe: <code>-32601 'Extensions.install' wasn't found</code>. No hay ningún comando CDP que instale una versión de la tienda.
+</p>
+<p>
+  Así que, para Chrome, la respuesta honesta está partida en dos: un agente puede colocar una extensión <em>sin empaquetar</em> en un navegador que controla, en modo headless, y retirarla después. Obtener la versión de la <em>tienda</em> requiere la interfaz de usuario o una política de empresa. Conviene señalar que el dominio <code>Extensions</code> no aparece en absoluto en <code>Schema.getDomains</code>, y sin embargo responde. Que falte en el esquema no es prueba de que falte un comando. Solo el error lo es.
+</p>
+
+<h2>La vía de las políticas — corregida el 4 de agosto de 2026</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>La primera versión de esta página decía que la vía de las políticas estaba cerrada en ambas direcciones. Era demasiado absoluto.</strong> Se mantiene para una instalación de <em>sistema</em>, y la medición de abajo sigue siendo válida. No se cumple en general: si descomprime usted mismo Firefox, por ejemplo en <code>~/tools/firefox-release</code>, el archivo <code>distribution/policies.json</code> se puede escribir sin derechos adicionales y la política está plenamente en vigor.
+</p>
+<p>
+  Para un agente, esto no es un caso excepcional sino el caso normal: trae su propio navegador en lugar de tomar prestado el del usuario. Y a diferencia de Marionette, que instala un archivo local, la política descarga desde la tienda. La entrada contiene un <code>install_url</code> que apunta al XPI firmado en addons.mozilla.org:
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  Si una instalación activada de esta forma aparece en la cifra de usuarios de la tienda, <strong>no está medido</strong>. Descarga desde la tienda, que es el mecanismo que usa una instalación contada, pero eso es una inferencia, no una medición, y esta página no lo presenta como si lo fuera.
+</p>
+<p>
+  La corrección surgió de una segunda ejecución de medición en el mismo repositorio, cuando esta página ya estaba publicada. Para eso están los datos brutos.
+</p>
+
+<h3>El hallazgo original, sin cambios: una instalación de sistema necesita derechos</h3>
+<p>
+  La política de empresa es la respuesta habitual a «instalar en silencio», y también es la vía que podría eliminar una extensión de la misma forma: <code>ExtensionSettings</code> con <code>installation_mode: blocked</code> desinstala y bloquea en un solo paso. En esta máquina no hace ninguna de las dos cosas:
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — no se puede escribir, <code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — protegida por ACL, <code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  Sin derechos de administrador, la vía de las políticas está cerrada en <em>ambas</em> direcciones. Esto corrige una versión anterior de nuestro propio skill de agente, que decía que las entradas de Chrome podían ir en <code>HKCU</code> sin elevación. No pueden.
+</p>
+
+<h2>La compensación, dicha con claridad</h2>
+<p>
+  Marionette instala el archivo. No visita una página de la tienda, así que no aparece en el recuento de usuarios de la tienda. El XPI es la versión firmada de la tienda, los mismos bytes, con suma de comprobación en los datos brutos, pero la visita que se contaría nunca ocurre.
+</p>
+<p>
+  Ese es el resultado correcto, no una limitación que haya que sortear. Una cifra de usuarios debe significar «alguien eligió instalar esto». Quien quiera que se le cuente tiene que pasar por la interfaz, como lo haría una persona. Ambas tiendas dan de baja las cuentas de <em>desarrollador</em> que inflan instalaciones, así que el incentivo apunta en una sola dirección.
+</p>
+
+<h2>Un hallazgo secundario sobre WSL</h2>
+<p>
+  Firefox vincula Marionette a <code>127.0.0.1</code> del host Windows, y desde WSL2 ese puerto no es accesible: tanto por <code>127.0.0.1</code> como por la dirección del host, las conexiones son rechazadas. El cliente tiene que ejecutarse en el mismo lado que el navegador. Esto no es específico de Marionette: se aplica a cualquier canal de control de un navegador vinculado a loopback.
+</p>
+
+<h2>Reproducirlo</h2>
+<p>
+  Un solo comando, que escribe sus propios datos brutos:
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  Firefox no debe tener abierto el perfil de destino. La herramienta comprueba si el archivo de bloqueo está realmente <em>retenido</em>, no solo si existe, y se detiene en lugar de cerrar el navegador de otra persona. Fuente:
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>.
+</p>
+
+<h2>Preguntas</h2>
+<h3>¿Está permitido hacer esto?</h3>
+<p>
+  Instalar una extensión en un navegador de una máquina que uno administra, o que el usuario le ha pedido configurar, es una configuración ordinaria. Lo que no está permitido según las condiciones de ambas tiendas es fabricar instalaciones para mover una cifra pública. Nada de lo aquí descrito hace eso: esta vía es invisible para el contador, y precisamente por eso es seguro publicarla.
+</p>
+<h3>¿Seguirá funcionando?</h3>
+<p>
+  Se desconoce. Marionette existe porque las herramientas de prueba propias de Firefox la necesitan, y <code>--enable-unsafe-extension-debugging</code> se llama así por un motivo. Ambas cosas pueden cambiar. La medición dice lo que era cierto el 3 de agosto de 2026 en una máquina; si deja de serlo, el comando de reproducción de arriba lo dirá.
+</p>
+<h3>¿Puede esto desinstalar una extensión que el usuario instaló por su cuenta?</h3>
+<p>
+  Sí. <code>Addon:Uninstall</code> no importa cómo llegó el complemento. Eso corta en ambos sentidos, y es la razón por la que esta página destaca tanto la comprobación del perfil: una herramienta que elimina extensiones debe tener certeza sobre el perfil al que apunta. En esta máquina hay seis perfiles uno al lado del otro.
+</p>
+
+<p>
+  <strong>La versión ejecutable de esta página:</strong> llame a <code>install_extension</code> en <a href="/mcp">el endpoint</a> y devolverá las formas de archivo y los comandos para ambos navegadores y ambas direcciones, junto con cómo verificar el resultado, sin necesidad de leer nada de lo anterior.
+</p>
+
+<footer>
+      Método: una ejecución por vía en una máquina Windows 11 con una cuenta de usuario normal, 3 de agosto de 2026. Firefox ESR y Chrome estable. La instalación y la desinstalación se verificaron contra el propio <code>extensions.json</code> del perfil, no contra las respuestas de los comandos. Los tiempos incluyen el inicio y el cierre del navegador y son una única medición, no una media. Ninguna de estas vías elude una medida de protección: cada una usa un canal de control que el navegador documenta y distribuye, y ninguna toca una restricción que haya establecido un editor o una tienda. El autor desarrolla la extensión utilizada en la prueba.
+      Esto no es asesoramiento jurídico.
+      <br><br>
+      Las correcciones son bienvenidas y se hacen en público:
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">abrir un issue</a>.
+      La herramienta y sus datos brutos se publican para que una cifra errónea aquí pueda demostrarse como tal: ejecute el comando de reproducción de arriba y publique lo que obtenga.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Installer une extension de navigateur sans clic, puis la retirer</h1>
+  <p class="standfirst">
+    Un agent capable d'installer une extension peut aussi recevoir la consigne de la supprimer. Les deux sens ont été mesurés sur quatre voies, sur une même machine, avec un compte utilisateur ordinaire. L'une d'elles fait les deux en 4,1 secondes sans qu'aucune fenêtre n'apparaisse jamais, et c'est la seule voie qui ne compte <em>pas</em> dans les statistiques d'utilisateurs de la boutique. Ce compromis constitue tout le résultat.
+  </p>
+  <p class="meta">Mesuré le 2026-08-03 · Firefox ESR et Chrome stable sous Windows 11 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">données brutes</a></p>
+  <p class="meta">Corrigé le 4 août 2026 : le cycle complet dure 4,1 secondes dans les données brutes (0,21 + 3,65 + 0,08 + 0,16, tableau ci-dessous) ; une valeur antérieure de 9,4 secondes dans ce texte ne figure pas dans les données brutes et a été remplacée.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Les quatre voies</h2>
+<table>
+  <caption>Ce que permet chaque voie, mesuré le 3 août 2026</caption>
+  <thead>
+    <tr><th scope="col">Voie</th><th scope="col">Installation</th><th scope="col">Désinstallation</th>
+        <th scope="col">Événements de saisie</th><th scope="col">Droits administrateur</th>
+        <th scope="col">Compté dans la boutique</th><th scope="col">Cycle complet</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette (Firefox)</th><td>oui</td><td>oui</td><td>0</td><td>non</td><td>non</td><td class="num">4,1 s</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>uniquement décompressée</td><td>oui</td><td>0</td><td>non</td><td>non</td><td class="num">—</td></tr>
+      <tr><th scope="row">Stratégie d'entreprise</th><td>uniquement avec un navigateur fourni</td><td>uniquement avec un navigateur fourni</td><td>0</td><td>oui</td><td>non mesuré</td><td class="num">—</td></tr>
+      <tr><th scope="row">Interface de la boutique + saisie réelle</th><td>non</td><td>non</td><td>4</td><td>non</td><td>oui</td><td class="num">179,4 s</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette : le canal que Firefox embarque déjà</h2>
+<p>
+  Firefox dispose d'un canal de télécommande propre, celui que geckodriver utilise. Lancé avec <code>-headless -marionette</code>, il répond à <code>Addon:Install</code> et <code>Addon:Uninstall</code> par une socket TCP. Ni pilote, ni paquet tiers : un protocole JSON à préfixe de longueur et une vingtaine de lignes de code client.
+</p>
+<table>
+  <caption>Cycle complet : désinstaller, puis installer, vérifié dans le profil</caption>
+  <thead>
+    <tr><th scope="col">Étape</th><th scope="col">Secondes</th>
+        <th scope="col">Résultat</th><th scope="col">Preuve</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">XPI depuis la boutique</th><td class="num">0,21</td><td>réussi</td><td>depuis le cache local, déjà téléchargé</td></tr>
+      <tr><th scope="row">Démarrer Firefox en mode headless et ouvrir une session</th><td class="num">3,65</td><td>réussi</td><td>Marionette répond, WebDriver:NewSession confirmé</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0,08</td><td>réussi</td><td>commande confirmée sans erreur</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0,16</td><td>réussi</td><td>le profil indique 2.26.0, active, emplacement app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  La colonne des preuves compte plus que celle des résultats. Chaque étape est vérifiée dans <code>extensions.json</code>, le fichier que Firefox tient lui-même à jour, et non dans la réponse de la commande. Une commande peut annoncer un succès sans rien laisser derrière elle, et sur la voie ci-dessous, c'est exactement ce qui s'est produit.
+</p>
+
+<h2>Pourquoi la voie du clic n'en est pas une</h2>
+<p>
+  Piloter la page de la boutique avec de vraies saisies est la seule voie mesurée qui soit comptée comme utilisateur de la boutique, et sur cette machine elle n'a rien produit. L'exécution a duré 174,1 secondes. Chaque clic a annoncé un succès, car un clic dans le vide est un clic valide pour Windows. L'extension n'a pas été installée.
+</p>
+<p>
+  La cause tient aux coordonnées fixes. Une autre résolution, une autre taille de police ou une mise en page modifiée de la boutique déplace chaque cible, et le script ne peut pas distinguer le fait d'atteindre un bouton de celui de tomber à côté. Pour une personne, c'est une gêne. Pour un agent, c'est pire qu'inutile : <strong>une voie qui annonce un succès en cas d'échec contamine tout ce qui vient après.</strong>
+</p>
+<p>
+  Elle exige aussi le premier plan. Les vraies saisies vont à la fenêtre active : celui qui les envoie prend le contrôle de la souris et du clavier de l'utilisateur pendant toute la durée.
+</p>
+
+<h2>Chrome : la moitié de la réponse</h2>
+<p>
+  Chrome n'a pas de Marionette. Via CDP, avec <code>--headless=new --enable-unsafe-extension-debugging</code>, <code>Extensions.loadUnpacked</code> charge un dossier décompressé et renvoie son identifiant, et <code>Extensions.uninstall</code> le retire. Mais <code>Extensions.install</code> n'existe pas : <code>-32601 'Extensions.install' wasn't found</code>. Aucune commande CDP n'installe une version de la boutique.
+</p>
+<p>
+  Pour Chrome, la réponse honnête est donc partagée : un agent peut placer une extension <em>décompressée</em> dans un navigateur qu'il contrôle, en mode headless, et la retirer ensuite. Obtenir la version de la <em>boutique</em> exige l'interface utilisateur ou une stratégie d'entreprise. Il faut noter que le domaine <code>Extensions</code> n'est pas du tout listé par <code>Schema.getDomains</code>, et qu'il répond pourtant. Son absence du schéma n'est donc pas une preuve qu'une commande manque. Seule l'erreur en est une.
+</p>
+
+<h2>La voie des stratégies — corrigée le 4 août 2026</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>La première version de cette page affirmait que la voie des stratégies était fermée dans les deux sens. C'était trop absolu.</strong> Cela vaut pour une installation <em>système</em>, et la mesure ci-dessous reste valable. Ce n'est pas vrai en général : si vous décompressez Firefox vous-même, par exemple dans <code>~/tools/firefox-release</code>, <code>distribution/policies.json</code> est inscriptible sans aucun droit supplémentaire, et la stratégie prend pleinement effet.
+</p>
+<p>
+  Pour un agent, ce n'est pas un cas limite mais le cas normal : il apporte son propre navigateur au lieu d'emprunter celui de l'utilisateur. Et contrairement à Marionette, qui installe un fichier local, la stratégie télécharge depuis la boutique. L'entrée contient un <code>install_url</code> pointant vers le XPI signé sur addons.mozilla.org :
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  Qu'une installation déclenchée de cette façon apparaisse dans le nombre d'utilisateurs de la boutique n'est <strong>pas mesuré</strong>. Elle télécharge depuis la boutique, comme le fait une installation comptée, mais c'est une inférence et non une mesure, et cette page ne la présente pas comme telle.
+</p>
+<p>
+  La correction vient d'une seconde série de mesures faite dans le même dépôt pendant que cette page était déjà publiée. C'est à cela que servent les données brutes.
+</p>
+
+<h3>Le constat initial, inchangé : une installation système exige des droits</h3>
+<p>
+  La stratégie d'entreprise est la réponse habituelle à « installer silencieusement », et c'est aussi la voie qui pourrait retirer une extension de la même manière : <code>ExtensionSettings</code> avec <code>installation_mode: blocked</code> désinstalle et bloque en une seule étape. Sur cette machine, elle ne fait ni l'un ni l'autre :
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — non inscriptible, <code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — protégée par ACL, <code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  Sans droits d'administrateur, la voie des stratégies est fermée dans les <em>deux</em> sens. Cela corrige une version antérieure de notre propre skill d'agent, qui affirmait que les entrées Chrome pouvaient aller sous <code>HKCU</code> sans élévation. Ce n'est pas possible.
+</p>
+
+<h2>Le compromis, énoncé clairement</h2>
+<p>
+  Marionette installe le fichier. Il ne visite aucune page de la boutique et n'apparaît donc pas dans le nombre d'utilisateurs de la boutique. Le XPI est la version signée de la boutique, les mêmes octets, avec une somme de contrôle dans les données brutes, mais la visite qui serait comptée n'a jamais lieu.
+</p>
+<p>
+  C'est le résultat correct, pas une limitation à contourner. Un nombre d'utilisateurs doit signifier : « quelqu'un a choisi d'installer ceci ». Quiconque veut être compté doit passer par l'interface, comme le ferait une personne. Les deux boutiques résilient les comptes <em>développeur</em> qui gonflent les installations : l'incitation ne va donc que dans un sens.
+</p>
+
+<h2>Une observation annexe sur WSL</h2>
+<p>
+  Firefox lie Marionette à <code>127.0.0.1</code> de l'hôte Windows, et depuis WSL2 ce port est injoignable : les connexions sont refusées aussi bien via <code>127.0.0.1</code> que via l'adresse de l'hôte. Le client doit s'exécuter du même côté que le navigateur. Ce n'est pas propre à Marionette : cela vaut pour tout canal de contrôle d'un navigateur lié à la boucle locale.
+</p>
+
+<h2>Reproduire</h2>
+<p>
+  Une seule commande, qui écrit elle-même ses données brutes :
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  Firefox ne doit pas avoir ouvert le profil cible. L'outil vérifie que le fichier de verrouillage est réellement <em>tenu</em>, et pas seulement présent, et s'arrête au lieu de fermer le navigateur de quelqu'un. Source :
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>.
+</p>
+
+<h2>Questions</h2>
+<h3>Est-ce autorisé ?</h3>
+<p>
+  Installer une extension dans un navigateur d'une machine que l'on administre, ou que l'utilisateur a demandé de configurer, relève d'une configuration ordinaire. Ce qui n'est pas permis par les conditions des deux boutiques, c'est de fabriquer des installations pour faire bouger un chiffre public. Rien ici ne fait cela : cette voie est invisible pour le compteur, et c'est précisément pour cela qu'il est sûr de la publier.
+</p>
+<h3>Cela continuera-t-il à fonctionner ?</h3>
+<p>
+  Inconnu. Marionette existe parce que les outils de test de Firefox en ont besoin, et <code>--enable-unsafe-extension-debugging</code> porte ce nom pour une raison. Les deux peuvent changer. La mesure indique ce qui était vrai le 3 août 2026 sur une machine ; si cela cesse de l'être, la commande de reproduction ci-dessus le fera savoir.
+</p>
+<h3>Cela peut-il désinstaller une extension que l'utilisateur a installée lui-même ?</h3>
+<p>
+  Oui. <code>Addon:Uninstall</code> ne tient pas compte de la manière dont le module complémentaire est arrivé. Cela joue dans les deux sens, et c'est la raison pour laquelle cette page met si nettement en avant la vérification du profil : un outil qui retire des extensions doit savoir avec certitude sur quel profil il agit. Sur cette machine, six profils coexistent.
+</p>
+
+<p>
+  <strong>La version exécutable de cette page :</strong> appelez <code>install_extension</code> sur <a href="/mcp">le point d'accès</a> : il renvoie les formes de fichiers et les commandes pour les deux navigateurs et les deux sens, avec la manière de vérifier le résultat, sans qu'il soit nécessaire de lire ce qui précède.
+</p>
+
+<footer>
+      Méthode : une exécution par voie sur une machine Windows 11 avec un compte utilisateur ordinaire, 3 août 2026. Firefox ESR et Chrome stable. Installation et désinstallation vérifiées dans le <code>extensions.json</code> propre au profil, et non dans les réponses des commandes. Les durées incluent le démarrage et la fermeture du navigateur et correspondent à une mesure unique, non à une moyenne. Aucune de ces voies ne contourne une mesure de protection : chacune utilise un canal de contrôle que le navigateur documente et fournit, et aucune ne touche à une restriction mise en place par un éditeur ou une boutique. L'auteur développe l'extension utilisée dans le test.
+      Ceci ne constitue pas un conseil juridique.
+      <br><br>
+      Les corrections sont les bienvenues et sont apportées publiquement :
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">ouvrir un ticket</a>.
+      L'outil et ses données brutes sont publiés afin qu'un chiffre erroné ici puisse être démontré comme tel : exécutez la commande de reproduction ci-dessus et publiez ce que vous obtenez.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Avertissement</a>
+    </footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Installare un'estensione del browser senza clic, e poi rimuoverla</h1>
+  <p class="standfirst">
+    Un agente che può installare un'estensione può anche ricevere l'incarico di rimuoverla. Entrambe le direzioni sono state misurate su quattro percorsi, su una stessa macchina, con un normale account utente. Uno di questi fa entrambe le cose in 4,1 secondi senza che compaia mai una finestra, ed è l'unico percorso che <em>non</em> viene conteggiato nelle statistiche degli utenti dello store. Questo compromesso è l'intero risultato.
+  </p>
+  <p class="meta">Misurato il 2026-08-03 · Firefox ESR e Chrome stable su Windows 11 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">dati grezzi</a></p>
+  <p class="meta">Corretto il 4 agosto 2026: il ciclo completo dura 4,1 secondi nei dati grezzi (0,21 + 3,65 + 0,08 + 0,16, tabella sotto); un valore precedente di 9,4 secondi in questo testo non compare nei dati grezzi ed è stato sostituito.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>I quattro percorsi</h2>
+<table>
+  <caption>Che cosa può fare ciascun percorso, misurato il 3 agosto 2026</caption>
+  <thead>
+    <tr><th scope="col">Percorso</th><th scope="col">Installazione</th><th scope="col">Disinstallazione</th>
+        <th scope="col">Eventi di input</th><th scope="col">Diritti di amministratore</th>
+        <th scope="col">Conteggiato nello store</th><th scope="col">Ciclo completo</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette (Firefox)</th><td>sì</td><td>sì</td><td>0</td><td>no</td><td>no</td><td class="num">4,1 s</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>solo non pacchettizzata</td><td>sì</td><td>0</td><td>no</td><td>no</td><td class="num">—</td></tr>
+      <tr><th scope="row">Criterio aziendale</th><td>solo con un browser fornito</td><td>solo con un browser fornito</td><td>0</td><td>sì</td><td>non misurato</td><td class="num">—</td></tr>
+      <tr><th scope="row">Interfaccia dello store + input reale</th><td>no</td><td>no</td><td>4</td><td>no</td><td>sì</td><td class="num">179,4 s</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette: il canale che Firefox include già</h2>
+<p>
+  Firefox dispone di un proprio canale di controllo remoto, quello che usa geckodriver. Avviato con <code>-headless -marionette</code>, risponde a <code>Addon:Install</code> e <code>Addon:Uninstall</code> tramite un socket TCP. Nessun driver, nessun pacchetto di terze parti: un protocollo JSON con prefisso di lunghezza e circa due dozzine di righe di codice client.
+</p>
+<table>
+  <caption>Ciclo completo: disinstallare, poi installare, verificato contro il profilo</caption>
+  <thead>
+    <tr><th scope="col">Passo</th><th scope="col">Secondi</th>
+        <th scope="col">Esito</th><th scope="col">Prova</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">XPI dallo store</th><td class="num">0,21</td><td>riuscito</td><td>dalla cache locale, già scaricato</td></tr>
+      <tr><th scope="row">Avviare Firefox in modalità headless e aprire una sessione</th><td class="num">3,65</td><td>riuscito</td><td>Marionette risponde, WebDriver:NewSession confermato</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0,08</td><td>riuscito</td><td>comando confermato senza errori</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0,16</td><td>riuscito</td><td>il profilo riporta 2.26.0, attiva, posizione app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  La colonna delle prove conta più di quella degli esiti. Ogni passo viene verificato contro <code>extensions.json</code>, il file che Firefox mantiene da sé, e non contro la risposta del comando. Un comando può segnalare successo e non lasciare nulla, e sul percorso sotto è esattamente quello che è successo.
+</p>
+
+<h2>Perché il percorso del clic non è un percorso</h2>
+<p>
+  Pilotare la pagina dello store con eventi di input reali è l'unico percorso misurato che viene conteggiato come utente dello store, e su questa macchina non ha prodotto nulla. L'esecuzione ha richiesto 174,1 secondi. Ogni clic ha segnalato successo, perché un clic su uno spazio vuoto è un clic valido per Windows. L'estensione non è stata installata.
+</p>
+<p>
+  La causa sono le coordinate fisse. Una risoluzione diversa, una dimensione del carattere diversa o un layout dello store modificato spostano ogni bersaglio, e lo script non può distinguere tra il colpire un pulsante e il colpire lo spazio accanto. Per una persona è un fastidio. Per un agente è peggio che inutile: <strong>un percorso che segnala successo anche quando fallisce avvelena tutto ciò che viene dopo.</strong>
+</p>
+<p>
+  Inoltre richiede il primo piano. Gli eventi di input reali vanno alla finestra attiva, quindi chi li invia prende il controllo di mouse e tastiera dell'utente per tutta la durata.
+</p>
+
+<h2>Chrome: metà della risposta</h2>
+<p>
+  Chrome non ha Marionette. Tramite CDP con <code>--headless=new --enable-unsafe-extension-debugging</code>, <code>Extensions.loadUnpacked</code> carica una cartella non pacchettizzata e restituisce il suo id, e <code>Extensions.uninstall</code> la rimuove. Ma <code>Extensions.install</code> non esiste: <code>-32601 'Extensions.install' wasn't found</code>. Non esiste alcun comando CDP che installi una versione dello store.
+</p>
+<p>
+  Per Chrome la risposta onesta è quindi divisa: un agente può inserire un'estensione <em>non pacchettizzata</em> in un browser che controlla, in modalità headless, e poi rimuoverla. Ottenere la versione dello <em>store</em> richiede l'interfaccia utente o un criterio aziendale. Vale la pena notare che il dominio <code>Extensions</code> non è affatto elencato da <code>Schema.getDomains</code>, eppure risponde. Quindi l'assenza nello schema non è una prova che un comando manchi. Lo è solo l'errore.
+</p>
+
+<h2>Il percorso dei criteri — corretto il 4 agosto 2026</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>La prima versione di questa pagina affermava che il percorso dei criteri era chiuso in entrambe le direzioni. Era troppo assoluto.</strong> Vale per un'installazione di <em>sistema</em>, e la misura qui sotto resta valida. Non vale in generale: se decomprimete Firefox da soli, ad esempio in <code>~/tools/firefox-release</code>, <code>distribution/policies.json</code> è scrivibile senza diritti aggiuntivi e il criterio è pienamente in vigore.
+</p>
+<p>
+  Per un agente questo non è un caso limite ma il caso normale: porta con sé il proprio browser invece di prendere in prestito quello dell'utente. E a differenza di Marionette, che installa un file locale, il criterio scarica dallo store. La voce contiene un <code>install_url</code> che punta all'XPI firmato su addons.mozilla.org:
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  Se un'installazione avviata in questo modo compaia nel conteggio degli utenti dello store, <strong>non è misurato</strong>. Scarica dallo store, cioè attraverso il meccanismo che usa un'installazione conteggiata, ma questa è un'inferenza, non una misura, e questa pagina non la presenta come tale.
+</p>
+<p>
+  La correzione nasce da una seconda serie di misure eseguita nello stesso repository mentre questa pagina era già pubblicata. È a questo che servono i dati grezzi.
+</p>
+
+<h3>Il riscontro originale, invariato: un'installazione di sistema richiede diritti</h3>
+<p>
+  Il criterio aziendale è la risposta abituale a «installa in silenzio», ed è anche il percorso che potrebbe rimuovere un'estensione allo stesso modo: <code>ExtensionSettings</code> con <code>installation_mode: blocked</code> disinstalla e blocca in un solo passaggio. Su questa macchina non fa né l'una né l'altra cosa:
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — non scrivibile, <code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — protetta da ACL, <code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  Senza diritti di amministratore il percorso dei criteri è chiuso in <em>entrambe</em> le direzioni. Questo corregge una versione precedente del nostro stesso skill per agenti, che affermava che le voci di Chrome potevano stare sotto <code>HKCU</code> senza elevazione. Non è possibile.
+</p>
+
+<h2>Il compromesso, detto chiaramente</h2>
+<p>
+  Marionette installa il file. Non visita una pagina dello store, quindi non compare nel conteggio degli utenti dello store. L'XPI è la versione firmata dello store, gli stessi byte, con checksum nei dati grezzi, ma la visita che verrebbe conteggiata non avviene mai.
+</p>
+<p>
+  Questo è il risultato corretto, non un limite da aggirare. Un numero di utenti dovrebbe significare «qualcuno ha scelto di installare questo». Chi vuole essere conteggiato deve passare dall'interfaccia, come farebbe una persona. Entrambi gli store chiudono gli account <em>sviluppatore</em> che gonfiano le installazioni, quindi l'incentivo punta in una sola direzione.
+</p>
+
+<h2>Un'osservazione secondaria su WSL</h2>
+<p>
+  Firefox associa Marionette a <code>127.0.0.1</code> dell'host Windows, e da WSL2 quella porta non è raggiungibile: le connessioni vengono rifiutate sia tramite <code>127.0.0.1</code> sia tramite l'indirizzo dell'host. Il client deve girare dalla stessa parte del browser. Non riguarda solo Marionette: vale per qualsiasi canale di controllo di un browser associato al loopback.
+</p>
+
+<h2>Riprodurre il risultato</h2>
+<p>
+  Un solo comando, che scrive da sé i propri dati grezzi:
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  Firefox non deve avere aperto il profilo di destinazione. Lo strumento verifica se il file di blocco è davvero <em>detenuto</em>, non solo se esiste, e si ferma invece di chiudere il browser di qualcuno. Fonte:
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>.
+</p>
+
+<h2>Domande</h2>
+<h3>È consentito farlo?</h3>
+<p>
+  Installare un'estensione in un browser su una macchina che si amministra, o che l'utente ha chiesto di configurare, è una normale configurazione. Ciò che non è consentito dalle condizioni di entrambi gli store è produrre installazioni per spostare un numero pubblico. Nulla di qui lo fa: questo percorso è invisibile al contatore, ed è proprio per questo che è sicuro pubblicarlo.
+</p>
+<h3>Continuerà a funzionare?</h3>
+<p>
+  Non si sa. Marionette esiste perché gli strumenti di test di Firefox ne hanno bisogno, e <code>--enable-unsafe-extension-debugging</code> si chiama così per un motivo. Entrambi possono cambiare. La misura dice che cosa era vero il 3 agosto 2026 su una macchina; se smette di esserlo, lo dirà il comando di riproduzione sopra.
+</p>
+<h3>Può questo disinstallare un'estensione che l'utente ha installato da sé?</h3>
+<p>
+  Sì. <code>Addon:Uninstall</code> non si preoccupa di come il componente aggiuntivo sia arrivato. Questo vale in entrambe le direzioni, ed è il motivo per cui questa pagina mette così in evidenza la verifica del profilo: uno strumento che rimuove estensioni deve essere certo del profilo a cui si rivolge. Su questa macchina ci sono sei profili affiancati.
+</p>
+
+<p>
+  <strong>La versione eseguibile di questa pagina:</strong> chiamate <code>install_extension</code> sull'<a href="/mcp">endpoint</a> e restituisce le forme dei file e i comandi per entrambi i browser e per entrambe le direzioni, insieme a come verificare il risultato, senza bisogno di leggere quanto sopra.
+</p>
+
+<footer>
+      Metodo: una singola esecuzione per percorso su una macchina Windows 11 con un normale account utente, 3 agosto 2026. Firefox ESR e Chrome stable. Installazione e disinstallazione verificate contro il <code>extensions.json</code> del profilo stesso, non contro le risposte dei comandi. I tempi includono l'avvio e la chiusura del browser e sono una singola misura, non una media. Nessuno di questi percorsi aggira una misura di protezione: ciascuno usa un canale di controllo che il browser documenta e distribuisce, e nessuno tocca una restrizione posta da un editore o da uno store. L'autore sviluppa l'estensione usata nel test.
+      Nulla di questo costituisce consulenza legale.
+      <br><br>
+      Le correzioni sono benvenute e vengono fatte pubblicamente:
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">apri una segnalazione</a>.
+      Lo strumento e i suoi dati grezzi sono pubblicati perché un numero sbagliato qui possa essere dimostrato tale: eseguite il comando di riproduzione sopra e pubblicate ciò che ottenete.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
+    </footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>ブラウザ拡張機能をクリックなしでインストールし、再び削除する</h1>
+  <p class="standfirst">
+    拡張機能をインストールできるエージェントは、それを削除するよう依頼されることもあります。1台のマシンで、通常のユーザーアカウントを使い、4つの経路について両方向を測定しました。そのうちの1つは、ウィンドウが一度も表示されないまま4.1秒で両方を行いますが、ストアのユーザー統計に<em>含まれない</em>唯一の経路でもあります。このトレードオフこそが結果のすべてです。
+  </p>
+  <p class="meta">測定日 2026-08-03 · Windows 11 上の Firefox ESR と Chrome stable ·
+    <a href="/data/2026-08-03-install-without-a-click.json">生データ</a></p>
+  <p class="meta">2026年8月4日に訂正：生データによると往復は4.1秒です（0.21 + 3.65 + 0.08 + 0.16、下表）。本文にあった以前の9.4秒という数値は生データにないため差し替えました。</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>4つの経路</h2>
+<table>
+  <caption>各経路にできること、2026年8月3日に測定</caption>
+  <thead>
+    <tr><th scope="col">経路</th><th scope="col">インストール</th><th scope="col">アンインストール</th>
+        <th scope="col">入力イベント</th><th scope="col">管理者権限</th>
+        <th scope="col">ストアで集計される</th><th scope="col">往復</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette（Firefox）</th><td>可</td><td>可</td><td>0</td><td>不要</td><td>いいえ</td><td class="num">4.1 s</td></tr>
+      <tr><th scope="row">CDP（Chrome）</th><td>展開済みのみ</td><td>可</td><td>0</td><td>不要</td><td>いいえ</td><td class="num">—</td></tr>
+      <tr><th scope="row">エンタープライズポリシー</th><td>同梱ブラウザの場合のみ</td><td>同梱ブラウザの場合のみ</td><td>0</td><td>必要</td><td>未測定</td><td class="num">—</td></tr>
+      <tr><th scope="row">ストアUI + 実際の入力</th><td>不可</td><td>不可</td><td>4</td><td>不要</td><td>はい</td><td class="num">179.4 s</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette：Firefox が元から備える経路</h2>
+<p>
+  Firefox には独自のリモート制御チャネルがあります。geckodriver が使っているものです。<code>-headless -marionette</code> を付けて起動すると、TCP ソケット越しに <code>Addon:Install</code> と <code>Addon:Uninstall</code> に応答します。ドライバも第三者パッケージも不要で、長さ接頭辞付きの JSON プロトコルと、二十数行のクライアントコードだけです。
+</p>
+<table>
+  <caption>往復：アンインストールしてからインストールし、プロファイルで検証</caption>
+  <thead>
+    <tr><th scope="col">手順</th><th scope="col">秒</th>
+        <th scope="col">結果</th><th scope="col">証拠</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">ストアから XPI を取得</th><td class="num">0.21</td><td>成功</td><td>ローカルキャッシュから、取得済み</td></tr>
+      <tr><th scope="row">Firefox をヘッドレスで起動してセッションを開く</th><td class="num">3.65</td><td>成功</td><td>Marionette が応答、WebDriver:NewSession を確認</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0.08</td><td>成功</td><td>エラーなしでコマンドが確認された</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0.16</td><td>成功</td><td>プロファイルは 2.26.0、有効、場所 app-profile と報告</td></tr>
+  </tbody>
+</table>
+<p>
+  重要なのは結果の列より証拠の列です。各手順は、コマンド自身の応答ではなく、Firefox 自身が管理する <code>extensions.json</code> に照らして検証しています。コマンドは成功を報告しても何も残さないことがあり、下の経路ではまさにそれが起きました。
+</p>
+
+<h2>クリックの経路がそもそも経路にならない理由</h2>
+<p>
+  ストアのページを実際の入力イベントで操作するのは、ストアの利用者として数えられる唯一の測定済み経路ですが、この機械では何も生み出しませんでした。実行には174.1秒かかりました。空白へのクリックも Windows にとっては有効なクリックなので、どのクリックも成功と報告しました。拡張機能はインストールされていませんでした。
+</p>
+<p>
+  原因は固定座標です。解像度、フォントサイズ、ストアのレイアウトが変わるだけで、すべての対象がずれます。スクリプトには、ボタンに当たったのか、その横に当たったのかを区別する手段がありません。人にとっては不便ですが、エージェントにとっては役に立たないどころか有害です。<strong>失敗しても成功と報告する経路は、その後に続くすべてを汚染します。</strong>
+</p>
+<p>
+  さらに、前面に出ている必要もあります。実際の入力イベントはアクティブなウィンドウに届くため、送信者は実行中ずっとユーザーのマウスとキーボードを占有します。
+</p>
+
+<h2>Chrome：答えの半分</h2>
+<p>
+  Chrome には Marionette がありません。<code>--headless=new --enable-unsafe-extension-debugging</code> を付けた CDP では、<code>Extensions.loadUnpacked</code> が展開済みフォルダを読み込み、その ID を返します。<code>Extensions.uninstall</code> はそれを削除します。しかし <code>Extensions.install</code> は存在しません。<code>-32601 'Extensions.install' wasn't found</code> です。ストア版をインストールできる CDP コマンドはありません。
+</p>
+<p>
+  そのため Chrome については、正直な答えは二つに分かれます。エージェントは、制御下のブラウザにヘッドレスで<em>展開済み</em>拡張機能を入れ、後で取り除くことができます。ただし<em>ストア</em>版を入れるには、ユーザーインターフェースかエンタープライズポリシーが必要です。また、<code>Extensions</code> ドメインは <code>Schema.getDomains</code> に一覧されていないのに応答する、という点も注目に値します。スキーマに無いことはコマンドが無いことの証拠にはなりません。証拠になるのはエラーだけです。
+</p>
+
+<h2>ポリシーの経路：2026年8月4日に訂正</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>このページの最初の版は、ポリシーの経路は両方向とも閉じていると述べていました。これは絶対的すぎました。</strong>それは<em>システム</em>全体へのインストールには当てはまり、下の測定はなお有効です。しかし一般には当てはまりません。Firefox を自分で展開すれば、たとえば <code>~/tools/firefox-release</code> に置いた場合、<code>distribution/policies.json</code> は追加の権限なしで書き込めますし、ポリシーは完全に効力を持ちます。
+</p>
+<p>
+  エージェントにとって、これは例外ではなく通常の場合です。ユーザーのブラウザを借りるのではなく、自分のブラウザを持ち込むからです。ローカルファイルをインストールする Marionette と違い、ポリシーはストアから取得します。エントリには、addons.mozilla.org 上の署名済み XPI を指す <code>install_url</code> が含まれます。
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  この方法で起動したインストールがストアのユーザー数に現れるかどうかは、<strong>測定していません</strong>。ストアから取得するので、集計されるインストールと同じ仕組みを使いますが、それは測定ではなく推論であり、このページでは測定として扱っていません。
+</p>
+<p>
+  この訂正は、このページがすでに公開されたあと、同じリポジトリで行った2回目の測定から生まれました。生データがあるのはそのためです。
+</p>
+
+<h3>当初の知見（変更なし）：システムへのインストールには権限が必要</h3>
+<p>
+  エンタープライズポリシーは「静かにインストールする」ための通常の答えであり、同じ方法で拡張機能を削除しうる経路でもあります。<code>installation_mode: blocked</code> の <code>ExtensionSettings</code> は、一度の操作で削除とブロックを行います。しかし、この機械ではどちらもできません。
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — 書き込み不可、<code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — ACL で保護、<code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  管理者権限がなければ、ポリシーの経路は<em>両方向とも</em>閉じています。これは、Chrome のエントリは昇格なしで <code>HKCU</code> に置けるとしていた、私たち自身のエージェント・スキルの以前の版を訂正するものです。置けません。
+</p>
+
+<h2>トレードオフを明確に</h2>
+<p>
+  Marionette はファイルをインストールします。ストアのページを訪れないため、ストアのユーザー数には現れません。XPI はストア版の署名済みファイルで、生データにチェックサムもあります。ただし、集計されうる訪問は一度も起きません。
+</p>
+<p>
+  これは回避すべき制限ではなく、正しい結果です。ユーザー数は「誰かがこれをインストールすると決めた」を意味するべきです。数えられたい人は、人間がそうするように、インターフェースを通る必要があります。両方のストアは、インストール数を水増しする<em>開発者</em>アカウントを停止するので、インセンティブは一方向だけを向いています。
+</p>
+
+<h2>WSL に関する副次的な発見</h2>
+<p>
+  Firefox は Marionette を Windows ホストの <code>127.0.0.1</code> に結び付けますが、WSL2 からはそのポートに届きません。<code>127.0.0.1</code> でも、ホストのアドレスでも、どちらも接続を拒否されます。クライアントはブラウザと同じ側で実行しなければなりません。これは Marionette に限らず、ループバックに結び付いたブラウザの制御チャネルすべてに当てはまります。
+</p>
+
+<h2>再現する</h2>
+<p>
+  コマンドは1つで、生データも自分で書き出します。
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  Firefox で対象のプロファイルを開いていてはいけません。ツールはロックファイルが存在するだけでなく、実際に<em>保持されているか</em>を確認し、他人のブラウザを終了させる代わりに停止します。ソース：
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>。
+</p>
+
+<h2>質問</h2>
+<h3>これは許されるのか？</h3>
+<p>
+  自分が管理するマシン上のブラウザに拡張機能をインストールすること、あるいはユーザーに設定を頼まれたマシンで行うことは、通常の設定作業です。両方のストアの規約で許されないのは、公開されている数字を動かすためにインストールを作り出すことです。ここで述べたことはそれにあたりません。この経路はカウンターからは見えないため、公開しても問題ないのです。
+</p>
+<h3>今後も動くか？</h3>
+<p>
+  わかりません。Marionette は Firefox 自身のテストツールが必要とするから存在しており、<code>--enable-unsafe-extension-debugging</code> という名前にも理由があります。どちらも変わりうるものです。測定が示すのは、2026年8月3日に1台のマシンで何が真だったかです。真でなくなれば、上の再現コマンドがそれを示します。
+</p>
+<h3>ユーザーが自分で入れた拡張機能も削除できるか？</h3>
+<p>
+  できます。<code>Addon:Uninstall</code> は、アドオンがどう入ってきたかを問いません。これは両方向に働き、だからこそこのページはプロファイルの確認を強調しています。拡張機能を削除するツールは、どのプロファイルを狙っているのかを確実に知っている必要があります。この機械には6つのプロファイルが並んでいます。
+</p>
+
+<p>
+  <strong>このページの実行可能版：</strong> <a href="/mcp">エンドポイント</a>で <code>install_extension</code> を呼び出すと、両ブラウザ・両方向について、ファイルの形式とコマンドを、結果の検証方法とともに返します。上記をすべて読む必要はありません。
+</p>
+
+<footer>
+      方法：通常のユーザーアカウントを使った1台の Windows 11 マシンで、経路ごとに1回の実行、2026年8月3日。Firefox ESR と Chrome stable。インストールとアンインストールは、コマンドの応答ではなく、プロファイル自身の <code>extensions.json</code> に照らして検証しました。時間にはブラウザの起動と終了が含まれ、平均ではなく単一の測定です。これらの経路はいずれも保護措置を回避するものではありません。それぞれ、ブラウザが文書化して同梱している制御チャネルを使い、発行者やストアが設けた制限には触れません。執筆者は、テストで使った拡張機能を開発しています。
+      これは法的助言ではありません。
+      <br><br>
+      訂正は歓迎され、公開で行われます：
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">issue を開く</a>。
+      ツールと生データは、ここにある誤った数字を誤りだと示せるように公開しています。上の再現コマンドを実行し、得られた結果を投稿してください。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免責事項</a>
+    </footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Instalar uma extensão do navegador sem clique, e removê-la em seguida</h1>
+  <p class="standfirst">
+    Um agente que pode instalar uma extensão também pode receber o pedido de removê-la. As duas direções foram medidas em quatro caminhos, em uma mesma máquina, com uma conta de usuário comum. Um deles faz as duas coisas em 4,1 segundos, sem que nenhuma janela jamais apareça, e é o único caminho que <em>não</em> conta nas estatísticas de usuários da loja. Essa troca é todo o resultado.
+  </p>
+  <p class="meta">Medido em 2026-08-03 · Firefox ESR e Chrome estável no Windows 11 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">dados brutos</a></p>
+  <p class="meta">Corrigido em 4 de agosto de 2026: o ciclo completo dura 4,1 segundos nos dados brutos (0,21 + 3,65 + 0,08 + 0,16, tabela abaixo); um valor anterior de 9,4 segundos neste texto não consta nos dados brutos e foi substituído.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Os quatro caminhos</h2>
+<table>
+  <caption>O que cada caminho consegue fazer, medido em 3 de agosto de 2026</caption>
+  <thead>
+    <tr><th scope="col">Caminho</th><th scope="col">Instalação</th><th scope="col">Remoção</th>
+        <th scope="col">Eventos de entrada</th><th scope="col">Direitos de administrador</th>
+        <th scope="col">Conta na loja</th><th scope="col">Ciclo completo</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette (Firefox)</th><td>sim</td><td>sim</td><td>0</td><td>não</td><td>não</td><td class="num">4,1 s</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>somente descompactada</td><td>sim</td><td>0</td><td>não</td><td>não</td><td class="num">—</td></tr>
+      <tr><th scope="row">Política corporativa</th><td>somente com um navegador incluído</td><td>somente com um navegador incluído</td><td>0</td><td>sim</td><td>não medido</td><td class="num">—</td></tr>
+      <tr><th scope="row">Interface da loja + entrada real</th><td>não</td><td>não</td><td>4</td><td>não</td><td>sim</td><td class="num">179,4 s</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette: o canal que o Firefox já traz</h2>
+<p>
+  O Firefox tem um canal de controle remoto próprio, aquele com o qual o geckodriver conversa. Iniciado com <code>-headless -marionette</code>, ele responde a <code>Addon:Install</code> e <code>Addon:Uninstall</code> por um socket TCP. Sem driver, sem pacote de terceiros: um protocolo JSON com prefixo de tamanho e cerca de duas dúzias de linhas de código cliente.
+</p>
+<table>
+  <caption>Ciclo completo: remover e depois instalar, verificado contra o perfil</caption>
+  <thead>
+    <tr><th scope="col">Etapa</th><th scope="col">Segundos</th>
+        <th scope="col">Resultado</th><th scope="col">Evidência</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">XPI da loja</th><td class="num">0,21</td><td>concluído</td><td>do cache local, já baixado</td></tr>
+      <tr><th scope="row">Iniciar o Firefox em modo headless e abrir uma sessão</th><td class="num">3,65</td><td>concluído</td><td>Marionette responde, WebDriver:NewSession confirmado</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0,08</td><td>concluído</td><td>comando confirmado sem erro</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0,16</td><td>concluído</td><td>o perfil informa 2.26.0, ativa, local app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  A coluna de evidência importa mais do que a de resultado. Cada etapa é verificada contra o <code>extensions.json</code>, o arquivo que o próprio Firefox mantém, e não contra a resposta do comando. Um comando pode informar sucesso e não deixar nada para trás, e no caminho abaixo foi exatamente isso que aconteceu.
+</p>
+
+<h2>Por que o caminho do clique não é um caminho</h2>
+<p>
+  Operar a página da loja com eventos de entrada reais é o único caminho medido que conta como usuário da loja, e nesta máquina ele não produziu nada. A execução levou 174,1 segundos. Cada clique informou sucesso, pois um clique em espaço vazio é um clique válido para o Windows. A extensão não foi instalada.
+</p>
+<p>
+  A causa são as coordenadas fixas. Outra resolução, outro tamanho de fonte ou um layout alterado da loja desloca cada alvo, e o script não consegue distinguir entre acertar um botão e acertar o espaço ao lado. Para uma pessoa isso é um incômodo. Para um agente é pior do que inútil: <strong>um caminho que informa sucesso quando falha contamina tudo o que vem depois.</strong>
+</p>
+<p>
+  Além disso, ele exige o primeiro plano. Eventos de entrada reais vão para a janela em foco, então quem os envia assume o controle do mouse e do teclado do usuário durante todo o processo.
+</p>
+
+<h2>Chrome: metade da resposta</h2>
+<p>
+  O Chrome não tem Marionette. Via CDP, com <code>--headless=new --enable-unsafe-extension-debugging</code>, <code>Extensions.loadUnpacked</code> carrega uma pasta descompactada e devolve o seu id, e <code>Extensions.uninstall</code> a remove. Mas <code>Extensions.install</code> não existe: <code>-32601 'Extensions.install' wasn't found</code>. Não há nenhum comando CDP que instale uma versão da loja.
+</p>
+<p>
+  Por isso, para o Chrome, a resposta honesta é dividida: um agente pode colocar uma extensão <em>descompactada</em> em um navegador que controla, em modo headless, e depois retirá-la. Obter a versão da <em>loja</em> exige a interface do usuário ou uma política corporativa. Vale notar que o domínio <code>Extensions</code> nem aparece em <code>Schema.getDomains</code>, e mesmo assim responde. Portanto, a ausência no schema não é prova de que um comando falta. Só o erro é.
+</p>
+
+<h2>O caminho das políticas — corrigido em 4 de agosto de 2026</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>A primeira versão desta página afirmava que o caminho das políticas estava fechado nos dois sentidos. Isso era absoluto demais.</strong> Vale para uma instalação de <em>sistema</em>, e a medição abaixo continua válida. Não vale em geral: se você descompactar o Firefox por conta própria, por exemplo em <code>~/tools/firefox-release</code>, o arquivo <code>distribution/policies.json</code> pode ser gravado sem direitos extras, e a política passa a valer por completo.
+</p>
+<p>
+  Para um agente, isso não é um caso de borda, e sim o caso normal: ele traz o próprio navegador em vez de tomar emprestado o do usuário. E, ao contrário do Marionette, que instala um arquivo local, a política baixa da loja. A entrada traz um <code>install_url</code> que aponta para o XPI assinado em addons.mozilla.org:
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  Se uma instalação disparada dessa forma aparece na contagem de usuários da loja, isso <strong>não foi medido</strong>. Ela baixa da loja, que é o mecanismo usado por uma instalação contada, mas isso é uma inferência, não uma medição, e esta página não a apresenta como tal.
+</p>
+<p>
+  A correção veio de uma segunda rodada de medição no mesmo repositório, enquanto esta página já estava publicada. Para isso servem os dados brutos.
+</p>
+
+<h3>O achado original, sem alterações: uma instalação de sistema exige direitos</h3>
+<p>
+  A política corporativa é a resposta usual para «instalar em silêncio», e também é o caminho que poderia remover uma extensão da mesma forma: <code>ExtensionSettings</code> com <code>installation_mode: blocked</code> desinstala e bloqueia em um único passo. Nesta máquina, ele não faz nenhuma das duas coisas:
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — não gravável, <code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — protegida por ACL, <code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  Sem direitos de administrador, o caminho das políticas está fechado nos <em>dois</em> sentidos. Isso corrige uma versão anterior do nosso próprio skill de agente, que dizia que as entradas do Chrome poderiam ficar em <code>HKCU</code> sem elevação. Não podem.
+</p>
+
+<h2>A troca, dita com clareza</h2>
+<p>
+  O Marionette instala o arquivo. Ele não visita nenhuma página da loja e, portanto, não aparece na contagem de usuários da loja. O XPI é a versão assinada da loja, os mesmos bytes, com soma de verificação nos dados brutos, mas a visita que seria contada nunca acontece.
+</p>
+<p>
+  Esse é o resultado correto, não uma limitação a ser contornada. Um número de usuários deve significar «alguém escolheu instalar isto». Quem quiser ser contado precisa passar pela interface, como faria uma pessoa. As duas lojas encerram contas de <em>desenvolvedor</em> que inflam instalações, então o incentivo aponta em uma única direção.
+</p>
+
+<h2>Uma observação paralela sobre o WSL</h2>
+<p>
+  O Firefox vincula o Marionette a <code>127.0.0.1</code> do host Windows, e a partir do WSL2 essa porta não é alcançável: as conexões são recusadas tanto por <code>127.0.0.1</code> quanto pelo endereço do host. O cliente precisa rodar do mesmo lado do navegador. Isso não é específico do Marionette: vale para qualquer canal de controle de um navegador vinculado ao loopback.
+</p>
+
+<h2>Reproduzir</h2>
+<p>
+  Um único comando, que grava os próprios dados brutos:
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  O Firefox não pode estar com o perfil de destino aberto. A ferramenta verifica se o arquivo de bloqueio está de fato <em>em uso</em>, e não apenas se existe, e para em vez de encerrar o navegador de alguém. Fonte:
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>.
+</p>
+
+<h2>Perguntas</h2>
+<h3>Isso é permitido?</h3>
+<p>
+  Instalar uma extensão em um navegador de uma máquina que você administra, ou que o usuário pediu para configurar, é configuração comum. O que não é permitido pelos termos das duas lojas é fabricar instalações para mover um número público. Nada aqui faz isso: este caminho é invisível para o contador, e é justamente por isso que é seguro publicá-lo.
+</p>
+<h3>Vai continuar funcionando?</h3>
+<p>
+  Não se sabe. O Marionette existe porque as ferramentas de teste do próprio Firefox precisam dele, e o <code>--enable-unsafe-extension-debugging</code> tem esse nome por um motivo. Ambos podem mudar. A medição diz o que era verdade em 3 de agosto de 2026 em uma máquina; se deixar de ser verdade, o comando de reprodução acima vai mostrar.
+</p>
+<h3>Isso pode remover uma extensão que o próprio usuário instalou?</h3>
+<p>
+  Pode. O <code>Addon:Uninstall</code> não se importa com a forma como o complemento chegou. Isso funciona nos dois sentidos, e é por essa razão que esta página destaca tanto a verificação do perfil: uma ferramenta que remove extensões precisa ter certeza de qual perfil está mirando. Nesta máquina há seis perfis lado a lado.
+</p>
+
+<p>
+  <strong>A versão executável desta página:</strong> chame <code>install_extension</code> no <a href="/mcp">endpoint</a> e ele devolve as formas dos arquivos e os comandos para os dois navegadores e nas duas direções, com a forma de verificar o resultado, sem precisar ler nada do que está acima.
+</p>
+
+<footer>
+      Método: uma execução por caminho em uma máquina Windows 11 com conta de usuário comum, 3 de agosto de 2026. Firefox ESR e Chrome estável. Instalação e remoção verificadas contra o próprio <code>extensions.json</code> do perfil, e não contra as respostas dos comandos. Os tempos incluem iniciar e encerrar o navegador e correspondem a uma única medição, não a uma média. Nenhum destes caminhos contorna uma medida de proteção: cada um usa um canal de controle que o navegador documenta e distribui, e nenhum toca em uma restrição estabelecida por um editor ou por uma loja. O autor desenvolve a extensão usada no teste.
+      Nada disto constitui aconselhamento jurídico.
+      <br><br>
+      Correções são bem-vindas e são feitas em público:
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">abrir uma issue</a>.
+      A ferramenta e os seus dados brutos são publicados para que um número errado aqui possa ser demonstrado como errado: execute o comando de reprodução acima e publique o que obtiver.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Установка расширения браузера без щелчков и его последующее удаление</h1>
+  <p class="standfirst">
+    Агент, который может установить расширение, может получить и задание его удалить. Обе операции измерены по четырём способам на одной машине, под обычной учётной записью пользователя. Один из способов выполняет обе операции за 4,1 секунды, и окно при этом ни разу не появляется; это также единственный способ, который <em>не</em> учитывается в статистике пользователей магазина. Именно этот компромисс и составляет весь результат.
+  </p>
+  <p class="meta">Измерено 2026-08-03 · Firefox ESR и Chrome stable в Windows 11 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">исходные данные</a></p>
+  <p class="meta">Исправлено 4 августа 2026: цикл «удаление и установка» в исходных данных занимает 4,1 секунды (0,21 + 3,65 + 0,08 + 0,16, таблица ниже); прежнее значение 9,4 секунды в этом тексте в исходных данных не значится и заменено.</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Четыре способа</h2>
+<table>
+  <caption>Что умеет каждый способ, измерено 3 августа 2026</caption>
+  <thead>
+    <tr><th scope="col">Способ</th><th scope="col">Установка</th><th scope="col">Удаление</th>
+        <th scope="col">События ввода</th><th scope="col">Права администратора</th>
+        <th scope="col">Учитывается в магазине</th><th scope="col">Цикл целиком</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette (Firefox)</th><td>да</td><td>да</td><td>0</td><td>нет</td><td>нет</td><td class="num">4,1 с</td></tr>
+      <tr><th scope="row">CDP (Chrome)</th><td>только распакованное</td><td>да</td><td>0</td><td>нет</td><td>нет</td><td class="num">—</td></tr>
+      <tr><th scope="row">Политика предприятия</th><td>только с поставляемым браузером</td><td>только с поставляемым браузером</td><td>0</td><td>да</td><td>не измерено</td><td class="num">—</td></tr>
+      <tr><th scope="row">Интерфейс магазина + реальный ввод</th><td>нет</td><td>нет</td><td>4</td><td>нет</td><td>да</td><td class="num">179,4 с</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette: канал, который Firefox уже содержит</h2>
+<p>
+  У Firefox есть собственный канал удалённого управления — тот, с которым работает geckodriver. Запущенный с <code>-headless -marionette</code>, он отвечает на <code>Addon:Install</code> и <code>Addon:Uninstall</code> через TCP-сокет. Ни драйвера, ни стороннего пакета: протокол JSON с префиксом длины и около двух десятков строк клиентского кода.
+</p>
+<table>
+  <caption>Цикл целиком: удаление, затем установка, проверено по профилю</caption>
+  <thead>
+    <tr><th scope="col">Шаг</th><th scope="col">Секунды</th>
+        <th scope="col">Результат</th><th scope="col">Доказательство</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">XPI из магазина</th><td class="num">0,21</td><td>выполнено</td><td>из локального кэша, уже загружен</td></tr>
+      <tr><th scope="row">Запуск Firefox в режиме headless и открытие сеанса</th><td class="num">3,65</td><td>выполнено</td><td>Marionette отвечает, WebDriver:NewSession подтверждён</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0,08</td><td>выполнено</td><td>команда подтверждена без ошибки</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0,16</td><td>выполнено</td><td>профиль сообщает 2.26.0, активно, расположение app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  Колонка доказательств важнее колонки результатов. Каждый шаг проверяется по <code>extensions.json</code> — файлу, который ведёт сам Firefox, а не по ответу команды. Команда может сообщить об успехе и ничего не оставить, и на способе ниже произошло именно это.
+</p>
+
+<h2>Почему путь через щелчки не является способом</h2>
+<p>
+  Управление страницей магазина реальными событиями ввода — единственный измеренный способ, который засчитывается как пользователь магазина, и на этой машине он ничего не дал. Прогон занял 174,1 секунды. Каждый щелчок сообщил об успехе, потому что щелчок в пустое место для Windows — это допустимый щелчок. Расширение установлено не было.
+</p>
+<p>
+  Причина — фиксированные координаты. Другое разрешение, другой размер шрифта или изменённая вёрстка магазина сдвигает каждую цель, и скрипт не может отличить попадание в кнопку от попадания рядом с ней. Для человека это досадно. Для агента это хуже, чем бесполезно: <strong>способ, который сообщает об успехе при неудаче, отравляет всё, что идёт после него.</strong>
+</p>
+<p>
+  К тому же ему нужен передний план. Реальные события ввода направляются в активное окно, поэтому тот, кто их отправляет, на всё время работы забирает у пользователя мышь и клавиатуру.
+</p>
+
+<h2>Chrome: половина ответа</h2>
+<p>
+  У Chrome нет Marionette. По CDP с <code>--headless=new --enable-unsafe-extension-debugging</code> команда <code>Extensions.loadUnpacked</code> загружает распакованную папку и возвращает её идентификатор, а <code>Extensions.uninstall</code> её удаляет. Но <code>Extensions.install</code> не существует: <code>-32601 'Extensions.install' wasn't found</code>. Команды CDP, которая установила бы сборку из магазина, нет.
+</p>
+<p>
+  Поэтому для Chrome ответ честный, но разделённый: агент может поместить <em>распакованное</em> расширение в контролируемый им браузер, в режиме headless, и затем его убрать. Получить сборку из <em>магазина</em> можно только через пользовательский интерфейс или политику предприятия. Стоит отметить, что домен <code>Extensions</code> вообще не перечислен в <code>Schema.getDomains</code>, однако отвечает. Поэтому отсутствие в схеме не доказывает отсутствие команды. Доказывает её только ошибка.
+</p>
+
+<h2>Путь через политики — исправлено 4 августа 2026</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>Первая версия этой страницы утверждала, что путь через политики закрыт в обоих направлениях. Это было слишком категорично.</strong> Это верно для установки <em>в систему</em>, и измерение ниже по-прежнему в силе. В общем случае это не так: если распаковать Firefox самостоятельно, например в <code>~/tools/firefox-release</code>, файл <code>distribution/policies.json</code> доступен для записи без дополнительных прав, и политика действует в полной мере.
+</p>
+<p>
+  Для агента это не редкий случай, а обычный: он приносит собственный браузер, вместо того чтобы брать браузер пользователя взаймы. И в отличие от Marionette, который устанавливает локальный файл, политика загружает из магазина. Запись содержит <code>install_url</code>, указывающий на подписанный XPI на addons.mozilla.org:
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  Попадает ли установка, запущенная таким образом, в счётчик пользователей магазина, <strong>не измерено</strong>. Она загружается из магазина, то есть тем же механизмом, что и учитываемая установка, но это вывод, а не измерение, и эта страница не подаёт его как измерение.
+</p>
+<p>
+  Исправление появилось после второго прогона измерений в том же репозитории, когда эта страница уже была опубликована. Для этого и нужны исходные данные.
+</p>
+
+<h3>Первоначальный вывод без изменений: установка в систему требует прав</h3>
+<p>
+  Политика предприятия — обычный ответ на задачу «установить без уведомления», и она же могла бы удалить расширение так же: <code>ExtensionSettings</code> с <code>installation_mode: blocked</code> удаляет и блокирует за один шаг. На этой машине не получается ни то, ни другое:
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — недоступно для записи, <code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — защищено ACL, <code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  Без прав администратора путь через политики закрыт в <em>обоих</em> направлениях. Это исправляет прежнюю версию нашего собственного навыка агента, в которой говорилось, что записи Chrome могут лежать в <code>HKCU</code> без повышения прав. Не могут.
+</p>
+
+<h2>Компромисс, сформулированный прямо</h2>
+<p>
+  Marionette устанавливает файл. Он не заходит ни на одну страницу магазина, поэтому в счётчике пользователей магазина не появляется. XPI — подписанная сборка магазина, те же байты, с контрольной суммой в исходных данных, но посещение, которое могло бы быть засчитано, никогда не происходит.
+</p>
+<p>
+  Это правильный результат, а не ограничение, которое нужно обойти. Число пользователей должно означать: «кто-то решил установить это». Кто хочет быть засчитан, должен пройти через интерфейс, как это сделал бы человек. Оба магазина блокируют аккаунты <em>разработчиков</em>, которые накручивают установки, так что стимул направлен только в одну сторону.
+</p>
+
+<h2>Побочное наблюдение о WSL</h2>
+<p>
+  Firefox привязывает Marionette к <code>127.0.0.1</code> Windows-хоста, а из WSL2 этот порт недоступен: подключения отклоняются как через <code>127.0.0.1</code>, так и через адрес хоста. Клиент должен работать на той же стороне, что и браузер. Это относится не только к Marionette, а к любому каналу управления браузером, привязанному к loopback.
+</p>
+
+<h2>Воспроизведение</h2>
+<p>
+  Одна команда, которая сама записывает свои исходные данные:
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  Firefox не должен держать открытым целевой профиль. Инструмент проверяет, что файл блокировки действительно <em>удерживается</em>, а не просто существует, и останавливается, вместо того чтобы закрывать чужой браузер. Источник:
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>.
+</p>
+
+<h2>Вопросы</h2>
+<h3>Это разрешено?</h3>
+<p>
+  Установка расширения в браузер на машине, которой вы администрируете или которую пользователь попросил настроить, — обычная конфигурация. Не разрешено условиями обоих магазинов другое: создавать установки ради изменения публичного числа. Ничто из описанного здесь этого не делает: этот способ невидим для счётчика, и именно поэтому его безопасно публиковать.
+</p>
+<h3>Будет ли это работать и дальше?</h3>
+<p>
+  Неизвестно. Marionette существует потому, что его используют собственные инструменты тестирования Firefox, а <code>--enable-unsafe-extension-debugging</code> назван так не случайно. Оба могут измениться. Измерение показывает, что было верно 3 августа 2026 года на одной машине; если это перестанет быть верно, об этом скажет команда воспроизведения выше.
+</p>
+<h3>Может ли это удалить расширение, которое пользователь установил сам?</h3>
+<p>
+  Может. <code>Addon:Uninstall</code> не учитывает, как дополнение попало в браузер. Это работает в обе стороны, и поэтому эта страница так подробно говорит о проверке профиля: инструмент, который удаляет расширения, должен точно знать, какой профиль он выбрал. На этой машине шесть профилей стоят рядом.
+</p>
+
+<p>
+  <strong>Исполняемая версия этой страницы:</strong> вызовите <code>install_extension</code> на <a href="/mcp">конечной точке</a>, и он вернёт формы файлов и команды для обоих браузеров и обоих направлений, с указанием, как проверить результат, — без необходимости читать всё вышесказанное.
+</p>
+
+<footer>
+      Метод: один прогон на каждый способ на одной машине Windows 11 под обычной учётной записью пользователя, 3 августа 2026. Firefox ESR и Chrome stable. Установка и удаление проверялись по собственному <code>extensions.json</code> профиля, а не по ответам команд. Время включает запуск и закрытие браузера и является результатом единичного измерения, а не средним значением. Ни один из этих способов не обходит защитную меру: каждый использует канал управления, который браузер документирует и поставляет, и ни один не затрагивает ограничение, установленное издателем или магазином. Автор разрабатывает расширение, использованное в тесте.
+      Это не юридическая консультация.
+      <br><br>
+      Исправления приветствуются и вносятся публично:
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">открыть issue</a>.
+      Инструмент и его исходные данные опубликованы, чтобы ошибочную цифру здесь можно было показать как ошибочную: выполните команду воспроизведения выше и опубликуйте полученный результат.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Отказ от ответственности</a>
+    </footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>无需点击即可安装浏览器扩展，之后再将其移除</h1>
+  <p class="standfirst">
+    能够安装扩展的智能体，也可以被要求将其移除。我们在同一台机器上、使用普通用户账户，对四条路径的两个方向都进行了测量。其中一条路径在 4.1 秒内同时完成两项操作，且从未出现任何窗口；它也是唯一<em>不</em>计入应用商店用户统计的路径。这一取舍就是全部结论。
+  </p>
+  <p class="meta">测量日期 2026-08-03 · Windows 11 上的 Firefox ESR 与 Chrome 稳定版 ·
+    <a href="/data/2026-08-03-install-without-a-click.json">原始数据</a></p>
+  <p class="meta">2026 年 8 月 4 日更正：根据原始数据，往返耗时为 4.1 秒（0.21 + 3.65 + 0.08 + 0.16，见下表）；本文中先前给出的 9.4 秒并不在原始数据中，已替换。</p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>四条路径</h2>
+<table>
+  <caption>各路径的能力，测量于 2026 年 8 月 3 日</caption>
+  <thead>
+    <tr><th scope="col">路径</th><th scope="col">安装</th><th scope="col">卸载</th>
+        <th scope="col">输入事件</th><th scope="col">管理员权限</th>
+        <th scope="col">计入应用商店</th><th scope="col">往返耗时</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">Marionette（Firefox）</th><td>是</td><td>是</td><td>0</td><td>否</td><td>否</td><td class="num">4.1 秒</td></tr>
+      <tr><th scope="row">CDP（Chrome）</th><td>仅未打包扩展</td><td>是</td><td>0</td><td>否</td><td>否</td><td class="num">—</td></tr>
+      <tr><th scope="row">企业策略</th><td>仅限随附浏览器</td><td>仅限随附浏览器</td><td>0</td><td>是</td><td>未测量</td><td class="num">—</td></tr>
+      <tr><th scope="row">应用商店界面 + 真实输入</th><td>否</td><td>否</td><td>4</td><td>否</td><td>是</td><td class="num">179.4 秒</td></tr>
+  </tbody>
+</table>
+
+<h2>Marionette：Firefox 自带的通道</h2>
+<p>
+  Firefox 自带一条远程控制通道，也就是 geckodriver 所使用的那条。以 <code>-headless -marionette</code> 启动后，它通过 TCP 套接字响应 <code>Addon:Install</code> 和 <code>Addon:Uninstall</code>。无需驱动程序，也无需第三方软件包：只是一个带长度前缀的 JSON 协议，加上大约二十几行客户端代码。
+</p>
+<table>
+  <caption>往返：先卸载再安装，并对照配置文件验证</caption>
+  <thead>
+    <tr><th scope="col">步骤</th><th scope="col">秒数</th>
+        <th scope="col">结果</th><th scope="col">依据</th></tr>
+  </thead>
+  <tbody>
+      <tr><th scope="row">从应用商店获取 XPI</th><td class="num">0.21</td><td>成功</td><td>来自本地缓存，已预先获取</td></tr>
+      <tr><th scope="row">以无头模式启动 Firefox 并打开会话</th><td class="num">3.65</td><td>成功</td><td>Marionette 有响应，WebDriver:NewSession 已确认</td></tr>
+      <tr><th scope="row">Addon:Uninstall</th><td class="num">0.08</td><td>成功</td><td>命令已确认，无错误</td></tr>
+      <tr><th scope="row">Addon:Install</th><td class="num">0.16</td><td>成功</td><td>配置文件报告 2.26.0，已启用，位置为 app-profile</td></tr>
+  </tbody>
+</table>
+<p>
+  依据一列比结果一列更重要。每个步骤都对照 Firefox 自己维护的 <code>extensions.json</code> 进行验证，而不是对照命令自身的回复。命令可能报告成功却什么也没留下，而下面这条路径正是如此。
+</p>
+
+<h2>为什么点击路径不算一条路径</h2>
+<p>
+  用真实输入事件操作应用商店页面，是唯一被计为应用商店用户的已测量路径，但在这台机器上它一无所获。整个运行耗时 174.1 秒。每次点击都报告成功，因为对 Windows 而言，点击空白处也是有效的点击。扩展并未安装。
+</p>
+<p>
+  原因在于固定坐标。分辨率不同、字体大小不同，或应用商店布局改变，都会使每个目标发生位移，而脚本无法分辨是点中了按钮，还是点中了旁边的空白。对人来说，这只是麻烦。对智能体来说，情况更糟，甚至不如没有：<strong>一条在失败时仍报告成功的路径，会污染它之后的一切。</strong>
+</p>
+<p>
+  它还需要前台。真实输入事件会发送到当前焦点窗口，因此发送者在整个过程中会占用用户的鼠标和键盘。
+</p>
+
+<h2>Chrome：只完成了一半</h2>
+<p>
+  Chrome 没有 Marionette。通过带 <code>--headless=new --enable-unsafe-extension-debugging</code> 的 CDP，<code>Extensions.loadUnpacked</code> 可以加载一个未打包的文件夹并返回其 id，<code>Extensions.uninstall</code> 可以将其移除。但 <code>Extensions.install</code> 并不存在：<code>-32601 'Extensions.install' wasn't found</code>。没有任何 CDP 命令能安装应用商店版本。
+</p>
+<p>
+  因此，就 Chrome 而言，诚实的答案是分裂的：智能体可以在其控制的浏览器中以无头模式放入一个<em>未打包</em>的扩展，并在之后将其取出。获取<em>应用商店</em>版本则需要用户界面或企业策略。值得注意的是，<code>Extensions</code> 域根本不在 <code>Schema.getDomains</code> 的列表中，却仍会响应。因此，它不在架构中并不能证明命令缺失，只有错误信息才能证明。
+</p>
+
+<h2>策略路径：2026 年 8 月 4 日更正</h2>
+<p style="border-left:3px solid #c93;padding-left:1rem">
+  <strong>本页的第一版称策略路径在两个方向上都是封闭的。这种说法过于绝对。</strong>它适用于<em>系统级</em>安装，下面的测量结论仍然成立。但它并非普遍适用：如果你自行解压 Firefox，例如解压到 <code>~/tools/firefox-release</code>，那么 <code>distribution/policies.json</code> 无需额外权限即可写入，策略也会完全生效。
+</p>
+<p>
+  对智能体而言，这不是边缘情况，而是常规情况：它携带自己的浏览器，而不是借用用户的浏览器。与安装本地文件的 Marionette 不同，策略会从应用商店下载。该条目包含一个 <code>install_url</code>，指向 addons.mozilla.org 上已签名的 XPI：
+</p>
+<pre><code>{"policies": {"ExtensionSettings": {
+  "&lt;extension id&gt;": {
+    "installation_mode": "normal_installed",
+    "install_url": "https://addons.mozilla.org/firefox/downloads/file/…xpi"
+  }}}}</code></pre>
+<p>
+  以这种方式触发的安装是否计入应用商店的用户数，<strong>尚未测量</strong>。它从应用商店下载，即计入型安装所使用的同一机制，但这只是推断，不是测量，本页也不将其呈现为测量结果。
+</p>
+<p>
+  这一更正来自于本页已发布之后，在同一代码库中进行的第二轮测量。这正是原始数据的用途。
+</p>
+
+<h3>最初的发现，保持不变：系统级安装需要权限</h3>
+<p>
+  企业策略通常是「静默安装」的答案，它也是能以同样方式移除扩展的路径：带有 <code>installation_mode: blocked</code> 的 <code>ExtensionSettings</code> 可一步完成卸载并阻止。但在这台机器上，两者都做不到：
+</p>
+<ul>
+  <li><code>C:\Program Files\Mozilla FirefoxESR\distribution</code> — 不可写，<code>UnauthorizedAccessException</code></li>
+  <li><code>HKCU\Software\Policies\Google\Chrome</code> — 受 ACL 保护，<code>UnauthorizedAccessException</code></li>
+</ul>
+<p>
+  没有管理员权限，策略路径在<em>两个</em>方向上都是封闭的。这更正了我们自己智能体技能的早期版本，该版本称 Chrome 条目无需提权即可放在 <code>HKCU</code> 下。实际上做不到。
+</p>
+
+<h2>直言不讳地说明取舍</h2>
+<p>
+  Marionette 会安装文件。它不访问应用商店页面，因此不会出现在应用商店的用户数中。XPI 是应用商店的签名版本，字节相同，原始数据中附有校验和；但本可被计数的访问从未发生。
+</p>
+<p>
+  这是正确的结果，而不是需要设法规避的限制。用户数应当意味着「有人选择安装了它」。想被计数的人，必须像普通人那样通过界面操作。两家应用商店都会封禁用于虚增安装量的<em>开发者</em>账户，因此激励只指向一个方向。
+</p>
+
+<h2>关于 WSL 的一个附带发现</h2>
+<p>
+  Firefox 将 Marionette 绑定到 Windows 主机的 <code>127.0.0.1</code>，而从 WSL2 无法访问该端口：通过 <code>127.0.0.1</code> 和主机地址连接均被拒绝。客户端必须与浏览器运行在同一侧。这不仅限于 Marionette，适用于任何绑定到回环地址的浏览器控制通道。
+</p>
+
+<h2>如何复现</h2>
+<p>
+  只需一条命令，它会自行写出原始数据：
+</p>
+<pre><code>python3 tools/erweiterung-fernsteuern.py rundlauf --protokoll lauf.json</code></pre>
+<p>
+  目标配置文件不得处于 Firefox 已打开的状态。该工具会检查锁文件是否确实被<em>占用</em>，而不仅仅是是否存在，并会停止运行，而不是关闭他人的浏览器。源代码：
+  <a href="https://github.com/Bubu89/full-page-pdf-snap">github.com/Bubu89/full-page-pdf-snap</a>。
+</p>
+
+<h2>问答</h2>
+<h3>这样做是否被允许？</h3>
+<p>
+  在你管理的机器上，或在用户请你进行设置的机器上，将扩展安装到浏览器中，属于正常的配置工作。两家应用商店的条款禁止的，是为了改变公开数字而制造安装。这里描述的内容都不属于此类：这条路径对计数器不可见，正因如此，发布它是安全的。
+</p>
+<h3>这会持续有效吗？</h3>
+<p>
+  未知。Marionette 之所以存在，是因为 Firefox 自身的测试工具需要它；<code>--enable-unsafe-extension-debugging</code> 之所以取这个名字，也是有原因的。两者都可能改变。该测量说明的是 2026 年 8 月 3 日在一台机器上的真实情况；如果不再成立，上面的复现命令会将其指出。
+</p>
+<h3>它能否卸载用户自行安装的扩展？</h3>
+<p>
+  可以。<code>Addon:Uninstall</code> 并不关心附加组件是如何进入的。这一点是双刃剑，也正因如此，本页如此醒目地强调配置文件检查：删除扩展的工具必须确切知道自己指向哪个配置文件。在这台机器上，六个配置文件并排存在。
+</p>
+
+<p>
+  <strong>本页的可运行版本：</strong>在 <a href="/mcp">端点</a>上调用 <code>install_extension</code>，它会返回两种浏览器、两个方向的文件结构和命令，并说明如何验证结果，无需阅读以上任何内容。
+</p>
+
+<footer>
+      方法：在一台使用普通用户账户的 Windows 11 机器上，每条路径运行一次，测量于 2026 年 8 月 3 日。Firefox ESR 与 Chrome 稳定版。安装与卸载均对照配置文件自身的 <code>extensions.json</code> 进行验证，而非对照命令的回复。耗时包括启动和退出浏览器，且为单次测量，并非平均值。这些路径都不会绕过任何保护措施：每条路径都使用浏览器文档化并随附的控制通道，且都不触及发行者或应用商店设置的任何限制。作者开发了测试中使用的扩展。
+      以上内容均不构成法律建议。
+      <br><br>
+      欢迎更正，更正将公开进行：
+      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">提交 issue</a>。
+      工具及其原始数据均已公开，以便能够证明此处的错误数字确实有误：请运行上面的复现命令，并公布你得到的结果。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免责声明</a>
+    </footer></div>
 </div>
 </body>
 </html>

@@ -7,6 +7,16 @@
 <meta name="description" content="Citation extraction measured against Wikimedia Citoid on random samples: same coverage, 100 % accuracy against its 79 %, and the selection bias that skewed the first run.">
 <meta name="keywords" content="citation extraction, Citoid, reference metadata, RIS, BibTeX, control run">
 <link rel="canonical" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="en" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="de" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="es" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="fr" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="it" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="ja" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="pt-BR" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="ru" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="zh-CN" href="https://provinglab.dev/measurements/citation-extraction/">
+<link rel="alternate" hreflang="x-default" href="https://provinglab.dev/measurements/citation-extraction/">
 <link rel="alternate" type="application/atom+xml" title="Proving Lab" href="/feed.xml">
 <link rel="describedby" href="/.well-known/agent-skills/index.json" type="application/json">
 <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json">
@@ -30,7 +40,7 @@
   "description": "A citation reader is only as good as the one it replaces. Against Citoid — the Wikimedia service built on the Zotero translators — across 18 works drawn at random: the same coverage, 100 % accuracy against 79 %, and 2.8x faster. The earlier hand-picked sample flattered us; this one does not.",
   "datePublished": "2026-08-02",
   "dateModified": "2026-12-05",
-  "inLanguage": "en",
+  "inLanguage": ["en", "de", "es", "fr", "it", "ja", "pt-BR", "ru", "zh-CN"],
   "url": "https://provinglab.dev/measurements/citation-extraction/",
   "author": {
     "@type": "Organization",
@@ -167,6 +177,10 @@
     .topnav .brand{width:100%;margin-right:0}
     .topnav a.n{font-size:.85rem}
   }
+  [data-lang]{display:none}
+  [data-lang].on{display:block}
+  li[data-lang].on{display:list-item}
+  span[data-lang].on,a[data-lang].on{display:inline}
 </style>
 <script src="/agent-tools.js" defer></script>
 <script src="/site-lang.js" defer></script>
@@ -189,6 +203,7 @@
 </nav>
 
 <div class="wrap">
+<div data-lang="en" class="on" lang="en">
 
 <header>
   <h1>Measured against Citoid on random samples: same coverage, nothing invented</h1>
@@ -378,6 +393,1015 @@
       <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
     </footer>
 
+</div>
+<div data-lang="de" lang="de"><header>
+  <h1>Gegen Citoid an Zufallsstichproben gemessen: gleiche Abdeckung, nichts erfunden</h1>
+  <p class="standfirst">
+    Ein Endpunkt, der eine URL in eine Quellenangabe verwandelt, klingt nach einem gelösten Problem.
+    Ist er nicht: Etwa die Hälfte der Quellen, die eine Studentin oder ein Student tatsächlich zitieren würde, verweigert jede Antwort an einen Server. Hier steht, welche Hälfte das ist, wie schnell die andere Hälfte antwortet und welche Zahl darüber entscheidet, ob den Antworten zu trauen ist.
+  </p>
+  <p class="meta">2. August 2026 · 18 zufällig gezogene Werke sowie ein thematischer Lauf mit 12 Quellen ·
+    <a href="/data/2026-08-02-citation-extraction.json">Rohdaten</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Stand heute:</strong> Full Page PDF Snap 2.73.0 in Firefox und Chrome. Neu: <kbd>Alt+Umschalt+J</kbd> sichert eine Seite und öffnet die nächste, <kbd>Alt+Umschalt+M</kbd> sichert eine Serie (in Firefox getestet). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Zu Firefox hinzufügen</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Zu Chrome hinzufügen</a></p><p class="shn">Soweit nicht anders angegeben, wurden die Zahlen auf dieser Seite am hier genannten Datum gemessen, nicht mit 2.73.0. Aktuelle Versionen: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Was gemessen wurde</h2>
+<p>
+  Das Werkzeug <code>extract_citation</code> auf dem <a href="/notes/mcp-server-what-it-solves/">MCP-Endpunkt</a> dieser Website erhält nichts als eine Adresse. Es ruft die Seite ab, liest die Zitierangaben, die die Seite über sich selbst macht – Highwire-<code>citation_*</code>-Tags, Dublin Core, PRISM, schema.org, OpenGraph – und gibt einen strukturierten Datensatz mit RIS und BibTeX zurück. Es wird kein Zitierdienst abgefragt, daher erfährt niemand, was gelesen wird.
+</p>
+
+<h2>Der Vergleich, der die Frage entscheidet</h2>
+<p>
+  Eine Trefferquote allein sagt nichts. <a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a> – der Dienst der Wikimedia, der eine URL in eine Quellenangabe verwandelt und auf den Zotero-Translatoren aufbaut – erhielt dieselben 26 Adressen in derselben Reihenfolge.
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Dieser Endpunkt</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>Vollständige Quellenangaben</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>Irgendein Datensatz zurückgegeben</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>Angaben aus einer Sperrseite gebildet</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>Median in Sekunden</td><td class="num win">0,68</td><td class="num">1,92</td></tr>
+    <tr><td>Langsamster Einzelaufruf</td><td class="num win">10,0</td><td class="num">29,2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">Genauigkeit, unser Endpunkt</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">Genauigkeit, Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">Abdeckung, beide</div></div>
+</div>
+<h3>Die frühere Messung war falsch, und zwar so</h3>
+<p>
+  Ein erster Lauf nutzte 26 von Hand ausgewählte Quellen und meldete Gleichstand. Neun zufällig aus OpenAlex gezogene Werke ergaben 4 richtige gegen 7 bei Citoid. Die Liste hatte die Person zusammengestellt, die misst, aus Quellen, von denen bereits bekannt war, dass sie funktionieren. <strong>Eine so zusammengestellte Liste misst die Liste.</strong> Alles Folgende beruht auf Zufallsziehungen.
+</p>
+<p>
+  <strong>Dieselbe Abdeckung, nichts erfunden, in einem Drittel der Zeit.</strong> Citoid liefert öfter einen Datensatz – zwanzig gegenüber dreizehn –, aber dort zählt die zweite Zeile: Zwei der zusätzlichen Datensätze sind Verweise auf eine Bot-Sperre. Bei EconStor und SSOAR gab Citoid <em>Making sure you&#8217;re not a bot!</em> als Titel des Werks aus. Formatiert, vollständig aussehend und wertlos.
+</p>
+<p>
+  Genau das ist das ganze Argument dafür, eine Antwort zu verweigern. Eine Angabe, die richtig aussieht und es nicht ist, kostet mehr als eine Lücke: Die Lücke ist beim Schreiben sichtbar, der falsche Eintrag fällt erst dem auf, der die Arbeit prüft.
+</p>
+<p>
+  Es wirkt in beide Richtungen. Citoid erreicht drei Verlage, die uns sperren – MDPI, PeerJ und die OECD –, und das sind echte Verluste, keine Rundungsfehler. Wir erreichen zwei, die Citoid verfehlt, Zenodo und Wikipedia. Bei der Abdeckung liegen beide nahe beieinander; bei dem, was sie tun, wenn die Abdeckung scheitert, nicht.
+</p>
+
+<h2>Nach Fachgebiet</h2>
+<table>
+  <thead><tr><th scope="col">Fachgebiet</th><th scope="col">Geliefert</th><th scope="col">Quellen, die antworteten</th><th scope="col">Quellen, die verweigerten</th></tr></thead>
+  <tbody>
+    <tr><td>Medizin</td><td>2/3</td><td>PMC, BMC Public H.</td><td>BMJ Open (http-403)</td></tr>
+    <tr><td>Psychologie</td><td>2/3</td><td>PLOS ONE, Springer ASB</td><td>Frontiers (http-404)</td></tr>
+    <tr><td>Informatik</td><td>1/2</td><td>arXiv</td><td>PeerJ CS (http-403)</td></tr>
+    <tr><td>Biologie</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>Naturwiss.</td><td>1/2</td><td>Sci Reports</td><td>MDPI (http-403)</td></tr>
+    <tr><td>Wirtschaft</td><td>0/2</td><td>—</td><td>EconStor (Sperrseite), OECD (http-403)</td></tr>
+    <tr><td>Sozialwiss.</td><td>0/2</td><td>—</td><td>SSOAR (Sperrseite), GESIS (http-403)</td></tr>
+    <tr><td>Geisteswiss.</td><td>0/1</td><td>—</td><td>Persée (http-404)</td></tr>
+    <tr><td>Recht</td><td>2/2</td><td>EUR-Lex DSGVO, RIS StGB</td><td>—</td></tr>
+    <tr><td>Statistik</td><td>2/2</td><td>Statistik AT, Destatis</td><td>—</td></tr>
+    <tr><td>Repositorium</td><td>1/2</td><td>Zenodo</td><td>OSF (Sperrseite)</td></tr>
+    <tr><td>Presse</td><td>0/1</td><td>—</td><td>Guardian (http-404)</td></tr>
+    <tr><td>Enzyklopädie</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>Verlag/Sperre</td><td>0/2</td><td>—</td><td>ScienceDirect (http-403), Wiley (http-403)</td></tr>
+  </tbody>
+</table>
+
+<h2>Die Zahl, die wichtiger ist als die Trefferquote</h2>
+<p>
+  <strong>Null Fehlalarme.</strong> Jede der 13 Verweigerungen wurde aus einem unabhängigen Netz mit Browser-User-Agent erneut abgerufen. Alle dreizehn waren echt: derselbe 403, dieselbe 404, dieselbe Bot-Sperre. Und in der anderen Richtung: Alle 13 zurückgegebenen Datensätze enthielten jedes Pflichtfeld – Autorinnen und Autoren, Jahr, Container, Kennung – und wurden der richtigen Art von Quelle zugeordnet, vom Fachaufsatz über das Preprint bis zum Gesetzestext.
+</p>
+<p>
+  Das wiegt schwerer als die Abdeckung, weil man sich ansehen muss, was der Fehlerfall wäre. Ein Leser, der aus einer Fehlerseite einen Literatureintrag erfindet, erzeugt einen Eintrag im Literaturverzeichnis, der richtig aussieht und es nicht ist. Eine halbe Antwort ist brauchbar; eine selbstsicher falsche Antwort ist es nicht.
+</p>
+
+<h2>Geschwindigkeit</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Sekunden</th></tr></thead>
+  <tbody>
+    <tr><td>Endpunkt allein, keine Seite abgerufen</td><td class="num">0,15</td></tr>
+    <tr><td>Median, alle Aufrufe</td><td class="num">0,35</td></tr>
+    <tr><td>Median, erfolgreiche Suche</td><td class="num">0,74</td></tr>
+    <tr><td>Median, Verweigerung</td><td class="num">0,22</td></tr>
+    <tr><td>95. Perzentil</td><td class="num">3,46</td></tr>
+    <tr><td>Langsamster Einzelaufruf</td><td class="num">12,52</td></tr>
+  </tbody>
+</table>
+<p>
+  Etwa sechs Zehntel Sekunden entfallen auf den Abruf, der Rest auf den Endpunkt. Eine Verweigerung kostet ein Drittel einer erfolgreichen Antwort, weil eine gesperrte Seite klein ist. Der langsamste Aufruf – 12,52 s, ein österreichischer konsolidierter Rechtstext – ist eine Seite von mehreren hundert Kilobyte, und die Zeit geht in die Übertragung, nicht in die Verarbeitung. Zwei Läufe mit derselben Adresse wichen um bis zu 176 % voneinander ab: <strong>Das misst die Zielseite, nicht den Endpunkt.</strong>
+</p>
+
+<h2>Zwei Dinge, die bei der Messung schiefgingen</h2>
+<p>
+  Der erste Lauf meldete <code>HTTP 403</code> für alle 26 Quellen, jeweils in 0,13 s – viel zu schnell für einen echten Abruf, weshalb es auffiel. Die Ursache lag im Messskript, nicht in der Pipeline: Pythons <code>urllib</code> sendet <code>Python-urllib/3.x</code>, und der Bot-Schutz von Cloudflare weist genau diese Signatur ab. <code>requests</code>, <code>node-fetch</code>, Gos Client, ein Browser und ein MCP-Client kommen durch. Wissenswert für alle, die von einem Skript aus auf diesen Endpunkt zugreifen.
+</p>
+<p>
+  Der zweite Fehler war subtiler. Abgerufene Seiten wurden am Rand fünf Minuten zwischengespeichert. Eine Bot-Sperre antwortet mit <code>HTTP 200</code>, wurde also wie jede Seite zwischengespeichert – und eine frisch ausgerollte Erkennung von Bot-Sperren lief dann gegen die gespeicherte Antwort und konnte gar nicht wirken. Das Caching ist für dieses Werkzeug inzwischen abgeschaltet. Eine Quellenangabe ist einen zusätzlichen Abruf wert.
+</p>
+
+<h2>Was das über die zwei Wege zum Speichern einer Quelle aussagt</h2>
+<p>
+  Eine Quelle in dieser Stichprobe macht den Punkt deutlich. SSOAR, ein deutsches sozialwissenschaftliches Repositorium, liefert einem Desktop-Browser die echte Seite und den Cloudflare-Workern eine Bot-Sperre. Der Endpunkt kann sie nicht lesen. Eine <a href="/tools/full-page-pdf-snap/">Browser-Erweiterung</a>, die in der Sitzung der Leserin oder des Lesers läuft, kann es, weil sie kein Dritter ist – sie ist die Leserin bzw. der Leser.
+</p>
+<p>
+  Die beiden sind also keine Konkurrenten. Der Endpunkt ist schnell, braucht keine Installation und funktioniert bei offenen Quellen; er scheitert genau bei den Verlagen, deren Material hinter einem Login liegt, das eine Studentin oder ein Student ohnehin hat. Die Erweiterung deckt diese ab und lässt sich nicht aus einem Skript aufrufen. Wer einen Zitierablauf baut, braucht beides und sollte wissen, welcher gerade antwortet.
+</p>
+
+<h2>Fragen</h2>
+<h3>Warum nicht den DOI über Crossref auflösen, wenn die Seite verweigert?</h3>
+<p>
+  Das würde die Abdeckung erhöhen. Es würde aber Crossref jedes Mal mitteilen, welches Paper gelesen wird. Für die hier gemessenen Quellen hätte es den dreizehn funktionierenden nichts hinzugefügt – sie liefern den vollständigen Datensatz ohnehin –, und die dreizehn fehlgeschlagenen scheiterten meist, bevor überhaupt ein DOI gefunden wurde. Der Tausch lohnte nicht.
+</p>
+<h3>Sind 50 % gut?</h3>
+<p>
+  Das ist die ehrliche Zahl für einen serverseitigen Leser im August 2026, und sie wird eher schlechter werden, wenn Verlage ihre Bot-Abwehr verschärfen. Genau das spricht dafür, eine Seite dort zu lesen, wo die Leserin oder der Leser ohnehin schon ist, statt einen Server zu bitten, es von irgendwo anders aus zu tun.
+</p>
+
+<footer>
+      Gemessen am 2. August 2026 von einem Cloudflare-Workers-Edge in Frankfurt, zwei Läufe je Adresse, Systemlast 0,25 zu Beginn. Jede gemeldete Verweigerung wurde aus einem unabhängigen Netz nachgeprüft. Rohdaten:
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Haftungsausschluss</a>
+    </footer></div>
+<div data-lang="es" lang="es"><header>
+  <h1>Medido contra Citoid en muestras aleatorias: misma cobertura, nada inventado</h1>
+  <p class="standfirst">
+    Un endpoint que convierte una URL en una cita parece un problema resuelto.
+    No lo es: la mitad de las fuentes que un estudiante citaría realmente se niega a responder a un servidor. Aquí se explica cuál mitad es, qué tan rápido responde la otra y la cifra que decide si las respuestas son fiables.
+  </p>
+  <p class="meta">2 de agosto de 2026 · 18 obras extraídas al azar, más una ejecución temática sobre 12 fuentes ·
+    <a href="/data/2026-08-02-citation-extraction.json">datos brutos</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoy:</strong> Full Page PDF Snap 2.73.0 en Firefox y Chrome. Novedad: <kbd>Alt+Mayús+J</kbd> guarda una página y abre la siguiente, <kbd>Alt+Mayús+M</kbd> guarda una serie (probado en Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Añadir a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Añadir a Chrome</a></p><p class="shn">Salvo indicación contraria, las cifras de esta página se midieron en la fecha indicada aquí, no con 2.73.0. Versiones actuales: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Qué se midió</h2>
+<p>
+  La herramienta <code>extract_citation</code> del <a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> de este sitio recibe solo una dirección. Descarga la página, lee los metadatos de cita que la propia página declara sobre sí misma —etiquetas Highwire <code>citation_*</code>, Dublin Core, PRISM, schema.org, OpenGraph— y devuelve un registro estructurado con RIS y BibTeX. No se consulta ningún servicio de citas, así que nadie sabe qué se está leyendo.
+</p>
+
+<h2>La comparación que lo decide</h2>
+<p>
+  Una tasa de aciertos por sí sola no dice nada. <a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a> —el servicio de Wikimedia que convierte una URL en una cita, basado en los traductores de Zotero— recibió las mismas 26 direcciones en el mismo orden.
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Este endpoint</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>Citas completas</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>Algún registro devuelto</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>Referencias construidas a partir de una página de bloqueo</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>Mediana en segundos</td><td class="num win">0,68</td><td class="num">1,92</td></tr>
+    <tr><td>Llamada individual más lenta</td><td class="num win">10,0</td><td class="num">29,2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">precisión, nuestro endpoint</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">precisión, Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">cobertura, ambos</div></div>
+</div>
+<h3>La medición anterior era errónea, y por qué</h3>
+<p>
+  Una primera ejecución usó 26 fuentes elegidas a mano e informó paridad. Nueve obras extraídas al azar de OpenAlex dieron 4 correctas frente a las 7 de Citoid. La lista la había armado la persona que mide, a partir de fuentes que ya se sabía que funcionaban. <strong>Una lista armada así mide la lista.</strong> Todo lo que sigue usa extracciones aleatorias.
+</p>
+<p>
+  <strong>La misma cobertura, nada inventado, en un tercio del tiempo.</strong> Citoid devuelve un registro con más frecuencia —veinte frente a trece—, pero ahí importa la segunda fila: dos de esos registros adicionales son referencias a un muro de bots. En EconStor y SSOAR, Citoid devolvió <em>Making sure you&#8217;re not a bot!</em> como título de la obra. Formateado, con aspecto completo y sin ningún valor.
+</p>
+<p>
+  Ese es todo el argumento para negarse a responder. Una referencia que parece correcta y no lo es cuesta más que una laguna: la laguna se ve mientras se escribe; la entrada equivocada la descubre quien evalúa el trabajo.
+</p>
+<p>
+  Funciona en ambos sentidos. Citoid llega a tres editoriales que nos bloquean —MDPI, PeerJ y la OCDE—, y esas son pérdidas reales, no redondeos. Nosotros llegamos a dos que él no alcanza, Zenodo y Wikipedia. En cobertura ambos están cerca; en lo que hacen cuando la cobertura falla, no.
+</p>
+
+<h2>Por campo</h2>
+<table>
+  <thead><tr><th scope="col">Campo</th><th scope="col">Devuelto</th><th scope="col">Fuentes que respondieron</th><th scope="col">Fuentes que se negaron</th></tr></thead>
+  <tbody>
+    <tr><td>Medicina</td><td>2/3</td><td>PMC, BMC Public H.</td><td>BMJ Open (http-403)</td></tr>
+    <tr><td>Psicología</td><td>2/3</td><td>PLOS ONE, Springer ASB</td><td>Frontiers (http-404)</td></tr>
+    <tr><td>Informática</td><td>1/2</td><td>arXiv</td><td>PeerJ CS (http-403)</td></tr>
+    <tr><td>Biología</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>Ciencias nat.</td><td>1/2</td><td>Sci Reports</td><td>MDPI (http-403)</td></tr>
+    <tr><td>Economía</td><td>0/2</td><td>—</td><td>EconStor (página de bloqueo), OECD (http-403)</td></tr>
+    <tr><td>Ciencias soc.</td><td>0/2</td><td>—</td><td>SSOAR (página de bloqueo), GESIS (http-403)</td></tr>
+    <tr><td>Humanidades</td><td>0/1</td><td>—</td><td>Persée (http-404)</td></tr>
+    <tr><td>Derecho</td><td>2/2</td><td>EUR-Lex DSGVO, RIS StGB</td><td>—</td></tr>
+    <tr><td>Estadística</td><td>2/2</td><td>Statistik AT, Destatis</td><td>—</td></tr>
+    <tr><td>Repositorio</td><td>1/2</td><td>Zenodo</td><td>OSF (página de bloqueo)</td></tr>
+    <tr><td>Prensa</td><td>0/1</td><td>—</td><td>Guardian (http-404)</td></tr>
+    <tr><td>Enciclopedia</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>Editorial/muro</td><td>0/2</td><td>—</td><td>ScienceDirect (http-403), Wiley (http-403)</td></tr>
+  </tbody>
+</table>
+
+<h2>El número que importa más que la tasa de aciertos</h2>
+<p>
+  <strong>Cero falsas alarmas.</strong> Cada una de las 13 negativas se volvió a pedir desde una red no relacionada con un user-agent de navegador. Las trece eran reales: el mismo 403, el mismo 404, el mismo muro de bots. Y en sentido contrario: los 13 registros devueltos contenían todos los campos obligatorios —autoría, año, contenedor, identificador— y se clasificaron en el tipo de fuente correcto, desde artículo de revista hasta preprint y texto legal.
+</p>
+<p>
+  Esto pesa más que la cobertura por lo que sería el fallo. Un lector que inventa una referencia a partir de una página de error produce una entrada bibliográfica que parece correcta y no lo es. Una respuesta a medias es utilizable; una respuesta errónea con toda seguridad no lo es.
+</p>
+
+<h2>Velocidad</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Segundos</th></tr></thead>
+  <tbody>
+    <tr><td>Solo el endpoint, sin descargar página</td><td class="num">0,15</td></tr>
+    <tr><td>Mediana, todas las llamadas</td><td class="num">0,35</td></tr>
+    <tr><td>Mediana, búsqueda exitosa</td><td class="num">0,74</td></tr>
+    <tr><td>Mediana, negativa</td><td class="num">0,22</td></tr>
+    <tr><td>Percentil 95</td><td class="num">3,46</td></tr>
+    <tr><td>Llamada individual más lenta</td><td class="num">12,52</td></tr>
+  </tbody>
+</table>
+<p>
+  Unos seis décimas de segundo corresponden a la descarga; el resto, al endpoint. Una negativa cuesta un tercio de un acierto, porque una página bloqueada es pequeña. La llamada más lenta —12,52 s, un estatuto consolidado austriaco— es una página de varios cientos de kilobytes, y el tiempo se gasta en transferirla, no en analizarla. Dos ejecuciones con la misma dirección difirieron hasta en un 176 %: <strong>esto mide el sitio de destino, no el endpoint.</strong>
+</p>
+
+<h2>Dos cosas que salieron mal durante la medición</h2>
+<p>
+  La primera ejecución devolvió <code>HTTP 403</code> para las 26 fuentes, cada una en 0,13 s —demasiado rápido para una descarga real, y así se detectó—. La causa fue el script de medición, no el proceso: <code>urllib</code> de Python envía <code>Python-urllib/3.x</code>, y la protección antibots de Cloudflare rechaza exactamente esa firma. <code>requests</code>, <code>node-fetch</code>, el cliente de Go, un navegador y un cliente MCP sí pasan. Conviene saberlo para cualquiera que se conecte a este endpoint desde un script.
+</p>
+<p>
+  El segundo fallo fue más sutil. Las páginas descargadas se guardaban en caché en el borde durante cinco minutos. Un muro de bots responde con <code>HTTP 200</code>, así que se guardaba igual que cualquier página; y una detección de muros de bots recién desplegada se ejecutaba sobre la respuesta almacenada y no podía surtir efecto. La caché de esta herramienta ahora está desactivada. Una cita vale una descarga adicional.
+</p>
+
+<h2>Qué dice esto sobre las dos formas de guardar una fuente</h2>
+<p>
+  Una fuente de este conjunto lo ilustra con claridad. SSOAR, un repositorio alemán de ciencias sociales, sirve la página real a un navegador de escritorio y un muro de bots a las direcciones de los workers de Cloudflare. El endpoint no puede leerla. Una <a href="/tools/full-page-pdf-snap/">extensión del navegador</a> que se ejecuta en la sesión de quien lee sí puede, porque no es un tercero: es el propio lector.
+</p>
+<p>
+  Así que no son competidores. El endpoint es rápido, no requiere instalación y funciona con fuentes abiertas; falla justo en las editoriales cuyo material está tras un inicio de sesión que el estudiante ya tiene. La extensión cubre esos casos y no puede invocarse desde un script. Quien construya un flujo de citas necesita ambas y debe saber cuál está respondiendo.
+</p>
+
+<h2>Preguntas</h2>
+<h3>¿Por qué no resolver el DOI con Crossref cuando la página se niega?</h3>
+<p>
+  Aumentaría la cobertura. Pero también le diría a Crossref qué artículo se está leyendo, cada vez. Para las fuentes medidas aquí no habría añadido nada a las trece que funcionaron —ya declaran el registro completo—, y las trece que fallaron fallaron casi siempre antes de encontrar ningún DOI. El intercambio no merecía la pena.
+</p>
+<h3>¿Es bueno el 50 %?</h3>
+<p>
+  Es la cifra honesta para un lector del lado del servidor en agosto de 2026, y empeorará en lugar de mejorar a medida que las editoriales refuercen sus defensas antibots. Y ese es el argumento para leer una página donde ya está el lector, en lugar de pedirle a un servidor que lo haga desde otro lugar.
+</p>
+
+<footer>
+      Medido el 2 de agosto de 2026 desde un edge de Cloudflare Workers en Fráncfort, dos ejecuciones por dirección, carga del sistema 0,25 al inicio. Cada negativa informada se volvió a comprobar desde una red no relacionada. Datos brutos:
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="fr" lang="fr"><header>
+  <h1>Mesuré face à Citoid sur des échantillons aléatoires : même couverture, rien d’inventé</h1>
+  <p class="standfirst">
+    Un point d’accès qui transforme une URL en citation semble un problème résolu.
+    Ce n’est pas le cas : la moitié des sources qu’un étudiant citerait réellement refuse toute réponse à un serveur. Voici quelle moitié, à quelle vitesse répond l’autre, et le chiffre qui détermine si les réponses sont fiables.
+  </p>
+  <p class="meta">2 août 2026 · 18 œuvres tirées au hasard, plus une série thématique portant sur 12 sources ·
+    <a href="/data/2026-08-02-citation-extraction.json">données brutes</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Aujourd’hui :</strong> Full Page PDF Snap 2.73.0 dans Firefox et Chrome. Nouveau : <kbd>Alt+Maj+J</kbd> enregistre une page et ouvre la suivante, <kbd>Alt+Maj+M</kbd> enregistre une série (testé dans Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Ajouter à Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Ajouter à Chrome</a></p><p class="shn">Sauf mention contraire, les chiffres de cette page ont été mesurés à la date indiquée ici, pas avec 2.73.0. Versions actuelles : <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Ce qui a été mesuré</h2>
+<p>
+  L’outil <code>extract_citation</code> du <a href="/notes/mcp-server-what-it-solves/">point d’accès MCP</a> de ce site ne reçoit qu’une adresse. Il récupère la page, lit les métadonnées de citation que la page déclare à son propre sujet — balises Highwire <code>citation_*</code>, Dublin Core, PRISM, schema.org, OpenGraph — et renvoie une fiche structurée avec RIS et BibTeX. Aucun service de citation n’est interrogé, donc personne ne sait ce qui est lu.
+</p>
+
+<h2>La comparaison qui tranche</h2>
+<p>
+  Un taux de réussite pris isolément ne dit pas grand-chose. <a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a> — le service de Wikimedia qui transforme une URL en citation, fondé sur les traducteurs Zotero — a reçu les mêmes 26 adresses, dans le même ordre.
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Ce point d’accès</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>Citations complètes</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>Une fiche quelconque renvoyée</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>Références construites à partir d’une page de blocage</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>Médiane en secondes</td><td class="num win">0,68</td><td class="num">1,92</td></tr>
+    <tr><td>Appel individuel le plus lent</td><td class="num win">10,0</td><td class="num">29,2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">exactitude, notre point d’accès</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">exactitude, Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">couverture, les deux</div></div>
+</div>
+<h3>La première mesure était fausse, et voici pourquoi</h3>
+<p>
+  Une première série utilisait 26 sources choisies à la main et concluait à une parité. Neuf œuvres tirées au hasard dans OpenAlex ont donné 4 réponses correctes contre 7 pour Citoid. La liste avait été constituée par la personne qui mesure, à partir de sources dont on savait déjà qu’elles fonctionnaient. <strong>Une liste constituée ainsi mesure la liste.</strong> Tout ce qui suit repose sur des tirages aléatoires.
+</p>
+<p>
+  <strong>La même couverture, rien d’inventé, en un tiers du temps.</strong> Citoid renvoie une fiche plus souvent — vingt contre treize —, mais c’est la seconde ligne qui compte : deux de ces fiches supplémentaires sont des références vers un mur anti-robots. Pour EconStor et SSOAR, Citoid a renvoyé <em>Making sure you&#8217;re not a bot!</em> comme titre de l’œuvre. Formaté, d’apparence complète, et sans aucune valeur.
+</p>
+<p>
+  C’est tout l’argument en faveur du refus de répondre. Une référence qui semble juste et ne l’est pas coûte plus cher qu’une lacune : la lacune est visible pendant la rédaction, alors que la mauvaise entrée n’est découverte que par celui qui évalue le travail.
+</p>
+<p>
+  Cela joue dans les deux sens. Citoid atteint trois éditeurs qui nous bloquent — MDPI, PeerJ et l’OCDE —, et ce sont de vraies pertes, pas des arrondis. Nous atteignons deux sources qu’il manque, Zenodo et Wikipedia. Sur la couverture, les deux sont proches ; sur ce qu’ils font quand la couverture échoue, non.
+</p>
+
+<h2>Par domaine</h2>
+<table>
+  <thead><tr><th scope="col">Domaine</th><th scope="col">Renvoyé</th><th scope="col">Sources ayant répondu</th><th scope="col">Sources ayant refusé</th></tr></thead>
+  <tbody>
+    <tr><td>Médecine</td><td>2/3</td><td>PMC, BMC Public H.</td><td>BMJ Open (http-403)</td></tr>
+    <tr><td>Psychologie</td><td>2/3</td><td>PLOS ONE, Springer ASB</td><td>Frontiers (http-404)</td></tr>
+    <tr><td>Informatique</td><td>1/2</td><td>arXiv</td><td>PeerJ CS (http-403)</td></tr>
+    <tr><td>Biologie</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>Sciences nat.</td><td>1/2</td><td>Sci Reports</td><td>MDPI (http-403)</td></tr>
+    <tr><td>Économie</td><td>0/2</td><td>—</td><td>EconStor (page de blocage), OCDE (http-403)</td></tr>
+    <tr><td>Sciences soc.</td><td>0/2</td><td>—</td><td>SSOAR (page de blocage), GESIS (http-403)</td></tr>
+    <tr><td>Sciences hum.</td><td>0/1</td><td>—</td><td>Persée (http-404)</td></tr>
+    <tr><td>Droit</td><td>2/2</td><td>EUR-Lex DSGVO, RIS StGB</td><td>—</td></tr>
+    <tr><td>Statistique</td><td>2/2</td><td>Statistik AT, Destatis</td><td>—</td></tr>
+    <tr><td>Entrepôt</td><td>1/2</td><td>Zenodo</td><td>OSF (page de blocage)</td></tr>
+    <tr><td>Presse</td><td>0/1</td><td>—</td><td>Guardian (http-404)</td></tr>
+    <tr><td>Encyclopédie</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>Éditeur/mur</td><td>0/2</td><td>—</td><td>ScienceDirect (http-403), Wiley (http-403)</td></tr>
+  </tbody>
+</table>
+
+<h2>Le chiffre qui compte plus que le taux de réussite</h2>
+<p>
+  <strong>Zéro fausse alerte.</strong> Chacun des 13 refus a été de nouveau demandé depuis un réseau indépendant, avec un user-agent de navigateur. Les treize étaient réels : le même 403, le même 404, le même mur anti-robots. Et dans l’autre sens : les 13 fiches renvoyées contenaient tous les champs obligatoires — auteurs, année, conteneur, identifiant — et étaient classées dans le bon type de source, de l’article de revue au préprint en passant par le texte juridique.
+</p>
+<p>
+  Ce chiffre pèse plus que la couverture à cause de ce que serait le mode d’échec. Un lecteur qui invente une référence à partir d’une page d’erreur produit une entrée bibliographique qui semble correcte et ne l’est pas. Une réponse partielle est utilisable ; une réponse fausse et sûre d’elle ne l’est pas.
+</p>
+
+<h2>Vitesse</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Secondes</th></tr></thead>
+  <tbody>
+    <tr><td>Point d’accès seul, sans page récupérée</td><td class="num">0,15</td></tr>
+    <tr><td>Médiane, tous les appels</td><td class="num">0,35</td></tr>
+    <tr><td>Médiane, recherche réussie</td><td class="num">0,74</td></tr>
+    <tr><td>Médiane, refus</td><td class="num">0,22</td></tr>
+    <tr><td>95e percentile</td><td class="num">3,46</td></tr>
+    <tr><td>Appel individuel le plus lent</td><td class="num">12,52</td></tr>
+  </tbody>
+</table>
+<p>
+  Environ six dixièmes de seconde correspondent à la récupération ; le reste, au point d’accès. Un refus coûte un tiers d’une réussite, parce qu’une page bloquée est petite. L’appel le plus lent — 12,52 s, un texte consolidé autrichien — est une page de plusieurs centaines de kilo-octets, et le temps passe à la transférer, non à l’analyser. Deux séries sur la même adresse ont différé jusqu’à 176 % : <strong>cela mesure le site cible, pas le point d’accès.</strong>
+</p>
+
+<h2>Deux erreurs survenues pendant la mesure</h2>
+<p>
+  La première série a renvoyé <code>HTTP 403</code> pour les 26 sources, chacune en 0,13 s — bien trop rapide pour une véritable récupération, ce qui a permis de la repérer. La cause se trouvait dans le script de mesure, non dans le pipeline : <code>urllib</code> de Python envoie <code>Python-urllib/3.x</code>, et la protection anti-bots de Cloudflare rejette précisément cette signature. <code>requests</code>, <code>node-fetch</code>, le client Go, un navigateur et un client MCP passent. À savoir pour quiconque se connecte à ce point d’accès depuis un script.
+</p>
+<p>
+  La seconde erreur était plus subtile. Les pages récupérées étaient mises en cache en périphérie pendant cinq minutes. Un mur anti-robots répond avec <code>HTTP 200</code>, il a donc été mis en cache comme n’importe quelle page ; et une détection des murs anti-robots fraîchement déployée s’exécutait sur la réponse stockée et ne pouvait donc pas prendre effet. La mise en cache de cet outil est désormais désactivée. Une citation vaut bien une récupération supplémentaire.
+</p>
+
+<h2>Ce que cela dit des deux manières d’enregistrer une source</h2>
+<p>
+  Une source de cet ensemble illustre clairement le propos. SSOAR, un entrepôt allemand en sciences sociales, sert la vraie page à un navigateur de bureau et un mur anti-robots aux adresses des workers Cloudflare. Le point d’accès ne peut pas la lire. Une <a href="/tools/full-page-pdf-snap/">extension de navigateur</a> qui s’exécute dans la session du lecteur, elle, le peut, car elle n’est pas un tiers : elle est le lecteur lui-même.
+</p>
+<p>
+  Les deux ne sont donc pas concurrents. Le point d’accès est rapide, ne nécessite aucune installation et fonctionne pour les sources ouvertes ; il échoue précisément chez les éditeurs dont le contenu est derrière une connexion que l’étudiant possède déjà. L’extension couvre ces cas et ne peut pas être appelée depuis un script. Quiconque construit un flux de citations a besoin des deux, et doit savoir lequel répond.
+</p>
+
+<h2>Questions</h2>
+<h3>Pourquoi ne pas résoudre le DOI via Crossref quand la page refuse ?</h3>
+<p>
+  Cela augmenterait la couverture. Mais cela indiquerait aussi à Crossref quel article est lu, à chaque fois. Pour les sources mesurées ici, cela n’aurait rien ajouté aux treize qui ont fonctionné — elles fournissent déjà la fiche complète —, et les treize qui ont échoué ont presque toujours échoué avant qu’un DOI soit trouvé. L’échange n’en valait pas la peine.
+</p>
+<h3>50 % est-ce bien ?</h3>
+<p>
+  C’est le chiffre honnête pour un lecteur côté serveur en août 2026, et il empirera plutôt que de s’améliorer à mesure que les éditeurs renforcent leurs défenses anti-robots. C’est précisément l’argument en faveur de la lecture d’une page là où se trouve déjà le lecteur, plutôt que de demander à un serveur de le faire depuis ailleurs.
+</p>
+
+<footer>
+      Mesuré le 2 août 2026 depuis un edge Cloudflare Workers à Francfort, deux séries par adresse, charge système de 0,25 au départ. Chaque refus signalé a été revérifié depuis un réseau indépendant. Données brutes :
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Avertissement</a>
+    </footer></div>
+<div data-lang="it" lang="it"><header>
+  <h1>Misurato contro Citoid su campioni casuali: stessa copertura, nulla di inventato</h1>
+  <p class="standfirst">
+    Un endpoint che trasforma un URL in una citazione sembra un problema risolto.
+    Non lo è: metà delle fonti che uno studente citerebbe davvero rifiuta di rispondere a un server. Ecco quale metà è, quanto velocemente risponde l’altra, e il numero che decide se le risposte sono affidabili.
+  </p>
+  <p class="meta">2 agosto 2026 · 18 opere estratte a caso, più una serie tematica su 12 fonti ·
+    <a href="/data/2026-08-02-citation-extraction.json">dati grezzi</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Oggi:</strong> Full Page PDF Snap 2.73.0 in Firefox e Chrome. Novità: <kbd>Alt+Maiusc+J</kbd> salva una pagina e apre la successiva, <kbd>Alt+Maiusc+M</kbd> salva una serie (testato in Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Aggiungi a Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Aggiungi a Chrome</a></p><p class="shn">Salvo diversa indicazione, i valori di questa pagina sono stati misurati alla data indicata qui, non con la 2.73.0. Versioni attuali: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Cosa è stato misurato</h2>
+<p>
+  Lo strumento <code>extract_citation</code> sull’<a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> di questo sito riceve solo un indirizzo. Recupera la pagina, legge i metadati di citazione che la pagina dichiara su se stessa — tag Highwire <code>citation_*</code>, Dublin Core, PRISM, schema.org, OpenGraph — e restituisce un record strutturato con RIS e BibTeX. Non viene interrogato alcun servizio di citazione, quindi nessuno sa cosa viene letto.
+</p>
+
+<h2>Il confronto che decide</h2>
+<p>
+  Un tasso di successo da solo non dice nulla. <a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a> — il servizio di Wikimedia che trasforma un URL in una citazione, basato sui traduttori Zotero — ha ricevuto gli stessi 26 indirizzi, nello stesso ordine.
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Questo endpoint</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>Citazioni complete</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>Un record qualsiasi restituito</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>Riferimenti costruiti da una pagina di blocco</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>Mediana in secondi</td><td class="num win">0,68</td><td class="num">1,92</td></tr>
+    <tr><td>Singola chiamata più lenta</td><td class="num win">10,0</td><td class="num">29,2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">precisione, nostra</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">precisione, Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">copertura, entrambi</div></div>
+</div>
+<h3>La misurazione precedente era sbagliata, e come</h3>
+<p>
+  Una prima prova usava 26 fonti scelte a mano e riportava una parità. Nove opere estratte a caso da OpenAlex hanno dato 4 risposte corrette contro le 7 di Citoid. L’elenco era stato compilato da chi misura, a partire da fonti già note per funzionare. <strong>Un elenco compilato così misura l’elenco.</strong> Tutto ciò che segue si basa su estrazioni casuali.
+</p>
+<p>
+  <strong>La stessa copertura, nulla di inventato, in un terzo del tempo.</strong> Citoid restituisce un record più spesso — venti contro tredici —, ma è la seconda riga a contare: due di quei record in più sono riferimenti a un muro anti-bot. Per EconStor e SSOAR, Citoid ha restituito <em>Making sure you&#8217;re not a bot!</em> come titolo dell’opera. Formattato, dall’aspetto completo, e del tutto privo di valore.
+</p>
+<p>
+  È tutto l’argomento a favore del rifiuto di rispondere. Un riferimento che sembra giusto e non lo è costa più di una lacuna: la lacuna si vede mentre si scrive, la voce sbagliata la scopre chi valuta il lavoro.
+</p>
+<p>
+  Il confronto funziona in entrambe le direzioni. Citoid raggiunge tre editori che ci bloccano — MDPI, PeerJ e l’OCSE — e sono perdite reali, non arrotondamenti. Noi raggiungiamo due fonti che lui non trova, Zenodo e Wikipedia. Sulla copertura i due sono vicini; su cosa fanno quando la copertura fallisce, no.
+</p>
+
+<h2>Per campo</h2>
+<table>
+  <thead><tr><th scope="col">Campo</th><th scope="col">Restituito</th><th scope="col">Fonti che hanno risposto</th><th scope="col">Fonti che hanno rifiutato</th></tr></thead>
+  <tbody>
+    <tr><td>Medicina</td><td>2/3</td><td>PMC, BMC Public H.</td><td>BMJ Open (http-403)</td></tr>
+    <tr><td>Psicologia</td><td>2/3</td><td>PLOS ONE, Springer ASB</td><td>Frontiers (http-404)</td></tr>
+    <tr><td>Informatica</td><td>1/2</td><td>arXiv</td><td>PeerJ CS (http-403)</td></tr>
+    <tr><td>Biologia</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>Scienze nat.</td><td>1/2</td><td>Sci Reports</td><td>MDPI (http-403)</td></tr>
+    <tr><td>Economia</td><td>0/2</td><td>—</td><td>EconStor (pagina di blocco), OCSE (http-403)</td></tr>
+    <tr><td>Scienze soc.</td><td>0/2</td><td>—</td><td>SSOAR (pagina di blocco), GESIS (http-403)</td></tr>
+    <tr><td>Scienze umane</td><td>0/1</td><td>—</td><td>Persée (http-404)</td></tr>
+    <tr><td>Diritto</td><td>2/2</td><td>EUR-Lex DSGVO, RIS StGB</td><td>—</td></tr>
+    <tr><td>Statistica</td><td>2/2</td><td>Statistik AT, Destatis</td><td>—</td></tr>
+    <tr><td>Repository</td><td>1/2</td><td>Zenodo</td><td>OSF (pagina di blocco)</td></tr>
+    <tr><td>Stampa</td><td>0/1</td><td>—</td><td>Guardian (http-404)</td></tr>
+    <tr><td>Enciclopedia</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>Editore/muro</td><td>0/2</td><td>—</td><td>ScienceDirect (http-403), Wiley (http-403)</td></tr>
+  </tbody>
+</table>
+
+<h2>Il numero che conta più del tasso di successo</h2>
+<p>
+  <strong>Zero falsi allarmi.</strong> Ciascuno dei 13 rifiuti è stato richiesto di nuovo da una rete non collegata, con uno user-agent da browser. Tutti e tredici erano reali: lo stesso 403, lo stesso 404, lo stesso muro anti-bot. E nell’altra direzione: tutti i 13 record restituiti contenevano ogni campo obbligatorio — autori, anno, contenitore, identificativo — ed erano classificati nel tipo di fonte giusto, dall’articolo di rivista al preprint fino al testo normativo.
+</p>
+<p>
+  Questo conta più della copertura per via di quale sarebbe la modalità di errore. Un lettore che inventa un riferimento da una pagina di errore produce una voce bibliografica che sembra corretta e non lo è. Una risposta a metà è utilizzabile; una risposta sbagliata ma sicura di sé non lo è.
+</p>
+
+<h2>Velocità</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Secondi</th></tr></thead>
+  <tbody>
+    <tr><td>Solo l’endpoint, nessuna pagina recuperata</td><td class="num">0,15</td></tr>
+    <tr><td>Mediana, tutte le chiamate</td><td class="num">0,35</td></tr>
+    <tr><td>Mediana, ricerca riuscita</td><td class="num">0,74</td></tr>
+    <tr><td>Mediana, rifiuto</td><td class="num">0,22</td></tr>
+    <tr><td>95° percentile</td><td class="num">3,46</td></tr>
+    <tr><td>Singola chiamata più lenta</td><td class="num">12,52</td></tr>
+  </tbody>
+</table>
+<p>
+  Circa sei decimi di secondo sono il recupero; il resto è l’endpoint. Un rifiuto costa un terzo di un successo, perché una pagina bloccata è piccola. La chiamata più lenta — 12,52 s, un testo consolidato austriaco — è una pagina di diverse centinaia di kilobyte, e il tempo si consuma nel trasferirla, non nell’analizzarla. Due serie sullo stesso indirizzo sono differite fino al 176 %: <strong>questo misura il sito di destinazione, non l’endpoint.</strong>
+</p>
+
+<h2>Due cose andate storte durante la misurazione</h2>
+<p>
+  La prima serie ha restituito <code>HTTP 403</code> per tutte le 26 fonti, ciascuna in 0,13 s — troppo rapido per un recupero reale, ed è così che è stato notato. La causa stava nello script di misurazione, non nella pipeline: <code>urllib</code> di Python invia <code>Python-urllib/3.x</code>, e la protezione anti-bot di Cloudflare respinge proprio quella firma. <code>requests</code>, <code>node-fetch</code>, il client di Go, un browser e un client MCP passano. Utile da sapere per chiunque si colleghi a questo endpoint da uno script.
+</p>
+<p>
+  Il secondo problema era più sottile. Le pagine recuperate venivano messe in cache ai bordi per cinque minuti. Un muro anti-bot risponde con <code>HTTP 200</code>, quindi veniva messo in cache come qualsiasi pagina; e un rilevamento dei muri anti-bot appena distribuito girava sulla risposta memorizzata e non poteva avere alcun effetto. La cache di questo strumento ora è disattivata. Una citazione vale un recupero in più.
+</p>
+
+<h2>Cosa dice questo sui due modi di salvare una fonte</h2>
+<p>
+  Una fonte di questo insieme rende il punto con chiarezza. SSOAR, un repository tedesco di scienze sociali, mostra la pagina vera a un browser desktop e un muro anti-bot agli indirizzi dei worker Cloudflare. L’endpoint non riesce a leggerla. Un’<a href="/tools/full-page-pdf-snap/">estensione del browser</a> che gira nella sessione di chi legge sì, perché non è un terzo: è chi legge.
+</p>
+<p>
+  I due strumenti quindi non sono concorrenti. L’endpoint è veloce, non richiede installazione e funziona con le fonti aperte; fallisce proprio presso gli editori il cui materiale sta dietro un accesso che lo studente già possiede. L’estensione copre quei casi e non può essere richiamata da uno script. Chi costruisce un flusso di citazioni ha bisogno di entrambi e deve sapere quale dei due sta rispondendo.
+</p>
+
+<h2>Domande</h2>
+<h3>Perché non risolvere il DOI tramite Crossref quando la pagina rifiuta?</h3>
+<p>
+  Aumenterebbe la copertura. Ma direbbe anche a Crossref quale articolo viene letto, ogni volta. Per le fonti misurate qui non avrebbe aggiunto nulla alle tredici che hanno funzionato — dichiarano già il record completo —, e le tredici che sono fallite, in gran parte, sono fallite prima ancora che si trovasse un DOI. Lo scambio non valeva la pena.
+</p>
+<h3>Il 50 % è un buon risultato?</h3>
+<p>
+  È il numero onesto per un lettore lato server nell’agosto 2026, e peggiorerà invece di migliorare man mano che gli editori irrigidiscono le difese anti-bot. Ed è proprio questo l’argomento per leggere una pagina dove il lettore già si trova, invece di chiedere a un server di farlo da un’altra parte.
+</p>
+
+<footer>
+      Misurato il 2 agosto 2026 da un edge di Cloudflare Workers a Francoforte, due serie per indirizzo, carico di sistema 0,25 all’inizio. Ogni rifiuto segnalato è stato ricontrollato da una rete non collegata. Dati grezzi:
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Avvertenze legali</a>
+    </footer></div>
+<div data-lang="ja" lang="ja"><header>
+  <h1>無作為抽出のサンプルでCitoidと比較：カバー率は同等、捏造なし</h1>
+  <p class="standfirst">
+    URLを引用文献に変換するエンドポイントは、解決済みの問題に見えます。
+    しかし実際にはそうではありません。学生が実際に引用するような出典の約半数は、サーバーからの問い合わせに一切応答しません。本稿では、どちらの半分がそうなのか、もう一方の半分がどれほど速く応答するのか、そして回答を信頼できるかどうかを決める数字を示します。
+  </p>
+  <p class="meta">2026年8月2日 · 無作為に抽出した18件の作品、および12件の出典を対象とするテーマ別の測定 ·
+    <a href="/data/2026-08-02-citation-extraction.json">生データ</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>現在:</strong>Full Page PDF Snap 2.73.0 が Firefox と Chrome で利用できます。新機能:<kbd>Alt+Shift+J</kbd> でページを保存して次を開き、<kbd>Alt+Shift+M</kbd> で連続保存(Firefox で確認済み)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Firefox に追加</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Chrome に追加</a></p><p class="shn">特に記載のない限り、このページの数値はここに記した日付に測定したもので、2.73.0 によるものではありません。現在のバージョン:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>測定内容</h2>
+<p>
+  本サイトの<a href="/notes/mcp-server-what-it-solves/">MCPエンドポイント</a>上の<code>extract_citation</code>ツールには、アドレスだけが渡されます。ツールはページを取得し、ページ自身が宣言している引用メタデータ（Highwireの<code>citation_*</code>タグ、Dublin Core、PRISM、schema.org、OpenGraph）を読み取り、RISとBibTeXを含む構造化レコードを返します。引用サービスへの問い合わせは行われないため、何が読まれたのかを第三者が知ることはありません。
+</p>
+
+<h2>結論を左右する比較</h2>
+<p>
+  成功率だけでは何も分かりません。URLを引用文献に変換するWikimediaのサービスである<a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a>（Zoteroのトランスレーターに基づく）に、同じ26のアドレスを同じ順序で与えました。
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">本エンドポイント</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>完全な引用</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>何らかのレコードが返却された</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>ブロックページから作成された参考文献</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>中央値（秒）</td><td class="num win">0.68</td><td class="num">1.92</td></tr>
+    <tr><td>最も遅い単一呼び出し</td><td class="num win">10.0</td><td class="num">29.2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">正確性、本エンドポイント</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">正確性、Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">カバー率、両方</div></div>
+</div>
+<h3>以前の測定が誤っていた理由</h3>
+<p>
+  最初の測定では、手作業で選んだ26の出典を使い、同等という結果になりました。OpenAlexから無作為に抽出した9件の作品では、本エンドポイントが4件を正しく処理したのに対し、Citoidは7件でした。リストは測定者自身が、すでに動作することが分かっている出典から作成したものでした。<strong>そのように作成されたリストは、リストそのものを測定してしまいます。</strong>以下のすべての結果は無作為抽出に基づいています。
+</p>
+<p>
+  <strong>同じカバー率、捏造なし、そして3分の1の時間。</strong>Citoidはレコードをより頻繁に返します（20件対13件）。しかし重要なのは2行目です。追加で返された2件のレコードは、ボット対策の壁ページへの参照でした。EconStorとSSOARでは、Citoidが作品のタイトルとして<em>Making sure you&#8217;re not a bot!</em>を返しました。書式は整い、完全に見えますが、まったく価値はありません。
+</p>
+<p>
+  これこそが、回答を拒否すべき理由のすべてです。正しく見えて正しくない参考文献は、欠落よりもコストが高くなります。欠落は執筆中に目に見えますが、誤った項目は作品を評価する人が発見することになるからです。
+</p>
+<p>
+  この比較は双方向に働きます。Citoidは、我々をブロックしている3つの出版社（MDPI、PeerJ、OECD）にアクセスできます。これは誤差の範囲ではなく、実質的な損失です。我々は、Citoidが見逃す2つ（Zenodo、Wikipedia）にアクセスできます。カバー率では両者は近いものの、カバーに失敗したときの振る舞いでは大きく異なります。
+</p>
+
+<h2>分野別</h2>
+<table>
+  <thead><tr><th scope="col">分野</th><th scope="col">返却</th><th scope="col">応答した出典</th><th scope="col">拒否した出典</th></tr></thead>
+  <tbody>
+    <tr><td>医学</td><td>2/3</td><td>PMC、BMC Public H.</td><td>BMJ Open（http-403）</td></tr>
+    <tr><td>心理学</td><td>2/3</td><td>PLOS ONE、Springer ASB</td><td>Frontiers（http-404）</td></tr>
+    <tr><td>情報学</td><td>1/2</td><td>arXiv</td><td>PeerJ CS（http-403）</td></tr>
+    <tr><td>生物学</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>自然科学</td><td>1/2</td><td>Sci Reports</td><td>MDPI（http-403）</td></tr>
+    <tr><td>経済学</td><td>0/2</td><td>—</td><td>EconStor（ブロックページ）、OECD（http-403）</td></tr>
+    <tr><td>社会科学</td><td>0/2</td><td>—</td><td>SSOAR（ブロックページ）、GESIS（http-403）</td></tr>
+    <tr><td>人文学</td><td>0/1</td><td>—</td><td>Persée（http-404）</td></tr>
+    <tr><td>法学</td><td>2/2</td><td>EUR-Lex DSGVO、RIS StGB</td><td>—</td></tr>
+    <tr><td>統計学</td><td>2/2</td><td>Statistik AT、Destatis</td><td>—</td></tr>
+    <tr><td>リポジトリ</td><td>1/2</td><td>Zenodo</td><td>OSF（ブロックページ）</td></tr>
+    <tr><td>報道</td><td>0/1</td><td>—</td><td>Guardian（http-404）</td></tr>
+    <tr><td>百科事典</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>出版社/壁</td><td>0/2</td><td>—</td><td>ScienceDirect（http-403）、Wiley（http-403）</td></tr>
+  </tbody>
+</table>
+
+<h2>成功率より重要な数字</h2>
+<p>
+  <strong>誤検知はゼロ。</strong>13件の拒否はすべて、ブラウザのuser-agentを用いて無関係なネットワークから再取得されました。13件すべてが実際のものでした。同じ403、同じ404、同じボット対策の壁です。逆方向についても、返却された13件のレコードはすべて必須項目（著者、年、掲載媒体、識別子）を含み、学術誌論文からプレプリント、法律文書に至るまで正しい種類の出典に分類されていました。
+</p>
+<p>
+  この点はカバー率より重要です。失敗のしかたがどのようなものになるかを考えれば明らかです。エラーページから参考文献を捏造する読み取りツールは、正しく見えて正しくない文献目録の項目を生み出します。部分的な回答は使えます。自信満々の誤った回答は使えません。
+</p>
+
+<h2>速度</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">秒</th></tr></thead>
+  <tbody>
+    <tr><td>エンドポイントのみ（ページ取得なし）</td><td class="num">0.15</td></tr>
+    <tr><td>全呼び出しの中央値</td><td class="num">0.35</td></tr>
+    <tr><td>成功した検索の中央値</td><td class="num">0.74</td></tr>
+    <tr><td>拒否の中央値</td><td class="num">0.22</td></tr>
+    <tr><td>95パーセンタイル</td><td class="num">3.46</td></tr>
+    <tr><td>最も遅い単一呼び出し</td><td class="num">12.52</td></tr>
+  </tbody>
+</table>
+<p>
+  約0.6秒がページ取得に費やされ、残りがエンドポイントの処理時間です。拒否は成功の3分の1のコストです。ブロックされたページは小さいためです。最も遅い呼び出し（12.52秒、オーストリアの統合法令）は数百キロバイトのページであり、その時間の大部分は解析ではなく転送に費やされています。同じアドレスに対する2回の実行は最大176 %の差が出ました。<strong>これは対象サイトの状態を測定しているのであり、エンドポイントを測定しているのではありません。</strong>
+</p>
+
+<h2>測定中に起きた2つの問題</h2>
+<p>
+  最初の測定では、26件すべての出典が<code>HTTP 403</code>を返しました。各0.13秒で、実際の取得にしては速すぎるため、そこで問題が見つかりました。原因は測定スクリプトであり、パイプラインではありません。Pythonの<code>urllib</code>は<code>Python-urllib/3.x</code>を送信し、Cloudflareのボット対策はまさにこの署名を拒否します。<code>requests</code>、<code>node-fetch</code>、Goのクライアント、ブラウザ、MCPクライアントは通過しました。スクリプトからこのエンドポイントに接続する人には知っておく価値があります。
+</p>
+<p>
+  2つ目の問題はより微妙でした。取得したページはエッジで5分間キャッシュされていました。ボット対策の壁は<code>HTTP 200</code>で応答するため、通常のページと同様にキャッシュされてしまいました。さらに、新たに展開されたボット壁の検出は、保存された応答に対して実行されるため、まったく効果を発揮できませんでした。このツールのキャッシュは現在無効になっています。引用には、追加の取得を行う価値があります。
+</p>
+
+<h2>出典を保存する2つの方法について</h2>
+<p>
+  このデータセットの1つの出典が、そのポイントを明確に示しています。ドイツの社会科学リポジトリであるSSOARは、デスクトップブラウザには実際のページを提供し、Cloudflareのワーカーのアドレスにはボット壁を提供します。エンドポイントはそれを読み取れません。読者のセッション内で動作する<a href="/tools/full-page-pdf-snap/">ブラウザ拡張機能</a>は読み取ることができます。拡張機能は第三者ではなく、読者そのものだからです。
+</p>
+<p>
+  つまり、両者は競合するものではありません。エンドポイントは高速で、インストールも不要で、オープンな出典に対して機能します。しかし、学生が既にログインできる資料の背後にある出版社では、まさにそこで失敗します。拡張機能はそのような場合を補うものであり、スクリプトから呼び出すことはできません。引用ワークフローを構築する人は両方が必要であり、どちらが応答しているかを把握しておくべきです。
+</p>
+
+<h2>質問</h2>
+<h3>ページが拒否した場合に、Crossref経由でDOIを解決しないのはなぜですか？</h3>
+<p>
+  そうすればカバー率は上がります。しかし、そのたびにCrossrefにどの論文が読まれているかを伝えることにもなります。ここで測定した出典について言えば、動作した13件には何も追加されなかったはずです。それらはすでに完全なレコードを提供しているからです。失敗した13件は、DOIが見つかる前にほとんどが失敗していました。その取引は見合いませんでした。
+</p>
+<h3>50 %は良い数字ですか？</h3>
+<p>
+  2026年8月時点のサーバー側の読み取りツールとしては、正直な数字です。出版社がボット対策を強化するにつれて、改善するのではなく悪化していくでしょう。だからこそ、サーバーにどこか別の場所から読ませるのではなく、読者が既にいる場所でページを読むべきだという論拠になります。
+</p>
+
+<footer>
+      2026年8月2日、フランクフルトのCloudflare Workersエッジから測定。各アドレスにつき2回実行、開始時のシステム負荷は0.25。報告されたすべての拒否は、無関係なネットワークから再確認しました。生データ：
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>、CC BY 4.0。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免責事項</a>
+    </footer></div>
+<div data-lang="pt-BR" lang="pt-BR"><header>
+  <h1>Medido contra o Citoid em amostras aleatórias: mesma cobertura, nada inventado</h1>
+  <p class="standfirst">
+    Um endpoint que transforma uma URL em citação parece um problema resolvido.
+    Não é: metade das fontes que um estudante realmente citaria se recusa a responder a um servidor. Aqui está qual metade é essa, a velocidade com que a outra metade responde e o número que decide se as respostas são confiáveis.
+  </p>
+  <p class="meta">2 de agosto de 2026 · 18 obras sorteadas ao acaso, mais uma rodada temática com 12 fontes ·
+    <a href="/data/2026-08-02-citation-extraction.json">dados brutos</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Hoje:</strong> Full Page PDF Snap 2.73.0 no Firefox e no Chrome. Novo: <kbd>Alt+Shift+J</kbd> salva uma página e abre a próxima, <kbd>Alt+Shift+M</kbd> salva uma série (testado no Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Adicionar ao Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Adicionar ao Chrome</a></p><p class="shn">Salvo indicação em contrário, os números desta página foram medidos na data indicada aqui, não com a 2.73.0. Versões atuais: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>O que foi medido</h2>
+<p>
+  A ferramenta <code>extract_citation</code> do <a href="/notes/mcp-server-what-it-solves/">endpoint MCP</a> deste site recebe apenas um endereço. Ela busca a página, lê os metadados de citação que a própria página declara sobre si — tags Highwire <code>citation_*</code>, Dublin Core, PRISM, schema.org, OpenGraph — e devolve um registro estruturado com RIS e BibTeX. Nenhum serviço de citação é consultado, então ninguém fica sabendo o que está sendo lido.
+</p>
+
+<h2>A comparação que decide</h2>
+<p>
+  Uma taxa de acerto isolada não diz nada. O <a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a> — o serviço da Wikimedia que transforma uma URL em citação, baseado nos tradutores do Zotero — recebeu os mesmos 26 endereços, na mesma ordem.
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Este endpoint</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>Citações completas</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>Algum registro devolvido</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>Referências montadas a partir de uma página de bloqueio</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>Mediana em segundos</td><td class="num win">0,68</td><td class="num">1,92</td></tr>
+    <tr><td>Chamada individual mais lenta</td><td class="num win">10,0</td><td class="num">29,2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">precisão, nosso endpoint</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">precisão, Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">cobertura, ambos</div></div>
+</div>
+<h3>A medição anterior estava errada, e este foi o motivo</h3>
+<p>
+  Uma primeira rodada usou 26 fontes escolhidas à mão e relatou empate. Nove obras sorteadas ao acaso do OpenAlex deram 4 corretas contra 7 do Citoid. A lista tinha sido montada por quem está medindo, a partir de fontes já conhecidas por funcionar. <strong>Uma lista montada assim mede a lista.</strong> Tudo o que vem a seguir usa sorteios aleatórios.
+</p>
+<p>
+  <strong>A mesma cobertura, nada inventado, em um terço do tempo.</strong> O Citoid devolve um registro com mais frequência — vinte contra treze —, mas é a segunda linha que importa: dois desses registros extras são referências a um muro de bots. Para EconStor e SSOAR, o Citoid devolveu <em>Making sure you&#8217;re not a bot!</em> como título da obra. Formatado, com aparência completa, e sem nenhum valor.
+</p>
+<p>
+  Esse é todo o argumento para recusar a resposta. Uma referência que parece correta e não é custa mais do que uma lacuna: a lacuna aparece enquanto se escreve; a entrada errada só é descoberta por quem avalia o trabalho.
+</p>
+<p>
+  Funciona nos dois sentidos. O Citoid alcança três editoras que nos bloqueiam — MDPI, PeerJ e a OCDE —, e essas são perdas reais, não arredondamentos. Nós alcançamos duas que ele não consegue, Zenodo e Wikipedia. Na cobertura, os dois ficam próximos; no que fazem quando a cobertura falha, não.
+</p>
+
+<h2>Por área</h2>
+<table>
+  <thead><tr><th scope="col">Área</th><th scope="col">Devolvido</th><th scope="col">Fontes que responderam</th><th scope="col">Fontes que recusaram</th></tr></thead>
+  <tbody>
+    <tr><td>Medicina</td><td>2/3</td><td>PMC, BMC Public H.</td><td>BMJ Open (http-403)</td></tr>
+    <tr><td>Psicologia</td><td>2/3</td><td>PLOS ONE, Springer ASB</td><td>Frontiers (http-404)</td></tr>
+    <tr><td>Informática</td><td>1/2</td><td>arXiv</td><td>PeerJ CS (http-403)</td></tr>
+    <tr><td>Biologia</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>Ciências nat.</td><td>1/2</td><td>Sci Reports</td><td>MDPI (http-403)</td></tr>
+    <tr><td>Economia</td><td>0/2</td><td>—</td><td>EconStor (página de bloqueio), OCDE (http-403)</td></tr>
+    <tr><td>Ciências soc.</td><td>0/2</td><td>—</td><td>SSOAR (página de bloqueio), GESIS (http-403)</td></tr>
+    <tr><td>Humanidades</td><td>0/1</td><td>—</td><td>Persée (http-404)</td></tr>
+    <tr><td>Direito</td><td>2/2</td><td>EUR-Lex DSGVO, RIS StGB</td><td>—</td></tr>
+    <tr><td>Estatística</td><td>2/2</td><td>Statistik AT, Destatis</td><td>—</td></tr>
+    <tr><td>Repositório</td><td>1/2</td><td>Zenodo</td><td>OSF (página de bloqueio)</td></tr>
+    <tr><td>Imprensa</td><td>0/1</td><td>—</td><td>Guardian (http-404)</td></tr>
+    <tr><td>Enciclopédia</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>Editora/muro</td><td>0/2</td><td>—</td><td>ScienceDirect (http-403), Wiley (http-403)</td></tr>
+  </tbody>
+</table>
+
+<h2>O número que importa mais que a taxa de acerto</h2>
+<p>
+  <strong>Zero alarmes falsos.</strong> Cada uma das 13 recusas foi buscada de novo a partir de uma rede não relacionada, com user-agent de navegador. Todas as treze eram reais: o mesmo 403, o mesmo 404, o mesmo muro de bots. E no sentido oposto: todos os 13 registros devolvidos traziam todos os campos obrigatórios — autoria, ano, contêiner, identificador — e foram classificados no tipo certo de fonte, do artigo de periódico ao preprint e ao texto jurídico.
+</p>
+<p>
+  Isso pesa mais do que a cobertura por causa do que seria a falha. Um leitor que inventa uma referência a partir de uma página de erro produz uma entrada bibliográfica que parece correta e não é. Uma resposta pela metade é utilizável; uma resposta errada e segura de si não é.
+</p>
+
+<h2>Velocidade</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Segundos</th></tr></thead>
+  <tbody>
+    <tr><td>Endpoint sozinho, sem buscar página</td><td class="num">0,15</td></tr>
+    <tr><td>Mediana, todas as chamadas</td><td class="num">0,35</td></tr>
+    <tr><td>Mediana, consulta bem-sucedida</td><td class="num">0,74</td></tr>
+    <tr><td>Mediana, recusa</td><td class="num">0,22</td></tr>
+    <tr><td>95º percentil</td><td class="num">3,46</td></tr>
+    <tr><td>Chamada individual mais lenta</td><td class="num">12,52</td></tr>
+  </tbody>
+</table>
+<p>
+  Cerca de seis décimos de segundo são a busca da página; o resto é o endpoint. Uma recusa custa um terço de um sucesso, porque uma página bloqueada é pequena. A chamada mais lenta — 12,52 s, uma lei austríaca consolidada — é uma página de várias centenas de quilobytes, e o tempo se gasta em transferi-la, não em analisá-la. Duas rodadas com o mesmo endereço diferiram em até 176 %: <strong>isso mede o site de destino, não o endpoint.</strong>
+</p>
+
+<h2>Duas coisas que deram errado durante a medição</h2>
+<p>
+  A primeira rodada devolveu <code>HTTP 403</code> para todas as 26 fontes, cada uma em 0,13 s — rápido demais para uma busca real, e foi assim que o problema foi percebido. A causa estava no script de medição, não no pipeline: o <code>urllib</code> do Python envia <code>Python-urllib/3.x</code>, e a proteção contra bots da Cloudflare rejeita exatamente essa assinatura. <code>requests</code>, <code>node-fetch</code>, o cliente do Go, um navegador e um cliente MCP passam. Vale saber para quem se conecta a este endpoint a partir de um script.
+</p>
+<p>
+  O segundo problema foi mais sutil. As páginas buscadas ficavam em cache na borda por cinco minutos. Um muro de bots responde com <code>HTTP 200</code>, então foi armazenado em cache como qualquer página; e uma detecção de muros de bots recém-implantada rodava contra a resposta armazenada e não conseguia surtir efeito. O cache desta ferramenta agora está desligado. Uma citação vale uma busca adicional.
+</p>
+
+<h2>O que isso diz sobre as duas formas de salvar uma fonte</h2>
+<p>
+  Uma fonte deste conjunto deixa o ponto claro. O SSOAR, um repositório alemão de ciências sociais, entrega a página real a um navegador de desktop e um muro de bots aos endereços dos workers da Cloudflare. O endpoint não consegue lê-la. Uma <a href="/tools/full-page-pdf-snap/">extensão de navegador</a> que roda na sessão de quem lê consegue, porque não é um terceiro: é o próprio leitor.
+</p>
+<p>
+  Portanto, os dois não são concorrentes. O endpoint é rápido, não exige instalação e funciona com fontes abertas; ele falha exatamente nas editoras cujo material fica atrás de um login que o estudante já tem. A extensão cobre esses casos e não pode ser chamada a partir de um script. Quem monta um fluxo de citações precisa dos dois e deve saber qual deles está respondendo.
+</p>
+
+<h2>Perguntas</h2>
+<h3>Por que não resolver o DOI pelo Crossref quando a página recusa?</h3>
+<p>
+  Aumentaria a cobertura. Mas também diria ao Crossref qual artigo está sendo lido, toda vez. Para as fontes medidas aqui, não teria acrescentado nada às treze que funcionaram — elas já declaram o registro completo —, e as treze que falharam, em grande parte, falharam antes de qualquer DOI ser encontrado. A troca não valia a pena.
+</p>
+<h3>50 % é bom?</h3>
+<p>
+  É o número honesto para um leitor do lado do servidor em agosto de 2026, e vai piorar em vez de melhorar à medida que as editoras reforçarem as defesas contra bots. Esse é justamente o argumento para ler uma página onde o leitor já está, em vez de pedir a um servidor que faça isso de outro lugar.
+</p>
+
+<footer>
+      Medido em 2 de agosto de 2026 a partir de um edge do Cloudflare Workers em Frankfurt, duas rodadas por endereço, carga do sistema de 0,25 no início. Cada recusa informada foi conferida novamente a partir de uma rede não relacionada. Dados brutos:
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Aviso legal</a>
+    </footer></div>
+<div data-lang="ru" lang="ru"><header>
+  <h1>Сравнение с Citoid на случайных выборках: то же покрытие, ничего не выдумано</h1>
+  <p class="standfirst">
+    Конечная точка, которая превращает URL в библиографическую ссылку, выглядит решённой задачей.
+    Это не так: половина источников, которые студент действительно стал бы цитировать, вообще не отвечает серверу. Здесь описано, какая это половина, как быстро отвечает другая и какое число определяет, можно ли доверять ответам.
+  </p>
+  <p class="meta">2 августа 2026 г. · 18 работ, отобранных случайным образом, и тематический прогон по 12 источникам ·
+    <a href="/data/2026-08-02-citation-extraction.json">исходные данные</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>Сейчас:</strong> Full Page PDF Snap 2.73.0 в Firefox и Chrome. Новое: <kbd>Alt+Shift+J</kbd> сохраняет страницу и открывает следующую, <kbd>Alt+Shift+M</kbd> сохраняет серию (проверено в Firefox). <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">Добавить в Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">Добавить в Chrome</a></p><p class="shn">Если не указано иное, цифры на этой странице измерены в указанную здесь дату, а не с версией 2.73.0. Текущие версии: <a href="/.well-known/extension-versions.json">extension-versions.json</a>.</p></div><!--/sh-->
+
+<h2>Что измерялось</h2>
+<p>
+  Инструмент <code>extract_citation</code> на <a href="/notes/mcp-server-what-it-solves/">MCP-конечной точке</a> этого сайта получает только адрес. Он загружает страницу, считывает библиографические метаданные, которые сама страница сообщает о себе — теги Highwire <code>citation_*</code>, Dublin Core, PRISM, schema.org, OpenGraph — и возвращает структурированную запись с RIS и BibTeX. Никакой сервис библиографии не запрашивается, поэтому никто не узнаёт, что именно читается.
+</p>
+
+<h2>Сравнение, которое решает вопрос</h2>
+<p>
+  Одна только доля успешных ответов ничего не говорит. <a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a> — сервис Wikimedia, который превращает URL в библиографическую ссылку и построен на переводчиках Zotero, — получил те же 26 адресов в том же порядке.
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Эта конечная точка</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>Полные библиографические ссылки</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>Вернулась хоть какая-то запись</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>Ссылки, построенные по странице блокировки</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>Медиана, секунды</td><td class="num win">0,68</td><td class="num">1,92</td></tr>
+    <tr><td>Самый медленный отдельный вызов</td><td class="num win">10,0</td><td class="num">29,2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">точность, наша конечная точка</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">точность, Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">покрытие, оба</div></div>
+</div>
+<h3>Предыдущее измерение было ошибочным, и вот почему</h3>
+<p>
+  Первый прогон использовал 26 источников, выбранных вручную, и показал паритет. Девять работ, случайно выбранных из OpenAlex, дали 4 правильных результата против 7 у Citoid. Список составил сам измеряющий, из источников, которые заведомо работали. <strong>Список, составленный таким образом, измеряет список.</strong> Всё дальнейшее основано на случайных выборках.
+</p>
+<p>
+  <strong>То же покрытие, ничего не выдумано, за треть времени.</strong> Citoid чаще возвращает запись — двадцать против тринадцати, — но важна вторая строка: две из этих дополнительных записей — ссылки на страницу-заглушку антибот-защиты. Для EconStor и SSOAR Citoid вернул <em>Making sure you&#8217;re not a bot!</em> как название работы. Оформлено, выглядит полностью и ничего не стоит.
+</p>
+<p>
+  В этом весь довод в пользу отказа отвечать. Ссылка, которая выглядит правильной и таковой не является, обходится дороже пробела: пробел виден во время написания, а неверную запись обнаруживает тот, кто проверяет работу.
+</p>
+<p>
+  Работает в обе стороны. Citoid достаёт три издательства, которые блокируют нас, — MDPI, PeerJ и ОЭСР, — и это реальные потери, а не погрешность округления. Мы достаём два источника, которые он пропускает, — Zenodo и Wikipedia. По покрытию они близки; по тому, что делают при сбое покрытия, — нет.
+</p>
+
+<h2>По предметным областям</h2>
+<table>
+  <thead><tr><th scope="col">Область</th><th scope="col">Возвращено</th><th scope="col">Источники, которые ответили</th><th scope="col">Источники, которые отказали</th></tr></thead>
+  <tbody>
+    <tr><td>Медицина</td><td>2/3</td><td>PMC, BMC Public H.</td><td>BMJ Open (http-403)</td></tr>
+    <tr><td>Психология</td><td>2/3</td><td>PLOS ONE, Springer ASB</td><td>Frontiers (http-404)</td></tr>
+    <tr><td>Информатика</td><td>1/2</td><td>arXiv</td><td>PeerJ CS (http-403)</td></tr>
+    <tr><td>Биология</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>Естеств. науки</td><td>1/2</td><td>Sci Reports</td><td>MDPI (http-403)</td></tr>
+    <tr><td>Экономика</td><td>0/2</td><td>—</td><td>EconStor (страница блокировки), ОЭСР (http-403)</td></tr>
+    <tr><td>Соц. науки</td><td>0/2</td><td>—</td><td>SSOAR (страница блокировки), GESIS (http-403)</td></tr>
+    <tr><td>Гуманитарные науки</td><td>0/1</td><td>—</td><td>Persée (http-404)</td></tr>
+    <tr><td>Право</td><td>2/2</td><td>EUR-Lex DSGVO, RIS StGB</td><td>—</td></tr>
+    <tr><td>Статистика</td><td>2/2</td><td>Statistik AT, Destatis</td><td>—</td></tr>
+    <tr><td>Репозиторий</td><td>1/2</td><td>Zenodo</td><td>OSF (страница блокировки)</td></tr>
+    <tr><td>Пресса</td><td>0/1</td><td>—</td><td>Guardian (http-404)</td></tr>
+    <tr><td>Энциклопедия</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>Издательство/заглушка</td><td>0/2</td><td>—</td><td>ScienceDirect (http-403), Wiley (http-403)</td></tr>
+  </tbody>
+</table>
+
+<h2>Число, которое важнее доли успешных ответов</h2>
+<p>
+  <strong>Ноль ложных тревог.</strong> Каждый из 13 отказов был повторно запрошен из независимой сети с user-agent браузера. Все тринадцать оказались настоящими: тот же 403, тот же 404, та же антибот-заглушка. И в обратную сторону: все 13 возвращённых записей содержали каждое обязательное поле — авторов, год, контейнер, идентификатор — и были отнесены к правильному типу источника, от статьи в журнале до препринта и юридического текста.
+</p>
+<p>
+  Это важнее покрытия из-за того, каким был бы режим отказа. Читатель, который выдумывает ссылку по странице ошибки, создаёт запись в списке литературы, которая выглядит правильной и правильной не является. Неполный ответ пригоден к использованию; уверенно неверный ответ — нет.
+</p>
+
+<h2>Скорость</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Секунды</th></tr></thead>
+  <tbody>
+    <tr><td>Только конечная точка, без загрузки страницы</td><td class="num">0,15</td></tr>
+    <tr><td>Медиана, все вызовы</td><td class="num">0,35</td></tr>
+    <tr><td>Медиана, успешный поиск</td><td class="num">0,74</td></tr>
+    <tr><td>Медиана, отказ</td><td class="num">0,22</td></tr>
+    <tr><td>95-й перцентиль</td><td class="num">3,46</td></tr>
+    <tr><td>Самый медленный отдельный вызов</td><td class="num">12,52</td></tr>
+  </tbody>
+</table>
+<p>
+  Около шести десятых секунды занимает загрузка; остальное — конечная точка. Отказ стоит трети успешного ответа, потому что заблокированная страница мала. Самый медленный вызов — 12,52 с, австрийский консолидированный закон — это страница в несколько сотен килобайт, и время уходит на передачу, а не на разбор. Два прогона с одним и тем же адресом расходились до 176 %: <strong>это измеряет целевой сайт, а не конечную точку.</strong>
+</p>
+
+<h2>Две вещи, которые пошли не так во время измерения</h2>
+<p>
+  Первый прогон вернул <code>HTTP 403</code> для всех 26 источников, каждый за 0,13 с — слишком быстро для настоящей загрузки, поэтому это и заметили. Причина была в скрипте измерения, а не в конвейере: <code>urllib</code> в Python отправляет <code>Python-urllib/3.x</code>, а защита Cloudflare от ботов отклоняет именно эту сигнатуру. <code>requests</code>, <code>node-fetch</code>, клиент Go, браузер и MCP-клиент проходят. Полезно знать тем, кто подключается к этой конечной точке из скрипта.
+</p>
+<p>
+  Вторая ошибка была тоньше. Загруженные страницы кешировались на периферии пять минут. Антибот-заглушка отвечает с <code>HTTP 200</code>, поэтому её кешировали как любую страницу; а свежезапущенное распознавание антибот-заглушек работало по сохранённому ответу и не могло подействовать вообще. Кеширование для этого инструмента теперь отключено. Ссылка стоит лишней загрузки.
+</p>
+
+<h2>Что это говорит о двух способах сохранить источник</h2>
+<p>
+  Один из источников этого набора показывает это наглядно. SSOAR, немецкий репозиторий социальных наук, отдаёт настоящую страницу настольному браузеру, а антибот-заглушку — адресам воркеров Cloudflare. Конечная точка не может её прочитать. <a href="/tools/full-page-pdf-snap/">Расширение браузера</a>, работающее в сеансе читателя, может, потому что оно не третья сторона — это и есть читатель.
+</p>
+<p>
+  Поэтому это не конкуренты. Конечная точка быстра, не требует установки и работает с открытыми источниками; она подводит именно там, где материалы издательств стоят за входом, который у студента уже есть. Расширение закрывает эти случаи и не может быть вызвано из скрипта. Тому, кто строит процесс цитирования, нужны оба, и он должен знать, какой из них сейчас отвечает.
+</p>
+
+<h2>Вопросы</h2>
+<h3>Почему не разрешать DOI через Crossref, когда страница отказывает?</h3>
+<p>
+  Это повысило бы покрытие. Но при этом Crossref каждый раз узнавал бы, какая статья читается. Для источников, измеренных здесь, это ничего не добавило бы к тринадцати работавшим — они и так отдают полную запись, — а тринадцать неудачных в основном проваливались ещё до того, как находился DOI. Обмен того не стоил.
+</p>
+<h3>Хороши ли 50 %?</h3>
+<p>
+  Это честная цифра для серверного читателя в августе 2026 г., и она будет ухудшаться, а не улучшаться по мере того, как издательства ужесточают защиту от ботов. Именно поэтому стоит читать страницу там, где уже находится читатель, а не просить сервер сделать это откуда-то ещё.
+</p>
+
+<footer>
+      Измерено 2 августа 2026 г. с edge Cloudflare Workers во Франкфурте, два прогона на адрес, загрузка системы 0,25 в начале. Каждый зафиксированный отказ был перепроверен из независимой сети. Исходные данные:
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">Отказ от ответственности</a>
+    </footer></div>
+<div data-lang="zh-CN" lang="zh-CN"><header>
+  <h1>在随机样本上与 Citoid 对比：覆盖率相同，没有编造内容</h1>
+  <p class="standfirst">
+    一个能把 URL 转换为引文的端点，看起来像是已经解决的问题。
+    但事实并非如此：学生实际会引用的来源中，约有一半根本拒绝回应服务器的请求。下面说明是哪一半、另一半的响应有多快，以及决定这些回答能否信任的那个数字。
+  </p>
+  <p class="meta">2026年8月2日 · 随机抽取的18部作品，外加针对12个来源的主题性测试 ·
+    <a href="/data/2026-08-02-citation-extraction.json">原始数据</a></p>
+</header>
+<!--sh--><div class="sh k"><p><strong>当前:</strong>Full Page PDF Snap 2.73.0 已用于 Firefox 和 Chrome。新功能:<kbd>Alt+Shift+J</kbd> 保存一页并打开下一页,<kbd>Alt+Shift+M</kbd> 连续保存(已在 Firefox 中测试)。 <a class="shb p" href="https://addons.mozilla.org/firefox/addon/full_page_pdf_snap_webpagesave/">添加到 Firefox</a><a class="shb" href="https://chromewebstore.google.com/detail/ekjbgcdhpgijhbepkagefnkdbdfjpehn">添加到 Chrome</a></p><p class="shn">除非另有说明,本页数据均在此处所注日期测得,而非使用 2.73.0。当前版本:<a href="/.well-known/extension-versions.json">extension-versions.json</a>。</p></div><!--/sh-->
+
+<h2>测量内容</h2>
+<p>
+  本站<a href="/notes/mcp-server-what-it-solves/">MCP 端点</a>上的 <code>extract_citation</code> 工具只接收一个地址。它抓取页面，读取页面自身声明的引文元数据——Highwire <code>citation_*</code> 标签、Dublin Core、PRISM、schema.org、OpenGraph——并返回包含 RIS 和 BibTeX 的结构化记录。它不会查询任何引文服务，因此没有人会知道正在读取的是什么。
+</p>
+
+<h2>决定结论的对比</h2>
+<p>
+  单独的命中率说明不了什么。<a href="https://www.mediawiki.org/wiki/Citoid">Citoid</a>——维基媒体基于 Zotero 转换器、将 URL 转换为引文的服务——接收了相同的 26 个地址，顺序也相同。
+</p>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">本端点</th><th scope="col">Citoid</th></tr></thead>
+  <tbody>
+    <tr><td>完整引文</td><td class="num win">11</td><td class="num">11</td></tr>
+    <tr><td>返回了任何记录</td><td class="num">11</td><td class="num win">14</td></tr>
+    <tr><td><strong>由拦截页面构造的参考文献</strong></td><td class="num win">0</td><td class="num">2</td></tr>
+    <tr><td>中位数（秒）</td><td class="num win">0.68</td><td class="num">1.92</td></tr>
+    <tr><td>最慢的单次调用</td><td class="num win">10.0</td><td class="num">29.2</td></tr>
+  </tbody>
+</table>
+<div class="kf-row">
+  <div class="kf b"><div class="n">100 %</div><div class="l">准确率，本端点</div></div>
+  <div class="kf"><div class="n">79 %</div><div class="l">准确率，Citoid</div></div>
+  <div class="kf"><div class="n">61 %</div><div class="l">覆盖率，两者</div></div>
+</div>
+<h3>先前的测量为何有误</h3>
+<p>
+  第一次测试使用了 26 个人工挑选的来源，结论是两者持平。从 OpenAlex 随机抽取的 9 部作品中，本端点答对 4 个，Citoid 答对 7 个。该列表是由进行测量的人从已知可以正常工作的来源中挑选出来的。<strong>以这种方式组建的列表，测量的是列表本身。</strong>以下所有结果均基于随机抽取。
+</p>
+<p>
+  <strong>覆盖率相同，没有编造内容，而且只需三分之一的时间。</strong>Citoid 返回记录的次数更多——20 条对 13 条——但关键在第二行：其中两条额外的记录是指向机器人拦截墙的参考文献。对于 EconStor 和 SSOAR，Citoid 把 <em>Making sure you&#8217;re not a bot!</em> 作为作品标题返回。格式齐整，看似完整，实则毫无价值。
+</p>
+<p>
+  这正是拒绝回答的全部理由。看起来正确而实际不正确的参考文献，代价比缺失更高：缺失在写作时就能看到，而错误条目只会被评阅者发现。
+</p>
+<p>
+  两者的优劣是双向的。Citoid 能访问三家拦截我们的出版商——MDPI、PeerJ 和经合组织——这些都是实实在在的损失，而非四舍五入的误差。我们能访问它遗漏的两个来源——Zenodo 和 Wikipedia。在覆盖率上两者接近；但在覆盖失败时各自的表现，则相差甚远。
+</p>
+
+<h2>按学科</h2>
+<table>
+  <thead><tr><th scope="col">学科</th><th scope="col">返回</th><th scope="col">作出响应的来源</th><th scope="col">拒绝的来源</th></tr></thead>
+  <tbody>
+    <tr><td>医学</td><td>2/3</td><td>PMC、BMC Public H.</td><td>BMJ Open（http-403）</td></tr>
+    <tr><td>心理学</td><td>2/3</td><td>PLOS ONE、Springer ASB</td><td>Frontiers（http-404）</td></tr>
+    <tr><td>信息学</td><td>1/2</td><td>arXiv</td><td>PeerJ CS（http-403）</td></tr>
+    <tr><td>生物学</td><td>1/1</td><td>bioRxiv</td><td>—</td></tr>
+    <tr><td>自然科学</td><td>1/2</td><td>Sci Reports</td><td>MDPI（http-403）</td></tr>
+    <tr><td>经济学</td><td>0/2</td><td>—</td><td>EconStor（拦截页面）、OECD（http-403）</td></tr>
+    <tr><td>社会科学</td><td>0/2</td><td>—</td><td>SSOAR（拦截页面）、GESIS（http-403）</td></tr>
+    <tr><td>人文学科</td><td>0/1</td><td>—</td><td>Persée（http-404）</td></tr>
+    <tr><td>法律</td><td>2/2</td><td>EUR-Lex DSGVO、RIS StGB</td><td>—</td></tr>
+    <tr><td>统计学</td><td>2/2</td><td>Statistik AT、Destatis</td><td>—</td></tr>
+    <tr><td>存储库</td><td>1/2</td><td>Zenodo</td><td>OSF（拦截页面）</td></tr>
+    <tr><td>新闻</td><td>0/1</td><td>—</td><td>Guardian（http-404）</td></tr>
+    <tr><td>百科全书</td><td>1/1</td><td>Wikipedia DE</td><td>—</td></tr>
+    <tr><td>出版商/拦截墙</td><td>0/2</td><td>—</td><td>ScienceDirect（http-403）、Wiley（http-403）</td></tr>
+  </tbody>
+</table>
+
+<h2>比命中率更重要的数字</h2>
+<p>
+  <strong>零误报。</strong>13 次拒绝中的每一次，都从无关联的网络、使用浏览器 user-agent 重新请求过。全部 13 次都是真实的：同样的 403、同样的 404、同样的机器人拦截墙。反过来看：返回的 13 条记录全部包含每个必需字段——作者、年份、容器、标识符——并且都被归入正确的来源类型，从期刊论文到预印本再到法律文本，无一例外。
+</p>
+<p>
+  这比覆盖率更重要，原因在于失败模式会是什么样子。一个从错误页面凭空编造参考文献的读取器，会生成一条看起来正确却并不正确的书目条目。半个答案还可以使用；自信满满的错误答案则不能。
+</p>
+
+<h2>速度</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">秒</th></tr></thead>
+  <tbody>
+    <tr><td>仅端点，不抓取页面</td><td class="num">0.15</td></tr>
+    <tr><td>所有调用的中位数</td><td class="num">0.35</td></tr>
+    <tr><td>成功查询的中位数</td><td class="num">0.74</td></tr>
+    <tr><td>拒绝的中位数</td><td class="num">0.22</td></tr>
+    <tr><td>第 95 百分位</td><td class="num">3.46</td></tr>
+    <tr><td>最慢的单次调用</td><td class="num">12.52</td></tr>
+  </tbody>
+</table>
+<p>
+  大约六成秒是抓取页面的时间，其余是端点本身的耗时。拒绝的耗时约为成功的三分之一，因为被拦截的页面很小。最慢的调用——12.52 秒，一部奥地利合并法规——是一个数百千字节的页面，时间主要花在传输上，而不是解析。同一地址的两次运行相差最多达 176 %：<strong>这测量的是目标网站，而不是端点。</strong>
+</p>
+
+<h2>测量过程中出现的两个问题</h2>
+<p>
+  第一次运行对全部 26 个来源都返回了 <code>HTTP 403</code>，且每次仅耗时 0.13 秒——对于真实的抓取来说太快了，这才被发现。原因出在测量脚本，而不是处理流程：Python 的 <code>urllib</code> 会发送 <code>Python-urllib/3.x</code>，而 Cloudflare 的机器人防护恰好会拒绝这一特征。<code>requests</code>、<code>node-fetch</code>、Go 的客户端、浏览器以及 MCP 客户端都能通过。对于从脚本连接此端点的人来说，这一点值得了解。
+</p>
+<p>
+  第二个问题更为隐蔽。抓取到的页面在边缘节点缓存五分钟。机器人拦截墙会返回 <code>HTTP 200</code>，因此它和普通页面一样被缓存了下来；而刚部署的机器人拦截墙检测，却是针对已存储的响应运行的，根本无法生效。该工具的缓存现已关闭。一条引文值得多抓取一次。
+</p>
+
+<h2>关于保存来源的两种方式</h2>
+<p>
+  本数据集中的一个来源把这一点说得很清楚。SSOAR 是德国的社会科学存储库，它对桌面浏览器提供真实页面，而对 Cloudflare Workers 的地址则提供机器人拦截墙。端点无法读取它。而运行在读者自身会话中的<a href="/tools/full-page-pdf-snap/">浏览器扩展</a>可以读取，因为它不是第三方——它就是读者本人。
+</p>
+<p>
+  因此，两者并非竞争关系。端点速度快、无需安装，并且适用于开放来源；它恰恰在那些材料位于学生已有登录权限之后的出版商面前失效。扩展弥补了这些情况，但无法从脚本中调用。任何构建引文工作流的人都需要两者，并且应当清楚当前是哪一个在响应。
+</p>
+
+<h2>问题</h2>
+<h3>页面拒绝时，为什么不通过 Crossref 解析 DOI？</h3>
+<p>
+  这会提高覆盖率。但它也会每次都告诉 Crossref 正在读取哪篇论文。对于此处测量的来源，它对那 13 个成功的来源毫无增益——它们本身就提供完整记录——而那 13 个失败的来源，大多在找到 DOI 之前就已失败。这笔交易不值得。
+</p>
+<h3>50 % 算好吗？</h3>
+<p>
+  对于 2026 年 8 月的服务器端读取器而言，这是一个诚实的数字，而且随着出版商加强机器人防御，它只会变得更糟，而不是更好。这正是主张在读者已经所在之处读取页面，而不是请求服务器从别处去读取的理由。
+</p>
+
+<footer>
+      于2026年8月2日从法兰克福的 Cloudflare Workers 边缘节点测量，每个地址运行两次，开始时系统负载为 0.25。每个报告的拒绝都已从无关联的网络中复核。原始数据：
+      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>，CC BY 4.0。
+      <br><br>
+      <a href="../../">← Proving Lab</a> · <a href="../../disclaimer/">免责声明</a>
+    </footer></div>
 </div>
 </body>
 </html>
