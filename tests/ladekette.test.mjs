@@ -122,27 +122,19 @@ test("Ladekette des Hintergrunddienstes", () => {
   console.log("# --- Chrome (MV3, importScripts) ---");
   const chrome = ladeKette(join(WURZEL, "chrome-mv3"), "background.js");
 
-  pruefe(chrome.dateien.includes("cdp-vektor.js"),
-         "background.js laedt cdp-vektor.js");
+  pruefe(!chrome.dateien.includes("cdp-vektor.js"),
+         "background.js laedt cdp-vektor.js nicht mehr");
   pruefe(chrome.dateien.includes("zitate.js"),
          "background.js laedt zitate.js");
 
-  for (const baustein of ["PageShotPdf", "PageShotZitate", "PageShotVektor"]) {
+  for (const baustein of ["PageShotPdf", "PageShotZitate"]) {
     pruefe(typeof chrome.bereich[baustein] === "object" && chrome.bereich[baustein] !== null,
            `${baustein} steht nach dem Laden bereit`);
   }
-  for (const fn of ["vektorMoeglich", "vektorErlaubt", "vektorAufnehmen"]) {
-    pruefe(typeof chrome.bereich.PageShotVektor?.[fn] === "function",
-           `PageShotVektor.${fn} ist aufrufbar`);
-  }
+  pruefe(typeof chrome.bereich.PageShotVektor === "undefined",
+         "Ohne Vektormodul bleibt PageShotVektor undefiniert");
   pruefe(typeof chrome.bereich.PageShotZitate?.belegDatei === "function",
          "PageShotZitate.belegDatei ist aufrufbar");
-
-  /* Ohne DevTools-Protokoll darf der Vektorweg nicht behaupten, er koenne
-   * etwas. In der Attrappe ist browser.debugger vorhanden — also muss
-   * vektorMoeglich() true sagen und vektorErlaubt() (contains: false) false. */
-  pruefe(chrome.bereich.PageShotVektor.vektorMoeglich() === true,
-         "vektorMoeglich erkennt das vorhandene DevTools-Protokoll");
 
   console.log("# --- Firefox (background.html) ---");
   const html = readFileSync(join(WURZEL, "background.html"), "utf8");
@@ -166,11 +158,17 @@ test("Ladekette des Hintergrunddienstes", () => {
    * zeitanker.js fehlte dort unbemerkt, weil die Paketpruefung ausgerechnet
    * background.html ausnahm — die Funktion war standardmaessig aus und fiel
    * deshalb nie auf. */
-  const pack = readFileSync(join(WURZEL, "pack-firefox.py"), "utf8");
-  const include = pack.match(/INCLUDE = \[([\s\S]*?)\]/)[1];
-  for (const datei of skripte) {
-    pruefe(include.includes(`"${datei}"`),
-           `pack-firefox.py nimmt ${datei} ins Paket`);
+  // Das lokale Packskript steht in .gitignore und fehlt im öffentlichen Repo.
+  const packPfad = join(WURZEL, "pack-firefox.py");
+  if (existsSync(packPfad)) {
+    const pack = readFileSync(packPfad, "utf8");
+    const include = pack.match(/INCLUDE = \[([\s\S]*?)\]/)[1];
+    for (const datei of skripte) {
+      pruefe(include.includes(`"${datei}"`),
+             `pack-firefox.py nimmt ${datei} ins Paket`);
+    }
+  } else {
+    console.log("# Kein lokales pack-firefox.py: Paketliste nicht geprüft");
   }
 
   console.log(fehler === 0 ? "# alle Prüfungen bestanden"
