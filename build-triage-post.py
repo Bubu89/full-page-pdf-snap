@@ -348,6 +348,8 @@ def main():
         '<footer>\n      Measured on 3 August 2026 in a single pass from a Cloudflare Workers edge.\n'
         '      Every refusal was re-checked from an unrelated network. Raw data:\n'
         '      <a href="/data/2026-08-03-citation-triage.json">JSON</a>, CC BY 4.0.\n'
+        '      <br><br>\n      Corrections are welcome and are made in public: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">open an issue</a>.\n'
+        '      <br><br>\n      Disclosure: the author develops Full Page PDF Snap, the extension named on this page.\n'
         '      <br><br>\n      <a href="../../">← Proving Lab</a> · '
         '<a href="../../disclaimer/">Disclaimer</a>\n    </footer>',
         fuss, count=1, flags=re.S)

@@ -259,6 +259,8 @@ def main():
         '      two runs per address, system load 0.25 at the start. Every reported refusal\n'
         '      was re-checked from an unrelated network. Raw data:\n'
         '      <a href="/data/2026-08-02-citation-extraction.json">JSON</a>, CC BY 4.0.\n'
+        '      <br><br>\n      Corrections are welcome and are made in public: <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">open an issue</a>.\n'
+        '      <br><br>\n      Disclosure: the author develops Full Page PDF Snap, the extension named on this page.\n'
         '      <br><br>\n      <a href="../../">← Proving Lab</a> · '
         '<a href="../../disclaimer/">Disclaimer</a>\n    </footer>',
         fuss, count=1, flags=re.S)

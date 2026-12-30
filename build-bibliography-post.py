@@ -914,6 +914,7 @@ def main():
         f"Measured on {DATUM_LANG}, one pass, from a Cloudflare Workers edge. Every "
         "handed-back source was fetched twice, once as a reader and once as a browser, "
         "to separate a page's wall from a reader's limit.",
+        offenlegung=' <br><br>\n      Disclosure: the author develops Full Page PDF Snap, the extension named on this page.',
         deutsch=True)
 
     schreiben(

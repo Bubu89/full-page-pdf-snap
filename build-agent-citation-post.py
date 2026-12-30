@@ -293,6 +293,8 @@ FUSSTEXT = """<footer>
       Corrections are welcome and are made in public:
       <a href="https://github.com/Bubu89/full-page-pdf-snap/issues">GitHub issues</a>.
       <br><br>
+      Disclosure: the author develops Full Page PDF Snap, the extension named on this page.
+      <br><br>
       <a href="../../">&#8592; Proving Lab</a> · <a href="../../disclaimer/">Disclaimer</a>
     </footer>
 

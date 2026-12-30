@@ -159,6 +159,7 @@ def main():
         '      advice.\n      <br><br>\n'
         '      Corrections are welcome and are made in public:\n'
         '      <a href="https://github.com/Bubu89/full-page-pdf-snap/issues/19">issue 19</a>.\n'
+        '      <br><br>\n      Disclosure: the author develops Full Page PDF Snap, the extension named on this page.\n'
         '      <br><br>\n      <a href="../../">← Proving Lab</a> · '
         '<a href="../../disclaimer/">Disclaimer</a>\n    </footer>',
         fuss, count=1, flags=re.S)
