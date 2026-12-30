@@ -74,13 +74,18 @@ test("Beide Fassungen tragen dieselben Funktionen", () => {
     pruefe(a === b, `${name}: firefox=${a} chrome=${b}`);
   }
 
-  /* Der Vektorweg ist Chromium-eigen und darf NUR dort stehen.
-   * In Firefox gibt es kein DevTools-Protokoll; der Aufruf ist deshalb mit
-   * typeof abgesichert, und genau das wird hier festgehalten. */
-  pruefe(!definiert(ff, "vektorAufnahme") && definiert(ch, "vektorAufnahme"),
-         "vektorAufnahme: nur in der Chrome-Fassung");
-  pruefe(!ruftAuf(ff, "vektorAufnahme") || /typeof vektorAufnahme === "function"/.test(ff),
-         "firefox ruft vektorAufnahme nur nach typeof-Pruefung auf");
+  // Seit 2.43.0 fehlt das Modul auch in Chrome. Eine einzelne
+  // typeof-Pruefung darf keinen zweiten, ungeschuetzten Aufruf verdecken.
+  for (const [name, quelle] of [["Firefox", ff], ["Chrome", ch]]) {
+    pruefe(!definiert(quelle, "vektorAufnahme"),
+           `${name}: vektorAufnahme ist nicht definiert`);
+    const ohneGesicherteAufrufe = quelle.replace(
+      /\btypeof\s+vektorAufnahme\s*===\s*"function"\s*\?\s*await\s+vektorAufnahme\s*\(/g,
+      "("
+    );
+    pruefe(!ruftAuf(ohneGesicherteAufrufe, "vektorAufnahme"),
+           `${name}: jeder Aufruf von vektorAufnahme ist mit typeof abgesichert`);
+  }
 
   console.log(fehler === 0 ? "# alle Pruefungen bestanden" : `# Fassungen: ${fehler} Fehler`);
   if (fehler) throw new Error(`${fehler} Pruefungen fehlgeschlagen`);

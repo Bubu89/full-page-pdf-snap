@@ -1,3 +1,9 @@
+## 2026-12-30 — Background script tests (#23)
+
+The Chrome loader test now checks that the vector module stays unloaded.
+Both browsers must guard each optional vector call. The Firefox package list
+is checked when the ignored local packaging script is available.
+
 ## 2026-12-05 (4) — Website: P3 small items, English box on one note, sitemap (no new build)
 
 - /measurements/citation-triage/: title shortened ("Agent cites 8 of 12 sources and names the 4 it can’t").
