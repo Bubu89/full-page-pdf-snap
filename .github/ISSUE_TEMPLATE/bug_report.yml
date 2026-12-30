@@ -1,0 +1,32 @@
+name: Bug report
+description: A capture failed, is incomplete or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not post private page content. For security problems use the private report instead.
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: At the bottom of the settings page
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Firefox 146 on Android 15
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: Only if the page is public
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what did you expect, what happened?
+    validations:
+      required: true

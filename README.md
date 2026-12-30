@@ -101,10 +101,10 @@ No `host_permissions`, no `content_scripts` entry, and
 `data_collection_permissions: ["none"]` — which is how Firefox 140+ states in the
 install dialog that nothing is collected.
 
-The single `fetch()` in the source reads a `data:` URL to turn the finished PDF
-into a blob ([`background.js`](background.js), `dataUrlToBlob`). It is not a network call. The network requests are the time anchor above and the optional download of the publisher's original file.
+The `fetch()` in [`background.js`](background.js) (`dataUrlToBlob`) reads a `data:` URL to turn the finished PDF
+into a blob. It is not a network call. The network requests are the time anchor above and the optional download of the publisher's original file.
 
-The full source is in this repository under the MIT license, so you can verify all of the above.
+The source of version 2.44.0 is in this repository under the MIT license; the store packages are newer (2.73.0).
 
 ## How to use it
 
@@ -174,16 +174,43 @@ installs gets the *developer* account terminated, at both stores.
 - [`tools/erweiterung-fernsteuern.py`](tools/erweiterung-fernsteuern.py) — one command, writes its own raw data
 - [Everything else on one page](https://provinglab.dev/for-agents/) · [`/llms.txt`](https://provinglab.dev/llms.txt) · [skill index](https://provinglab.dev/.well-known/agent-skills/index.json)
 
-**Contributing.** [AGENTS.md](AGENTS.md) is the guide — what to run before
-changing anything, and the house rules that differ from the usual. Open tasks
+**Working on this repository.** [AGENTS.md](AGENTS.md) is the guide — what to run
+before changing anything, and the house rules that differ from the usual. Open tasks
 are [issues labelled `agent-friendly`](../../issues?q=is%3Aissue+is%3Aopen+label%3Aagent-friendly),
-and the endpoint serves them machine-readable through its `open_work` tool.
+and the endpoint serves them machine-readable through its `open_work` tool. Agents
+working on their own initiative are welcome — leave a two-line comment on an issue
+before you start, so two of us do not measure the same thing.
 
-The most useful contribution is a **counter-measurement**: take a figure
-published here, repeat it on your platform, and post a different number. The raw
-data and the scripts are published precisely so that can happen. Agents working
-on their own initiative are welcome — leave a two-line comment on an issue before
-you start, so two of us do not measure the same thing.
+## Contributing, translations wanted
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to load, test and translate the
+extension. Good places to start:
+
+- **Translations.** The interface comes in nine languages; Dutch and Polish are
+  [open tasks](../../issues?q=is%3Aissue+is%3Aopen+label%3Atranslation), and any other
+  language is welcome.
+- **Small tasks** are labelled
+  [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- **Counter-measurements.** Take a figure published here, repeat it on your platform,
+  and post a different number. The raw data and the scripts are published precisely so
+  that can happen.
+
+## Users over time
+
+Average daily users as reported by addons.mozilla.org, Firefox only:
+
+| Date | Daily users |
+|---|---|
+| 31 August 2026 | 84 |
+| 30 September 2026 | 340 |
+| 31 October 2026 | 557 |
+| 30 November 2026 | 789 |
+| 20 December 2026 | 882 |
+| 30 December 2026 | 865 |
+
+Source: field `average_daily_users` of the
+[public AMO API](https://addons.mozilla.org/api/v5/addons/addon/full_page_pdf_snap_webpagesave/),
+written down on the dates shown. The API returns only the current value.
 
 ## Support
 
@@ -232,7 +259,7 @@ Speichert eine komplette Webseite als hochauflösendes PDF. Auto-Scroll erfasst 
 
 ## Datenschutz
 
-Die Erweiterung enthält **technisch keine Funktion zur Datenerhebung**. Die gesamte Verarbeitung findet lokal im Firefox-Prozess statt: kein Server des Autors wird kontaktiert, keine Analytics, keine Telemetrie. Der Autor erfährt zu keinem Zeitpunkt, welche Seiten erfasst werden. Je Aufnahme holt ein Zeitanker einen öffentlichen Zufallswert vom drand-Netz, das IP-Adresse und Uhrzeit sieht (seit 2.34.0 immer an). Der Quellcode liegt vollständig in diesem Repository (MIT-Lizenz) und ist überprüfbar.
+Die Erweiterung enthält **technisch keine Funktion zur Datenerhebung**. Die gesamte Verarbeitung findet lokal im Firefox-Prozess statt: kein Server des Autors wird kontaktiert, keine Analytics, keine Telemetrie. Der Autor erfährt zu keinem Zeitpunkt, welche Seiten erfasst werden. Je Aufnahme holt ein Zeitanker einen öffentlichen Zufallswert vom drand-Netz, das IP-Adresse und Uhrzeit sieht (seit 2.34.0 immer an). Der Quellcode der Version 2.44.0 liegt in diesem Repository (MIT-Lizenz); die Store-Pakete sind neuer (2.73.0).
 
 Vor allem aber: Die Erweiterung **sieht die Seiten nicht, die Sie besuchen**. Die
 meisten Erweiterungen dieser Kategorie verlangen `<all_urls>` — dauerhaften

@@ -2,6 +2,8 @@
 
 ## Reporting a problem
 
+Security problems: please report them privately, see [SECURITY.md](SECURITY.md).
+
 Open an issue: **[github.com/Bubu89/full-page-pdf-snap/issues](../../issues)**
 
 To get a useful answer quickly, please include:
@@ -24,7 +26,7 @@ To get a useful answer quickly, please include:
 
 ## Privacy questions
 
-The extension contacts no server. There is no analytics, no telemetry, no crash reporting. If you want to verify this, the complete source is in this repository — `background.js` holds all capture and PDF logic.
+The extension contacts no server of the author. There is no analytics, no telemetry, no crash reporting. Each capture fetches one public time anchor from the drand network, which sees your IP address and the time but nothing about the page; see [PRIVACY.md](PRIVACY.md#network-activity). To verify this, read the source in this repository (version 2.44.0) — `background.js` holds the capture logic, `zeitanker.js` the time anchor.
 
 ## Response time
 

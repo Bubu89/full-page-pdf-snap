@@ -1,0 +1,17 @@
+name: Translation
+description: Offer a new language or correct an existing text
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: New language, or the text to correct
+      description: For a correction, name the key or quote the current text, and give your wording.
+    validations:
+      required: true
